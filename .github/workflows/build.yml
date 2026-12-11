@@ -3,6 +3,7 @@
 #   - a commit is pushed to main and the version in package.json has no v<version> tag yet, or
 #   - a v* tag is pushed.
 # Manual runs (workflow_dispatch) only build. macOS builds are ad-hoc signed, not notarized.
+# latest*.yml and *.blockmap are the feed the in-app updater (electron-updater) reads.
 name: Build packages
 
 on:
@@ -69,6 +70,13 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      # The Electron end-to-end test needs a display: a virtual one on Linux. Ubuntu 24.04 blocks
+      # the unprivileged user namespaces Chromium's sandbox uses unless AppArmor allows them.
+      - name: End-to-end test
+        if: runner.os == 'Linux'
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          xvfb-run -a npm run test:e2e
       # Bakes the Google Analytics settings into the package (read by src/data/analytics.js).
       # Without these secrets the file is not written and analytics stays off.
       - name: Write analytics config
@@ -95,6 +103,8 @@ jobs:
             dist/*.exe
             dist/*.dmg
             dist/*.zip
+            dist/*.blockmap
+            dist/latest*.yml
           if-no-files-found: error
 
   # Publishes once, after every platform built, so a failed build never leaves a partial release.
@@ -119,3 +129,5 @@ jobs:
             dist/*.exe
             dist/*.dmg
             dist/*.zip
+            dist/*.blockmap
+            dist/latest*.yml
