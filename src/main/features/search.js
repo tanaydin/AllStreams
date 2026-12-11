@@ -1,0 +1,125 @@
+// Multi-site search: starts the search engine and streams results to the search panel.
+// Searches are remembered in memory while the app runs (not saved to disk): repeating a query
+// with the same scope shows the earlier results at once; the search screen lists recent searches.
+const { ipcMain } = require('electron');
+const { settings } = require('../settings');
+const { globalFile } = require('../store');
+const { sites, siteAllows, isUsable, favorites } = require('../catalog');
+const { ownWindows, antiPopupScript } = require('../security');
+const { createSearchEngine } = require('../services/search-engine');
+const { searchTmdb, tmdbGenres } = require('../services/tmdb');
+
+const analytics = require('../analytics');
+
+const MAX_RECENT = 30;
+
+function registerSearch({ ui, nav }) {
+  const engine = createSearchEngine({
+    sites, ownWindows, siteAllows, antiPopupScript,
+    cacheFile: globalFile('search-templates.json'),
+  });
+  const toSearch = (ch, payload) => ui.toPanel('search', ch, payload);
+  // Destroy the hidden search windows when the app quits
+  require('electron').app.on('before-quit', () => engine.stop());
+
+  // ---------- Session memory ----------
+  // { key, begin, results[], tmdb, done, stopped, at } newest first
+  const recent = [];
+  let live = null; // entry of the search that is running now
+  const keyOf = (q, order) => q.toLowerCase() + '|' + order.join(',');
+  const summary = () => recent.map((e) => ({
+    key: e.key, q: e.begin.q, at: e.at, done: e.done, stopped: e.stopped,
+    total: e.begin.total, found: e.results.filter((r) => r.items.length).length,
+  }));
+  const broadcastRecent = () => {
+    const list = summary();
+    toSearch('search-recent', list);
+    ui.toToolbar('search-recent', list);
+  };
+  const remember = (entry) => {
+    const i = recent.findIndex((e) => e.key === entry.key);
+    if (i >= 0) recent.splice(i, 1);
+    recent.unshift(entry);
+    recent.length = Math.min(recent.length, MAX_RECENT);
+  };
+
+  // Show a remembered search without running it again
+  function replay(entry) {
+    if (live && live !== entry) { engine.stop(); live.done = true; live.stopped = true; live = null; }
+    const begin = { ...entry.begin, cached: entry.done, at: entry.at };
+    toSearch('search-begin', begin);
+    for (const r of entry.results) toSearch('search-result', r);
+    if (entry.tmdb) toSearch('tmdb-results', entry.tmdb);
+    if (entry.done) toSearch('search-done', { id: entry.begin.id, stopped: entry.stopped });
+    ui.toToolbar('search-begin', entry.begin);
+    ui.showPanel('search');
+    remember(entry);
+    broadcastRecent();
+  }
+
+  function runSearch(q, fresh) {
+    q = String(q || '').trim().slice(0, 100);
+    if (!q) return;
+    // Only the groups chosen on the search screen (empty = every group)
+    const inScope = (i) => !settings.searchGroups.length || settings.searchGroups.includes(sites[i].group);
+    // Favorites first (in favorite order), then every other enabled site in list order
+    const favIdx = favorites.indexes().filter((i) => inScope(i) && isUsable(sites[i]));
+    const order = [...favIdx, ...sites.map((_s, i) => i).filter((i) => !favIdx.includes(i) && isUsable(sites[i]) && inScope(i))];
+    if (!order.length) return;
+
+    const key = keyOf(q, order);
+    const known = recent.find((e) => e.key === key);
+    if (known && !fresh && (known.done || known === live)) { analytics.track('search', { sites: order.length, cached: 1 }); return replay(known); }
+    analytics.track('search', { sites: order.length, cached: 0, tmdb: settings.tmdbKey ? 1 : 0 });
+
+    if (live) { live.done = true; live.stopped = true; }
+    const entry = { key, begin: null, results: [], tmdb: null, done: false, stopped: false, at: Date.now() };
+    live = entry;
+    const id = engine.start(q, order,
+      (r) => { entry.results.push(r); toSearch('search-result', r); },
+      (d) => { entry.done = true; if (live === entry) live = null; toSearch('search-done', d); broadcastRecent(); },
+      settings.searchConcurrency);
+    entry.begin = { id, q, total: order.length, favorites: favIdx };
+    remember(entry);
+    toSearch('search-begin', entry.begin);
+    ui.toToolbar('search-begin', entry.begin); // keeps the toolbar box in sync
+    ui.showPanel('search');
+    broadcastRecent();
+    if (settings.tmdbKey) {
+      Promise.all([
+        searchTmdb(q, settings.tmdbKey, settings.language),
+        tmdbGenres(settings.tmdbKey, settings.language).catch(() => ({})),
+      ])
+        .then(([items, genres]) => ({ id, items, genres }))
+        .catch((e) => ({ id, items: [], error: e.message }))
+        .then((p) => { entry.tmdb = p; toSearch('tmdb-results', p); });
+    }
+  }
+
+  ipcMain.on('search-start', (_e, q, opts) => runSearch(q, !!(opts && opts.fresh)));
+  ipcMain.on('search-stop', () => {
+    engine.stop();
+    if (live) { live.done = true; live.stopped = true; live = null; }
+    toSearch('search-done', { stopped: true });
+    broadcastRecent();
+  });
+  ipcMain.handle('search-recent', () => summary());
+  ipcMain.on('search-restore', (_e, key) => { const e = recent.find((x) => x.key === key); if (e) replay(e); });
+  ipcMain.on('search-forget', (_e, key) => {
+    if (key) { const i = recent.findIndex((x) => x.key === key && x !== live); if (i >= 0) recent.splice(i, 1); }
+    else recent.splice(0, recent.length, ...(live ? [live] : []));
+    broadcastRecent();
+  });
+  ipcMain.on('open-result', (_e, i, url) => nav.openSite(i, url));
+
+  // Search every site for one film and show its "where to watch" view (discover screen)
+  function openFilm(film) {
+    toSearch('where-film', film); // arrives before search-begin, so the view opens for it
+    runSearch(film.title, false);
+    ui.showPanel('search');
+  }
+
+  return { run: (q) => runSearch(q, false), openFilm };
+}
+
+module.exports = { registerSearch };

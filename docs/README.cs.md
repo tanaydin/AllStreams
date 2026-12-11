@@ -1,0 +1,389 @@
+# AllStreams
+
+**Desktopový prohlížeč, který spojuje stovky webů s filmy, seriály, anime a živým vysíláním do jednoho okna a blokuje vyskakovací okna, přesměrování a reklamy.**
+
+Postaveno na Electronu; běží na Linuxu, Windows a macOS. Seznam webů je sestaven z [fmhy.net/video](https://fmhy.net/video).
+
+🌍 [English](README.en.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [Nederlands](README.nl.md) · [Svenska](README.sv.md) · [Polski](README.pl.md) · [Čeština](README.cs.md) · [Magyar](README.hu.md) · [Română](README.ro.md) · [Ελληνικά](README.el.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [العربية](README.ar.md) · [فارسی](README.fa.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
+
+![Hlavní obrazovka](screenshots/main.png)
+
+---
+
+## Obsah
+
+- [Hlavní přednosti](#hlavní-přednosti)
+- [Snímky obrazovky](#snímky-obrazovky)
+- [Klávesové zkratky](#klávesové-zkratky)
+- [Funkce podrobně](#funkce-podrobně)
+- [Instalace](#instalace)
+- [Vývoj a sestavení](#vývoj-a-sestavení)
+- [Datová složka a záloha](#datová-složka-a-záloha)
+- [Soukromí](#soukromí)
+- [Struktura projektu](#struktura-projektu)
+- [Přidání webu](#přidání-webu)
+- [Přidání jazyka](#přidání-jazyka)
+- [Licence](#licence)
+
+---
+
+## Hlavní přednosti
+
+| | |
+|---|---|
+| 🛡️ **Ochrana před vyskakovacími okny a reklamami** | Nová okna/vyskakovací okna, přesměrování na cizí weby a požadavky reklam a sledovačů jsou blokovány. |
+| 🔎 **Hledání na všech webech** | Vyhledá film nebo seriál na stovkách webů najednou; výsledky se zobrazují podle webu nebo sloučené podle názvu, s filtry roku, typu a žánru. |
+| 📍 **Kde sledovat** | Vyberte shodu z TMDB a živě uvidíte, které weby daný film mají, včetně jiných verzí a pokračování. |
+| ⌨️ **Paleta příkazů** | `Ctrl+P` najde libovolný web, uložený film, playlist, položku historie, profil nebo příkaz po napsání několika písmen. |
+| ⏯️ **Pokračujte tam, kde jste skončili** | Každý sledovaný film/díl se zaznamená, pozice videa se ukládá každých 5 sekund a po opětovném otevření stránky se obnoví. |
+| 📚 **Knihovna** | Seznam Přehrát později, playlisty s položkami z různých webů, historie sledování a statistiky sledování. |
+| ⏭️ **Automaticky další díl** | Ke konci dílu se po 10sekundovém odpočtu spustí další. |
+| 🌙 **Časovač vypnutí** | Pozastaví video (nebo ukončí aplikaci) po 15–120 minutách nebo po skončení aktuálního videa. |
+| ⭐ **Oblíbené** | Oblíbené weby otevřete jedinou klávesou: `Ctrl+1…9`. |
+| 🖼️ **Obraz v obraze a miniaturní přehrávač** | Vysuňte video do okna obraz v obraze nebo zmenšete aplikaci do malého okna, které je vždy navrchu. |
+| 👥 **Profily** | Oddělené oblíbené, knihovna, historie, nastavení a přihlášení na webech (cookies) pro každou osobu. |
+| 🔒 **Rodičovský zámek** | PIN pro každý profil chrání nastavení a skrývá vybrané skupiny webů. |
+| 🎨 **Motivy** | Tmavý, světlý, nebo podle systému. |
+| 🩺 **Kontrola webů** | Rozpozná weby, které nefungují nebo se přesunuly na novou doménu; přesunutý web aktualizuje jedním kliknutím. |
+| 🎬 **Integrace TMDB** | S vlastním klíčem TMDB zobrazuje vyhledávání plakáty, rok, hodnocení a popis. |
+| 🌍 **26 jazyků** | 26 jazyků rozhraní; jazyk systému se rozpozná automaticky. |
+| 💾 **Záloha** | Export / obnovení dat profilu jako jediného souboru JSON. |
+
+---
+
+## Snímky obrazovky
+
+### Hledání na více webech
+Hledání začíná u vašich oblíbených webů a rozšiřuje se na všechny povolené weby. Obsahuje filtry skupin, nedávná hledání, filtry roku / typu / žánru, zobrazení „Podle webu / Podle názvu“ a zobrazení „kde sledovat“.
+
+![Hledání](screenshots/search.png)
+
+### Kde sledovat
+Klikněte na shodu z TMDB a uvidíte, které weby ji mají, živě během hledání. Jiné roky a pokračování jsou označeny. Filtry roku, typu a žánru jsou nad výsledky; odznak 🌙 na panelu nástrojů ukazuje běžící časovač vypnutí.
+
+![Kde sledovat](screenshots/where-to-watch.png)
+
+### Paleta příkazů
+`Ctrl+P`: napište několik písmen a přejděte na web, uložený film, playlist, položku historie, profil nebo příkaz.
+
+![Paleta příkazů](screenshots/palette.png)
+
+### Knihovna
+Pokračovat ve sledování, Přehrát později, Historie, Statistiky a playlisty.
+
+![Knihovna](screenshots/library.png)
+
+### Statistiky sledování (světlý motiv)
+Doba sledování tento týden a celkem, dokončená videa, série dní, posledních 7 dní a nejsledovanější weby.
+
+![Statistiky](screenshots/statistics.png)
+
+### Nastavení
+Profily, rodičovský zámek, jazyk, motiv, chování při spuštění, souběžná hledání, akce časovače vypnutí, automatické přehrání dalšího dílu, historie, blokování reklam, skupiny webů, klíč TMDB, analytika a záloha.
+
+![Nastavení](screenshots/settings.png)
+
+### Rodičovský zámek
+PIN pro každý profil; vybrané skupiny jsou při zamčení skryté a nastavení vyžaduje PIN.
+
+![Rodičovský zámek](screenshots/parental-lock.png)
+
+---
+
+## Klávesové zkratky
+
+Nabídka aplikace je skrytá, ale všechny její zkratky fungují. Na macOS použijte `Cmd` místo `Ctrl`.
+
+### Navigace
+
+| Zkratka | Akce |
+|---|---|
+| `Alt + ←` | Zpět |
+| `Alt + →` | Vpřed |
+| `F5` | Obnovit |
+| `Ctrl + PageUp` | Předchozí web |
+| `Ctrl + PageDown` | Další web |
+| `F11` | Celá obrazovka |
+| `F12` | Vývojářské nástroje (DevTools; skryté při zapnutém rodičovském zámku) |
+
+### Oblíbené
+
+| Zkratka | Akce |
+|---|---|
+| `Ctrl + D` | Přidat / odebrat aktuální web z oblíbených |
+| `Ctrl + 1` … `Ctrl + 9` | Otevřít oblíbený web 1–9 |
+
+### Hledání, knihovna a přehrávač
+
+| Zkratka | Akce |
+|---|---|
+| `Ctrl + P` | Paleta příkazů |
+| `Ctrl + K` | Přejít do vyhledávacího pole |
+| `Ctrl + L` | Zobrazit/skrýt panel knihovny |
+| `Ctrl + S` | Uložit aktuální stránku (přehrát později / přidat do playlistu) |
+| `Ctrl + Shift + ←` | Předchozí položka playlistu |
+| `Ctrl + Shift + →` | Další položka playlistu |
+| `Ctrl + Shift + P` | Obraz v obraze |
+| `Ctrl + Shift + M` | Miniaturní přehrávač |
+| `Ctrl + Shift + S` | Časovač vypnutí |
+
+### Videopřehrávač
+
+Fungují, když má web fokus, pro hlavní video stránky (i uvnitř iframe):
+
+| Zkratka | Akce |
+|---|---|
+| `Ctrl + →` / `Ctrl + ←` | Přetočit vpřed / zpět o 10 sekund |
+| `Ctrl + ↑` / `Ctrl + ↓` | Zesílit / zeslabit hlasitost |
+| `Ctrl + ]` / `Ctrl + [` | Rychleji / pomaleji (po 0,25×) |
+| `Ctrl + \` | Normální rychlost |
+| `Ctrl + Space` | Přehrát / pozastavit |
+
+### Okna
+
+| Zkratka | Akce |
+|---|---|
+| `Ctrl + ,` | Nastavení |
+| `F1` | O aplikaci |
+| `Esc` | Zavřít otevřený panel / dialog / paletu, opustit vyhledávací pole nebo zobrazení „kde sledovat“ |
+| `Enter` | Potvrdit (při přejmenování playlistu) |
+
+### Tlačítka panelu nástrojů
+
+| Tlačítko | Akce |
+|---|---|
+| `←` `→` `⟳` `⌂` | Zpět, vpřed, obnovit, domovská stránka webu |
+| 🔍 Vyhledávací pole | Hledat na všech webech (šipka rozbalovací nabídky zobrazí nedávná hledání) |
+| `‹` výběr webu `›` | Předchozí web / seznam webů / další web |
+| 📚 | Knihovna |
+| 🔖 | Uložit tuto stránku |
+| ⧉ | Obraz v obraze |
+| ▣ | Miniaturní přehrávač |
+| 🌙 | Časovač vypnutí (během běhu ukazuje zbývající minuty) |
+| ☆ / ★ | Přidat / odebrat z oblíbených |
+| ⚙ | Nastavení |
+
+---
+
+## Funkce podrobně
+
+### Zabezpečení a blokování reklam
+- **Blokování vyskakovacích oken:** požadavky webů na otevření okna jsou odmítnuty; každé okno, které nepatří aplikaci, je zničeno hned, jak se objeví.
+- **Ochrana před přesměrováním:** hlavní rámec smí přecházet jen na vlastní domény webu (a jeho uvedená zrcadla); reklamní přesměrování jsou blokována.
+- **Skript proti vyskakovacím oknům:** vkládá se do každé stránky a každého iframe; vypíná `window.open`, `alert`, `confirm`, `prompt` a odkazy `target="_blank"` otevírá na místě.
+- **Blokování reklam a sledovačů:** využívá [Ghostery adblocker](https://github.com/ghostery/adblocker) (EasyList atd.); lze jej vypnout v nastavení.
+- **Oprávnění:** povolena je jen celá obrazovka a uzamčení ukazatele; oznámení, poloha, kamera atd. jsou odmítnuty.
+
+### Hledání na více webech
+- Nejprve se prohledají oblíbené, poté postupně všechny ostatní povolené weby.
+- Počet současně prohledávaných webů lze nastavit (1–12, výchozí 6).
+- Prohledávané skupiny lze vybrat na obrazovce hledání.
+- Výsledky lze zobrazit **podle webu** nebo **sloučené podle názvu**.
+- Hledání se po dobu relace uchovávají v paměti; opakované hledání zobrazí výsledky okamžitě. Zobrazuje se posledních 30 hledání (nikdy se neukládají na disk).
+- Hledání lze kdykoli zastavit.
+- **Filtry:** rozsah let se uplatňuje na shody z TMDB a na výsledky webů, jejichž název obsahuje rok (výsledky bez roku zůstávají viditelné); typ (film / seriál) a žánr filtrují shody z TMDB.
+- **Kde sledovat:** kliknutím na shodu z TMDB zobrazíte weby, které daný film mají, živě aktualizované během hledání. Nejprve jsou přesné shody (stejný název, rok ± 1), oblíbené na začátku; poté jiné roky (remaky, označené „jiný rok“) a pokračování (název začínající názvem filmu, označené „související“).
+- Každý výsledek lze z jeho nabídky přidat do Přehrát později nebo do playlistu.
+
+### Pokračování ve sledování a historie
+- Stránky filmů/dílů (ne domovské ani vyhledávací stránky webu) se zaznamenávají s názvem a titulním obrázkem (`og:image`).
+- Hlavní video stránky (delší než jedna minuta, i uvnitř iframe) je nalezeno a jeho pozice se ukládá každých 5 sekund.
+- Když se stránka znovu otevře a uložená pozice je za 30 sekundami, video na ni přeskočí a zobrazí se oznámení „Pokračovat od …“.
+- Historii lze v nastavení vypnout a mazat po položkách nebo celou.
+
+### Statistiky sledování
+- Knihovna → Statistiky: doba sledování tento týden a celkem, dokončená videa, série dní, sloupcový graf posledních 7 dní a nejsledovanější weby.
+- Počítá se jen během přehrávání videa a se zapnutou historií; ukládá se jen v tomto počítači (`stats.json`, součást záloh) a lze ji smazat.
+
+### Paleta příkazů
+- `Ctrl+P` otevře vyhledávací pole nade vším: příkazy, weby (oblíbené první), playlisty, Přehrát později, nedávná historie a profily.
+- Přibližné vyhledávání („vmt“ najde Vumeto), diakritika se ignoruje; první řádek vždy nabízí „Hledat … na všech webech“.
+- `↑` `↓` pro pohyb, `Enter` pro spuštění, `Esc` pro zavření.
+
+### Knihovna a playlisty
+- **Pokračovat ve sledování:** nedokončené položky.
+- **Přehrát později:** uložené položky.
+- **Historie:** každá navštívená stránka s obsahem.
+- **Playlisty:** položky z libovolného webu; vytváření, přejmenování, mazání, změna pořadí přetažením. Při přehrávání z playlistu přeskočíte na předchozí/další položku zkratkami.
+
+### Weby
+- **Přes 450 webů** seskupených do kategorií filmy a seriály, anime, kreslené filmy, asijská dramata, živá TV, živý sport, sportovní záznamy, klasika, filmové archivy, nezávislá tvorba, společné sledování a další.
+- Skupiny nebo jednotlivé weby lze v nastavení vypnout.
+- **Při spuštění otevřít:** první oblíbený, poslední web, poslední stránku nebo první web v seznamu.
+
+### Kontrola webů
+- Spouští se na požádání z nastavení nebo automaticky jednou denně (1 minutu po spuštění).
+- Kontroluje každý web v samostatné relaci s 12 paralelními požadavky: **ok**, **nedostupný** nebo **přesunutý** (přesměrovává na cizí doménu).
+- Weby za ověřením Cloudflare se počítají jako dostupné.
+- Přesunutý web se jedním kliknutím přepne na novou doménu.
+
+### Přehrávač
+- **Obraz v obraze:** nativní obraz v obraze pro hlavní video stránky; pokud to web odmítne, použije se miniaturní přehrávač.
+- **Miniaturní přehrávač:** okno se zmenší do rohu obrazovky a zůstane navrchu; dalším stisknutím se obnoví.
+- **Ovládání klávesnicí:** přetáčení, hlasitost, rychlost a přehrát/pozastavit pro hlavní video (viz [Videopřehrávač](#videopřehrávač)).
+- **Automaticky další díl:** 15 sekund před koncem se na stránce a v rámcích jejího přehrávače hledá odkaz na „další díl“; otevře se po 10sekundovém odpočtu, který lze zrušit nebo přeskočit („Přehrát hned“). Lze vypnout v nastavení.
+- **Časovač vypnutí:** 15, 30, 45, 60, 90 nebo 120 minut, nebo „Po skončení tohoto videa“; „+10 min“ ho prodlouží. Minutu předem přijde oznámení. Po uplynutí se video pozastaví a opustí se celá obrazovka, nebo se aplikace ukončí (nastavení). Automatické přehrání dalšího dílu je pozdrženo, dokud časovač čeká na konec videa, a 5 minut po jeho spuštění.
+
+### Profily
+- Každý profil má vlastní oblíbené, knihovnu, historii, nastavení a **samostatnou relaci prohlížeče** (cookies, přihlášení na webech).
+- Profily se vytvářejí, přejmenovávají a mažou v nastavení; přepnutí restartuje aplikaci.
+- Při více než jednom profilu se název aktivního profilu zobrazuje v titulku okna.
+
+### Rodičovský zámek
+- Nastavení → Rodičovský zámek: nastavte pro aktuální profil PIN o 4–8 číslicích. Ukládá se jen solený hash scrypt.
+- Při zamčení: nastavení (tedy i mazání profilu a obnovení zálohy) vyžaduje PIN, vybrané skupiny webů jsou všude skryté (seznam, nabídka, hledání, paleta) a DevTools jsou vypnuté.
+- Volitelně: vyžadovat PIN při otevření tohoto profilu (pro profil rodiče).
+- Po 5 chybných pokusech výzva k PIN čeká 30 sekund. „Zamknout“ po odemčení znovu zamkne.
+
+### Motivy
+- Nastavení → Motiv: systémový, tmavý nebo světlý. Platí najednou pro všechna okna; „systémový“ živě sleduje nastavení OS.
+
+### TMDB
+- Zadejte v nastavení vlastní API klíč [TMDB](https://www.themoviedb.org/settings/api) (klíč v3 nebo čtecí token v4) a při každém hledání uvidíte plakát, rok, hodnocení, žánry a popis až 12 filmů/seriálů. Ponechte prázdné pro vypnutí TMDB.
+- Shody z TMDB umožňují filtr žánru a zobrazení „kde sledovat“; názvy žánrů jsou v jazyce aplikace.
+
+### Jazyky
+Arabština, čeština, němčina, řečtina, angličtina, španělština, perština, francouzština, hindština, maďarština, indonéština, italština, japonština, korejština, nizozemština, polština, portugalština, rumunština, ruština, švédština, thajština, turečtina, ukrajinština, vietnamština, zjednodušená čínština a tradiční čínština. Změna jazyka nevyžaduje restart.
+
+---
+
+## Instalace
+
+Použijte jeden ze sestavených balíčků (vytváří je `npm run dist` do `dist/`):
+
+| Platforma | Balíček |
+|---|---|
+| Linux | `AllStreams-<version>.AppImage` nebo `.deb` |
+| Windows | Instalátor NSIS nebo přenosný `.exe` |
+| macOS | `.dmg` |
+
+Linux AppImage:
+
+```bash
+chmod +x AllStreams-1.0.0.AppImage
+./AllStreams-1.0.0.AppImage
+```
+
+---
+
+## Vývoj a sestavení
+
+Požadavky: Node.js 20+ a npm.
+
+```bash
+npm install          # install dependencies
+npm start            # run in development mode
+
+npm run dist         # package for the current platform
+npm run dist:linux   # AppImage + deb
+npm run dist:win     # NSIS + portable
+npm run dist:mac     # dmg
+```
+
+Výstup se ukládá do `dist/`; ikona aplikace je `build/icon.png`.
+
+### Testy
+
+```bash
+npm test             # unit tests (node --test)
+npm run test:e2e     # end-to-end smoke test in Electron, network blocked, temporary data folder
+```
+
+Na Linuxu bez displeje spusťte end-to-end test pomocí `xvfb-run -a npm run test:e2e`.
+
+GitHub Actions (`.github/workflows/build.yml`) spustí obě sady testů a poté sestaví balíčky pro Linux, Windows a macOS; tag `v*` je zveřejní jako release.
+
+### Proměnné prostředí
+
+| Proměnná | Popis |
+|---|---|
+| `ALLSTREAMS_GA_ID` | Measurement ID služby Google Analytics 4 (volitelné) |
+| `ALLSTREAMS_GA_SECRET` | API secret pro GA4 Measurement Protocol (volitelné) |
+| `ALLSTREAMS_USER_DATA` | Použít jinou datovou složku (používají testy) |
+
+Pokud jsou obě prázdné, analytika je zcela vypnutá a uživatel není nikdy dotázán. Lze je také uložit do `src/data/analytics.local.json` (`{ "measurementId": "…", "apiSecret": "…" }`), který git ignoruje; v CI pocházejí ze secrets `GA_MEASUREMENT_ID` a `GA_API_SECRET`.
+
+---
+
+## Datová složka a záloha
+
+Všechna data jsou ve složce uživatelských dat (sdílí ji vývojová i zabalená verze):
+
+| Platforma | Umístění |
+|---|---|
+| Linux | `~/.config/allstreams/` |
+| Windows | `%APPDATA%\allstreams\` |
+| macOS | `~/Library/Application Support/allstreams/` |
+
+Soubory pro každý profil: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`.
+Globální soubory: `profiles.json` (profily a hashe PIN jejich rodičovského zámku), `site-health.json`, `site-overrides.json` (domény přesunutých webů), `search-templates.json` (mezipaměť šablon hledání), `analytics-id.json`.
+Výchozí profil používá samotnou složku; ostatní profily jsou v `profiles/<id>/`.
+
+**Záloha:** Nastavení → Záloha → Exportovat… / Importovat…. Nastavení, oblíbené, knihovna, historie a statistiky aktivního profilu se zapíší do `allstreams-backup-YYYY-MM-DD.json`. Import vyžaduje potvrzení a restartuje aplikaci.
+
+---
+
+## Soukromí
+
+- Pro anonymní statistiky používání se používá **Google Analytics 4**. Je to **volitelné**: ve výchozím stavu je zapnuto a v nastavení ho lze kdykoli vypnout. Sestavení bez přístupových údajů GA4 nikdy nic neodesílají.
+- Odesílá se: názvy událostí a hrubé hodnoty (název webu, verze, jazyk, platforma) s náhodným ID klienta (UUID). Po dvou minutách skutečného přehrávání se jednou odešle film jako zobrazení stránky s názvem **„Název filmu (rok)“** (rok pochází ze stránky, nebo z TMDB, pokud jste nastavili klíč), pokaždé s novým náhodným ID a s pevnou adresou místo skutečné, takže názvy lze spočítat, ale nikdy propojit s vámi ani mezi sebou.
+- Požadavky analytiky používají vlastní relaci, oddělenou od blokování reklam, které chrání weby.
+- Adresy URL a hledaný text se **nikdy** neodesílají. Historie vyhledávání se nikdy nezapisuje na disk; historie a statistiky sledování zůstávají v tomto počítači a lze je vypnout v nastavení.
+
+---
+
+## Struktura projektu
+
+```
+src/
+├── main/                 Main process (Electron)
+│   ├── index.js          Entry point, wires the modules together
+│   ├── security.js       Popup / redirect / ad / window blocking
+│   ├── window.js         Main window, site view, panels, mini player
+│   ├── navigation.js     Opening sites, startup site, allowed-URL checks
+│   ├── menu.js           Hidden menu and keyboard shortcuts
+│   ├── catalog.js        Site list, favorites, groups
+│   ├── settings.js       User settings
+│   ├── store.js          JSON file store and profile folders
+│   ├── i18n.js           Translation loading and theme
+│   ├── lock.js           Parental lock (PIN hash, locked groups)
+│   ├── pin-prompt.js     PIN window
+│   ├── analytics.js      Optional anonymous statistics (GA4)
+│   ├── features/         IPC: search, library, history, player, palette, sleep timer, next episode, lock, profiles, backup, health…
+│   └── services/         Search engine, TMDB, site health, video detection, next episode, sleep timer, film titles, data stores
+├── preload/index.js      Safe API bridge for the UI pages
+├── renderer/             UI pages: toolbar, search, library, palette, settings, PIN, about
+├── data/sites.js         Site list
+├── data/analytics.js     GA4 configuration (credentials: env or analytics.local.json)
+└── locales/*.json        26 language files
+test/                     Unit tests (*.test.js) and the end-to-end test (e2e/smoke.js)
+```
+
+---
+
+## Přidání webu
+
+Přidejte řádek do `src/data/sites.js`:
+
+```js
+{ group: "movies", name: "ExampleSite", url: "https://example.site/", domains: ["example.site", "example-mirror.to"] },
+```
+
+- `group`: ID skupiny; její zobrazovaný název je klíč `group_<id>` v jazykových souborech.
+- `domains`: samotný web a jeho zrcadlové domény; navigace je povolena jen na ně.
+
+---
+
+## Přidání jazyka
+
+1. Zkopírujte `src/locales/en.json` do `src/locales/<code>.json`.
+2. Přeložte hodnoty (klíče ponechte beze změny).
+3. Restartujte aplikaci; jazyk se automaticky objeví v nastavení.
+
+---
+
+## Licence
+
+MIT
+
+> AllStreams je pouze prohlížeč; nehostuje ani nešíří žádný obsah. Za svůj obsah a jeho zákonnost odpovídají uvedené weby třetích stran. Uživatelé odpovídají za dodržování zákonů své země.

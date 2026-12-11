@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Episode 1</title></head>
+<body>
+<!-- A playing fake video and the site's own "Skip Intro" button -->
+<video id="v"></video>
+<button id="skip" class="skip-intro-btn" onclick="document.title='intro-skipped'">Skip Intro</button>
+<button id="ad" onclick="document.title='ad-clicked'">Skip Ad</button>
+<script>
+  const v = document.getElementById('v');
+  let t = 10;
+  Object.defineProperty(v, 'duration', { get: () => 1500 });
+  Object.defineProperty(v, 'currentTime', { get: () => t, set: (x) => { t = x; } });
+  Object.defineProperty(v, 'paused', { get: () => false });
+  v.play = () => Promise.resolve();
+  v.pause = () => {};
+</script>
+</body></html>

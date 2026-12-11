@@ -1,0 +1,120 @@
+// The Movie Database (TMDB) search. Needs the user's own API key (v3 key or v4 read token).
+const { net } = require('electron');
+
+const IMG = 'https://image.tmdb.org/t/p/w185';
+
+const isV3 = (key) => /^[a-f0-9]{32}$/i.test(key);
+const headers = (key) => (isV3(key) ? { accept: 'application/json' } : { accept: 'application/json', Authorization: 'Bearer ' + key });
+
+// One TMDB result in the shape the pages use
+const mapItem = (x, kind) => ({
+  id: x.id,
+  type: x.media_type || kind,
+  title: x.title || x.name || '',
+  original: x.original_title || x.original_name || '',
+  year: (x.release_date || x.first_air_date || '').slice(0, 4),
+  rating: x.vote_count ? Math.round(x.vote_average * 10) / 10 : null,
+  overview: x.overview || '',
+  poster: x.poster_path ? IMG + x.poster_path : '',
+  genres: x.genre_ids || [],
+  popularity: x.popularity || 0,
+});
+
+async function tmdbGet(path, params, key, language) {
+  const u = new URL('https://api.themoviedb.org/3' + path);
+  u.searchParams.set('language', language || 'en');
+  for (const [k, v] of Object.entries(params || {})) if (v !== undefined && v !== '') u.searchParams.set(k, String(v));
+  if (isV3(key)) u.searchParams.set('api_key', key);
+  const r = await net.fetch(u.toString(), { headers: headers(key) });
+  if (!r.ok) throw new Error('TMDB ' + r.status);
+  return r.json();
+}
+
+// Discover lists. kind: 'movie' | 'tv'; list: 'trending' | 'popular' | 'new' | 'top' | 'genre'
+const LIST_PATHS = {
+  trending: (k) => `/trending/${k}/week`,
+  popular: (k) => `/${k}/popular`,
+  new: (k) => (k === 'movie' ? '/movie/now_playing' : '/tv/on_the_air'),
+  top: (k) => `/${k}/top_rated`,
+};
+async function tmdbList(kind, list, key, language, { genre, page } = {}) {
+  kind = kind === 'tv' ? 'tv' : 'movie';
+  const params = discoverParams(kind, list, genre);
+  const j = params
+    ? await tmdbGet(`/discover/${kind}`, { ...params, page: page || 1 }, key, language)
+    : await tmdbGet((LIST_PATHS[list] || LIST_PATHS.trending)(kind), { page: page || 1 }, key, language);
+  return (j.results || []).filter((x) => !x.adult).map((x) => mapItem(x, kind));
+}
+
+// /discover parameters for a list, or null when the plain list endpoint is right.
+// "new" and "top" always go through /discover: the plain endpoints return long-running
+// talk shows as "on the air" and barely voted titles as "top rated".
+function discoverParams(kind, list, genre, today = new Date()) {
+  const day = (d) => d.toISOString().slice(0, 10);
+  const dateKey = kind === 'movie' ? 'primary_release_date' : 'first_air_date';
+  const base = { include_adult: 'false', with_genres: genre || undefined };
+  if (list === 'top') return { ...base, sort_by: 'vote_average.desc', 'vote_count.gte': kind === 'movie' ? 1000 : 300 };
+  if (list === 'new') {
+    const from = new Date(today); from.setDate(from.getDate() - (kind === 'movie' ? 180 : 365));
+    return { ...base, sort_by: 'popularity.desc', 'vote_count.gte': 10, [dateKey + '.gte']: day(from), [dateKey + '.lte']: day(today) };
+  }
+  if (genre) return { ...base, sort_by: 'popularity.desc', 'vote_count.gte': 50 };
+  return null; // trending / popular without a genre
+}
+
+async function tmdbRecommendations(kind, id, key, language) {
+  const j = await tmdbGet(`/${kind === 'tv' ? 'tv' : 'movie'}/${Number(id)}/recommendations`, {}, key, language);
+  return (j.results || []).filter((x) => !x.adult).map((x) => mapItem(x, kind));
+}
+
+async function searchTmdb(query, key, language) {
+  const v3 = isV3(key);
+  const u = new URL('https://api.themoviedb.org/3/search/multi');
+  u.searchParams.set('query', query);
+  u.searchParams.set('language', language || 'en');
+  u.searchParams.set('include_adult', 'false');
+  if (v3) u.searchParams.set('api_key', key);
+  const r = await net.fetch(u.toString(), {
+    headers: v3 ? { accept: 'application/json' } : { accept: 'application/json', Authorization: 'Bearer ' + key },
+  });
+  if (!r.ok) throw new Error('TMDB ' + r.status);
+  const j = await r.json();
+  return (j.results || [])
+    .filter((x) => x.media_type === 'movie' || x.media_type === 'tv')
+    .slice(0, 12)
+    .map((x) => mapItem(x));
+}
+
+// Genre names (movie + TV) for one language: { id: name }. Cached while the app runs.
+const genreCache = new Map();
+async function tmdbGenres(key, language) {
+  const lang = language || 'en';
+  if (genreCache.has(lang)) return genreCache.get(lang);
+  const out = {};
+  for (const kind of ['movie', 'tv']) {
+    const u = new URL(`https://api.themoviedb.org/3/genre/${kind}/list`);
+    u.searchParams.set('language', lang);
+    if (isV3(key)) u.searchParams.set('api_key', key);
+    const r = await net.fetch(u.toString(), { headers: headers(key) });
+    if (!r.ok) throw new Error('TMDB ' + r.status);
+    for (const g of (await r.json()).genres || []) out[g.id] = g.name;
+  }
+  genreCache.set(lang, out);
+  return out;
+}
+
+// Genre names per kind for one language: { movie: { id: name }, tv: { id: name } }
+const genreListCache = new Map();
+async function tmdbGenreLists(key, language) {
+  const lang = language || 'en';
+  if (genreListCache.has(lang)) return genreListCache.get(lang);
+  const out = { movie: {}, tv: {} };
+  for (const kind of ['movie', 'tv']) {
+    const j = await tmdbGet(`/genre/${kind}/list`, {}, key, lang);
+    for (const g of j.genres || []) out[kind][g.id] = g.name;
+  }
+  genreListCache.set(lang, out);
+  return out;
+}
+
+module.exports = { searchTmdb, tmdbGenres, tmdbList, discoverParams, tmdbRecommendations, tmdbGenreLists, mapItem };

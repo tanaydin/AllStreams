@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="page-toolbar">
+<div class="bar">
+  <button id="miniExit" class="mini-exit" data-t="miniExit" data-k="Ctrl+Shift+M">⤢</button>
+  <div class="nav">
+    <button id="back" data-t="back" data-k="Alt+←">←</button>
+    <button id="forward" data-t="forward" data-k="Alt+→">→</button>
+    <button id="reload" data-t="reload" data-k="F5">⟳</button>
+    <button id="home" data-t="home">⌂</button>
+  </div>
+  <div class="sep"></div>
+  <form id="searchForm" class="bar-search" role="search">
+    <span class="bar-search-icon" aria-hidden="true">🔍</span>
+    <input id="searchInput" type="search" autocomplete="off" spellcheck="false"
+      data-t-placeholder="searchPlaceholder" data-t="search" data-k="Ctrl+K" list="recentSearches">
+    <datalist id="recentSearches"></datalist>
+  </form>
+  <button id="prev" data-t="prevSite" data-k="Ctrl+PageUp">‹</button>
+  <select id="sites" data-t="selectSite"></select>
+  <button id="next" data-t="nextSite" data-k="Ctrl+PageDown">›</button>
+  <button id="library" class="icon-btn" data-t="library" data-k="Ctrl+L">📚</button>
+  <button id="savePage" class="icon-btn" data-t="savePage" data-k="Ctrl+S">🔖</button>
+  <button id="pip" class="icon-btn" data-t="pip" data-k="Ctrl+Shift+P">⧉</button>
+  <button id="mini" class="icon-btn" data-t="miniPlayer" data-k="Ctrl+Shift+M">▣</button>
+  <button id="subs" class="icon-btn" data-t="subtitles" data-k="Ctrl+Shift+U">💬</button>
+  <button id="sleep" class="icon-btn sleep-btn" data-t="sleepTimer" data-k="Ctrl+Shift+S">🌙<span id="sleepLeft" class="sleep-left" hidden></span></button>
+  <button id="fav" class="icon-btn fav" data-t="toggleFavorite" data-k="Ctrl+D">☆</button>
+  <span id="count" class="count"></span>
+  <div class="sep"></div>
+  <div id="plist" class="plist" hidden>
+    <button id="plPrev" data-t="playlistPrev" data-k="Ctrl+Shift+←">⏮</button>
+    <span id="plName" class="plist-name"></span>
+    <button id="plNext" data-t="playlistNext" data-k="Ctrl+Shift+→">⏭</button>
+  </div>
+  <div class="tabs" id="favs"></div>
+  <span id="toast" class="toast" role="status" hidden></span>
+  <div id="nextEp" class="next-ep" role="status" hidden>
+    <span id="nextText"></span>
+    <button id="nextGo" class="next-go" data-t="playNow"></button>
+    <button id="nextCancel" data-t="cancel">✕</button>
+  </div>
+  <div class="spin" id="spin"></div>
+  <button id="gear" class="icon-btn" data-t="settings" data-k="Ctrl+,">⚙</button>
+</div>
+<script src="../shared/util.js"></script>
+<script src="toolbar.js"></script>
+</body>
+</html>

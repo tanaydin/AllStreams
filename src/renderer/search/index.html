@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src https: http: data:; script-src 'self'">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="page-search">
+<header class="search-head">
+  <form id="form" class="search-form">
+    <input id="q" type="search" autocomplete="off" spellcheck="false" data-t-placeholder="searchPlaceholder">
+    <button id="go" type="submit" class="btn-primary" data-t="search"></button>
+    <button id="stop" type="button" class="btn-secondary" data-t="searchStop" hidden></button>
+  </form>
+  <div class="scope recent" id="recentRow" hidden>
+    <span class="scope-label" data-t="recentSearches"></span>
+    <span id="recentChips" class="scope-chips"></span>
+    <button type="button" class="chip chip-ghost" id="clearRecent" data-t="clearRecent"></button>
+  </div>
+  <div class="scope" id="scope" role="group">
+    <span class="scope-label" data-t="searchIn"></span>
+    <button type="button" class="chip" id="allGroups" data-t="allGroups"></button>
+    <span id="groupChips" class="scope-chips"></span>
+  </div>
+  <div class="search-status">
+    <div class="progress"><div id="bar"></div></div>
+    <span id="progress"></span>
+    <span id="cachedNote" class="cached-note" hidden><span id="cachedText"></span> <button type="button" class="link-btn" id="refresh" data-t="refresh"></button></span>
+    <span class="spacer"></span>
+    <div class="view-switch" role="group">
+      <button type="button" class="chip" id="viewSites" data-t="groupBySite"></button>
+      <button type="button" class="chip" id="viewTitles" data-t="groupByTitle"></button>
+    </div>
+  </div>
+  <div class="scope filters" id="filters" role="group" hidden>
+    <span class="scope-label" data-t="filterYear"></span>
+    <input id="yearFrom" class="year-input" type="number" min="1900" max="2100" inputmode="numeric" data-t-placeholder="yearFrom">
+    <span aria-hidden="true">–</span>
+    <input id="yearTo" class="year-input" type="number" min="1900" max="2100" inputmode="numeric" data-t-placeholder="yearTo">
+    <span id="tmdbFilters" class="scope-chips" hidden>
+      <button type="button" class="chip" data-type="" data-t="filterAll"></button>
+      <button type="button" class="chip" data-type="movie" data-t="movie"></button>
+      <button type="button" class="chip" data-type="tv" data-t="tvShow"></button>
+      <select id="genre"><option value="" data-t="anyGenre"></option></select>
+    </span>
+    <button type="button" class="chip chip-ghost" id="clearFilters" data-t="clearFilters" hidden></button>
+  </div>
+  <p id="hint" class="desc" data-t="searchHint"></p>
+</header>
+<main class="search-results">
+  <section id="whereSection" class="where" hidden>
+    <button type="button" class="link-btn" id="whereBack">← <span data-t="backToResults"></span></button>
+    <div class="where-head">
+      <img id="wherePoster" alt="" referrerpolicy="no-referrer">
+      <div>
+        <h2 id="whereTitle" class="where-title"></h2>
+        <div id="whereMeta" class="desc"></div>
+        <p id="whereOverview" class="desc where-overview"></p>
+      </div>
+    </div>
+    <h3 class="section-title" id="whereStatus"></h3>
+    <div id="whereList" class="where-list"></div>
+  </section>
+  <section id="continueSection" hidden>
+    <h2 class="section-title">⏯ <span data-t="continueWatching"></span></h2>
+    <div id="continueList" class="result-row"></div>
+  </section>
+  <section id="tmdbSection" hidden>
+    <h2 class="section-title" data-t="tmdbResults"></h2>
+    <div id="tmdbList" class="result-row"></div>
+  </section>
+  <section id="titleSection" hidden>
+    <div id="titleGrid" class="result-grid"></div>
+  </section>
+  <section id="favSection" hidden>
+    <h2 class="section-title">★ <span data-t="favorites"></span></h2>
+    <div id="favList"></div>
+  </section>
+  <section id="otherSection" hidden>
+    <h2 class="section-title" data-t="searchOtherSites"></h2>
+    <div id="otherList"></div>
+  </section>
+  <p id="empty" class="empty" hidden data-t="searchNoResults"></p>
+</main>
+<script src="../shared/util.js"></script>
+<script src="../shared/title-key.js"></script>
+<script src="../shared/quality.js"></script>
+<script src="state.js"></script>
+<script src="scope.js"></script>
+<script src="results.js"></script>
+<script src="filters.js"></script>
+<script src="where.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

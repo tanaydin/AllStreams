@@ -1,0 +1,63 @@
+// Settings window.
+// Talks to the main process only through window.api (see src/preload/index.js).
+
+function applyI18n(p) {
+  setDocumentLanguage(p);
+  document.title = p.strings.settings;
+  document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = p.strings[el.dataset.t]; });
+  document.querySelectorAll('[data-t-placeholder]').forEach((el) => { el.placeholder = p.strings[el.dataset.tPlaceholder]; });
+  T = p.strings;
+  renderTree();
+  renderHealth();
+  loadProfiles();
+  loadLock();
+}
+
+// ---------- Backup ----------
+$('backupExport').addEventListener('click', () => api.backupExport().then((r) => {
+  $('backupStatus').textContent = r.ok ? T.backupDone : '';
+  if (r.ok) $('backupStatus').title = r.file;
+}));
+$('backupImport').addEventListener('click', () => api.backupImport());
+
+Promise.all([api.getSettings(), api.i18n(), api.sites()]).then(([{ settings, languages, analyticsAvailable }, p, list]) => {
+  $('analyticsRow').hidden = !analyticsAvailable;
+  $('analytics').checked = settings.analytics === true;
+  allSites = list;
+  disabledGroups = new Set(settings.disabledGroups);
+  disabledSites = new Set(settings.disabledSites);
+  languages.forEach((l) => {
+    const o = document.createElement('option');
+    o.value = l.code; o.textContent = l.name + ' (' + l.code + ')';
+    $('language').appendChild(o);
+  });
+  $('language').value = settings.language;
+  $('startup').value = settings.startup;
+  $('theme').value = settings.theme || 'system';
+  for (let n = 1; n <= 12; n++) $('searchConcurrency').add(new Option(String(n), String(n)));
+  $('searchConcurrency').value = String(settings.searchConcurrency);
+  $('adblock').checked = settings.adblock;
+  $('saveHistory').checked = settings.saveHistory;
+  $('autoNext').checked = settings.autoNext !== false;
+  $('autoSkipIntro').checked = settings.autoSkipIntro !== false;
+  $('sleepAction').value = settings.sleepAction || 'pause';
+  $('tmdbKey').value = settings.tmdbKey || '';
+  $('opensubtitlesKey').value = settings.opensubtitlesKey || '';
+  applyI18n(p);
+});
+api.onI18n(applyI18n);
+$('language').addEventListener('change', (e) => api.setSetting('language', e.target.value));
+$('theme').addEventListener('change', (e) => api.setSetting('theme', e.target.value));
+$('startup').addEventListener('change', (e) => api.setSetting('startup', e.target.value));
+$('searchConcurrency').addEventListener('change', (e) => api.setSetting('searchConcurrency', Number(e.target.value)));
+$('sleepAction').addEventListener('change', (e) => api.setSetting('sleepAction', e.target.value));
+$('autoSkipIntro').addEventListener('change', (e) => api.setSetting('autoSkipIntro', e.target.checked));
+$('autoNext').addEventListener('change', (e) => api.setSetting('autoNext', e.target.checked));
+$('saveHistory').addEventListener('change', (e) => api.setSetting('saveHistory', e.target.checked));
+$('tmdbKey').addEventListener('change', (e) => api.setSetting('tmdbKey', e.target.value));
+$('opensubtitlesKey').addEventListener('change', (e) => api.setSetting('opensubtitlesKey', e.target.value));
+$('analytics').addEventListener('change', (e) => api.setSetting('analytics', e.target.checked));
+$('adblock').addEventListener('change', (e) => api.setSetting('adblock', e.target.checked));
+$('close').addEventListener('click', () => api.closeWindow());
+$('about').addEventListener('click', () => api.openAbout());
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') api.closeWindow(); });

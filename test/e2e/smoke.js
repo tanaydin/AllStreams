@@ -1,0 +1,245 @@
+// End-to-end smoke test: starts the real app with a temporary data folder and no network,
+// then checks that every local page loads without script errors and the main UI works.
+// Run: npm run test:e2e   (on Linux CI wrap it in xvfb-run)
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+
+const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'allstreams-e2e-'));
+process.env.ALLSTREAMS_USER_DATA = dataDir;
+process.env.ALLSTREAMS_GA_ID = '';     // never send statistics from tests
+process.env.ALLSTREAMS_GA_SECRET = '';
+fs.writeFileSync(path.join(dataDir, 'settings.json'), JSON.stringify({ language: 'en', startup: 'first', adblock: false }));
+// One series being watched
+fs.writeFileSync(path.join(dataDir, 'series.json'), JSON.stringify([{ key: 'dark|Catflix', name: 'Dark', site: 'Catflix', img: '',
+  season: 2, episode: 5, url: 'https://catflix.su/watch/dark-s02e05', title: 'Dark S02E05', watched: ['2x5'], updatedAt: Date.now() }]));
+
+const { app, BrowserWindow, ipcMain, webContents, session, Menu } = require('electron');
+
+const errors = [];
+const checks = [];
+const check = (name, ok, info = '') => { checks.push({ name, ok: !!ok, info }); };
+
+app.on('web-contents-created', (_e, wc) => {
+  wc.on('console-message', (ev) => {
+    if (ev.level === 'error' && wc.getURL().includes('/src/renderer/')) errors.push(path.basename(path.dirname(wc.getURL())) + ': ' + ev.message);
+  });
+});
+
+require('../../src/main/index.js');
+
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const page = (name) => webContents.getAllWebContents().find((c) => c.getURL().includes(`/renderer/${name}/`));
+
+app.whenReady().then(async () => {
+  // No network: sites and the ad blocker list fail fast, nothing leaves the machine
+  session.defaultSession.webRequest.onBeforeRequest({ urls: ['http://*/*', 'https://*/*'] }, (_d, cb) => cb({ cancel: true }));
+  let code = 1;
+  try {
+    await wait(5000);
+    const win = BrowserWindow.getAllWindows()[0];
+    check('main window', win && !win.isDestroyed());
+    const tb = win.webContents;
+    const optionCount = await tb.executeJavaScript("document.querySelectorAll('#sites option').length");
+    check('site list filled', optionCount > 100, optionCount + ' options');
+    const overflow = await tb.executeJavaScript("(() => { const b = document.querySelector('.bar'); return b.scrollWidth - b.clientWidth; })()");
+    check('toolbar fits on one line', overflow <= 0, 'overflow ' + overflow);
+
+    for (const p of ['search', 'library']) check(p + ' panel loaded', page(p) && !page(p).isLoading());
+    await tb.executeJavaScript("api.togglePanel('library', true)");
+    await wait(500);
+    check('library opens on "continue watching"', await page('library').executeJavaScript("document.querySelector('.lib-nav.active').dataset.list === 'continue'"));
+
+    ipcMain.emit('open-settings');
+    await wait(2000);
+    const settings = page('settings');
+    check('settings window opens', !!settings);
+    if (settings) {
+      check('settings: site tree', await settings.executeJavaScript("document.querySelectorAll('.site-group-row').length > 5"));
+      check('settings: profiles', await settings.executeJavaScript("document.querySelectorAll('.profile-row').length === 1"));
+    }
+    // Player keys and next episode on a local page with a fake video
+    const settingsWin = BrowserWindow.getAllWindows().find((w) => w.webContents === settings);
+    if (settingsWin) settingsWin.close();
+    await tb.executeJavaScript("api.togglePanel('library', false)");
+    const site = BrowserWindow.getAllWindows()[0].contentView.children[0].webContents;
+    await site.loadFile(path.join(__dirname, 'fixtures', 'episode.html'));
+    site.focus();
+    site.sendInputEvent({ type: 'keyDown', keyCode: 'Right', modifiers: ['control'] });
+    await wait(800);
+    check('Ctrl+Right seeks 10 s', (await site.executeJavaScript('document.getElementById("v").currentTime')) === 60);
+    site.sendInputEvent({ type: 'keyDown', keyCode: ']', modifiers: ['control'] });
+    await wait(800);
+    check('Ctrl+] speeds up', (await site.executeJavaScript('document.getElementById("v").playbackRate')) === 1.25);
+    // Switching to another screen pauses the playing video
+    await site.executeJavaScript('document.getElementById("v").play()');
+    await tb.executeJavaScript("api.togglePanel('library', true)");
+    await wait(800);
+    check('opening a panel pauses the video', await site.executeJavaScript('document.getElementById("v").paused'));
+    await tb.executeJavaScript("api.togglePanel('library', false)");
+    await wait(300);
+    await site.executeJavaScript('document.getElementById("v").play()');
+    tb.focus();
+    await tb.executeJavaScript("document.getElementById('searchInput').focus()");
+    await wait(500);
+    check('focusing the search box does not pause the video', !(await site.executeJavaScript('document.getElementById("v").paused')));
+    await tb.executeJavaScript("document.getElementById('searchInput').value = 'dune'; document.getElementById('searchForm').requestSubmit()");
+    await wait(1000);
+    check('running a search pauses the video', await site.executeJavaScript('document.getElementById("v").paused'));
+    // Subtitles from a local file are shown on the video, shifted, and turned off
+    const srt = path.join(dataDir, 'film.srt');
+    fs.writeFileSync(srt, Buffer.from('1\r\n00:00:02,000 --> 00:00:04,000\r\n\xdeimdi ba\xfel\xfdyoruz\r\n\r\n2\r\n00:00:05,000 --> 00:00:06,000\r\nSon\r\n', 'latin1'));
+    const subOn = await tb.executeJavaScript('api.subtitleFile(' + JSON.stringify(srt) + ')');
+    const trackInfo = () => site.executeJavaScript("(() => { const t = document.getElementById('v').__allstreamsTrack; const c = t && t.cues; return t ? t.mode + '|' + (c ? c.length : 0) + '|' + (c && c[0] && c[0].startTime) + '|' + (c && c[0] && c[0].text) : 'none'; })()");
+    check('subtitle file shown on the video (legacy encoding decoded)', subOn.ok && (await trackInfo()) === 'showing|2|2|Şimdi başlıyoruz', JSON.stringify(subOn) + ' ' + await trackInfo());
+    await tb.executeJavaScript('api.subtitleOffset(0.5)');
+    check('subtitle timing shifts', (await trackInfo()).startsWith('showing|2|2.5|'), await trackInfo());
+    await tb.executeJavaScript('api.subtitleOff()');
+    check('subtitles turned off', (await trackInfo()).startsWith('disabled|0'), await trackInfo());
+    await tb.executeJavaScript("api.searchStop(); api.togglePanel('search', false)");
+    await wait(300);
+    site.focus();
+    await site.executeJavaScript('document.getElementById("v").currentTime = 92');
+    await wait(6000);
+    check('next-episode countdown shown', await tb.executeJavaScript("!document.getElementById('nextEp').hidden"));
+    await tb.executeJavaScript("document.getElementById('nextGo').click()");
+    await wait(1000);
+    check('"Play now" clicks the next-episode link', (await site.executeJavaScript('document.title')) === 'clicked-next');
+
+    // Intro skip: the site's "Skip Intro" button is clicked, "Skip Ad" is not; Ctrl+. skips 85 s
+    await site.loadFile(path.join(__dirname, 'fixtures', 'intro.html'));
+    await wait(3500);
+    check('"Skip intro" button clicked automatically', (await site.executeJavaScript('document.title')) === 'intro-skipped');
+    site.focus();
+    site.sendInputEvent({ type: 'keyDown', keyCode: '.', modifiers: ['control'] });
+    await wait(800);
+    check('Ctrl+. skips 85 s', (await site.executeJavaScript('document.getElementById("v").currentTime')) === 95);
+
+    // Theme
+    ipcMain.emit('set-setting', {}, 'theme', 'light');
+    await wait(800);
+    check('light theme applied', (await tb.executeJavaScript('document.documentElement.dataset.theme')) === 'light');
+    ipcMain.emit('set-setting', {}, 'theme', 'dark');
+
+    // Command palette: Ctrl+P, type, Enter
+    const findItem = (items, acc) => {
+      for (const it of items) {
+        if (it.accelerator === acc) return it;
+        const sub = it.submenu && findItem(it.submenu.items, acc);
+        if (sub) return sub;
+      }
+      return null;
+    };
+    findItem(Menu.getApplicationMenu().items, 'CmdOrCtrl+P').click();
+    await wait(800);
+    const pal = page('palette');
+    await pal.executeJavaScript("document.getElementById('q').value = 'catfl'; document.getElementById('q').dispatchEvent(new Event('input'))");
+    await wait(200);
+    const firstHit = await pal.executeJavaScript("document.querySelectorAll('.palette-item')[1].textContent");
+    check('palette finds a site', /Catflix/.test(firstHit), firstHit);
+    await pal.executeJavaScript("document.querySelectorAll('.palette-item')[1].click()");
+    await wait(800);
+    const selected = await tb.executeJavaScript("document.getElementById('sites').selectedOptions[0].textContent");
+    check('palette opens the site', /Catflix/.test(selected), selected);
+
+    // Sleep timer started from the palette shows its badge in the toolbar
+    findItem(Menu.getApplicationMenu().items, 'CmdOrCtrl+P').click();
+    await wait(800);
+    await page('palette').executeJavaScript("api.paletteRun('act:sleep-15')");
+    await wait(500);
+    const badge = await tb.executeJavaScript("document.getElementById('sleep').classList.contains('on') && document.getElementById('sleepLeft').textContent");
+    check('sleep timer badge shows 15 min', badge === "15'", String(badge));
+
+    // Search: "where to watch" and the year filter (fed with fake results; network is blocked)
+    await tb.executeJavaScript("api.togglePanel('search', true)");
+    await wait(500);
+    const where = await page('search').executeJavaScript(`(() => {
+      run = { id: 'e2e', q: 'Dune', total: 3, done: 3, found: 3, favs: new Set(), favOrder: [], ms: { 0: 1500, 1: 12000 }, results: [
+        { site: 0, it: { title: 'Dune (2021) 1080p', url: 'https://a.example/1' } },
+        { site: 1, it: { title: 'Dune (1984)', url: 'https://b.example/1' } },
+        { site: 2, it: { title: 'Dune: Part Two', url: 'https://c.example/1' } },
+        { site: 3, it: { title: 'Alien', url: 'https://d.example/1' } }] };
+      tmdb = { items: [{ title: 'Dune', year: '2021', type: 'movie', genres: [878], overview: '' }], genres: { 878: 'Science Fiction' } };
+      showWhere(tmdb.items[0]);
+      const rows = [...document.querySelectorAll('.where-row')].map((r) => r.querySelector('.where-result').textContent);
+      const tags = document.querySelectorAll('.where-tag').length;
+      const quality = document.querySelectorAll('.where-quality').length, speeds = document.querySelectorAll('.where-row .speed-tag').length;
+      closeWhere();
+      renderFilters(); renderTmdb();
+      const before = document.querySelectorAll('#tmdbList > *').length;
+      const y = document.getElementById('yearFrom'); y.value = '2022'; y.dispatchEvent(new Event('input'));
+      const after = document.querySelectorAll('#tmdbList > *').length;
+      return { rows, tags, before, after, quality, speeds };
+    })()`);
+    check('where to watch lists exact match first, then other year and sequel', where.rows.join('|') === 'Dune (2021) 1080p|Dune (1984)|Dune: Part Two' && where.tags === 2, JSON.stringify(where));
+    check('site comparison: quality badge and response times', where.quality === 1 && where.speeds === 2, JSON.stringify(where));
+    check('year filter hides TMDB matches', where.before === 1 && where.after === 0, JSON.stringify(where));
+    await tb.executeJavaScript("api.togglePanel('search', false)");
+
+    // Series and discover views
+    await tb.executeJavaScript("api.togglePanel('library', true)");
+    await wait(500);
+    await page('library').executeJavaScript("document.querySelector('[data-list=series]').click()");
+    await wait(500);
+    const series = await page('library').executeJavaScript(`(() => {
+      const c = document.querySelector('.series-card');
+      return c ? c.querySelector('.series-at').textContent + '|' + c.querySelectorAll('.series-actions button').length : '';
+    })()`);
+    check('series view lists the series with continue / next buttons', /2.*5/.test(series) && series.endsWith('|3'), series);
+    // Playlist shared by a friend: known-site items imported, the rest skipped
+    const plFile = path.join(dataDir, 'friend.allstreams-playlist.json');
+    fs.writeFileSync(plFile, JSON.stringify({ type: 'allstreams-playlist', version: 1, name: 'Friday night', items: [
+      { title: 'Dune', url: 'https://catflix.mov/movie/dune', site: 'Catflix' },
+      { title: 'Elsewhere', url: 'https://unknown.example/x', site: '' }] }));
+    const imp = await page('library').executeJavaScript('api.playlistImport(' + JSON.stringify(plFile) + ')');
+    await wait(500);
+    const plShown = await page('library').executeJavaScript("[...document.querySelectorAll('#playlistNav .lib-nav')].map((b) => b.textContent).join('|')");
+    check('playlist file imported; unknown-site item kept as pending', imp.ok && imp.count === 1 && imp.pending === 1 && imp.skipped === 0 && /Friday night/.test(plShown), JSON.stringify(imp) + ' ' + plShown);
+    await page('library').executeJavaScript('view = ' + JSON.stringify(imp.id) + '; render()');
+    const pend = await page('library').executeJavaScript("document.querySelectorAll('.result-cell.pending').length + '|' + !document.getElementById('retryPending').hidden");
+    check('pending item shown with a retry button', pend === '1|true', pend);
+    await page('library').executeJavaScript("document.querySelector('[data-list=discover]').click()");
+    await wait(800);
+    check('discover asks for a TMDB key when there is none', await page('library').executeJavaScript("!document.getElementById('discoverKey').hidden"));
+    await tb.executeJavaScript("api.togglePanel('library', false)");
+
+    // Statistics view
+    await tb.executeJavaScript("api.togglePanel('library', true)");
+    await page('library').executeJavaScript("document.querySelector('[data-list=stats]').click()");
+    await wait(800);
+    check('statistics view renders', await page('library').executeJavaScript("document.querySelectorAll('.stat-tile').length === 4 && document.querySelectorAll('.stat-col').length === 7"));
+    await tb.executeJavaScript("api.togglePanel('library', false)");
+
+    // Parental lock: hidden group, then the PIN unlocks settings
+    const lock = require('../../src/main/lock');
+    const bus = require('../../src/main/bus');
+    lock.setPin('4821');
+    lock.setLockedGroups(['anime']);
+    lock.lockNow();
+    bus.emit('sites-changed');
+    await wait(800);
+    const animeShown = await tb.executeJavaScript("[...document.querySelectorAll('#sites optgroup')].some((g) => /anime/i.test(g.label))");
+    check('locked group hidden from the site list', !animeShown);
+    ipcMain.emit('open-settings');
+    await wait(1500);
+    const pin = page('pin');
+    check('settings ask for the PIN', !!pin && !page('settings'));
+    if (pin) {
+      const wrong = await pin.executeJavaScript("api.pinSubmit('0000')");
+      check('wrong PIN rejected', wrong.ok === false);
+      // The PIN window closes on success, so its pending call may never return
+      await pin.executeJavaScript("api.pinSubmit('4821')").catch(() => {});
+      await wait(2000);
+      check('right PIN opens settings', !!page('settings') && lock.isUnlocked());
+    }
+
+    check('no script errors on local pages', errors.length === 0, errors.join(' | '));
+    code = checks.every((c) => c.ok) ? 0 : 1;
+  } catch (e) {
+    check('test run', false, e.stack);
+  }
+  for (const c of checks) console.log(`${c.ok ? 'ok    ' : 'FAIL  '} ${c.name}${c.info ? '  (' + c.info + ')' : ''}`);
+  console.log(code === 0 ? 'E2E PASSED' : 'E2E FAILED');
+  fs.rmSync(dataDir, { recursive: true, force: true });
+  app.exit(code);
+});

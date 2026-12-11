@@ -1,0 +1,57 @@
+/* Settings window: site tree, health check, profiles, backup, PIN prompt and parental lock. */
+
+/* ==================== Settings window: enable / disable groups and sites. ==================== */
+
+.site-tree { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--radius); }
+.site-group-row + .site-group-row { border-top: 1px solid var(--border); }
+.site-group-row summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  cursor: pointer;
+  list-style: none;
+}
+.site-group-row summary::before { content: '▸'; color: var(--text-faint); width: 10px; }
+.site-group-row[open] summary::before { content: '▾'; }
+.site-group-row summary input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
+.site-group-row summary .lib-count { margin-inline-start: auto; }
+.site-list { padding: 2px 10px 8px 46px; display: flex; flex-direction: column; gap: 6px; }
+.site-row { align-items: center; gap: 10px; }
+.site-row input { width: 16px; height: 16px; margin: 0; }
+.site-row .desc { margin: 0; margin-inline-start: auto; }
+.site-row.off { opacity: .5; }
+
+/* ==================== Settings: site health ==================== */
+
+.health-row { display: flex; align-items: center; gap: 10px; }
+.health { font-size: 11px; white-space: nowrap; }
+.health-down { color: #e5534b; }
+.health-moved { color: #d4a72c; }
+
+/* ==================== Settings: profiles and backup ==================== */
+
+.row-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.row-actions .text-input { flex: 1; min-width: 160px; }
+.profile-list { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--radius); }
+.profile-row { display: flex; align-items: center; gap: 8px; padding: 6px 10px; }
+.profile-row + .profile-row { border-top: 1px solid var(--border); }
+.profile-row.active .profile-name { color: var(--accent-hover); font-weight: 600; }
+.profile-name { flex: 1; }
+.profile-row button { height: 28px; }
+
+/* ==================== Unreachable sites (health check) ==================== */
+
+.tab.down { opacity: .45; cursor: default; }
+.tab.down:hover:not(:disabled) { background: transparent; }
+.bar select option:disabled { color: var(--text-faint); }
+
+/* ==================== PIN prompt and parental lock ==================== */
+
+.pin-main { gap: 12px; }
+.pin-main h1 { font-size: 18px; }
+.pin-form { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.pin-input { height: 44px; font-size: 22px; letter-spacing: .4em; text-align: center; }
+.pin-error { min-height: 18px; margin: 0; color: #e5534b; font-size: 12px; }
+.lock-groups { display: flex; flex-wrap: wrap; gap: 6px; }
+.lock-groups .chip.on::before { content: '🔒 '; }

@@ -1,0 +1,389 @@
+# AllStreams
+
+**Przeglądarka na komputer, która łączy setki witryn z filmami, serialami, anime i transmisjami na żywo w jednym oknie oraz blokuje wyskakujące okna, przekierowania i reklamy.**
+
+Zbudowana na Electron; działa w systemach Linux, Windows i macOS. Lista witryn pochodzi z [fmhy.net/video](https://fmhy.net/video).
+
+🌍 [English](README.en.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [Nederlands](README.nl.md) · [Svenska](README.sv.md) · [Polski](README.pl.md) · [Čeština](README.cs.md) · [Magyar](README.hu.md) · [Română](README.ro.md) · [Ελληνικά](README.el.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [العربية](README.ar.md) · [فارسی](README.fa.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
+
+![Ekran główny](screenshots/main.png)
+
+---
+
+## Spis treści
+
+- [Najważniejsze funkcje](#najważniejsze-funkcje)
+- [Zrzuty ekranu](#zrzuty-ekranu)
+- [Skróty klawiszowe](#skróty-klawiszowe)
+- [Funkcje w szczegółach](#funkcje-w-szczegółach)
+- [Instalacja](#instalacja)
+- [Rozwój i budowanie](#rozwój-i-budowanie)
+- [Folder danych i kopia zapasowa](#folder-danych-i-kopia-zapasowa)
+- [Prywatność](#prywatność)
+- [Struktura projektu](#struktura-projektu)
+- [Dodawanie witryny](#dodawanie-witryny)
+- [Dodawanie języka](#dodawanie-języka)
+- [Licencja](#licencja)
+
+---
+
+## Najważniejsze funkcje
+
+| | |
+|---|---|
+| 🛡️ **Ochrona przed wyskakującymi oknami i reklamami** | Nowe okna/wyskakujące okna, przekierowania do obcych witryn oraz żądania reklam i trackerów są blokowane. |
+| 🔎 **Wyszukiwanie we wszystkich witrynach** | Wyszukuje film lub serial na setkach witryn jednocześnie; wyniki są pokazywane według witryny lub łączone według tytułu, z filtrami roku, typu i gatunku. |
+| 📍 **Gdzie obejrzeć** | Wybierz dopasowanie z TMDB i zobacz na żywo, które witryny mają ten film, łącznie z innymi wersjami i kontynuacjami. |
+| ⌨️ **Paleta poleceń** | `Ctrl+P` znajduje dowolną witrynę, zapisany film, playlistę, wpis historii, profil lub polecenie po wpisaniu kilku liter. |
+| ⏯️ **Kontynuuj tam, gdzie skończyłeś** | Każdy obejrzany film/odcinek jest zapisywany, pozycja wideo jest zapamiętywana co 5 sekund i przywracana po ponownym otwarciu strony. |
+| 📚 **Biblioteka** | Lista Do obejrzenia później, playlisty z pozycjami z różnych witryn, historia oglądania i statystyki oglądania. |
+| ⏭️ **Automatycznie następny odcinek** | Pod koniec odcinka następny zaczyna się po 10-sekundowym odliczaniu. |
+| 🌙 **Wyłącznik czasowy** | Wstrzymuje wideo (lub zamyka aplikację) po 15–120 minutach lub po zakończeniu bieżącego filmu. |
+| ⭐ **Ulubione** | Otwieraj ulubione witryny jednym klawiszem: `Ctrl+1…9`. |
+| 🖼️ **Obraz w obrazie i miniodtwarzacz** | Przenieś wideo do okna PiP lub zmniejsz aplikację do małego okna zawsze na wierzchu. |
+| 👥 **Profile** | Osobne ulubione, biblioteka, historia, ustawienia i logowania do witryn (ciasteczka) dla każdej osoby. |
+| 🔒 **Kontrola rodzicielska** | PIN dla każdego profilu chroni ustawienia i ukrywa wybrane grupy witryn. |
+| 🎨 **Motywy** | Ciemny, jasny lub zgodny z systemem. |
+| 🩺 **Sprawdzanie stanu witryn** | Wykrywa witryny, które nie działają lub przeniosły się na nową domenę; aktualizuje przeniesioną witrynę jednym kliknięciem. |
+| 🎬 **Integracja z TMDB** | Z własnym kluczem TMDB wyszukiwanie pokazuje plakaty, rok, ocenę i opis. |
+| 🌍 **26 języków** | 26 języków interfejsu; język systemu jest wykrywany automatycznie. |
+| 💾 **Kopia zapasowa** | Eksport / przywracanie danych profilu jako jeden plik JSON. |
+
+---
+
+## Zrzuty ekranu
+
+### Wyszukiwanie w wielu witrynach
+Wyszukiwanie zaczyna się od ulubionych witryn i obejmuje wszystkie włączone witryny. Zawiera filtry grup, ostatnie wyszukiwania, filtry roku / typu / gatunku, widoki „Według strony / Według tytułu” oraz widok „gdzie obejrzeć”.
+
+![Wyszukiwanie](screenshots/search.png)
+
+### Gdzie obejrzeć
+Kliknij dopasowanie z TMDB, aby zobaczyć, które witryny je mają, na żywo podczas wyszukiwania. Inne lata i kontynuacje są oznaczone. Filtry roku, typu i gatunku znajdują się nad wynikami; plakietka 🌙 na pasku narzędzi pokazuje działający wyłącznik czasowy.
+
+![Gdzie obejrzeć](screenshots/where-to-watch.png)
+
+### Paleta poleceń
+`Ctrl+P`: wpisz kilka liter, aby przejść do witryny, zapisanego filmu, playlisty, wpisu historii, profilu lub polecenia.
+
+![Paleta poleceń](screenshots/palette.png)
+
+### Biblioteka
+Oglądaj dalej, Do obejrzenia później, Historia, Statystyki i playlisty.
+
+![Biblioteka](screenshots/library.png)
+
+### Statystyki oglądania (jasny motyw)
+Czas oglądania w tym tygodniu i łącznie, ukończone filmy, seria dni, ostatnie 7 dni i najczęściej oglądane witryny.
+
+![Statystyki](screenshots/statistics.png)
+
+### Ustawienia
+Profile, kontrola rodzicielska, język, motyw, zachowanie przy starcie, równoczesne wyszukiwania, działanie wyłącznika czasowego, automatycznie następny odcinek, historia, bloker reklam, grupy witryn, klucz TMDB, analityka i kopia zapasowa.
+
+![Ustawienia](screenshots/settings.png)
+
+### Kontrola rodzicielska
+PIN dla każdego profilu; wybrane grupy są ukryte podczas blokady, a ustawienia wymagają PIN-u.
+
+![Kontrola rodzicielska](screenshots/parental-lock.png)
+
+---
+
+## Skróty klawiszowe
+
+Menu aplikacji jest ukryte, ale wszystkie jego skróty działają. W macOS używaj `Cmd` zamiast `Ctrl`.
+
+### Nawigacja
+
+| Skrót | Działanie |
+|---|---|
+| `Alt + ←` | Wstecz |
+| `Alt + →` | Dalej |
+| `F5` | Odśwież |
+| `Ctrl + PageUp` | Poprzednia witryna |
+| `Ctrl + PageDown` | Następna witryna |
+| `F11` | Pełny ekran |
+| `F12` | Narzędzia deweloperskie (DevTools; ukryte, gdy kontrola rodzicielska jest włączona) |
+
+### Ulubione
+
+| Skrót | Działanie |
+|---|---|
+| `Ctrl + D` | Dodaj / usuń bieżącą witrynę z ulubionych |
+| `Ctrl + 1` … `Ctrl + 9` | Otwórz ulubioną witrynę 1–9 |
+
+### Wyszukiwanie, biblioteka i odtwarzacz
+
+| Skrót | Działanie |
+|---|---|
+| `Ctrl + P` | Paleta poleceń |
+| `Ctrl + K` | Przejdź do pola wyszukiwania |
+| `Ctrl + L` | Pokaż/ukryj panel biblioteki |
+| `Ctrl + S` | Zapisz bieżącą stronę (do obejrzenia później / dodaj do playlisty) |
+| `Ctrl + Shift + ←` | Poprzednia pozycja playlisty |
+| `Ctrl + Shift + →` | Następna pozycja playlisty |
+| `Ctrl + Shift + P` | Obraz w obrazie |
+| `Ctrl + Shift + M` | Miniodtwarzacz |
+| `Ctrl + Shift + S` | Wyłącznik czasowy |
+
+### Odtwarzacz wideo
+
+Działają, gdy witryna ma fokus, na głównym wideo strony (nawet w iframe):
+
+| Skrót | Działanie |
+|---|---|
+| `Ctrl + →` / `Ctrl + ←` | Przewiń do przodu / do tyłu o 10 sekund |
+| `Ctrl + ↑` / `Ctrl + ↓` | Głośniej / ciszej |
+| `Ctrl + ]` / `Ctrl + [` | Szybciej / wolniej (kroki 0,25×) |
+| `Ctrl + \` | Normalna prędkość |
+| `Ctrl + Space` | Odtwórz / wstrzymaj |
+
+### Okna
+
+| Skrót | Działanie |
+|---|---|
+| `Ctrl + ,` | Ustawienia |
+| `F1` | O programie |
+| `Esc` | Zamknij otwarty panel / okno dialogowe / paletę, opuść pole wyszukiwania lub widok „gdzie obejrzeć” |
+| `Enter` | Potwierdź (podczas zmiany nazwy playlisty) |
+
+### Przyciski paska narzędzi
+
+| Przycisk | Działanie |
+|---|---|
+| `←` `→` `⟳` `⌂` | Wstecz, dalej, odśwież, strona główna witryny |
+| 🔍 Pole wyszukiwania | Szukaj we wszystkich witrynach (strzałka rozwijana pokazuje ostatnie wyszukiwania) |
+| `‹` wybór witryny `›` | Poprzednia witryna / lista witryn / następna witryna |
+| 📚 | Biblioteka |
+| 🔖 | Zapisz tę stronę |
+| ⧉ | Obraz w obrazie |
+| ▣ | Miniodtwarzacz |
+| 🌙 | Wyłącznik czasowy (podczas działania pokazuje pozostałe minuty) |
+| ☆ / ★ | Dodaj / usuń ulubione |
+| ⚙ | Ustawienia |
+
+---
+
+## Funkcje w szczegółach
+
+### Bezpieczeństwo i blokowanie reklam
+- **Blokowanie wyskakujących okien:** żądania otwarcia okna przez witryny są odrzucane; każde okno, które nie należy do aplikacji, jest niszczone od razu po pojawieniu się.
+- **Ochrona przed przekierowaniami:** ramka główna może przechodzić tylko do własnych domen witryny (i jej wymienionych mirrorów); przekierowania reklamowe są blokowane.
+- **Skrypt przeciw wyskakującym oknom:** wstrzykiwany do każdej strony i iframe; wyłącza `window.open`, `alert`, `confirm`, `prompt` i otwiera linki `target="_blank"` w miejscu.
+- **Bloker reklam i trackerów:** oparty na [Ghostery adblocker](https://github.com/ghostery/adblocker) (EasyList itd.); można go wyłączyć w ustawieniach.
+- **Uprawnienia:** dozwolone są tylko pełny ekran i blokada wskaźnika; powiadomienia, geolokalizacja, kamera itd. są odrzucane.
+
+### Wyszukiwanie w wielu witrynach
+- Najpierw przeszukiwane są ulubione, a potem kolejno wszystkie inne włączone witryny.
+- Liczbę witryn przeszukiwanych jednocześnie można ustawić (1–12, domyślnie 6).
+- Na ekranie wyszukiwania można wybrać grupy do przeszukania.
+- Wyniki mogą być pokazywane **według witryny** lub **łączone według tytułu**.
+- Wyszukiwania są przechowywane w pamięci przez czas sesji; powtórzenie wyszukiwania od razu pokazuje wyniki. Wyświetlanych jest ostatnich 30 wyszukiwań (nigdy nie są zapisywane na dysku).
+- Wyszukiwanie można zatrzymać w dowolnym momencie.
+- **Filtry:** zakres lat dotyczy dopasowań z TMDB i wyników z witryn, których tytuł zawiera rok (wyniki bez roku pozostają widoczne); typ (film / serial) i gatunek filtrują dopasowania z TMDB.
+- **Gdzie obejrzeć:** kliknij dopasowanie z TMDB, aby wyświetlić witryny, które mają ten film, aktualizowane na żywo podczas wyszukiwania. Najpierw dokładne dopasowania (ten sam tytuł, rok ± 1), z ulubionymi na początku; potem inne lata (remaki, oznaczone „inny rok”) i kontynuacje (tytuł zaczynający się od tytułu filmu, oznaczone „powiązane”).
+- Każdy wynik można dodać z jego menu do listy Do obejrzenia później lub do playlisty.
+
+### Oglądaj dalej i historia
+- Strony filmów/odcinków (nie strona główna ani strony wyszukiwania witryny) są zapisywane z tytułem i obrazem okładki (`og:image`).
+- Główne wideo strony (dłuższe niż minuta, nawet w iframe) jest wykrywane, a jego pozycja zapisywana co 5 sekund.
+- Gdy strona zostanie ponownie otwarta, a zapisana pozycja przekracza 30 sekund, wideo przewija się do niej i pojawia się komunikat „Wznawianie od …”.
+- Historię można wyłączyć w ustawieniach i wyczyścić pojedynczo lub w całości.
+
+### Statystyki oglądania
+- Biblioteka → Statystyki: czas oglądania w tym tygodniu i łącznie, ukończone filmy, seria dni, wykres słupkowy ostatnich 7 dni i najczęściej oglądane witryny.
+- Liczone tylko podczas odtwarzania wideo i przy włączonej historii; przechowywane wyłącznie na tym komputerze (`stats.json`, uwzględniany w kopiach zapasowych) i można je wyczyścić.
+
+### Paleta poleceń
+- `Ctrl+P` otwiera pole wyszukiwania obejmujące wszystko: polecenia, witryny (najpierw ulubione), playlisty, listę Do obejrzenia później, ostatnią historię i profile.
+- Dopasowanie przybliżone („vmt” znajduje Vumeto), akcenty są ignorowane; pierwszy wiersz zawsze proponuje „Szukaj we wszystkich witrynach: …”.
+- `↑` `↓` do poruszania się, `Enter` do uruchomienia, `Esc` do zamknięcia.
+
+### Biblioteka i playlisty
+- **Oglądaj dalej:** niedokończone pozycje.
+- **Do obejrzenia później:** zapisane pozycje.
+- **Historia:** każda odwiedzona strona z treścią.
+- **Playlisty:** pozycje z dowolnej witryny; tworzenie, zmiana nazwy, usuwanie, zmiana kolejności przeciąganiem. Podczas odtwarzania z playlisty skróty przenoszą do poprzedniej/następnej pozycji.
+
+### Witryny
+- **Ponad 450 witryn** pogrupowanych jako filmy i seriale, anime, kreskówki, dramy azjatyckie, telewizja na żywo, sport na żywo, powtórki sportowe, klasyka, archiwa filmowe, kino niezależne, wspólne oglądanie i inne.
+- Grupy lub pojedyncze witryny można wyłączyć w ustawieniach.
+- **Przy starcie otwórz:** pierwszą ulubioną, ostatnią witrynę, ostatnią stronę lub pierwszą witrynę z listy.
+
+### Sprawdzanie stanu witryn
+- Uruchamiane na żądanie z ustawień lub automatycznie raz dziennie (1 minutę po starcie).
+- Sprawdza każdą witrynę w osobnej sesji z 12 równoległymi żądaniami: **działa**, **nie działa** lub **przeniesiona** (przekierowuje do obcej domeny).
+- Witryny za weryfikacją Cloudflare są uznawane za działające.
+- Przeniesioną witrynę można przełączyć na nową domenę jednym kliknięciem.
+
+### Odtwarzacz
+- **Obraz w obrazie:** natywny PiP dla głównego wideo strony; gdy witryna odmawia, używany jest miniodtwarzacz.
+- **Miniodtwarzacz:** okno zmniejsza się do rogu ekranu i pozostaje na wierzchu; naciśnij ponownie, aby przywrócić.
+- **Sterowanie klawiaturą:** przewijanie, głośność, prędkość i odtwarzanie/wstrzymanie głównego wideo (zobacz [Odtwarzacz wideo](#odtwarzacz-wideo)).
+- **Automatycznie następny odcinek:** 15 sekund przed końcem strona i ramki jej odtwarzacza są przeszukiwane pod kątem linku „następny odcinek”; przejście następuje po 10-sekundowym odliczaniu, które można anulować lub pominąć („Odtwórz teraz”). Można to wyłączyć w ustawieniach.
+- **Wyłącznik czasowy:** 15, 30, 45, 60, 90 lub 120 minut albo „Po zakończeniu tego filmu”; „+10 min” go przedłuża. Powiadomienie pojawia się minutę wcześniej. Po upływie czasu wideo jest wstrzymywane i opuszczany jest pełny ekran albo aplikacja się zamyka (ustawienie). Automatyczny następny odcinek jest wstrzymany, gdy wyłącznik czeka na koniec filmu, oraz przez 5 minut po jego zadziałaniu.
+
+### Profile
+- Każdy profil ma własne ulubione, bibliotekę, historię, ustawienia i **osobną sesję przeglądarki** (ciasteczka, logowania do witryn).
+- Profile można tworzyć, zmieniać ich nazwy i usuwać w ustawieniach; przełączenie uruchamia aplikację ponownie.
+- Przy więcej niż jednym profilu nazwa aktywnego profilu pojawia się w tytule okna.
+
+### Kontrola rodzicielska
+- Ustawienia → Kontrola rodzicielska: ustaw 4–8-cyfrowy PIN dla bieżącego profilu. Przechowywany jest tylko solony skrót scrypt.
+- Podczas blokady: ustawienia (a więc także usuwanie profilu i przywracanie kopii zapasowej) wymagają PIN-u, wybrane grupy witryn są wszędzie ukryte (lista, menu, wyszukiwanie, paleta), a DevTools są wyłączone.
+- Opcjonalnie: pytaj o PIN przy otwieraniu tego profilu (dla profilu rodzica).
+- Po 5 błędnych próbach okno PIN-u czeka 30 sekund. „Zablokuj teraz” ponownie blokuje po odblokowaniu.
+
+### Motywy
+- Ustawienia → Motyw: systemowy, ciemny lub jasny. Dotyczy od razu wszystkich okien; „systemowy” na bieżąco podąża za ustawieniem systemu operacyjnego.
+
+### TMDB
+- Wpisz w ustawieniach własny klucz API [TMDB](https://www.themoviedb.org/settings/api) (klucz v3 lub token odczytu v4), aby przy każdym wyszukiwaniu widzieć plakat, rok, ocenę, gatunki i opis dla maksymalnie 12 filmów/seriali. Pozostaw puste, aby wyłączyć TMDB.
+- Dopasowania z TMDB włączają filtr gatunku i widok „gdzie obejrzeć”; nazwy gatunków są w języku aplikacji.
+
+### Języki
+Arabski, czeski, niemiecki, grecki, angielski, hiszpański, perski, francuski, hindi, węgierski, indonezyjski, włoski, japoński, koreański, niderlandzki, polski, portugalski, rumuński, rosyjski, szwedzki, tajski, turecki, ukraiński, wietnamski, chiński uproszczony i chiński tradycyjny. Zmiana języka nie wymaga ponownego uruchomienia.
+
+---
+
+## Instalacja
+
+Użyj jednego z gotowych pakietów (tworzonych w `dist/` przez `npm run dist`):
+
+| Platforma | Pakiet |
+|---|---|
+| Linux | `AllStreams-<version>.AppImage` lub `.deb` |
+| Windows | Instalator NSIS lub przenośny `.exe` |
+| macOS | `.dmg` |
+
+Linux AppImage:
+
+```bash
+chmod +x AllStreams-1.0.0.AppImage
+./AllStreams-1.0.0.AppImage
+```
+
+---
+
+## Rozwój i budowanie
+
+Wymagania: Node.js 20+ i npm.
+
+```bash
+npm install          # install dependencies
+npm start            # run in development mode
+
+npm run dist         # package for the current platform
+npm run dist:linux   # AppImage + deb
+npm run dist:win     # NSIS + portable
+npm run dist:mac     # dmg
+```
+
+Wynik trafia do `dist/`; ikona aplikacji to `build/icon.png`.
+
+### Testy
+
+```bash
+npm test             # unit tests (node --test)
+npm run test:e2e     # end-to-end smoke test in Electron, network blocked, temporary data folder
+```
+
+Na Linuksie bez ekranu uruchom test end-to-end poleceniem `xvfb-run -a npm run test:e2e`.
+
+GitHub Actions (`.github/workflows/build.yml`) uruchamia oba zestawy testów, a następnie buduje pakiety dla Linuksa, Windows i macOS; tag `v*` publikuje je jako wydanie.
+
+### Zmienne środowiskowe
+
+| Zmienna | Opis |
+|---|---|
+| `ALLSTREAMS_GA_ID` | Identyfikator pomiaru Google Analytics 4 (opcjonalnie) |
+| `ALLSTREAMS_GA_SECRET` | Klucz tajny API GA4 Measurement Protocol (opcjonalnie) |
+| `ALLSTREAMS_USER_DATA` | Użyj innego folderu danych (używane przez testy) |
+
+Jeśli obie są puste, analityka jest całkowicie wyłączona, a użytkownik nigdy nie jest pytany. Można je też przechowywać w `src/data/analytics.local.json` (`{ "measurementId": "…", "apiSecret": "…" }`), który git ignoruje; w CI pochodzą z sekretów `GA_MEASUREMENT_ID` i `GA_API_SECRET`.
+
+---
+
+## Folder danych i kopia zapasowa
+
+Wszystkie dane znajdują się w folderze danych użytkownika (wspólnym dla wersji deweloperskiej i spakowanej):
+
+| Platforma | Lokalizacja |
+|---|---|
+| Linux | `~/.config/allstreams/` |
+| Windows | `%APPDATA%\allstreams\` |
+| macOS | `~/Library/Application Support/allstreams/` |
+
+Pliki profilu: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`.
+Pliki globalne: `profiles.json` (profile i skróty ich PIN-ów kontroli rodzicielskiej), `site-health.json`, `site-overrides.json` (domeny przeniesionych witryn), `search-templates.json` (pamięć podręczna szablonów wyszukiwania), `analytics-id.json`.
+Profil domyślny używa samego folderu; pozostałe profile znajdują się w `profiles/<id>/`.
+
+**Kopia zapasowa:** Ustawienia → Kopia zapasowa → Eksportuj… / Importuj…. Ustawienia, ulubione, biblioteka, historia i statystyki aktywnego profilu są zapisywane do `allstreams-backup-YYYY-MM-DD.json`. Import wymaga potwierdzenia i uruchamia aplikację ponownie.
+
+---
+
+## Prywatność
+
+- Do anonimowych statystyk użytkowania używany jest **Google Analytics 4**. Jest to **opcjonalne**: domyślnie włączone i można je w każdej chwili wyłączyć w ustawieniach. Wersje zbudowane bez danych GA4 nigdy niczego nie wysyłają.
+- Wysyłane są: nazwy zdarzeń i ogólne wartości (nazwa strony, wersja, język, platforma) z losowym identyfikatorem klienta (UUID). Po dwóch minutach rzeczywistego odtwarzania film jest wysyłany raz jako odsłona strony o tytule **„Tytuł filmu (rok)”** (rok pochodzi ze strony lub z TMDB, jeśli ustawiono klucz), za każdym razem z nowym losowym identyfikatorem i stałym adresem zamiast prawdziwego, dzięki czemu tytuły można policzyć, ale nigdy powiązać z Tobą ani ze sobą.
+- Żądania analityczne używają własnej sesji, oddzielnej od blokera reklam chroniącego witryny.
+- Adresy URL i wyszukiwane frazy **nigdy** nie są wysyłane. Historia wyszukiwania nigdy nie jest zapisywana na dysku; historia oglądania i statystyki pozostają na tym komputerze i można je wyłączyć w ustawieniach.
+
+---
+
+## Struktura projektu
+
+```
+src/
+├── main/                 Main process (Electron)
+│   ├── index.js          Entry point, wires the modules together
+│   ├── security.js       Popup / redirect / ad / window blocking
+│   ├── window.js         Main window, site view, panels, mini player
+│   ├── navigation.js     Opening sites, startup site, allowed-URL checks
+│   ├── menu.js           Hidden menu and keyboard shortcuts
+│   ├── catalog.js        Site list, favorites, groups
+│   ├── settings.js       User settings
+│   ├── store.js          JSON file store and profile folders
+│   ├── i18n.js           Translation loading and theme
+│   ├── lock.js           Parental lock (PIN hash, locked groups)
+│   ├── pin-prompt.js     PIN window
+│   ├── analytics.js      Optional anonymous statistics (GA4)
+│   ├── features/         IPC: search, library, history, player, palette, sleep timer, next episode, lock, profiles, backup, health…
+│   └── services/         Search engine, TMDB, site health, video detection, next episode, sleep timer, film titles, data stores
+├── preload/index.js      Safe API bridge for the UI pages
+├── renderer/             UI pages: toolbar, search, library, palette, settings, PIN, about
+├── data/sites.js         Site list
+├── data/analytics.js     GA4 configuration (credentials: env or analytics.local.json)
+└── locales/*.json        26 language files
+test/                     Unit tests (*.test.js) and the end-to-end test (e2e/smoke.js)
+```
+
+---
+
+## Dodawanie witryny
+
+Dopisz wiersz do `src/data/sites.js`:
+
+```js
+{ group: "movies", name: "ExampleSite", url: "https://example.site/", domains: ["example.site", "example-mirror.to"] },
+```
+
+- `group`: identyfikator grupy; jej wyświetlana nazwa to klucz `group_<id>` w plikach językowych.
+- `domains`: sama witryna i jej domeny lustrzane; nawigacja jest dozwolona tylko do nich.
+
+---
+
+## Dodawanie języka
+
+1. Skopiuj `src/locales/en.json` do `src/locales/<code>.json`.
+2. Przetłumacz wartości (klucze pozostaw bez zmian).
+3. Uruchom aplikację ponownie; język pojawi się automatycznie w ustawieniach.
+
+---
+
+## Licencja
+
+MIT
+
+> AllStreams jest tylko przeglądarką; nie hostuje ani nie rozpowszechnia żadnych treści. Za treści i ich legalność odpowiadają wymienione witryny stron trzecich. Użytkownicy są odpowiedzialni za przestrzeganie prawa obowiązującego w ich kraju.
