@@ -24,6 +24,16 @@ Multi-site search with filters and a "where to watch" view, continue watching, l
 
 Anonymous usage statistics use **Google Analytics 4** and are **optional**: on by default, can be turned off at any time in settings. Watched films are sent as "Film title (year)" page views with a new random id each time, so they cannot be linked to anyone. URLs and search text are never sent.
 
+## Install
+
+Download the package for your system from the [latest release](https://github.com/tanaydin/AllStreams/releases/latest), or on macOS:
+
+```bash
+brew install --cask tanaydin/allstreams/allstreams
+```
+
+The Windows installer and the Linux AppImage update themselves; the site list updates on every platform.
+
 ## Quick start
 
 ```bash
