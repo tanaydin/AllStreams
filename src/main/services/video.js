@@ -48,8 +48,15 @@ const controlScript = (action, value) => `(() => {
   })()`;
 
 // Run code in each frame until one returns a value accepted by isHit; frames can vanish at any time.
+// Timers (intro skip, next episode, sleep timer) can still fire while the app closes, after the
+// page is destroyed: then there is nothing to look in.
 async function inFrames(wc, code, isHit, userGesture = false) {
-  for (const frame of wc.mainFrame.framesInSubtree) {
+  let frames;
+  try {
+    if (!wc || wc.isDestroyed()) return null;
+    frames = wc.mainFrame.framesInSubtree;
+  } catch { return null; }
+  for (const frame of frames) {
     let r = null;
     try { r = await frame.executeJavaScript(code, userGesture); } catch { /* frame gone */ }
     if (isHit(r)) return { frame, result: r };
