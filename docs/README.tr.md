@@ -292,7 +292,7 @@ npm run test:e2e     # Electron'da uçtan uca duman testi, ağ engelli, geçici 
 
 Ekranı olmayan Linux'ta uçtan uca testi `xvfb-run -a npm run test:e2e` ile çalıştırın.
 
-GitHub Actions (`.github/workflows/build.yml`) iki test grubunu da çalıştırır, ardından Linux, Windows ve macOS paketlerini derler; bir `v*` etiketi bunları sürüm (release) olarak yayımlar.
+GitHub Actions (`.github/workflows/build.yml`) iki test grubunu da çalıştırır, ardından Linux, Windows ve macOS paketlerini derler. `main` dalına push edildiğinde, `package.json` içindeki sürümün `v<sürüm>` etiketi henüz yoksa bir sürüm (release) yayımlanır (yayımlamak için sürümü artırın); bir `v*` etiketi push etmek de sürüm yayımlar.
 
 ### Ortam değişkenleri
 

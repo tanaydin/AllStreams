@@ -291,7 +291,7 @@ npm run test:e2e     # end-to-end smoke test in Electron, network blocked, tempo
 
 On Linux without a display, run the end-to-end test with `xvfb-run -a npm run test:e2e`.
 
-GitHub Actions (`.github/workflows/build.yml`) runs both test suites, then builds Linux, Windows and macOS packages; a `v*` tag publishes them as a release.
+GitHub Actions (`.github/workflows/build.yml`) runs both test suites, then builds Linux, Windows and macOS packages. Pushing to `main` publishes a release when the version in `package.json` has no `v<version>` tag yet (bump the version to release); pushing a `v*` tag also publishes one.
 
 ### Environment variables
 
