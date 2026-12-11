@@ -59,6 +59,8 @@
 .info { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; }
 .info dt { color: var(--text-faint); }
 .info dd { margin: 0; font-variant-numeric: tabular-nums; }
+.info .update-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.info .update-row #updateStatus { color: var(--text-faint); }
 
 /* ==================== About: keyboard shortcuts ==================== */
 

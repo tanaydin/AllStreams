@@ -21,6 +21,8 @@ contextBridge.exposeInMainWorld('api', {
   // About
   openAbout: () => ipcRenderer.send('open-about'),
   aboutInfo: () => ipcRenderer.invoke('about-info'),
+  checkUpdates: () => ipcRenderer.invoke('check-updates'),
+  openUpdate: () => ipcRenderer.send('open-update'),
   // Search
   togglePanel: (name, open) => ipcRenderer.send('toggle-panel', name, open),
   toggleSearch: (open) => ipcRenderer.send('toggle-panel', 'search', open),

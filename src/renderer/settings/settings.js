@@ -39,6 +39,7 @@ Promise.all([api.getSettings(), api.i18n(), api.sites()]).then(([{ settings, lan
   $('adblock').checked = settings.adblock;
   $('saveHistory').checked = settings.saveHistory;
   $('autoNext').checked = settings.autoNext !== false;
+  $('checkUpdates').checked = settings.checkUpdates !== false;
   $('autoSkipIntro').checked = settings.autoSkipIntro !== false;
   $('sleepAction').value = settings.sleepAction || 'pause';
   $('tmdbKey').value = settings.tmdbKey || '';
@@ -53,6 +54,7 @@ $('searchConcurrency').addEventListener('change', (e) => api.setSetting('searchC
 $('sleepAction').addEventListener('change', (e) => api.setSetting('sleepAction', e.target.value));
 $('autoSkipIntro').addEventListener('change', (e) => api.setSetting('autoSkipIntro', e.target.checked));
 $('autoNext').addEventListener('change', (e) => api.setSetting('autoNext', e.target.checked));
+$('checkUpdates').addEventListener('change', (e) => api.setSetting('checkUpdates', e.target.checked));
 $('saveHistory').addEventListener('change', (e) => api.setSetting('saveHistory', e.target.checked));
 $('tmdbKey').addEventListener('change', (e) => api.setSetting('tmdbKey', e.target.value));
 $('opensubtitlesKey').addEventListener('change', (e) => api.setSetting('opensubtitlesKey', e.target.value));

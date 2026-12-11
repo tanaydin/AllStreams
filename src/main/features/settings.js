@@ -72,6 +72,9 @@ function setSetting(key, value) {
     case 'autoNext':
       settings.autoNext = !!value;
       break;
+    case 'checkUpdates':
+      settings.checkUpdates = !!value;
+      break;
     case 'saveHistory':
       settings.saveHistory = !!value;
       break;

@@ -16,5 +16,26 @@ Promise.all([api.aboutInfo(), api.i18n()]).then(([info, p]) => {
   applyI18n(p);
 });
 api.onI18n(applyI18n);
+
+// New version check
+let strings = {};
+api.i18n().then((p) => { strings = p.strings; });
+api.onI18n((p) => { strings = p.strings; });
+const fill = (s, vars) => (s || '').replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
+$('checkUpdate').addEventListener('click', async () => {
+  const btn = $('checkUpdate');
+  btn.disabled = true;
+  $('openUpdate').hidden = true;
+  $('updateStatus').textContent = strings.updateChecking;
+  const r = await api.checkUpdates();
+  btn.disabled = false;
+  if (r.status === 'available') {
+    $('updateStatus').textContent = fill(strings.updateFound, { version: r.latest });
+    $('openUpdate').hidden = false;
+  } else {
+    $('updateStatus').textContent = r.status === 'latest' ? strings.updateLatest : strings.updateFailed;
+  }
+});
+$('openUpdate').addEventListener('click', () => api.openUpdate());
 $('close').addEventListener('click', () => api.closeWindow());
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') api.closeWindow(); });

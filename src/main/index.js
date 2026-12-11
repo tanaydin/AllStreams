@@ -45,6 +45,7 @@ const { registerSleepTimer } = require('./features/sleep-timer');
 const { registerIntroSkip } = require('./features/intro-skip');
 const { registerDiscover } = require('./features/discover');
 const { registerLock } = require('./features/lock');
+const { registerUpdates } = require('./features/updates');
 const lock = require('./lock');
 const { requestPin } = require('./pin-prompt');
 const store = require('./store');
@@ -115,6 +116,7 @@ async function start() {
   registerIntroSkip(ctx);
   registerSubtitles(ctx);
   registerDiscover({ ...ctx, search });
+  registerUpdates(ctx);
   registerNextEpisode({ ...ctx, sleep });
   const palette = registerPalette({ ...ctx, library, profiles, dialogs, sitesFeature, player, search, sleep });
   const setTitle = () => ui.win.setTitle(store.getProfiles().list.length > 1 ? 'AllStreams · ' + profiles.activeName() : 'AllStreams');
