@@ -69,6 +69,20 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      # Bakes the Google Analytics settings into the package (read by src/data/analytics.js).
+      # Without these secrets the file is not written and analytics stays off.
+      - name: Write analytics config
+        shell: bash
+        env:
+          GA_ID: ${{ secrets.ALLSTREAMS_GA_ID }}
+          GA_SECRET: ${{ secrets.ALLSTREAMS_GA_SECRET }}
+        run: |
+          if [[ -n "$GA_ID" && -n "$GA_SECRET" ]]; then
+            node -e 'require("fs").writeFileSync("src/data/analytics.local.json", JSON.stringify({ measurementId: process.env.GA_ID, apiSecret: process.env.GA_SECRET }))'
+            echo "Analytics config written"
+          else
+            echo "::warning::ALLSTREAMS_GA_ID / ALLSTREAMS_GA_SECRET not set: analytics is off in this build"
+          fi
       - run: ${{ matrix.cmd }}
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
