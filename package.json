@@ -1,6 +1,6 @@
 {
   "name": "allstreams",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Streaming site browser that blocks popups and ads",
   "main": "src/main/index.js",
   "scripts": {
