@@ -146,6 +146,8 @@
   "updateReadyDetail": "AllStreams jetzt neu starten, um das Update abzuschließen? Bei „Später“ wird es beim Beenden installiert.",
   "updateRestart": "Jetzt neu starten",
   "updateInstallFailed": "Das Update konnte nicht installiert werden. Die Download-Seite wird geöffnet.",
+  "siteListAdded": "Seitenliste aktualisiert: {n} neue Seiten. Starten Sie AllStreams neu, um sie zu sehen.",
+  "siteListChanged": "Seitenliste aktualisiert. Starten Sie AllStreams neu, um die Änderungen zu übernehmen.",
   "shortcuts": "Tastenkürzel",
   "shortcutSeek": "10 Sekunden zurück / vor",
   "shortcutVolume": "Leiser / lauter",

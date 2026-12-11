@@ -146,6 +146,8 @@
   "updateReadyDetail": "Reiniciar o AllStreams agora para concluir a atualização? Se escolher Mais tarde, ela será instalada ao sair.",
   "updateRestart": "Reiniciar agora",
   "updateInstallFailed": "Não foi possível instalar a atualização. Abrindo a página de download.",
+  "siteListAdded": "Lista de sites atualizada: {n} sites novos. Reinicie o AllStreams para vê-los.",
+  "siteListChanged": "Lista de sites atualizada. Reinicie o AllStreams para aplicar as mudanças.",
   "shortcuts": "Atalhos de teclado",
   "shortcutSeek": "Voltar / avançar 10 segundos",
   "shortcutVolume": "Diminuir / aumentar volume",

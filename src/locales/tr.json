@@ -146,6 +146,8 @@
   "updateReadyDetail": "Güncellemeyi tamamlamak için AllStreams şimdi yeniden başlatılsın mı? \"Sonra\" derseniz uygulamadan çıkınca kurulur.",
   "updateRestart": "Şimdi yeniden başlat",
   "updateInstallFailed": "Güncelleme kurulamadı. İndirme sayfası açılıyor.",
+  "siteListAdded": "Site listesi güncellendi: {n} yeni site. Görmek için AllStreams'i yeniden başlatın.",
+  "siteListChanged": "Site listesi güncellendi. Değişiklikler için AllStreams'i yeniden başlatın.",
   "shortcuts": "Klavye kısayolları",
   "shortcutSeek": "10 saniye geri / ileri",
   "shortcutVolume": "Sesi azalt / artır",

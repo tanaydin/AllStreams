@@ -146,6 +146,8 @@
   "updateReadyDetail": "Restartovat AllStreams nyní a dokončit aktualizaci? Pokud zvolíte Později, nainstaluje se při ukončení.",
   "updateRestart": "Restartovat nyní",
   "updateInstallFailed": "Aktualizaci se nepodařilo nainstalovat. Otevírám stránku ke stažení.",
+  "siteListAdded": "Seznam webů aktualizován: {n} nových webů. Restartujte AllStreams, abyste je viděli.",
+  "siteListChanged": "Seznam webů aktualizován. Restartujte AllStreams, aby se změny projevily.",
   "shortcuts": "Klávesové zkratky",
   "shortcutSeek": "10 sekund zpět / vpřed",
   "shortcutVolume": "Ztlumit / zesílit",

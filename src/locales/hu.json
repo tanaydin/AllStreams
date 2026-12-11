@@ -146,6 +146,8 @@
   "updateReadyDetail": "Újraindítja most az AllStreamst a frissítés befejezéséhez? Ha a Később gombot választja, kilépéskor települ.",
   "updateRestart": "Újraindítás most",
   "updateInstallFailed": "A frissítést nem sikerült telepíteni. A letöltési oldal megnyílik.",
+  "siteListAdded": "Az oldallista frissült: {n} új oldal. Indítsa újra az AllStreamst, hogy lássa őket.",
+  "siteListChanged": "Az oldallista frissült. Indítsa újra az AllStreamst a változások érvényesítéséhez.",
   "shortcuts": "Billentyűparancsok",
   "shortcutSeek": "10 másodperc vissza / előre",
   "shortcutVolume": "Halkabban / hangosabban",

@@ -146,6 +146,8 @@
   "updateReadyDetail": "アップデートを完了するために今すぐ AllStreams を再起動しますか？「後で」を選ぶと終了時にインストールされます。",
   "updateRestart": "今すぐ再起動",
   "updateInstallFailed": "アップデートをインストールできませんでした。ダウンロードページを開きます。",
+  "siteListAdded": "サイト一覧を更新しました: 新しいサイト {n} 件。表示するには AllStreams を再起動してください。",
+  "siteListChanged": "サイト一覧を更新しました。変更を反映するには AllStreams を再起動してください。",
   "shortcuts": "キーボードショートカット",
   "shortcutSeek": "10 秒戻る / 進む",
   "shortcutVolume": "音量を下げる / 上げる",

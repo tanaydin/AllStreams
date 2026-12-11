@@ -146,6 +146,8 @@
   "updateReadyDetail": "Redémarrer AllStreams maintenant pour terminer la mise à jour ? Si vous choisissez Plus tard, elle sera installée à la fermeture.",
   "updateRestart": "Redémarrer maintenant",
   "updateInstallFailed": "Impossible d'installer la mise à jour. Ouverture de la page de téléchargement.",
+  "siteListAdded": "Liste des sites mise à jour : {n} nouveaux sites. Redémarrez AllStreams pour les voir.",
+  "siteListChanged": "Liste des sites mise à jour. Redémarrez AllStreams pour appliquer les changements.",
   "shortcuts": "Raccourcis clavier",
   "shortcutSeek": "Reculer / avancer de 10 secondes",
   "shortcutVolume": "Baisser / monter le volume",

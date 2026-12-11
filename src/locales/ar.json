@@ -146,6 +146,8 @@
   "updateReadyDetail": "هل تريد إعادة تشغيل AllStreams الآن لإكمال التحديث؟ إذا اخترت لاحقًا، فسيُثبَّت عند الخروج.",
   "updateRestart": "إعادة التشغيل الآن",
   "updateInstallFailed": "تعذّر تثبيت التحديث. جارٍ فتح صفحة التنزيل.",
+  "siteListAdded": "تم تحديث قائمة المواقع: {n} مواقع جديدة. أعد تشغيل AllStreams لرؤيتها.",
+  "siteListChanged": "تم تحديث قائمة المواقع. أعد تشغيل AllStreams لتطبيق التغييرات.",
   "shortcuts": "اختصارات لوحة المفاتيح",
   "shortcutSeek": "رجوع / تقدم 10 ثوانٍ",
   "shortcutVolume": "خفض / رفع الصوت",

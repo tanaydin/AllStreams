@@ -146,6 +146,8 @@
   "updateReadyDetail": "Starta om AllStreams nu för att slutföra uppdateringen? Väljer du Senare installeras den när du avslutar.",
   "updateRestart": "Starta om nu",
   "updateInstallFailed": "Uppdateringen kunde inte installeras. Nedladdningssidan öppnas.",
+  "siteListAdded": "Webbplatslistan uppdaterad: {n} nya webbplatser. Starta om AllStreams för att se dem.",
+  "siteListChanged": "Webbplatslistan uppdaterad. Starta om AllStreams för att tillämpa ändringarna.",
   "shortcuts": "Kortkommandon",
   "shortcutSeek": "10 sekunder bakåt / framåt",
   "shortcutVolume": "Sänk / höj volymen",

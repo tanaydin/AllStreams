@@ -1,5 +1,8 @@
 // Allowed sites, grouped (source: fmhy.net/video). group is an id; its display name is the locale key "group_<id>". Add a new site by appending to this list.
 // domains: the site itself plus mirror domains; navigation to these is allowed.
+// Changes pushed to the main branch reach installed apps without a new version: they download this
+// file (read as data, never run), check every entry and use the new list from their next start.
+// Keep it a plain list of { group, name, url, domains } with string values, or the apps skip it.
 module.exports = [
   { group: "movies", name: "Vumeto", url: "https://vumeto.live/", domains: ["vumeto.live"] },
   { group: "movies", name: "7Movies", url: "https://7movies.mn/", domains: ["7movies.mn", "7shows.st"] },

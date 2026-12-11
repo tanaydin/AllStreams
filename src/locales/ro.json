@@ -146,6 +146,8 @@
   "updateReadyDetail": "Reporniți AllStreams acum pentru a finaliza actualizarea? Dacă alegeți Mai târziu, se instalează la închidere.",
   "updateRestart": "Repornește acum",
   "updateInstallFailed": "Actualizarea nu a putut fi instalată. Se deschide pagina de descărcare.",
+  "siteListAdded": "Lista de site-uri actualizată: {n} site-uri noi. Reporniți AllStreams pentru a le vedea.",
+  "siteListChanged": "Lista de site-uri actualizată. Reporniți AllStreams pentru a aplica modificările.",
   "shortcuts": "Comenzi rapide",
   "shortcutSeek": "Înapoi / înainte 10 secunde",
   "shortcutVolume": "Volum mai mic / mai mare",

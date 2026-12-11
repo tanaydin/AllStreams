@@ -146,6 +146,8 @@
   "updateReadyDetail": "Riavviare AllStreams ora per completare l'aggiornamento? Se scegli Più tardi, verrà installato alla chiusura.",
   "updateRestart": "Riavvia ora",
   "updateInstallFailed": "Impossibile installare l'aggiornamento. Apertura della pagina di download.",
+  "siteListAdded": "Elenco dei siti aggiornato: {n} nuovi siti. Riavvia AllStreams per vederli.",
+  "siteListChanged": "Elenco dei siti aggiornato. Riavvia AllStreams per applicare le modifiche.",
   "shortcuts": "Scorciatoie da tastiera",
   "shortcutSeek": "Indietro / avanti di 10 secondi",
   "shortcutVolume": "Abbassa / alza il volume",

@@ -146,6 +146,8 @@
   "updateReadyDetail": "Khởi động lại AllStreams ngay để hoàn tất cập nhật? Nếu chọn Để sau, bản cập nhật sẽ được cài khi bạn thoát.",
   "updateRestart": "Khởi động lại ngay",
   "updateInstallFailed": "Không thể cài đặt bản cập nhật. Đang mở trang tải xuống.",
+  "siteListAdded": "Danh sách trang đã cập nhật: {n} trang mới. Khởi động lại AllStreams để xem.",
+  "siteListChanged": "Danh sách trang đã cập nhật. Khởi động lại AllStreams để áp dụng thay đổi.",
   "shortcuts": "Phím tắt",
   "shortcutSeek": "Lùi / tiến 10 giây",
   "shortcutVolume": "Giảm / tăng âm lượng",

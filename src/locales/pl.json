@@ -146,6 +146,8 @@
   "updateReadyDetail": "Uruchomić AllStreams ponownie teraz, aby dokończyć aktualizację? Jeśli wybierzesz Później, zostanie zainstalowana przy zamknięciu.",
   "updateRestart": "Uruchom ponownie",
   "updateInstallFailed": "Nie udało się zainstalować aktualizacji. Otwieranie strony pobierania.",
+  "siteListAdded": "Lista stron zaktualizowana: {n} nowych stron. Uruchom ponownie AllStreams, aby je zobaczyć.",
+  "siteListChanged": "Lista stron zaktualizowana. Uruchom ponownie AllStreams, aby zastosować zmiany.",
   "shortcuts": "Skróty klawiszowe",
   "shortcutSeek": "10 sekund do tyłu / do przodu",
   "shortcutVolume": "Ciszej / głośniej",

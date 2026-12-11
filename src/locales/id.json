@@ -146,6 +146,8 @@
   "updateReadyDetail": "Mulai ulang AllStreams sekarang untuk menyelesaikan pembaruan? Jika memilih Nanti, pembaruan dipasang saat Anda keluar.",
   "updateRestart": "Mulai ulang sekarang",
   "updateInstallFailed": "Pembaruan tidak dapat dipasang. Membuka halaman unduhan.",
+  "siteListAdded": "Daftar situs diperbarui: {n} situs baru. Mulai ulang AllStreams untuk melihatnya.",
+  "siteListChanged": "Daftar situs diperbarui. Mulai ulang AllStreams untuk menerapkan perubahan.",
   "shortcuts": "Pintasan keyboard",
   "shortcutSeek": "Mundur / maju 10 detik",
   "shortcutVolume": "Kecilkan / besarkan volume",

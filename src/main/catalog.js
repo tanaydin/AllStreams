@@ -1,9 +1,27 @@
 // The site catalog: site list, enabled/disabled state, favorites and domain checks.
-const sites = require('../data/sites');
+const bundledSites = require('../data/sites');
 const { settings } = require('./settings');
 const { readJson, writeJson, readGlobal, writeGlobal } = require('./store');
 const health = require('./services/site-health');
 const lock = require('./lock');
+const siteList = require('./services/site-list');
+
+// Group ids this version has names for, in list order
+const bundledGroups = [...new Set(bundledSites.map((s) => s.group || 'other'))];
+
+// The newer site list downloaded from GitHub (features/site-list.js), if one was saved and is
+// still valid; otherwise the list that came with the app. Chosen once at startup: open pages
+// refer to sites by their place in the list, so it does not change while the app runs.
+function startupSites() {
+  try {
+    const cached = readGlobal(siteList.CACHE_FILE, null);
+    const list = cached && siteList.checkSites(cached.sites, bundledGroups);
+    if (list) return { list, source: 'downloaded' };
+  } catch { /* no user data folder (unit tests) */ }
+  return { list: bundledSites, source: 'bundled' };
+}
+const startup = startupSites();
+const sites = startup.list;
 
 // Group ids in list order
 const groupIds = [...new Set(sites.map((s) => s.group || 'other'))];
@@ -83,4 +101,4 @@ function moveSite(name, host) {
 // What renderer pages receive
 const publicList = () => sites.map((s) => ({ name: s.name, url: s.url, group: s.group || 'other', enabled: isEnabled(s), down: isDown(s), health: health.status(s.name) }));
 
-module.exports = { applyOverrides, moveSite, sites, groupIds, siteAllows, byName, isEnabled, isDown, isUsable, siteOfItem, favorites: favoritesApi, publicList };
+module.exports = { applyOverrides, moveSite, sites, bundledGroups, siteListSource: startup.source, groupIds, siteAllows, byName, isEnabled, isDown, isUsable, siteOfItem, favorites: favoritesApi, publicList };
