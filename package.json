@@ -17,11 +17,12 @@
   "license": "MIT",
   "dependencies": {
     "@ghostery/adblocker-electron": "^2.20.3",
-    "cross-fetch": "^4.1.0"
+    "cross-fetch": "^4.1.0",
+    "electron-updater": "^6.8.11"
   },
   "devDependencies": {
-    "electron-builder": "^26.18.0",
-    "electron": "^45.7.0"
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
   },
   "author": {
     "name": "AllStreams",
@@ -101,7 +102,18 @@
     "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
     "portable": {
       "artifactName": "${productName}-${version}-win-portable.${ext}"
-    }
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "tanaydin",
+        "repo": "AllStreams"
+      }
+    ]
   },
-  "desktopName": "allstreams.desktop"
+  "desktopName": "allstreams.desktop",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tanaydin/AllStreams.git"
+  }
 }
