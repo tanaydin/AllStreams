@@ -1,5 +1,6 @@
 // The Movie Database (TMDB) search. Needs the user's own API key (v3 key or v4 read token).
-const { net } = require('electron');
+// electron is loaded only when a request is made, so unit tests can run without the Electron binary
+const net = { fetch: (...args) => require('electron').net.fetch(...args) };
 
 const IMG = 'https://image.tmdb.org/t/p/w185';
 

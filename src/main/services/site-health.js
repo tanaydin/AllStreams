@@ -1,7 +1,7 @@
 // Site health check: is each site reachable, and does it still live on its own domains?
 // Results are kept in site-health.json: { checkedAt, sites: { <name>: { s, host?, code? } } }
 //   s: 'ok' | 'down' (no answer / error page) | 'moved' (redirects to a foreign domain)
-const { session } = require('electron');
+// electron is loaded only when a check runs, so unit tests can run without the Electron binary
 const { readGlobal: readJson, writeGlobal: writeJson } = require('../store');
 
 const TIMEOUT_MS = 15000;
@@ -14,6 +14,7 @@ const status = (name) => (load().sites[name] || {});
 let ses = null;
 const getSession = () => {
   if (!ses) {
+    const { session } = require('electron');
     // Separate session: no ad blocker, no cookies shared with browsing
     ses = session.fromPartition('health-check');
     ses.setUserAgent(session.defaultSession.getUserAgent().replace(/ (Electron|allstreams)\/\S+/gi, ''));

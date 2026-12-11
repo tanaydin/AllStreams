@@ -5,10 +5,10 @@
 // Files shared by every profile (site health, learned search templates, site fixes) use the root.
 const fs = require('fs');
 const path = require('path');
-const { app } = require('electron');
+// electron is loaded only when needed, so unit tests can run without the Electron binary
 
 // ALLSTREAMS_USER_DATA: tests (also outside Electron, where app is not available)
-const root = () => process.env.ALLSTREAMS_USER_DATA || app.getPath('userData');
+const root = () => process.env.ALLSTREAMS_USER_DATA || require('electron').app.getPath('userData');
 
 function readFile(file, fallback) {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return fallback; }
