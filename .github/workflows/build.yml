@@ -131,3 +131,38 @@ jobs:
             dist/*.zip
             dist/*.blockmap
             dist/latest*.yml
+
+  # Updates the Homebrew tap (github.com/tanaydin/homebrew-allstreams) to the released version:
+  #   brew install --cask tanaydin/allstreams/allstreams
+  # Needs the HOMEBREW_TAP_TOKEN secret (a token that can push to the tap); skipped without it.
+  homebrew:
+    needs: [check, release]
+    if: needs.check.outputs.release == 'true'
+    runs-on: ubuntu-latest
+    env:
+      TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+      TAG: ${{ needs.check.outputs.tag }}
+    steps:
+      - if: env.TAP_TOKEN == ''
+        run: echo "::warning::HOMEBREW_TAP_TOKEN is not set; the Homebrew tap was not updated"
+      - if: env.TAP_TOKEN != ''
+        uses: actions/checkout@v4
+      - if: env.TAP_TOKEN != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: allstreams-macos-latest
+          path: dist
+      - if: env.TAP_TOKEN != ''
+        name: Update the cask
+        run: |
+          version="${TAG#v}"
+          git clone --depth 1 "https://x-access-token:${TAP_TOKEN}@github.com/tanaydin/homebrew-allstreams.git" tap
+          mkdir -p tap/Casks
+          packaging/homebrew/render-cask.sh "$version" "dist/AllStreams-${version}-mac-arm64.dmg" "dist/AllStreams-${version}-mac-x64.dmg" > tap/Casks/allstreams.rb
+          cd tap
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Casks/allstreams.rb
+          if git diff --cached --quiet; then echo "Cask already up to date"; exit 0; fi
+          git commit -m "AllStreams ${version}"
+          git push
