@@ -87,8 +87,14 @@ async function tmdbProviders(kind, id, country, key) {
   return mapProviders(j.results, country);
 }
 
-// The TV show for a series name and its newest aired episode:
-// { id, latest: { season, episode, air } | null } or null when TMDB has no such show
+// One TMDB episode as { season, episode, air, name }, or null
+function mapEpisode(ep) {
+  if (!ep) return null;
+  return { season: ep.season_number, episode: ep.episode_number, air: String(ep.air_date || ''), name: String(ep.name || '') };
+}
+
+// The TV show for a series name with its newest aired and next scheduled episode:
+// { id, latest: episode | null, next: episode | null } or null when TMDB has no such show
 async function tmdbLatestEpisode(name, key, knownId) {
   let id = Number(knownId) || 0;
   if (!id) {
@@ -98,8 +104,7 @@ async function tmdbLatestEpisode(name, key, knownId) {
     id = best.id;
   }
   const show = await tmdbGet(`/tv/${id}`, {}, key);
-  const ep = show.last_episode_to_air;
-  return { id, latest: ep ? { season: ep.season_number, episode: ep.episode_number, air: String(ep.air_date || '') } : null };
+  return { id, latest: mapEpisode(show.last_episode_to_air), next: mapEpisode(show.next_episode_to_air) };
 }
 
 // Title and year of one film / show (original language title as a fallback)
@@ -159,4 +164,4 @@ async function tmdbGenreLists(key, language) {
   return out;
 }
 
-module.exports = { searchTmdb, tmdbGenres, tmdbList, discoverParams, tmdbRecommendations, tmdbGenreLists, mapItem, mapProviders, tmdbProviders, tmdbLatestEpisode, tmdbDetails };
+module.exports = { searchTmdb, tmdbGenres, tmdbList, discoverParams, tmdbRecommendations, tmdbGenreLists, mapItem, mapProviders, tmdbProviders, tmdbLatestEpisode, mapEpisode, tmdbDetails };

@@ -10,7 +10,7 @@ const { t } = require('../i18n');
 const { dataFile } = require('../store');
 const { sites, siteOfItem } = require('../catalog');
 const { settings } = require('../settings');
-const { newEpisode } = require('../services/new-episodes');
+const { newEpisode, calendar } = require('../services/new-episodes');
 const { createLibrary } = require('../services/library-store');
 const { nextEpisodeUrl } = require('../services/episodes');
 
@@ -21,7 +21,12 @@ function registerLibrary({ ui, nav, historyStore, statsStore, seriesStore }) {
 
   // Series: add the guessed address of the next episode
   const seriesList = () => seriesStore.list().map((s) => ({ ...s, nextUrl: nextEpisodeUrl(s.url), newEpisode: settings.newEpisodeAlerts === false ? null : newEpisode(s) }));
-  const payload = () => ({ ...library.get(), history: historyStore.list(), series: seriesList(), currentUrl: wc.getURL() });
+  // Library → Calendar: needs the TMDB key and the new-episode check that fills latest / next
+  const calendarView = () => {
+    const state = !settings.tmdbKey ? 'noKey' : settings.newEpisodeAlerts === false ? 'off' : 'ok';
+    return { state, items: state === 'ok' ? calendar(seriesStore.list()).map((c) => ({ ...c, nextUrl: nextEpisodeUrl(c.url) })) : [] };
+  };
+  const payload = () => ({ ...library.get(), history: historyStore.list(), series: seriesList(), calendar: calendarView(), currentUrl: wc.getURL() });
   const broadcast = () => { ui.toPanels('library', payload()); bus.emit('state'); };
   bus.on('library', broadcast);
   wc.on('did-navigate', broadcast);

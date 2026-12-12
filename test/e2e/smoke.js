@@ -286,6 +286,13 @@ app.whenReady().then(async () => {
       return c ? c.querySelector('.series-at').textContent + '|' + c.querySelectorAll('.series-actions button').length : '';
     })()`);
     check('series view lists the series with continue / next buttons', /2.*5/.test(series) && series.endsWith('|3'), series);
+    // Calendar: without a TMDB key it asks for one instead of listing episodes
+    await page('library').executeJavaScript("document.querySelector('[data-list=calendar]').click()");
+    await wait(300);
+    const cal = await page('library').executeJavaScript(`(() => [!document.getElementById('calendar').hidden,
+      !document.getElementById('calendarKey').hidden, document.getElementById('calendarKeyText').textContent,
+      document.querySelectorAll('.calendar-item').length].join('|'))()`);
+    check('calendar view asks for the TMDB key', cal.startsWith('true|true|') && /TMDB/.test(cal) && cal.endsWith('|0'), cal);
     // Playlist shared by a friend: known-site items imported, the rest skipped
     const plFile = path.join(dataDir, 'friend.allstreams-playlist.json');
     fs.writeFileSync(plFile, JSON.stringify({ type: 'allstreams-playlist', version: 1, name: 'Friday night', items: [

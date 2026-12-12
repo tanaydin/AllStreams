@@ -1,5 +1,5 @@
-// New-episode alerts: every few hours, ask TMDB for the newest aired episode of the series the
-// user follows (Library → Series). A newer one than the user reached shows a "New" tag in the
+// New-episode alerts: every few hours, ask TMDB for the newest aired and next scheduled episode of
+// the series the user follows (Library → Series; the next one feeds Library → Calendar). A newer one than the user reached shows a "New" tag in the
 // library and, once per episode, a system notification.
 const { Notification } = require('electron');
 const { settings } = require('../settings');
@@ -33,10 +33,11 @@ function registerNewEpisodes({ ui, seriesStore }) {
       }
       for (const entries of byName.values()) {
         const first = entries[0];
-        if (!force && first.checkedAt && Date.now() - first.checkedAt < RECHECK) continue;
+        // Entries saved before the calendar have no `next` yet: check them now
+        if (!force && first.checkedAt && first.next !== undefined && Date.now() - first.checkedAt < RECHECK) continue;
         let r = null;
         try { r = await tmdbLatestEpisode(first.name, settings.tmdbKey, first.tmdbId); } catch { /* offline or bad key */ }
-        if (r) for (const e of entries) seriesStore.setLatest(e.key, { tmdbId: r.id, latest: r.latest });
+        if (r) for (const e of entries) seriesStore.setLatest(e.key, { tmdbId: r.id, latest: r.latest, next: r.next });
         await sleep(GAP_MS);
       }
       for (const e of seriesStore.list()) {

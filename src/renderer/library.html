@@ -13,6 +13,7 @@
   <button class="lib-nav" data-list="history">🕘 <span data-t="history"></span> <span class="lib-count" id="historyCount"></span></button>
   <button class="lib-nav" data-list="watchlist">🎬 <span data-t="watchlist"></span> <span class="lib-count" id="watchlistCount"></span></button>
   <button class="lib-nav" data-list="series">📺 <span data-t="series"></span> <span class="lib-count" id="seriesCount"></span></button>
+  <button class="lib-nav" data-list="calendar">📅 <span data-t="calendar"></span> <span class="lib-count" id="calendarCount"></span></button>
   <button class="lib-nav" data-list="discover">🧭 <span data-t="discover"></span></button>
   <button class="lib-nav" data-list="stats">📊 <span data-t="stats"></span></button>
   <h2 class="section-title" data-t="playlists"></h2>
@@ -39,6 +40,13 @@
   <div id="grid" class="result-grid"></div>
   <div id="stats" class="stats" hidden></div>
   <div id="series" class="series-list" hidden></div>
+  <section id="calendar" class="calendar" hidden>
+    <div id="calendarDays"></div>
+    <div id="calendarKey" class="discover-key" hidden>
+      <p id="calendarKeyText"></p>
+      <button type="button" id="calendarOpenSettings" class="btn-primary" data-t="settings"></button>
+    </div>
+  </section>
   <div id="watchlist" hidden>
     <p class="desc" data-t="watchlistDesc"></p>
     <div id="watchlistItems" class="where-list watchlist-list"></div>

@@ -60,6 +60,81 @@ function renderSeries() {
   $('empty').hidden = list.length > 0;
 }
 
+// ==================== calendar.js ====================
+// Library → Calendar: episodes of the followed series that aired in the last week and those
+// scheduled for the next two months (TMDB, filled by the new-episode check), grouped by day.
+// Uses T, data, $ and fill from library.js / util.js.
+
+// air is a date without a time ("2026-12-10"): shown as that day in every time zone
+const calendarDay = (air) => {
+  const today = new Date().toISOString().slice(0, 10);
+  const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+  if (air === today) return T.calendarToday;
+  if (air === tomorrow) return T.calendarTomorrow;
+  return new Date(air + 'T00:00:00Z').toLocaleDateString(document.documentElement.lang, { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' });
+};
+
+function renderCalendar() {
+  const cal = data.calendar || { state: 'ok', items: [] };
+  const days = $('calendarDays');
+  days.innerHTML = '';
+  $('calendarKey').hidden = cal.state === 'ok';
+  $('calendarKeyText').textContent = cal.state === 'noKey' ? T.calendarNeedKey : T.calendarOff;
+  if (cal.state !== 'ok') return;
+  let group = null, last = '';
+  for (const c of cal.items) {
+    if (c.air !== last) {
+      last = c.air;
+      group = document.createElement('div');
+      group.className = 'calendar-day';
+      const h = document.createElement('h3');
+      h.textContent = calendarDay(c.air);
+      group.appendChild(h);
+      days.appendChild(group);
+    }
+    const row = document.createElement('button');
+    row.type = 'button';
+    row.className = 'calendar-item' + (c.aired ? ' aired' : '');
+    const thumb = document.createElement('span');
+    thumb.className = 'calendar-thumb';
+    if (c.img) {
+      const img = document.createElement('img');
+      img.src = c.img; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer'; img.alt = '';
+      img.addEventListener('error', () => img.remove());
+      thumb.appendChild(img);
+    }
+    const body = document.createElement('span');
+    body.className = 'calendar-body';
+    const name = document.createElement('strong');
+    name.textContent = c.name;
+    if (c.isNew) {
+      const tag = document.createElement('span');
+      tag.className = 'series-new';
+      tag.textContent = fill(T.newEpisodeTag || 'S{s} E{e}', { s: c.season, e: c.episode });
+      name.append(' ', tag);
+    }
+    const ep = document.createElement('span');
+    ep.className = 'series-at';
+    ep.textContent = fill(T.seriesAt || 'S{s} E{e}', { s: c.season, e: c.episode }) + (c.title ? ' · ' + c.title : '');
+    const site = document.createElement('span');
+    site.className = 'desc';
+    site.textContent = c.site;
+    body.append(name, ep, site);
+    row.append(thumb, body);
+    // An aired episode opens where the user goes on (the guessed next episode, else the last one)
+    const url = c.aired ? (c.isNew && c.nextUrl) || c.url : '';
+    if (url) {
+      row.title = url;
+      row.addEventListener('click', () => api.openItem({ url, site: c.site, title: c.name }));
+    } else row.disabled = true;
+    group.appendChild(row);
+  }
+  $('empty').textContent = cal.items.length ? '' : T.calendarEmpty;
+  $('empty').hidden = cal.items.length > 0;
+}
+
+$('calendarOpenSettings').addEventListener('click', () => api.openSettings());
+
 // ==================== discover.js ====================
 // Library → Discover: TMDB lists (trending, popular, new, top rated) by type and genre, and
 // "For you" recommendations built from the watch history. A card opens "where to watch".
@@ -232,11 +307,12 @@ $('importWatchlist').addEventListener('click', async () => {
 // Talks to the main process only through window.api (see src/preload/index.js).
 
 let T = {}, data = { saved: [], playlists: [], history: [], series: [], watchlist: [] }, view = 'continue', shownView = null; // 'continue', 'saved', 'history' or a playlist id
-const FIXED = ['continue', 'saved', 'history', 'watchlist', 'series', 'discover', 'stats'];
-const PAGES = { stats: 'stats', series: 'series', discover: 'discover', watchlist: 'watchlist' }; // views with their own container
+const FIXED = ['continue', 'saved', 'history', 'watchlist', 'series', 'calendar', 'discover', 'stats'];
+const PAGES = { stats: 'stats', series: 'series', calendar: 'calendar', discover: 'discover', watchlist: 'watchlist' }; // views with their own container
 
 const currentList = () => view === 'stats' ? { name: T.stats, items: [] }
   : view === 'series' ? { name: T.series, items: [] }
+  : view === 'calendar' ? { name: T.calendar, items: [] }
   : view === 'watchlist' ? { name: T.watchlist, items: [] }
   : view === 'discover' ? { name: T.discover, items: [] }
   : view === 'continue' ? { name: T.continueWatching, items: inProgress(data.history) }
@@ -250,6 +326,7 @@ function render() {
   $('savedCount').textContent = data.saved.length || '';
   $('historyCount').textContent = (data.history || []).length || '';
   $('seriesCount').textContent = (data.series || []).length || '';
+  $('calendarCount').textContent = ((data.calendar || {}).items || []).filter((c) => !c.aired).length || '';
   $('watchlistCount').textContent = (data.watchlist || []).length || '';
   // Sidebar
   const nav = $('playlistNav');
@@ -286,6 +363,7 @@ function render() {
   $('empty').hidden = list.items.length > 0 || !!PAGES[view];
   if (view === 'stats') renderStats();
   if (view === 'series') renderSeries();
+  if (view === 'calendar') renderCalendar();
   if (view === 'watchlist') renderWatchlist();
   if (view === 'discover' && view !== shownView) loadDiscover();
   shownView = view;

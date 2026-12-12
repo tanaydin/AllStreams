@@ -5,7 +5,8 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { parseCsv, parseWatchlist } = require('../src/main/services/watchlist-file');
-const { reached, newEpisode } = require('../src/main/services/new-episodes');
+const { reached, newEpisode, calendar } = require('../src/main/services/new-episodes');
+const { mapEpisode } = require('../src/main/services/tmdb');
 const { createSiteScores, scoreOf, PRIOR } = require('../src/main/services/site-scores');
 const { mapProviders } = require('../src/main/services/tmdb');
 
@@ -46,6 +47,33 @@ test('new episode: only aired episodes ahead of the user, at most a season ahead
   assert.ok(newEpisode({ ...base, latest: { season: 3, episode: 1, air: '' } }, '2026-02-01'));
   assert.strictEqual(newEpisode({ ...base, latest: { season: 5, episode: 1, air: '' } }, '2026-02-01'), null); // left long ago
   assert.strictEqual(newEpisode({ ...base, latest: null }), null);
+});
+
+test('calendar: last week and next two months, one row per show, oldest first', () => {
+  const today = '2026-02-01';
+  const ep = (season, episode, air, name = '') => ({ season, episode, air, name });
+  const items = calendar([
+    { key: 'a|X', name: 'Alpha', site: 'X', season: 1, episode: 4, url: 'u1', latest: ep(1, 5, '2026-01-30', 'Five'), next: ep(1, 6, '2026-02-06') },
+    { key: 'a|Y', name: 'alpha', site: 'Y', season: 1, episode: 1, latest: ep(1, 5, '2026-01-30'), next: ep(1, 6, '2026-02-06') }, // same show, other site
+    { key: 'b|X', name: 'Beta', site: 'X', season: 3, episode: 2, latest: ep(3, 2, '2025-12-01'), next: ep(3, 3, '2026-02-01') },
+    { key: 'c|X', name: 'Gamma', site: 'X', season: 1, episode: 1, latest: null, next: ep(2, 1, '2026-06-01') }, // too far ahead
+    { key: 'd|X', name: 'Delta', site: 'X', season: 1, episode: 1, latest: ep(1, 2, ''), next: null }, // no date
+    { key: 'e|X', name: 'Epsilon', site: 'X', season: 1, episode: 1 }, // never checked
+  ], today);
+  assert.deepStrictEqual(items.map((i) => [i.name, i.season + 'x' + i.episode, i.air, i.aired, i.isNew]), [
+    ['Alpha', '1x5', '2026-01-30', true, true],
+    ['Beta', '3x3', '2026-02-01', true, false],
+    ['Alpha', '1x6', '2026-02-06', false, false],
+  ]);
+  assert.strictEqual(items[0].title, 'Five');
+  assert.strictEqual(items[0].url, 'u1');
+  assert.deepStrictEqual(calendar([], today), []);
+});
+
+test('TMDB episode mapping', () => {
+  assert.deepStrictEqual(mapEpisode({ season_number: 2, episode_number: 3, air_date: '2026-01-02', name: 'Hi' }), { season: 2, episode: 3, air: '2026-01-02', name: 'Hi' });
+  assert.deepStrictEqual(mapEpisode({ season_number: 1, episode_number: 1, air_date: null }), { season: 1, episode: 1, air: '', name: '' });
+  assert.strictEqual(mapEpisode(null), null);
 });
 
 test('site scores: reliable, fast sites score higher and are saved', () => {
