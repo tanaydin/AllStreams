@@ -5,3 +5,4 @@ src/data/analytics.local.json
 
 # Local Claude Code settings
 .claude/settings.local.json
+JULES_REPORT.md

@@ -50,15 +50,16 @@ function registerNextEpisode({ ui, nav, sleep }) {
   setInterval(async () => {
     if (busy || pending || !settings.autoNext || ui.activePanel) return;
     if (sleep && sleep.blocksAutoNext()) return; // the sleep timer wants playback to stop
+    if (wc.isDestroyed()) return; // quitting
     const url = wc.getURL();
     if (!url || url === checkedUrl) return;
     busy = true;
     try {
       const v = await findVideo(wc);
-      if (!v || v.d - v.t > REMAINING_SEC || wc.getURL() !== url) return;
+      if (!v || wc.isDestroyed() || v.d - v.t > REMAINING_SEC || wc.getURL() !== url) return;
       checkedUrl = url;
       const next = await findNext();
-      if (!next || wc.getURL() !== url) return;
+      if (!next || wc.isDestroyed() || wc.getURL() !== url) return;
       pending = { frame: next.frame, text: next.text, timer: setTimeout(go, COUNTDOWN_SEC * 1000) };
       ui.toToolbar('next-episode', { seconds: COUNTDOWN_SEC, text: next.text });
     } finally { busy = false; }

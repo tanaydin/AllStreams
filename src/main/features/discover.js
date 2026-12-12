@@ -5,7 +5,7 @@ const { settings } = require('../settings');
 const analytics = require('../analytics');
 const filmTitle = require('../services/film-title');
 const { seriesName, parseEpisode } = require('../services/episodes');
-const { titleKey } = require('../../renderer/shared/title-key');
+const { titleKey } = require('../../renderer/scripts/shared');
 const { searchTmdb, tmdbList, tmdbRecommendations, tmdbGenreLists } = require('../services/tmdb');
 const { pickSeeds, bestMatch, mergeRecommendations } = require('../services/recommendations');
 

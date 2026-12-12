@@ -6,7 +6,7 @@ Construit pe Electron; rulează pe Linux, Windows și macOS. Lista de site-uri e
 
 🌍 [English](README.en.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [Nederlands](README.nl.md) · [Svenska](README.sv.md) · [Polski](README.pl.md) · [Čeština](README.cs.md) · [Magyar](README.hu.md) · [Română](README.ro.md) · [Ελληνικά](README.el.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [العربية](README.ar.md) · [فارسی](README.fa.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-![Ecranul principal](screenshots/main.png)
+![Ecranul principal](screenshots/where-to-watch.png)
 
 ---
 
@@ -17,8 +17,9 @@ Construit pe Electron; rulează pe Linux, Windows și macOS. Lista de site-uri e
 - [Comenzi rapide de la tastatură](#comenzi-rapide-de-la-tastatură)
 - [Funcții în detaliu](#funcții-în-detaliu)
 - [Instalare](#instalare)
+- [Actualizări](#actualizări)
 - [Dezvoltare și compilare](#dezvoltare-și-compilare)
-- [Folderul de date și copia de rezervă](#folderul-de-date-și-copia-de-rezervă)
+- [Folderul de date, sincronizarea și copia de rezervă](#folderul-de-date-sincronizarea-și-copia-de-rezervă)
 - [Confidențialitate](#confidențialitate)
 - [Structura proiectului](#structura-proiectului)
 - [Adăugarea unui site](#adăugarea-unui-site)
@@ -32,11 +33,14 @@ Construit pe Electron; rulează pe Linux, Windows și macOS. Lista de site-uri e
 | | |
 |---|---|
 | 🛡️ **Protecție împotriva pop-up-urilor și reclamelor** | Ferestrele noi/pop-up-urile, redirecționările către site-uri străine și cererile de reclame/trackere sunt blocate. |
+| 🎞️ **Descoperă** | Filme și seriale în tendințe, populare, noi și cele mai apreciate din TMDB, plus sugestii pe baza a ceea ce ai vizionat. |
 | 🔎 **Căutare pe toate site-urile** | Caută un film sau un serial pe sute de site-uri deodată; rezultatele sunt afișate pe site sau grupate după titlu, cu filtre de an, tip și gen. |
 | 📍 **Unde se poate viziona** | Alege o potrivire TMDB și vezi în timp real ce site-uri au filmul, inclusiv alte versiuni și continuări. |
 | ⌨️ **Paletă de comenzi** | `Ctrl+P` găsește orice site, film salvat, playlist, intrare din istoric, profil sau comandă tastând câteva litere. |
 | ⏯️ **Continuă de unde ai rămas** | Fiecare film/episod vizionat este înregistrat, poziția video este salvată la fiecare 5 secunde și restaurată când pagina se redeschide. |
-| 📚 **Bibliotecă** | Lista De vizionat mai târziu, playlisturi cu elemente de pe site-uri diferite istoricul vizionărilor și statisticile de vizionare. |
+| 📚 **Bibliotecă** | Lista De vizionat mai târziu, playlisturi cu elemente de pe site-uri diferite, serialele pe care le urmărești, istoricul vizionărilor și statisticile de vizionare. |
+| 💬 **Subtitrări** | Încarcă un fișier de subtitrare local sau caută pe OpenSubtitles (cu propria cheie) și afișează-l peste videoclipul oricărui site. |
+| ⏩ **Sari peste intro** | Apasă butonul „Sari peste intro” al site-ului; `Ctrl+.` sare manual 85 de secunde. |
 | ⏭️ **Episodul următor automat** | Aproape de finalul unui episod, următorul pornește după o numărătoare inversă de 10 secunde. |
 | 🌙 **Temporizator de oprire** | Pune videoclipul pe pauză (sau închide aplicația) după 15–120 de minute sau când se termină videoclipul curent. |
 | ⭐ **Favorite** | Deschide site-urile favorite cu o singură tastă: `Ctrl+1…9`. |
@@ -47,11 +51,18 @@ Construit pe Electron; rulează pe Linux, Windows și macOS. Lista de site-uri e
 | 🩺 **Verificarea stării site-urilor** | Detectează site-urile căzute sau mutate pe un domeniu nou; actualizează un site mutat cu un singur clic. |
 | 🎬 **Integrare TMDB** | Cu propria cheie TMDB, căutarea afișează postere, anul, nota și rezumatul. |
 | 🌍 **26 de limbi** | 26 de limbi pentru interfață; limba sistemului este detectată automat. |
+| ☁️ **Sincronizare** | Păstrează favoritele, biblioteca, istoricul și setările la fel pe toate computerele tale printr-un folder sincronizat de Dropbox, iCloud Drive, OneDrive sau Syncthing. |
 | 💾 **Copie de rezervă** | Exportă / restaurează datele profilului într-un singur fișier JSON. |
+| 🔄 **Actualizări** | Aplicația caută versiuni noi pe GitHub și arată ce s-a schimbat; programul de instalare pentru Windows și AppImage-ul pentru Linux se actualizează singure. Lista de site-uri se actualizează fără o versiune nouă. |
 
 ---
 
 ## Capturi de ecran
+
+### Ecranul principal
+Pagina filmului, deschisă din căutare: ferestrele pop-up, redirecționările și reclamele sunt blocate; bara de instrumente conține caseta de căutare, selectorul de site, biblioteca, salvarea, imaginea în imagine, mini playerul, subtitrările, temporizatorul de oprire și favoritele.
+
+![Ecranul principal](screenshots/main.png)
 
 ### Căutare pe mai multe site-uri
 Căutarea începe cu site-urile favorite și se extinde la toate site-urile activate. Include filtre de grup, căutări recente, filtre de an / tip / gen, vizualizările „După site / După titlu” și vizualizarea „unde se poate viziona”.
@@ -59,7 +70,7 @@ Căutarea începe cu site-urile favorite și se extinde la toate site-urile acti
 ![Căutare](screenshots/search.png)
 
 ### Unde se poate viziona
-Dă clic pe o potrivire TMDB pentru a vedea ce site-uri o au, în timp real, în timp ce căutarea rulează. Alți ani și continuările sunt etichetate. Filtrele de an, tip și gen stau deasupra rezultatelor; insigna 🌙 din bara de instrumente arată un temporizator de oprire activ.
+Dă clic pe o potrivire TMDB pentru a vedea ce site-uri o au, în timp real, în timp ce căutarea rulează, cu timpul de răspuns al fiecărui site. Alți ani și continuările sunt etichetate. Filtrele de an, tip și gen stau deasupra rezultatelor.
 
 ![Unde se poate viziona](screenshots/where-to-watch.png)
 
@@ -69,7 +80,7 @@ Dă clic pe o potrivire TMDB pentru a vedea ce site-uri o au, în timp real, în
 ![Paletă de comenzi](screenshots/palette.png)
 
 ### Bibliotecă
-Continuă vizionarea, De vizionat mai târziu, Istoric, Statistici și playlisturi.
+Continuă vizionarea (cu poziția de reluare), De vizionat mai târziu, Istoric, Seriale, Descoperă, Statistici și playlisturi.
 
 ![Bibliotecă](screenshots/library.png)
 
@@ -79,7 +90,7 @@ Timpul de vizionare din această săptămână și total, videoclipuri terminate
 ![Statistici](screenshots/statistics.png)
 
 ### Setări
-Profiluri, control parental, limbă, temă, comportament la pornire, căutări simultane, acțiunea temporizatorului de oprire, episodul următor automat, istoric, blocare reclame, grupuri de site-uri, cheie TMDB, analiză și copie de rezervă.
+Grupate în carduri, cu navigare laterală: General (profiluri, limbă, temă, pornire), Redare, Căutare și servicii (căutări simultane, cheile TMDB și OpenSubtitles), Site-uri (grupuri, site-uri individuale, verificarea stării), Confidențialitate și siguranță (istoric, statistici, control parental), Date și sincronizare (folderul de sincronizare, copie de rezervă) și Actualizări.
 
 ![Setări](screenshots/settings.png)
 
@@ -126,6 +137,7 @@ Meniul aplicației este ascuns, dar toate comenzile sale rapide funcționează. 
 | `Ctrl + Shift + P` | Imagine în imagine |
 | `Ctrl + Shift + M` | Mini player |
 | `Ctrl + Shift + S` | Temporizator de oprire |
+| `Ctrl + Shift + U` | Subtitrări |
 
 ### Player video
 
@@ -138,6 +150,7 @@ Acestea funcționează cât timp site-ul are focusul, pe videoclipul principal a
 | `Ctrl + ]` / `Ctrl + [` | Mai rapid / mai lent (pași de 0,25×) |
 | `Ctrl + \` | Viteză normală |
 | `Ctrl + Space` | Redare / pauză |
+| `Ctrl + .` | Sari 85 de secunde (intro) |
 
 ### Ferestre
 
@@ -159,6 +172,7 @@ Acestea funcționează cât timp site-ul are focusul, pe videoclipul principal a
 | 🔖 | Salvează această pagină |
 | ⧉ | Imagine în imagine |
 | ▣ | Mini player |
+| 💬 | Subtitrări |
 | 🌙 | Temporizator de oprire (afișează minutele rămase cât timp rulează) |
 | ☆ / ★ | Adaugă / elimină favorit |
 | ⚙ | Setări |
@@ -185,6 +199,16 @@ Acestea funcționează cât timp site-ul are focusul, pe videoclipul principal a
 - **Unde se poate viziona:** dă clic pe o potrivire TMDB pentru a lista site-urile care au acel film, actualizate în timp real în timp ce căutarea rulează. Potrivirile exacte (același titlu, anul ± 1) vin primele, cu favoritele înainte; apoi alți ani (refaceri, etichetate „alt an”) și continuările (titlul începe cu titlul filmului, etichetate „înrudit”).
 - Orice rezultat poate fi adăugat din meniul său la De vizionat mai târziu sau într-un playlist.
 
+### Descoperă
+- Bibliotecă → Descoperă: Pentru tine (sugestii pe baza a ceea ce ai vizionat), În tendințe, Populare, Noi și Cele mai apreciate, pentru filme sau seriale, cu filtru de gen. Necesită propria cheie TMDB.
+- Dă clic pe un titlu pentru a vedea unde se poate viziona.
+
+### Seriale
+- Paginile de episoade sunt recunoscute (S02E05, „sezonul 2 episodul 5”...), iar serialul apare în Bibliotecă → Seriale cu ultimul episod vizionat și un link către următorul.
+
+### Subtitrări
+- `Ctrl+Shift+U` sau 💬: încarcă un fișier local `.srt` / `.vtt` sau caută pe [OpenSubtitles](https://www.opensubtitles.com/consumers) cu propria cheie API și afișează subtitrarea peste videoclipul paginii, chiar și într-un iframe. Sincronizarea în timp poate fi decalată.
+
 ### Continuă vizionarea și istoricul
 - Paginile de filme/episoade (nu paginile principale sau de căutare ale unui site) sunt înregistrate cu titlul și imaginea de copertă (`og:image`).
 - Videoclipul principal al paginii (mai lung de un minut, chiar și într-un iframe) este detectat, iar poziția lui este salvată la fiecare 5 secunde.
@@ -207,9 +231,11 @@ Acestea funcționează cât timp site-ul are focusul, pe videoclipul principal a
 - **Playlisturi:** elemente de pe orice site; creează, redenumește, șterge, reordonează prin glisare și plasare. În timpul redării dintr-un playlist, treci la elementul anterior/următor cu comenzi rapide.
 
 ### Site-uri
-- **Peste 450 de site-uri** grupate în filme și seriale, anime, desene animate, drame asiatice, TV live, sport live, reluări sportive, clasice, arhive de filme, indie, vizionări în grup și altele.
+- **Peste 480 de site-uri** grupate în filme și seriale, anime, desene animate, drame asiatice, TV live, sport live, reluări sportive, clasice, arhive de filme, indie, vizionări în grup și altele.
 - Grupurile sau site-urile individuale pot fi dezactivate din setări.
 - **La pornire deschide:** primul favorit, ultimul site, ultima pagină sau primul site din listă.
+- **Lista se actualizează singură:** aplicațiile instalate descarcă `src/data/sites.js` de pe GitHub la fiecare 6 ore (citit ca date, niciodată executat, verificat intrare cu intrare) și folosesc noua listă de la următoarea pornire; nu este nevoie de o versiune nouă.
+- **Verificare săptămânală:** un workflow GitHub Actions compară lista cu [fmhy.net/video](https://fmhy.net/video) în fiecare luni, testează fiecare site și deschide un pull request care adaugă site-urile noi, mută domeniile schimbate și le elimină pe cele moarte.
 
 ### Verificarea stării site-urilor
 - Rulează la cerere din setări sau automat o dată pe zi (la 1 minut după pornire).
@@ -221,6 +247,7 @@ Acestea funcționează cât timp site-ul are focusul, pe videoclipul principal a
 - **Imagine în imagine:** PiP nativ pentru videoclipul principal al paginii; revine la mini player când site-ul refuză.
 - **Mini player:** fereastra se micșorează într-un colț al ecranului și rămâne deasupra; apasă din nou pentru a o restaura.
 - **Controale de la tastatură:** derulare, volum, viteză și redare/pauză pentru videoclipul principal (vezi [Player video](#player-video)).
+- **Sari peste intro:** butonul „Sari peste intro” (rezumat, generic) al site-ului este apăsat automat; `Ctrl+.` sare manual 85 de secunde. Poate fi dezactivat din setări.
 - **Episodul următor automat:** cu 15 secunde înainte de final, pagina și cadrele playerului sunt căutate pentru un link „episodul următor”; acesta este urmat după o numărătoare inversă de 10 secunde, care poate fi anulată sau sărită („Redă acum”). Poate fi dezactivat din setări.
 - **Temporizator de oprire:** 15, 30, 45, 60, 90 sau 120 de minute, sau „Când se termină acest video”; „+10 min” îl prelungește. O notificare apare cu un minut înainte. La final, videoclipul se pune pe pauză și se iese din ecranul complet, sau aplicația se închide (setare). Episodul următor automat este suspendat cât timp temporizatorul așteaptă finalul videoclipului și timp de 5 minute după declanșare.
 
@@ -249,20 +276,37 @@ Arabă, cehă, germană, greacă, engleză, spaniolă, persană, franceză, hind
 
 ## Instalare
 
-Folosește unul dintre pachetele compilate (generate în `dist/` de `npm run dist`):
+Descarcă pachetul pentru sistemul tău din [cea mai recentă versiune](https://github.com/tanaydin/AllStreams/releases/latest):
 
 | Platformă | Pachet |
 |---|---|
-| Linux | `AllStreams-<version>.AppImage` sau `.deb` |
-| Windows | Program de instalare NSIS sau `.exe` portabil |
-| macOS | `.dmg` |
+| Linux | `AllStreams-<version>-linux-x86_64.AppImage` sau `.deb` |
+| Windows | `AllStreams-<version>-win-setup-x64.exe` (program de instalare; și pentru arm64) sau `-win-portable.exe` |
+| macOS | `AllStreams-<version>-mac-arm64.dmg` (Apple silicon) sau `-mac-x64.dmg` (Intel) |
+
+macOS cu Homebrew:
+
+```bash
+brew install --cask tanaydin/allstreams/allstreams
+```
 
 Linux AppImage:
 
 ```bash
-chmod +x AllStreams-1.0.0.AppImage
-./AllStreams-1.0.0.AppImage
+chmod +x AllStreams-*-linux-x86_64.AppImage
+./AllStreams-*-linux-x86_64.AppImage
 ```
+
+Aplicația pentru macOS nu este încă notarizată: dacă macOS spune că este deteriorată, rulează o singură dată `xattr -dr com.apple.quarantine /Applications/AllStreams.app`.
+
+---
+
+## Actualizări
+
+- La pornire și o dată pe zi, aplicația cere de la GitHub cea mai recentă versiune (se poate dezactiva din Setări → Actualizări; „Caută actualizări” de acolo, din Despre și din meniu verifică imediat). Notificarea arată notele de versiune și oferă Descarcă / Mai târziu / Omite această versiune.
+- **Programul de instalare pentru Windows și AppImage-ul pentru Linux** descarcă actualizarea în fundal și o instalează la repornire.
+- **macOS, `.deb` și `.exe`-ul portabil** deschid pagina versiunii; cu Homebrew rulează `brew upgrade --cask allstreams`.
+- **Lista de site-uri** se actualizează pe toate platformele fără o versiune nouă (vezi [Site-uri](#site-uri)).
 
 ---
 
@@ -291,7 +335,9 @@ npm run test:e2e     # end-to-end smoke test in Electron, network blocked, tempo
 
 Pe Linux fără ecran, rulează testul end-to-end cu `xvfb-run -a npm run test:e2e`.
 
-GitHub Actions (`.github/workflows/build.yml`) rulează ambele suite de teste, apoi compilează pachetele pentru Linux, Windows și macOS; o etichetă `v*` le publică drept release.
+GitHub Actions (`.github/workflows/build.yml`) rulează ambele suite de teste, apoi compilează pachetele pentru Linux, Windows și macOS. Un push pe `main` publică un release atunci când versiunea din `package.json` nu are încă o etichetă `v<version>` (crește versiunea pentru a lansa); un push al unei etichete `v*` publică, de asemenea, un release. Notele de versiune provin din mesajul commitului „Release x.y.z” și din commiturile de după eticheta anterioară (`scripts/release-notes.sh`), iar apoi tap-ul Homebrew este actualizat.
+
+`.github/workflows/sites.yml` rulează verificarea săptămânală a listei de site-uri (`node scripts/site-report.js`; adaugă `--apply` pentru a modifica lista local). Semnarea și notarizarea pentru macOS pornesc odată ce secretele Apple sunt setate: vezi [macos-signing.md](macos-signing.md).
 
 ### Variabile de mediu
 
@@ -301,11 +347,11 @@ GitHub Actions (`.github/workflows/build.yml`) rulează ambele suite de teste, a
 | `ALLSTREAMS_GA_SECRET` | Secret API GA4 Measurement Protocol (opțional) |
 | `ALLSTREAMS_USER_DATA` | Folosește alt folder de date (folosit de teste) |
 
-Dacă ambele sunt goale, analiza este complet dezactivată și utilizatorul nu este întrebat niciodată. Pot fi păstrate și în `src/data/analytics.local.json` (`{ "measurementId": "…", "apiSecret": "…" }`), ignorat de git; în CI provin din secretele `GA_MEASUREMENT_ID` și `GA_API_SECRET`.
+Dacă ambele sunt goale, analiza este complet dezactivată și utilizatorul nu este întrebat niciodată. Pot fi păstrate și în `src/data/analytics.local.json` (`{ "measurementId": "…", "apiSecret": "…" }`), ignorat de git; în CI provin din secretele `ALLSTREAMS_GA_ID` și `ALLSTREAMS_GA_SECRET`.
 
 ---
 
-## Folderul de date și copia de rezervă
+## Folderul de date, sincronizarea și copia de rezervă
 
 Toate datele se află în folderul de date al utilizatorului (comun pentru versiunea de dezvoltare și cea împachetată):
 
@@ -315,11 +361,13 @@ Toate datele se află în folderul de date al utilizatorului (comun pentru versi
 | Windows | `%APPDATA%\allstreams\` |
 | macOS | `~/Library/Application Support/allstreams/` |
 
-Fișiere per profil: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`.
-Fișiere globale: `profiles.json` (profilurile și hash-urile PIN-urilor de control parental), `site-health.json`, `site-overrides.json` (domeniile site-urilor mutate), `search-templates.json` (cache pentru șabloanele de căutare), `analytics-id.json`.
+Fișiere per profil: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`.
+Fișiere globale: `profiles.json` (profilurile și hash-urile PIN-urilor de control parental), `site-list.json` (lista de site-uri descărcată de pe GitHub), `site-health.json`, `site-overrides.json` (domeniile site-urilor mutate), `search-templates.json` (cache pentru șabloanele de căutare), `sync.json` (folderul de sincronizare al acestui computer), `analytics-id.json`.
 Profilul implicit folosește folderul însuși; celelalte profiluri se află în `profiles/<id>/`.
 
-**Copie de rezervă:** Setări → Copie de rezervă → Exportă… / Importă…. Setările, favoritele, biblioteca, istoricul și statisticile profilului activ sunt scrise în `allstreams-backup-YYYY-MM-DD.json`. Importul cere confirmare și repornește aplicația.
+**Sincronizare:** Setări → Date și sincronizare → Alege dosarul…: alege pe fiecare computer un folder pe care Dropbox, iCloud Drive, OneDrive, Syncthing sau un serviciu similar îl ține sincronizat. Favoritele, biblioteca, istoricul, serialele, statisticile și setările profilului activ sunt scrise acolo ca `AllStreams-sync.json` (celelalte profiluri: `AllStreams-sync-<name>.json`) atunci când se schimbă. Când un computer găsește date mai noi scrise de altul, întreabă dacă să le încarce (aplicația repornește) sau să le păstreze pe ale sale. Ultimul site și ultima pagină rămân specifice fiecărui computer.
+
+**Copie de rezervă:** Setări → Date și sincronizare → Copie de rezervă → Exportă… / Importă…. Setările, favoritele, biblioteca, istoricul și statisticile profilului activ sunt scrise în `allstreams-backup-YYYY-MM-DD.json`. Importul cere confirmare și repornește aplicația.
 
 ---
 
@@ -327,6 +375,7 @@ Profilul implicit folosește folderul însuși; celelalte profiluri se află în
 
 - Pentru statisticile anonime de utilizare se folosește **Google Analytics 4**. Este **opțional**: este activat implicit și poate fi dezactivat oricând din setări. Versiunile compilate fără date de acces GA4 nu trimit niciodată nimic.
 - Se trimit: numele evenimentelor și valori generale (numele site-ului, versiunea, limba, platforma) cu un ID de client aleatoriu (UUID). După două minute de redare reală, filmul este trimis o dată ca vizualizare de pagină cu titlul **„Titlul filmului (an)”** (anul provine din pagină sau din TMDB dacă ai setat o cheie), de fiecare dată cu un nou ID aleatoriu și cu o adresă fixă în locul celei reale, astfel încât titlurile pot fi numărate, dar niciodată asociate cu tine sau între ele.
+- **Rapoartele de erori** se trimit cu același consimțământ: erorile neprinse și procesele care s-au oprit brusc sunt trimise ca evenimente `app_error` cu tipul erorii, prima ei linie curățată de căi de fișiere, adrese, adrese de e-mail și ID-uri, locul din codul aplicației unde a apărut, versiunea și platforma. Aceeași eroare este trimisă o singură dată pe rulare, cel mult 10 pe rulare.
 - Cererile de analiză folosesc o sesiune proprie, separată de blocarea reclamelor care protejează site-urile.
 - URL-urile și textul căutărilor **nu** sunt trimise niciodată. Istoricul căutărilor nu este scris niciodată pe disc; istoricul și statisticile vizionărilor rămân pe acest computer și pot fi dezactivate din setări.
 
@@ -349,14 +398,22 @@ src/
 │   ├── lock.js           Parental lock (PIN hash, locked groups)
 │   ├── pin-prompt.js     PIN window
 │   ├── analytics.js      Optional anonymous statistics (GA4)
-│   ├── features/         IPC: search, library, history, player, palette, sleep timer, next episode, lock, profiles, backup, health…
-│   └── services/         Search engine, TMDB, site health, video detection, next episode, sleep timer, film titles, data stores
+│   ├── error-report.js   Anonymous error reports (with the statistics consent)
+│   ├── features/         IPC: search, library, history, player, palette, discover, subtitles, sleep timer, next episode,
+│   │                     intro skip, lock, profiles, backup, sync, updates, site list, health…
+│   └── services/         Search engine, TMDB, site health and probe, site list, sync file, update check, video detection,
+│                         next episode, sleep timer, subtitles, film titles, data stores
 ├── preload/index.js      Safe API bridge for the UI pages
-├── renderer/             UI pages: toolbar, search, library, palette, settings, PIN, about
+├── renderer/             UI pages: toolbar, search, library, palette, settings, subtitles, PIN, about
+│   ├── styles/           Stylesheets by area (styles.css imports them in cascade order)
+│   └── scripts/          One script per page, plus shared.js (helpers also used by main and tests)
 ├── data/sites.js         Site list
 ├── data/analytics.js     GA4 configuration (credentials: env or analytics.local.json)
 └── locales/*.json        26 language files
 test/                     Unit tests (*.test.js) and the end-to-end test (e2e/smoke.js)
+scripts/                  Weekly site list check (site-report.js, fmhy.js) and release notes
+packaging/homebrew/       Homebrew cask template
+docs/                     READMEs in 26 languages, screenshots, macOS signing guide
 ```
 
 ---
@@ -372,6 +429,8 @@ Adaugă o linie în `src/data/sites.js`:
 - `group`: ID-ul grupului; numele afișat este cheia `group_<id>` din fișierele de limbă.
 - `domains`: site-ul însuși și domeniile sale oglindă; navigarea este permisă doar către acestea.
 
+Odată împins pe `main`, aplicațiile instalate preiau noul site în cel mult șase ore, fără un release.
+
 ---
 
 ## Adăugarea unei limbi
@@ -384,6 +443,6 @@ Adaugă o linie în `src/data/sites.js`:
 
 ## Licență
 
-MIT
+MIT, vezi [LICENSE](../LICENSE).
 
 > AllStreams este doar un browser; nu găzduiește și nu distribuie niciun conținut. Site-urile terțe listate sunt responsabile pentru conținutul lor și legalitatea acestuia. Utilizatorii sunt responsabili pentru respectarea legilor din țara lor.

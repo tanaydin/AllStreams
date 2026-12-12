@@ -6,7 +6,7 @@ Electron tabanlıdır; Linux, Windows ve macOS'ta çalışır. Site listesi [fmh
 
 🌍 [English](README.en.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [Nederlands](README.nl.md) · [Svenska](README.sv.md) · [Polski](README.pl.md) · [Čeština](README.cs.md) · [Magyar](README.hu.md) · [Română](README.ro.md) · [Ελληνικά](README.el.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [العربية](README.ar.md) · [فارسی](README.fa.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-![Ana ekran](screenshots/main.png)
+![Ana ekran](screenshots/where-to-watch.png)
 
 ---
 
@@ -17,8 +17,9 @@ Electron tabanlıdır; Linux, Windows ve macOS'ta çalışır. Site listesi [fmh
 - [Klavye kısayolları](#klavye-kısayolları)
 - [Özellikler (ayrıntılı)](#özellikler-ayrıntılı)
 - [Kurulum](#kurulum)
+- [Güncellemeler](#güncellemeler)
 - [Geliştirme ve derleme](#geliştirme-ve-derleme)
-- [Veri klasörü ve yedekleme](#veri-klasörü-ve-yedekleme)
+- [Veri klasörü, eşitleme ve yedekleme](#veri-klasörü-eşitleme-ve-yedekleme)
 - [Gizlilik](#gizlilik)
 - [Proje yapısı](#proje-yapısı)
 - [Site ekleme](#site-ekleme)
@@ -32,11 +33,14 @@ Electron tabanlıdır; Linux, Windows ve macOS'ta çalışır. Site listesi [fmh
 | | |
 |---|---|
 | 🛡️ **Popup ve reklam koruması** | Yeni pencere/popup açma, yabancı sitelere yönlendirme ve reklam/izleyici istekleri engellenir. |
+| 🎞️ **Keşfet** | TMDB'den trend, popüler, yeni ve en beğenilen filmler ve diziler; ayrıca izlediklerine göre öneriler. |
 | 🔎 **Tüm sitelerde arama** | Bir film veya diziyi aynı anda yüzlerce sitede arar; sonuçlar site site ya da başlığa göre gruplanmış gösterilir; yıl, tür ve kategori filtreleri vardır. |
 | 📍 **Nerede izlenir** | Bir TMDB eşleşmesi seç, o filmin hangi sitelerde olduğunu canlı gör; diğer sürümler ve devam filmleri dahil. |
 | ⌨️ **Komut paleti** | `Ctrl+P` ile birkaç harf yazarak herhangi bir siteyi, kayıtlı filmi, oynatma listesini, geçmiş kaydını, profili veya komutu bul. |
 | ⏯️ **Kaldığın yerden devam** | İzlenen her film/bölüm kaydedilir, video konumu 5 saniyede bir saklanır ve sayfa açılınca otomatik geri sarılır. |
-| 📚 **Kütüphane** | “Sonra izle” listesi, farklı sitelerden öğeler içeren oynatma listeleri, izleme geçmişi ve izleme istatistikleri. |
+| 📚 **Kütüphane** | “Sonra izle” listesi, farklı sitelerden öğeler içeren oynatma listeleri, takip ettiğin diziler, izleme geçmişi ve izleme istatistikleri. |
+| 💬 **Alt yazı** | Yerel bir alt yazı dosyası yükle ya da OpenSubtitles'ta ara (kendi anahtarınla) ve herhangi bir sitenin videosunun üzerinde göster. |
+| ⏩ **İntro atlama** | Sitenin kendi “İntroyu atla” düğmesine basar; `Ctrl+.` ile elle 85 saniye atlanır. |
 | ⏭️ **Otomatik sonraki bölüm** | Bölüm sona yaklaşınca sonraki bölüm 10 saniyelik geri sayımdan sonra başlar. |
 | 🌙 **Uyku zamanlayıcı** | 15–120 dakika sonra ya da geçerli video bitince videoyu duraklat (veya uygulamayı kapat). |
 | ⭐ **Favoriler** | Favori siteler `Ctrl+1…9` ile tek tuşla açılır. |
@@ -47,11 +51,18 @@ Electron tabanlıdır; Linux, Windows ve macOS'ta çalışır. Site listesi [fmh
 | 🩺 **Site sağlık kontrolü** | Kapanan veya alan adı değiştiren siteleri tespit eder; taşınan siteyi tek tıkla yeni adrese günceller. |
 | 🎬 **TMDB entegrasyonu** | Kendi TMDB anahtarınla aramalarda poster, yıl, puan ve özet gösterir. |
 | 🌍 **26 dil** | Türkçe dahil 26 arayüz dili; sistem dili otomatik algılanır. |
+| ☁️ **Eşitleme** | Favorileri, kütüphaneyi, geçmişi ve ayarları Dropbox, iCloud Drive, OneDrive veya Syncthing ile eşitlenen bir klasör üzerinden bilgisayarlarında aynı tut. |
 | 💾 **Yedekleme** | Profil verilerini tek bir JSON dosyasına dışa aktar / geri yükle. |
+| 🔄 **Güncellemeler** | Uygulama yeni sürümleri GitHub'dan denetler ve nelerin değiştiğini gösterir; Windows kurulum sürümü ve Linux AppImage kendini günceller. Site listesi yeni sürüm gerektirmeden güncellenir. |
 
 ---
 
 ## Ekran görüntüleri
+
+### Ana ekran
+Aramadan açılan film sayfası: popup'lar, yönlendirmeler ve reklamlar engellenir; araç çubuğunda arama kutusu, site seçici, kütüphane, kaydet, resim içinde resim, mini oynatıcı, alt yazı, uyku zamanlayıcı ve favoriler bulunur.
+
+![Ana ekran](screenshots/main.png)
 
 ### Çoklu site araması
 Arama, favori sitelerden başlayıp tüm etkin sitelere yayılır. Grup filtreleri, son aramalar, yıl / tür / kategori filtreleri, “Siteye göre / Başlığa göre” görünümleri ve “nerede izlenir” görünümü bulunur.
@@ -59,7 +70,7 @@ Arama, favori sitelerden başlayıp tüm etkin sitelere yayılır. Grup filtrele
 ![Arama](screenshots/search.png)
 
 ### Nerede izlenir
-Bir TMDB eşleşmesine tıkla, arama sürerken hangi sitelerde olduğunu canlı gör. Başka yıllar ve devam filmleri etiketlenir. Yıl, tür ve kategori filtreleri sonuçların üstündedir; araç çubuğundaki 🌙 rozeti çalışan bir uyku zamanlayıcısını gösterir.
+Bir TMDB eşleşmesine tıkla, arama sürerken hangi sitelerde olduğunu her sitenin yanıt süresiyle birlikte canlı gör. Başka yıllar ve devam filmleri etiketlenir. Yıl, tür ve kategori filtreleri sonuçların üstündedir.
 
 ![Nerede izlenir](screenshots/where-to-watch.png)
 
@@ -69,7 +80,7 @@ Bir TMDB eşleşmesine tıkla, arama sürerken hangi sitelerde olduğunu canlı 
 ![Komut paleti](screenshots/palette.png)
 
 ### Kütüphane
-Devam et, Sonra izle, Geçmiş, İstatistikler ve oynatma listeleri.
+Devam et (kalınan konumla), Sonra izle, Geçmiş, Diziler, Keşfet, İstatistikler ve oynatma listeleri.
 
 ![Kütüphane](screenshots/library.png)
 
@@ -79,7 +90,7 @@ Bu haftaki ve toplam izleme süresi, bitirilen videolar, gün serisi, son 7 gün
 ![İstatistikler](screenshots/statistics.png)
 
 ### Ayarlar
-Profiller, çocuk kilidi, dil, tema, açılış davranışı, eşzamanlı arama sayısı, uyku zamanlayıcı eylemi, otomatik sonraki bölüm, geçmiş, reklam engelleyici, site grupları, TMDB anahtarı, analitik ve yedekleme.
+Yan gezinme çubuğuyla kartlar halinde gruplanmıştır: Genel (profiller, dil, tema, açılış), Oynatma, Arama ve servisler (eşzamanlı arama sayısı, TMDB ve OpenSubtitles anahtarları), Siteler (gruplar, tek tek siteler, sağlık kontrolü), Gizlilik ve güvenlik (geçmiş, istatistikler, çocuk kilidi), Veri ve eşitleme (eşitleme klasörü, yedekleme) ve Güncellemeler.
 
 ![Ayarlar](screenshots/settings.png)
 
@@ -87,7 +98,6 @@ Profiller, çocuk kilidi, dil, tema, açılış davranışı, eşzamanlı arama 
 Profil başına bir PIN; kilitliyken seçilen gruplar gizlenir ve ayarlar PIN ister.
 
 ![Çocuk kilidi](screenshots/parental-lock.png)
-
 
 ---
 
@@ -127,6 +137,7 @@ Uygulama menüsü gizlidir ama tüm kısayolları çalışır. macOS'ta `Ctrl` y
 | `Ctrl + Shift + P` | Resim içinde resim (PiP) |
 | `Ctrl + Shift + M` | Mini oynatıcı |
 | `Ctrl + Shift + S` | Uyku zamanlayıcı |
+| `Ctrl + Shift + U` | Alt yazı |
 
 ### Video oynatıcı
 
@@ -139,6 +150,7 @@ Site odaktayken sayfanın ana videosunda (iframe içinde olsa bile) çalışır:
 | `Ctrl + ]` / `Ctrl + [` | Hızlandır / yavaşlat (0,25× adımlarla) |
 | `Ctrl + \` | Normal hız |
 | `Ctrl + Space` | Oynat / duraklat |
+| `Ctrl + .` | 85 saniye atla (intro) |
 
 ### Pencereler
 
@@ -160,6 +172,7 @@ Site odaktayken sayfanın ana videosunda (iframe içinde olsa bile) çalışır:
 | 🔖 | Bu sayfayı kaydet |
 | ⧉ | Resim içinde resim |
 | ▣ | Mini oynatıcı |
+| 💬 | Alt yazı |
 | 🌙 | Uyku zamanlayıcı (çalışırken kalan dakikayı gösterir) |
 | ☆ / ★ | Favorilere ekle / çıkar |
 | ⚙ | Ayarlar |
@@ -186,6 +199,16 @@ Site odaktayken sayfanın ana videosunda (iframe içinde olsa bile) çalışır:
 - **Nerede izlenir:** bir TMDB eşleşmesine tıklayınca o filmi barındıran siteler listelenir ve arama sürerken canlı güncellenir. Önce tam eşleşmeler (aynı başlık, yıl ± 1) gelir, favoriler başta; ardından başka yıllar (yeniden çevrimler, “başka yıl” etiketli) ve devam filmleri (başlığı filmin adıyla başlayanlar, “ilgili” etiketli).
 - Sonuçlarda sağ tık / menü ile öğe doğrudan Sonra izle veya bir oynatma listesine eklenebilir.
 
+### Keşfet
+- Kütüphane → Keşfet: Size özel (izlediklerinden öneriler), Trend, Popüler, Yeni ve En beğenilen; filmler veya diziler için, tür filtresiyle. TMDB anahtarın gerekir.
+- Bir başlığa tıklayınca nerede izlenebileceğini görürsün.
+
+### Diziler
+- Bölüm sayfaları tanınır (S02E05, “2. sezon 5. bölüm”...) ve dizi, izlenen son bölüm ve sonraki bölümün bağlantısıyla birlikte Kütüphane → Diziler altında listelenir.
+
+### Alt yazı
+- `Ctrl+Shift+U` veya 💬: yerel bir `.srt` / `.vtt` dosyası yükle ya da kendi API anahtarınla [OpenSubtitles](https://www.opensubtitles.com/consumers)'ta ara ve alt yazıyı, iframe içinde olsa bile sayfadaki videonun üzerinde göster. Zamanlama kaydırılabilir.
+
 ### Kaldığın yerden devam ve geçmiş
 - Film/bölüm sayfaları (sitenin ana ve arama sayfaları hariç) geçmişe kaydedilir; başlık ve kapak görseli (`og:image`) alınır.
 - Sayfadaki ana video (1 dakikadan uzun, iframe içinde olsa bile) bulunur ve konumu 5 saniyede bir kaydedilir.
@@ -208,9 +231,11 @@ Site odaktayken sayfanın ana videosunda (iframe içinde olsa bile) çalışır:
 - **Oynatma listeleri:** Farklı sitelerden öğeler; oluşturma, yeniden adlandırma, silme, sürükle-bırak ile sıralama. Listeden oynatırken önceki/sonraki öğeye kısayolla geçilir.
 
 ### Siteler
-- Film & dizi, anime, çizgi film, Asya dizileri, canlı TV, canlı spor, spor tekrarları, klasikler, film arşivleri, bağımsız yapımlar, izleme partileri ve daha fazlası olmak üzere gruplanmış **450+ site**.
+- Film & dizi, anime, çizgi film, Asya dizileri, canlı TV, canlı spor, spor tekrarları, klasikler, film arşivleri, bağımsız yapımlar, izleme partileri ve daha fazlası olmak üzere gruplanmış **480+ site**.
 - Gruplar veya tek tek siteler ayarlardan devre dışı bırakılabilir.
 - **Açılışta:** ilk favori, son açılan site, son açılan sayfa veya listedeki ilk site.
+- **Liste kendini günceller:** kurulu uygulamalar `src/data/sites.js` dosyasını 6 saatte bir GitHub'dan indirir (veri olarak okunur, asla çalıştırılmaz, kayıt kayıt denetlenir) ve yeni listeyi bir sonraki açılışta kullanır; yeni sürüm gerekmez.
+- **Haftalık kontrol:** bir GitHub Actions iş akışı her pazartesi listeyi [fmhy.net/video](https://fmhy.net/video) ile karşılaştırır, her siteyi yoklar ve yeni siteleri ekleyen, değişen alan adlarını taşıyan ve ölü siteleri kaldıran bir pull request açar.
 
 ### Site sağlık kontrolü
 - Ayarlardan istenildiğinde ya da günde bir kez otomatik (açılıştan 1 dk sonra) çalışır.
@@ -222,6 +247,7 @@ Site odaktayken sayfanın ana videosunda (iframe içinde olsa bile) çalışır:
 - **Resim içinde resim:** Sayfadaki ana video için yerel PiP; site izin vermezse otomatik olarak mini oynatıcıya geçer.
 - **Mini oynatıcı:** Pencere küçülüp ekranın köşesinde her zaman üstte kalır; tekrar basınca eski boyutuna döner.
 - **Klavye kontrolleri:** ana video için sarma, ses, hız ve oynat/duraklat (bkz. [Video oynatıcı](#video-oynatıcı)).
+- **İntro atlama:** sitenin kendi “İntroyu atla” (özet, jenerik) düğmesine otomatik basılır; `Ctrl+.` ile elle 85 saniye atlanır. Ayarlardan kapatılabilir.
 - **Otomatik sonraki bölüm:** bitişe 15 saniye kala sayfa ve oynatıcı çerçevelerinde “sonraki bölüm” bağlantısı aranır; iptal edilebilen veya atlanabilen (“Şimdi oynat”) 10 saniyelik geri sayımdan sonra bu bağlantıya gidilir. Ayarlardan kapatılabilir.
 - **Uyku zamanlayıcı:** 15, 30, 45, 60, 90 veya 120 dakika ya da “Bu video bitince”; “+10 dk” süreyi uzatır. Bitmeden bir dakika önce bildirim gelir. Süre dolunca video duraklatılır ve tam ekrandan çıkılır ya da uygulama kapanır (ayar). Zamanlayıcı video sonunu beklerken ve tetiklendikten sonraki 5 dakika boyunca otomatik sonraki bölüm bekletilir.
 
@@ -250,20 +276,37 @@ Arapça, Çekçe, Almanca, Yunanca, İngilizce, İspanyolca, Farsça, Fransızca
 
 ## Kurulum
 
-Derlenmiş paketlerden birini kullanın (`npm run dist` ile `dist/` klasörüne üretilir):
+Sisteminize uygun paketi [son sürümden](https://github.com/tanaydin/AllStreams/releases/latest) indirin:
 
 | Platform | Paket |
 |---|---|
-| Linux | `AllStreams-<sürüm>.AppImage` veya `.deb` |
-| Windows | NSIS kurulum dosyası veya taşınabilir `.exe` |
-| macOS | `.dmg` |
+| Linux | `AllStreams-<sürüm>-linux-x86_64.AppImage` veya `.deb` |
+| Windows | `AllStreams-<sürüm>-win-setup-x64.exe` (kurulum dosyası; arm64 de var) veya `-win-portable.exe` |
+| macOS | `AllStreams-<sürüm>-mac-arm64.dmg` (Apple silicon) veya `-mac-x64.dmg` (Intel) |
+
+Homebrew ile macOS:
+
+```bash
+brew install --cask tanaydin/allstreams/allstreams
+```
 
 Linux AppImage:
 
 ```bash
-chmod +x AllStreams-1.0.0.AppImage
-./AllStreams-1.0.0.AppImage
+chmod +x AllStreams-*-linux-x86_64.AppImage
+./AllStreams-*-linux-x86_64.AppImage
 ```
+
+macOS uygulaması henüz noter onaylı (notarized) değil: macOS uygulamanın hasarlı olduğunu söylerse bir kez `xattr -dr com.apple.quarantine /Applications/AllStreams.app` çalıştırın.
+
+---
+
+## Güncellemeler
+
+- Uygulama açılışta ve günde bir kez GitHub'a en son sürümü sorar (Ayarlar → Güncellemeler'den kapatılabilir; oradaki, Hakkında penceresindeki ve menüdeki “Güncellemeleri denetle” hemen denetler). Bildirim sürüm notlarını gösterir ve İndir / Sonra / Bu sürümü atla seçeneklerini sunar.
+- **Windows kurulum sürümü ve Linux AppImage** güncellemeyi arka planda indirir ve yeniden başlatınca kurar.
+- **macOS, `.deb` ve taşınabilir `.exe`** sürüm sayfasını açar; Homebrew ile `brew upgrade --cask allstreams` çalıştırın.
+- **Site listesi** her platformda yeni sürüm gerektirmeden güncellenir (bkz. [Siteler](#siteler)).
 
 ---
 
@@ -292,7 +335,9 @@ npm run test:e2e     # Electron'da uçtan uca duman testi, ağ engelli, geçici 
 
 Ekranı olmayan Linux'ta uçtan uca testi `xvfb-run -a npm run test:e2e` ile çalıştırın.
 
-GitHub Actions (`.github/workflows/build.yml`) iki test grubunu da çalıştırır, ardından Linux, Windows ve macOS paketlerini derler. `main` dalına push edildiğinde, `package.json` içindeki sürümün `v<sürüm>` etiketi henüz yoksa bir sürüm (release) yayımlanır (yayımlamak için sürümü artırın); bir `v*` etiketi push etmek de sürüm yayımlar.
+GitHub Actions (`.github/workflows/build.yml`) iki test grubunu da çalıştırır, ardından Linux, Windows ve macOS paketlerini derler. `main` dalına push edildiğinde, `package.json` içindeki sürümün `v<sürüm>` etiketi henüz yoksa bir sürüm (release) yayımlanır (yayımlamak için sürümü artırın); bir `v*` etiketi push etmek de sürüm yayımlar. Sürüm notları “Release x.y.z” commit mesajından ve önceki etiketten bu yana yapılan commit'lerden (`scripts/release-notes.sh`) oluşturulur, ardından Homebrew tap'i güncellenir.
+
+`.github/workflows/sites.yml` haftalık site listesi kontrolünü çalıştırır (`node scripts/site-report.js`; listeyi yerelde düzenlemek için `--apply` ekleyin). macOS imzalama ve noter onayı (notarization), Apple gizli değişkenleri tanımlandığında başlar: bkz. [macos-signing.md](macos-signing.md).
 
 ### Ortam değişkenleri
 
@@ -302,11 +347,11 @@ GitHub Actions (`.github/workflows/build.yml`) iki test grubunu da çalıştır�
 | `ALLSTREAMS_GA_SECRET` | GA4 Measurement Protocol API secret (isteğe bağlı) |
 | `ALLSTREAMS_USER_DATA` | Başka bir veri klasörü kullan (testlerde kullanılır) |
 
-İkisi de boşsa analitik tamamen kapalıdır ve kullanıcıya sorulmaz. Git'in yok saydığı `src/data/analytics.local.json` dosyasında da tutulabilirler (`{ "measurementId": "…", "apiSecret": "…" }`); CI'da `GA_MEASUREMENT_ID` ve `GA_API_SECRET` gizli değişkenlerinden gelirler.
+İkisi de boşsa analitik tamamen kapalıdır ve kullanıcıya sorulmaz. Git'in yok saydığı `src/data/analytics.local.json` dosyasında da tutulabilirler (`{ "measurementId": "…", "apiSecret": "…" }`); CI'da `ALLSTREAMS_GA_ID` ve `ALLSTREAMS_GA_SECRET` gizli değişkenlerinden gelirler.
 
 ---
 
-## Veri klasörü ve yedekleme
+## Veri klasörü, eşitleme ve yedekleme
 
 Tüm veriler kullanıcı veri klasöründe saklanır (geliştirme ve paketlenmiş sürüm aynı klasörü kullanır):
 
@@ -316,11 +361,13 @@ Tüm veriler kullanıcı veri klasöründe saklanır (geliştirme ve paketlenmi�
 | Windows | `%APPDATA%\allstreams\` |
 | macOS | `~/Library/Application Support/allstreams/` |
 
-Profil başına dosyalar: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`.
-Genel dosyalar: `profiles.json` (profiller ve çocuk kilidi PIN özetleri), `site-health.json`, `site-overrides.json` (taşınan site alan adları), `search-templates.json` (arama şablonu önbelleği), `analytics-id.json`.
+Profil başına dosyalar: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`.
+Genel dosyalar: `profiles.json` (profiller ve çocuk kilidi PIN özetleri), `site-list.json` (GitHub'dan indirilen site listesi), `site-health.json`, `site-overrides.json` (taşınan site alan adları), `search-templates.json` (arama şablonu önbelleği), `sync.json` (bu bilgisayarın eşitleme klasörü), `analytics-id.json`.
 Varsayılan profil klasörün kendisini kullanır; diğer profiller `profiles/<id>/` içinde bulunur.
 
-**Yedekleme:** Ayarlar → Yedekleme → Dışa aktar… / İçe aktar…. Etkin profilin ayarları, favorileri, kütüphanesi, geçmişi ve istatistikleri `allstreams-backup-YYYY-MM-DD.json` dosyasına yazılır. Geri yükleme onay ister ve uygulamayı yeniden başlatır.
+**Eşitleme:** Ayarlar → Veri ve eşitleme → Klasör seç…: her bilgisayarda Dropbox, iCloud Drive, OneDrive, Syncthing veya benzeri bir servisin eşitlediği bir klasör seç. Etkin profilin favorileri, kütüphanesi, geçmişi, dizileri, istatistikleri ve ayarları değiştikçe oraya `AllStreams-sync.json` olarak yazılır (diğer profiller: `AllStreams-sync-<ad>.json`). Bir bilgisayar, başka bir bilgisayarın yazdığı daha yeni veriler bulduğunda bunları yüklemeyi (uygulama yeniden başlar) ya da kendi verilerini korumayı sorar. Son site ve sayfa her bilgisayarda ayrı tutulur.
+
+**Yedekleme:** Ayarlar → Veri ve eşitleme → Yedekleme → Dışa aktar… / İçe aktar…. Etkin profilin ayarları, favorileri, kütüphanesi, geçmişi ve istatistikleri `allstreams-backup-YYYY-MM-DD.json` dosyasına yazılır. Geri yükleme onay ister ve uygulamayı yeniden başlatır.
 
 ---
 
@@ -328,6 +375,7 @@ Varsayılan profil klasörün kendisini kullanır; diğer profiller `profiles/<i
 
 - Anonim kullanım istatistikleri için **Google Analytics 4** kullanılır. Bu **isteğe bağlıdır**: varsayılan olarak açıktır ve ayarlardan her an kapatılabilir. GA4 kimlikleri olmadan derlenen sürümler hiçbir şey göndermez.
 - Gönderilenler: olay adları ve kaba değerler (site adı, sürüm, dil, platform), rastgele bir istemci kimliğiyle (UUID). İki dakikalık gerçek oynatmadan sonra film, **“Film adı (yıl)”** başlıklı bir sayfa görüntüleme olarak bir kez gönderilir (yıl sayfadan ya da anahtar girdiysen TMDB'den alınır); her seferinde yeni bir rastgele kimlikle ve gerçek adres yerine sabit bir adresle; böylece film adları sayılabilir ama sana veya birbirine asla bağlanamaz.
+- **Hata raporları** aynı onayla gönderilir: yakalanmamış hatalar ve çöken süreçler `app_error` olayları olarak gönderilir; içerikleri hata türü, dosya yollarından, adreslerden, e-posta adreslerinden ve kimliklerden arındırılmış ilk satırı, hatanın uygulama kodunda nerede oluştuğu, sürüm ve platformdur. Aynı hata her çalıştırmada bir kez gönderilir, çalıştırma başına en fazla 10 hata.
 - Analitik istekleri, siteleri koruyan reklam engelleyiciden ayrı, kendi oturumunu kullanır.
 - URL'ler ve arama metni **asla** gönderilmez. Arama geçmişi diske yazılmaz; izleme geçmişi ve istatistikler bu bilgisayarda kalır ve ayarlardan kapatılabilir.
 
@@ -350,14 +398,22 @@ src/
 │   ├── lock.js           Çocuk kilidi (PIN özeti, kilitli gruplar)
 │   ├── pin-prompt.js     PIN penceresi
 │   ├── analytics.js      İsteğe bağlı anonim istatistik (GA4)
-│   ├── features/         IPC: arama, kütüphane, geçmiş, oynatıcı, palet, uyku zamanlayıcı, sonraki bölüm, kilit, profiller, yedekleme, sağlık…
-│   └── services/         Arama motoru, TMDB, site sağlığı, video bulma, sonraki bölüm, uyku zamanlayıcı, film başlıkları, veri depoları
+│   ├── error-report.js   Anonim hata raporları (istatistik onayıyla)
+│   ├── features/         IPC: arama, kütüphane, geçmiş, oynatıcı, palet, keşfet, alt yazı, uyku zamanlayıcı, sonraki bölüm,
+│   │                     intro atlama, kilit, profiller, yedekleme, eşitleme, güncellemeler, site listesi, sağlık…
+│   └── services/         Arama motoru, TMDB, site sağlığı ve yoklama, site listesi, eşitleme dosyası, güncelleme denetimi, video bulma,
+│                         sonraki bölüm, uyku zamanlayıcı, alt yazı, film başlıkları, veri depoları
 ├── preload/index.js      Arayüz sayfalarına güvenli API köprüsü
-├── renderer/             Arayüz sayfaları: toolbar, search, library, palette, settings, PIN, about
+├── renderer/             Arayüz sayfaları: toolbar, search, library, palette, settings, subtitles, PIN, about
+│   ├── styles/           Alanlara göre stil dosyaları (styles.css bunları öncelik sırasıyla içe aktarır)
+│   └── scripts/          Her sayfaya bir betik ve shared.js (ana süreç ve testlerin de kullandığı yardımcılar)
 ├── data/sites.js         Site listesi
 ├── data/analytics.js     GA4 yapılandırması (kimlikler: ortam değişkeni veya analytics.local.json)
 └── locales/*.json        26 dil dosyası
 test/                     Birim testleri (*.test.js) ve uçtan uca test (e2e/smoke.js)
+scripts/                  Haftalık site listesi kontrolü (site-report.js, fmhy.js) ve sürüm notları
+packaging/homebrew/       Homebrew cask şablonu
+docs/                     26 dilde README'ler, ekran görüntüleri, macOS imzalama kılavuzu
 ```
 
 ---
@@ -373,6 +429,8 @@ test/                     Birim testleri (*.test.js) ve uçtan uca test (e2e/smo
 - `group`: grup kimliği; görünen adı dil dosyalarındaki `group_<id>` anahtarıdır.
 - `domains`: sitenin kendisi ve yansı alan adları; yalnızca bunlara gezinmeye izin verilir.
 
+`main` dalına push edildikten sonra kurulu uygulamalar yeni siteyi, sürüm yayımlamaya gerek kalmadan altı saat içinde alır.
+
 ---
 
 ## Yeni dil ekleme
@@ -385,6 +443,6 @@ test/                     Birim testleri (*.test.js) ve uçtan uca test (e2e/smo
 
 ## Lisans
 
-MIT
+MIT, bkz. [LICENSE](../LICENSE).
 
 > AllStreams yalnızca bir tarayıcıdır; hiçbir içerik barındırmaz veya dağıtmaz. Listelenen üçüncü taraf sitelerin içeriğinden ve yasallığından ilgili siteler sorumludur. Bulunduğunuz ülkenin yasalarına uymak kullanıcının sorumluluğundadır.

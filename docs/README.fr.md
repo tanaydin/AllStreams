@@ -6,7 +6,7 @@ Basé sur Electron ; fonctionne sous Linux, Windows et macOS. La liste des sites
 
 🌍 [English](README.en.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [Nederlands](README.nl.md) · [Svenska](README.sv.md) · [Polski](README.pl.md) · [Čeština](README.cs.md) · [Magyar](README.hu.md) · [Română](README.ro.md) · [Ελληνικά](README.el.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [العربية](README.ar.md) · [فارسی](README.fa.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-![Écran principal](screenshots/main.png)
+![Écran principal](screenshots/where-to-watch.png)
 
 ---
 
@@ -17,8 +17,9 @@ Basé sur Electron ; fonctionne sous Linux, Windows et macOS. La liste des sites
 - [Raccourcis clavier](#raccourcis-clavier)
 - [Fonctionnalités en détail](#fonctionnalités-en-détail)
 - [Installation](#installation)
+- [Mises à jour](#mises-à-jour)
 - [Développement et compilation](#développement-et-compilation)
-- [Dossier de données et sauvegarde](#dossier-de-données-et-sauvegarde)
+- [Dossier de données, synchronisation et sauvegarde](#dossier-de-données-synchronisation-et-sauvegarde)
 - [Confidentialité](#confidentialité)
 - [Structure du projet](#structure-du-projet)
 - [Ajouter un site](#ajouter-un-site)
@@ -32,11 +33,14 @@ Basé sur Electron ; fonctionne sous Linux, Windows et macOS. La liste des sites
 | | |
 |---|---|
 | 🛡️ **Protection contre les popups et les publicités** | Les nouvelles fenêtres/popups, les redirections vers des sites étrangers et les requêtes publicitaires/de pistage sont bloquées. |
+| 🎞️ **Découvrir** | Films et séries tendances, populaires, nouveaux et les mieux notés sur TMDB, ainsi que des suggestions selon ce que vous avez regardé. |
 | 🔎 **Recherche sur tous les sites** | Recherche un film ou une série sur des centaines de sites à la fois ; les résultats sont affichés par site ou regroupés par titre, avec des filtres par année, type et genre. |
 | 📍 **Où regarder** | Choisissez une correspondance TMDB et voyez en direct quels sites proposent ce film, autres versions et suites comprises. |
 | ⌨️ **Palette de commandes** | `Ctrl+P` trouve n'importe quel site, film enregistré, playlist, entrée d'historique, profil ou commande en tapant quelques lettres. |
 | ⏯️ **Reprenez là où vous vous êtes arrêté** | Chaque film/épisode regardé est enregistré, la position de la vidéo est sauvegardée toutes les 5 secondes et restaurée à la réouverture de la page. |
-| 📚 **Bibliothèque** | Liste « À regarder plus tard », playlists avec des éléments provenant de différents sites, historique de visionnage et statistiques de visionnage. |
+| 📚 **Bibliothèque** | Liste « À regarder plus tard », playlists avec des éléments provenant de différents sites, les séries que vous suivez, historique de visionnage et statistiques de visionnage. |
+| 💬 **Sous-titres** | Chargez un fichier de sous-titres local ou cherchez sur OpenSubtitles (avec votre propre clé) et affichez-les sur la vidéo de n'importe quel site. |
+| ⏩ **Passer les intros** | Clique sur le bouton « Passer l'intro » du site lui-même ; `Ctrl+.` avance de 85 secondes à la main. |
 | ⏭️ **Épisode suivant automatique** | Vers la fin d'un épisode, le suivant démarre après un compte à rebours de 10 secondes. |
 | 🌙 **Minuteur de veille** | Met la vidéo en pause (ou quitte l'application) après 15 à 120 minutes ou à la fin de la vidéo en cours. |
 | ⭐ **Favoris** | Ouvrez vos sites favoris d'une seule touche : `Ctrl+1…9`. |
@@ -47,11 +51,18 @@ Basé sur Electron ; fonctionne sous Linux, Windows et macOS. La liste des sites
 | 🩺 **Vérification de l'état des sites** | Détecte les sites hors service ou déplacés vers un nouveau domaine ; met à jour un site déplacé en un clic. |
 | 🎬 **Intégration TMDB** | Avec votre propre clé TMDB, la recherche affiche affiches, année, note et résumé. |
 | 🌍 **26 langues** | 26 langues d'interface ; la langue du système est détectée automatiquement. |
+| ☁️ **Synchronisation** | Gardez les mêmes favoris, bibliothèque, historique et paramètres sur vos ordinateurs grâce à un dossier synchronisé par Dropbox, iCloud Drive, OneDrive ou Syncthing. |
 | 💾 **Sauvegarde** | Exportez / restaurez les données du profil dans un seul fichier JSON. |
+| 🔄 **Mises à jour** | L'application cherche les nouvelles versions sur GitHub et montre ce qui a changé ; l'installateur Windows et l'AppImage Linux se mettent à jour d'eux-mêmes. La liste des sites se met à jour sans nouvelle version. |
 
 ---
 
 ## Captures d'écran
+
+### Écran principal
+La page du film ouverte depuis la recherche : les popups, les redirections et les publicités sont bloqués ; la barre d'outils contient le champ de recherche, le sélecteur de sites, la bibliothèque, l'enregistrement, l'image dans l'image, le mini-lecteur, les sous-titres, le minuteur de veille et les favoris.
+
+![Écran principal](screenshots/main.png)
 
 ### Recherche multi-sites
 La recherche commence par vos sites favoris et s'étend à tous les sites activés. Comprend des filtres par groupe, les recherches récentes, les filtres par année / type / genre, les vues « Par site / Par titre » et la vue « où regarder ».
@@ -59,7 +70,7 @@ La recherche commence par vos sites favoris et s'étend à tous les sites activ�
 ![Recherche](screenshots/search.png)
 
 ### Où regarder
-Cliquez sur une correspondance TMDB pour voir quels sites la proposent, en direct pendant la recherche. Les autres années et les suites sont signalées. Les filtres par année, type et genre se trouvent au-dessus des résultats ; le badge 🌙 de la barre d'outils indique un minuteur de veille en cours.
+Cliquez sur une correspondance TMDB pour voir quels sites la proposent, en direct pendant la recherche, avec le temps de réponse de chaque site. Les autres années et les suites sont signalées. Les filtres par année, type et genre se trouvent au-dessus des résultats.
 
 ![Où regarder](screenshots/where-to-watch.png)
 
@@ -69,7 +80,7 @@ Cliquez sur une correspondance TMDB pour voir quels sites la proposent, en direc
 ![Palette de commandes](screenshots/palette.png)
 
 ### Bibliothèque
-Reprendre la lecture, À regarder plus tard, Historique, Statistiques et playlists.
+Reprendre la lecture (avec la position de reprise), À regarder plus tard, Historique, Séries, Découvrir, Statistiques et playlists.
 
 ![Bibliothèque](screenshots/library.png)
 
@@ -79,7 +90,7 @@ Temps de visionnage cette semaine et au total, vidéos terminées, série de jou
 ![Statistiques](screenshots/statistics.png)
 
 ### Paramètres
-Profils, contrôle parental, langue, thème, comportement au démarrage, recherches simultanées, action du minuteur de veille, épisode suivant automatique, historique, bloqueur de publicités, groupes de sites, clé TMDB, statistiques et sauvegarde.
+Regroupés en cartes avec une navigation latérale : Général (profils, langue, thème, démarrage), Lecture, Recherche et services (recherches simultanées, clés TMDB et OpenSubtitles), Sites (groupes, sites individuels, vérification de l'état), Confidentialité et sécurité (historique, statistiques, contrôle parental), Données et synchronisation (dossier de synchronisation, sauvegarde) et Mises à jour.
 
 ![Paramètres](screenshots/settings.png)
 
@@ -126,6 +137,7 @@ Le menu de l'application est masqué, mais tous ses raccourcis fonctionnent. Sou
 | `Ctrl + Shift + P` | Image dans l'image |
 | `Ctrl + Shift + M` | Mini-lecteur |
 | `Ctrl + Shift + S` | Minuteur de veille |
+| `Ctrl + Shift + U` | Sous-titres |
 
 ### Lecteur vidéo
 
@@ -138,6 +150,7 @@ Ces raccourcis fonctionnent lorsque le site a le focus, sur la vidéo principale
 | `Ctrl + ]` / `Ctrl + [` | Plus rapide / plus lent (par pas de 0,25×) |
 | `Ctrl + \` | Vitesse normale |
 | `Ctrl + Space` | Lecture / pause |
+| `Ctrl + .` | Avancer de 85 secondes (intro) |
 
 ### Fenêtres
 
@@ -159,6 +172,7 @@ Ces raccourcis fonctionnent lorsque le site a le focus, sur la vidéo principale
 | 🔖 | Enregistrer cette page |
 | ⧉ | Image dans l'image |
 | ▣ | Mini-lecteur |
+| 💬 | Sous-titres |
 | 🌙 | Minuteur de veille (affiche les minutes restantes pendant qu'il tourne) |
 | ☆ / ★ | Ajouter / retirer des favoris |
 | ⚙ | Paramètres |
@@ -185,6 +199,16 @@ Ces raccourcis fonctionnent lorsque le site a le focus, sur la vidéo principale
 - **Où regarder :** cliquez sur une correspondance TMDB pour lister les sites qui proposent ce film, mis à jour en direct pendant la recherche. Les correspondances exactes (même titre, année ± 1) viennent en premier, favoris en tête ; puis les autres années (remakes, marqués « autre année ») et les suites (titre commençant par celui du film, marqués « lié »).
 - Tout résultat peut être ajouté à « À regarder plus tard » ou à une playlist depuis son menu.
 
+### Découvrir
+- Bibliothèque → Découvrir : Pour vous (suggestions selon ce que vous avez regardé), Tendances, Populaires, Nouveautés et Mieux notés, pour les films ou les séries, avec un filtre par genre. Nécessite votre clé TMDB.
+- Cliquez sur un titre pour voir où le regarder.
+
+### Séries
+- Les pages d'épisodes sont reconnues (S02E05, « saison 2 épisode 5 »…) et la série apparaît dans Bibliothèque → Séries avec le dernier épisode vu et un lien vers le suivant.
+
+### Sous-titres
+- `Ctrl+Shift+U` ou 💬 : chargez un fichier `.srt` / `.vtt` local, ou cherchez sur [OpenSubtitles](https://www.opensubtitles.com/consumers) avec votre propre clé d'API, et affichez-le sur la vidéo de la page, même dans un iframe. Le décalage peut être ajusté.
+
 ### Reprendre la lecture et historique
 - Les pages de films/épisodes (et non les pages d'accueil ou de recherche d'un site) sont enregistrées avec leur titre et leur image de couverture (`og:image`).
 - La vidéo principale de la page (de plus d'une minute, même à l'intérieur d'un iframe) est détectée et sa position est sauvegardée toutes les 5 secondes.
@@ -207,9 +231,11 @@ Ces raccourcis fonctionnent lorsque le site a le focus, sur la vidéo principale
 - **Playlists :** éléments de n'importe quel site ; créer, renommer, supprimer, réorganiser par glisser-déposer. Pendant la lecture d'une playlist, passez à l'élément précédent/suivant avec les raccourcis.
 
 ### Sites
-- **Plus de 450 sites** regroupés en films et séries, animes, dessins animés, dramas asiatiques, TV en direct, sports en direct, rediffusions sportives, classiques, archives de films, indépendants, soirées de visionnage et plus encore.
+- **Plus de 480 sites** regroupés en films et séries, animes, dessins animés, dramas asiatiques, TV en direct, sports en direct, rediffusions sportives, classiques, archives de films, indépendants, soirées de visionnage et plus encore.
 - Des groupes ou des sites individuels peuvent être désactivés dans les paramètres.
 - **Au démarrage, ouvrir :** le premier favori, le dernier site, la dernière page ou le premier site de la liste.
+- **La liste se met à jour toute seule :** les applications installées téléchargent `src/data/sites.js` depuis GitHub toutes les 6 heures (lu comme des données, jamais exécuté, vérifié entrée par entrée) et utilisent la nouvelle liste dès le démarrage suivant ; aucune nouvelle version n'est nécessaire.
+- **Vérification hebdomadaire :** un workflow GitHub Actions compare chaque lundi la liste avec [fmhy.net/video](https://fmhy.net/video), teste chaque site et ouvre une pull request qui ajoute les nouveaux sites, déplace les domaines modifiés et retire les sites morts.
 
 ### Vérification de l'état des sites
 - S'exécute à la demande depuis les paramètres, ou automatiquement une fois par jour (1 minute après le démarrage).
@@ -221,6 +247,7 @@ Ces raccourcis fonctionnent lorsque le site a le focus, sur la vidéo principale
 - **Image dans l'image :** PiP natif pour la vidéo principale de la page ; bascule sur le mini-lecteur lorsque le site le refuse.
 - **Mini-lecteur :** la fenêtre se réduit dans un coin de l'écran et reste au premier plan ; appuyez de nouveau pour la restaurer.
 - **Commandes clavier :** avance/recul, volume, vitesse et lecture/pause pour la vidéo principale (voir [Lecteur vidéo](#lecteur-vidéo)).
+- **Passer les intros :** le bouton « Passer l'intro » (récap, générique) du site lui-même est cliqué automatiquement ; `Ctrl+.` avance de 85 secondes à la main. Peut être désactivé dans les paramètres.
 - **Épisode suivant automatique :** 15 secondes avant la fin, la page et les cadres de son lecteur sont parcourus à la recherche d'un lien « épisode suivant » ; il est suivi après un compte à rebours de 10 secondes qui peut être annulé ou passé (« Lire maintenant »). Peut être désactivé dans les paramètres.
 - **Minuteur de veille :** 15, 30, 45, 60, 90 ou 120 minutes, ou « À la fin de cette vidéo » ; « +10 min » le prolonge. Une notification arrive une minute avant. À l'échéance, la vidéo se met en pause et le plein écran est quitté, ou l'application se ferme (paramètre). L'épisode suivant automatique est suspendu tant que le minuteur attend la fin de la vidéo et pendant 5 minutes après son déclenchement.
 
@@ -249,20 +276,37 @@ Arabe, tchèque, allemand, grec, anglais, espagnol, persan, français, hindi, ho
 
 ## Installation
 
-Utilisez l'un des paquets compilés (générés dans `dist/` par `npm run dist`) :
+Téléchargez le paquet pour votre système depuis la [dernière version](https://github.com/tanaydin/AllStreams/releases/latest) :
 
 | Plateforme | Paquet |
 |---|---|
-| Linux | `AllStreams-<version>.AppImage` ou `.deb` |
-| Windows | Installateur NSIS ou `.exe` portable |
-| macOS | `.dmg` |
+| Linux | `AllStreams-<version>-linux-x86_64.AppImage` ou `.deb` |
+| Windows | `AllStreams-<version>-win-setup-x64.exe` (installateur ; aussi arm64) ou `-win-portable.exe` |
+| macOS | `AllStreams-<version>-mac-arm64.dmg` (Apple silicon) ou `-mac-x64.dmg` (Intel) |
+
+macOS avec Homebrew :
+
+```bash
+brew install --cask tanaydin/allstreams/allstreams
+```
 
 AppImage Linux :
 
 ```bash
-chmod +x AllStreams-1.0.0.AppImage
-./AllStreams-1.0.0.AppImage
+chmod +x AllStreams-*-linux-x86_64.AppImage
+./AllStreams-*-linux-x86_64.AppImage
 ```
+
+L'application macOS n'est pas encore notarisée : si macOS indique qu'elle est endommagée, exécutez une fois `xattr -dr com.apple.quarantine /Applications/AllStreams.app`.
+
+---
+
+## Mises à jour
+
+- Au démarrage puis une fois par jour, l'application demande à GitHub la dernière version (désactivable dans Paramètres → Mises à jour ; « Rechercher des mises à jour » à cet endroit, dans À propos et dans le menu vérifie immédiatement). La fenêtre affiche les notes de version et propose Télécharger / Plus tard / Ignorer cette version.
+- **L'installateur Windows et l'AppImage Linux** téléchargent la mise à jour en arrière-plan et l'installent au redémarrage.
+- **macOS, le `.deb` et le `.exe` portable** ouvrent la page de la version ; avec Homebrew, exécutez `brew upgrade --cask allstreams`.
+- La **liste des sites** se met à jour sur toutes les plateformes sans nouvelle version (voir [Sites](#sites)).
 
 ---
 
@@ -291,7 +335,9 @@ npm run test:e2e     # end-to-end smoke test in Electron, network blocked, tempo
 
 Sous Linux sans écran, lancez le test de bout en bout avec `xvfb-run -a npm run test:e2e`.
 
-GitHub Actions (`.github/workflows/build.yml`) exécute les deux suites de tests, puis compile les paquets Linux, Windows et macOS ; une étiquette `v*` les publie en tant que release.
+GitHub Actions (`.github/workflows/build.yml`) exécute les deux suites de tests, puis compile les paquets Linux, Windows et macOS. Un push sur `main` publie une release lorsque la version de `package.json` n'a pas encore d'étiquette `v<version>` (augmentez la version pour publier) ; pousser une étiquette `v*` en publie aussi une. Les notes de version proviennent du message du commit « Release x.y.z » et des commits depuis l'étiquette précédente (`scripts/release-notes.sh`), puis le tap Homebrew est mis à jour.
+
+`.github/workflows/sites.yml` exécute la vérification hebdomadaire de la liste des sites (`node scripts/site-report.js` ; ajoutez `--apply` pour modifier la liste en local). La signature et la notarisation macOS démarrent dès que les secrets Apple sont définis : voir [macos-signing.md](macos-signing.md).
 
 ### Variables d'environnement
 
@@ -301,11 +347,11 @@ GitHub Actions (`.github/workflows/build.yml`) exécute les deux suites de tests
 | `ALLSTREAMS_GA_SECRET` | Secret API du Measurement Protocol GA4 (facultatif) |
 | `ALLSTREAMS_USER_DATA` | Utiliser un autre dossier de données (utilisé par les tests) |
 
-Si les deux sont vides, les statistiques sont entièrement désactivées et rien n'est jamais demandé à l'utilisateur. Elles peuvent aussi être conservées dans `src/data/analytics.local.json` (`{ "measurementId": "…", "apiSecret": "…" }`), ignoré par git ; en CI, elles proviennent des secrets `GA_MEASUREMENT_ID` et `GA_API_SECRET`.
+Si les deux sont vides, les statistiques sont entièrement désactivées et rien n'est jamais demandé à l'utilisateur. Elles peuvent aussi être conservées dans `src/data/analytics.local.json` (`{ "measurementId": "…", "apiSecret": "…" }`), ignoré par git ; en CI, elles proviennent des secrets `ALLSTREAMS_GA_ID` et `ALLSTREAMS_GA_SECRET`.
 
 ---
 
-## Dossier de données et sauvegarde
+## Dossier de données, synchronisation et sauvegarde
 
 Toutes les données se trouvent dans le dossier de données utilisateur (partagé par les versions de développement et empaquetées) :
 
@@ -315,11 +361,13 @@ Toutes les données se trouvent dans le dossier de données utilisateur (partag�
 | Windows | `%APPDATA%\allstreams\` |
 | macOS | `~/Library/Application Support/allstreams/` |
 
-Fichiers par profil : `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`.
-Fichiers globaux : `profiles.json` (profils et hachages de leur code PIN de contrôle parental), `site-health.json`, `site-overrides.json` (domaines des sites déplacés), `search-templates.json` (cache des modèles de recherche), `analytics-id.json`.
+Fichiers par profil : `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`.
+Fichiers globaux : `profiles.json` (profils et hachages de leur code PIN de contrôle parental), `site-list.json` (liste des sites téléchargée depuis GitHub), `site-health.json`, `site-overrides.json` (domaines des sites déplacés), `search-templates.json` (cache des modèles de recherche), `sync.json` (dossier de synchronisation de cet ordinateur), `analytics-id.json`.
 Le profil par défaut utilise le dossier lui-même ; les autres profils se trouvent dans `profiles/<id>/`.
 
-**Sauvegarde :** Paramètres → Sauvegarde → Exporter… / Importer…. Les paramètres, favoris, bibliothèque, historique et statistiques du profil actif sont écrits dans `allstreams-backup-YYYY-MM-DD.json`. L'importation demande une confirmation et redémarre l'application.
+**Synchronisation :** Paramètres → Données et synchronisation → Choisir un dossier… : sur chaque ordinateur, choisissez un dossier que Dropbox, iCloud Drive, OneDrive, Syncthing ou un service similaire garde synchronisé. Les favoris, la bibliothèque, l'historique, les séries, les statistiques et les paramètres du profil actif y sont écrits dans `AllStreams-sync.json` (autres profils : `AllStreams-sync-<nom>.json`) lorsqu'ils changent. Quand un ordinateur trouve des données plus récentes écrites par un autre, il demande s'il faut les charger (l'application redémarre) ou garder les siennes. Le dernier site et la dernière page restent propres à chaque ordinateur.
+
+**Sauvegarde :** Paramètres → Données et synchronisation → Sauvegarde → Exporter… / Importer…. Les paramètres, favoris, bibliothèque, historique et statistiques du profil actif sont écrits dans `allstreams-backup-YYYY-MM-DD.json`. L'importation demande une confirmation et redémarre l'application.
 
 ---
 
@@ -327,6 +375,7 @@ Le profil par défaut utilise le dossier lui-même ; les autres profils se trouv
 
 - **Google Analytics 4** est utilisé pour les statistiques d’utilisation anonymes. C’est **facultatif** : activé par défaut, il peut être désactivé à tout moment dans les paramètres. Les builds sans identifiants GA4 n’envoient jamais rien.
 - Données envoyées : noms d’événements et valeurs générales (nom du site, version, langue, plateforme) avec un identifiant client aléatoire (UUID). Après deux minutes de lecture réelle, le film est envoyé une fois sous forme de page vue intitulée **« Titre du film (année) »** (l’année provient de la page, ou de TMDB si vous avez défini une clé), avec un nouvel identifiant aléatoire à chaque fois et une adresse fixe au lieu de la vraie : les titres peuvent être comptés mais jamais reliés à vous ni entre eux.
+- Les **rapports d'erreur** sont envoyés avec le même consentement : les erreurs non interceptées et les processus plantés sont envoyés comme événements `app_error` avec le type d'erreur, sa première ligne débarrassée des chemins de fichiers, adresses, adresses e-mail et identifiants, l'endroit du code de l'application où elle s'est produite, la version et la plateforme. Une même erreur est envoyée une fois par exécution, 10 au maximum par exécution.
 - Les requêtes de statistiques utilisent leur propre session, distincte du bloqueur de publicités qui protège les sites.
 - Les URL et les recherches ne sont **jamais** envoyées. L’historique de recherche n’est jamais écrit sur le disque ; l’historique et les statistiques de visionnage restent sur cet ordinateur et peuvent être désactivés dans les paramètres.
 
@@ -349,14 +398,22 @@ src/
 │   ├── lock.js           Parental lock (PIN hash, locked groups)
 │   ├── pin-prompt.js     PIN window
 │   ├── analytics.js      Optional anonymous statistics (GA4)
-│   ├── features/         IPC: search, library, history, player, palette, sleep timer, next episode, lock, profiles, backup, health…
-│   └── services/         Search engine, TMDB, site health, video detection, next episode, sleep timer, film titles, data stores
+│   ├── error-report.js   Anonymous error reports (with the statistics consent)
+│   ├── features/         IPC: search, library, history, player, palette, discover, subtitles, sleep timer, next episode,
+│   │                     intro skip, lock, profiles, backup, sync, updates, site list, health…
+│   └── services/         Search engine, TMDB, site health and probe, site list, sync file, update check, video detection,
+│                         next episode, sleep timer, subtitles, film titles, data stores
 ├── preload/index.js      Safe API bridge for the UI pages
-├── renderer/             UI pages: toolbar, search, library, palette, settings, PIN, about
+├── renderer/             UI pages: toolbar, search, library, palette, settings, subtitles, PIN, about
+│   ├── styles/           Stylesheets by area (styles.css imports them in cascade order)
+│   └── scripts/          One script per page, plus shared.js (helpers also used by main and tests)
 ├── data/sites.js         Site list
 ├── data/analytics.js     GA4 configuration (credentials: env or analytics.local.json)
 └── locales/*.json        26 language files
 test/                     Unit tests (*.test.js) and the end-to-end test (e2e/smoke.js)
+scripts/                  Weekly site list check (site-report.js, fmhy.js) and release notes
+packaging/homebrew/       Homebrew cask template
+docs/                     READMEs in 26 languages, screenshots, macOS signing guide
 ```
 
 ---
@@ -372,6 +429,8 @@ Ajoutez une ligne à `src/data/sites.js` :
 - `group` : identifiant du groupe ; son nom affiché est la clé `group_<id>` dans les fichiers de langue.
 - `domains` : le site lui-même et ses domaines miroirs ; la navigation n'est autorisée que vers ceux-ci.
 
+Une fois poussé sur `main`, le nouveau site arrive dans les applications installées en moins de six heures, sans nouvelle release.
+
 ---
 
 ## Ajouter une langue
@@ -384,6 +443,6 @@ Ajoutez une ligne à `src/data/sites.js` :
 
 ## Licence
 
-MIT
+MIT, voir [LICENSE](../LICENSE).
 
 > AllStreams n'est qu'un navigateur ; il n'héberge ni ne distribue aucun contenu. Les sites tiers répertoriés sont responsables de leur contenu et de sa légalité. Les utilisateurs sont responsables du respect des lois de leur pays.

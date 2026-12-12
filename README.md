@@ -1,10 +1,10 @@
 # AllStreams
 
-A desktop browser for hundreds of streaming sites that blocks popups, redirects and ads. Built with Electron for Linux, Windows and macOS.
+A desktop browser for 480+ streaming sites that blocks popups, redirects and ads. Built with Electron for Linux, Windows and macOS.
 
-Multi-site search with filters and a "where to watch" view, continue watching, library and playlists, watch statistics, command palette (`Ctrl+P`), auto next episode, sleep timer, picture-in-picture, profiles with parental lock, dark / light themes and 26 languages.
+Multi-site search with filters and a "where to watch" view, TMDB discover, continue watching, library, series and playlists, subtitles, intro skipping, watch statistics, command palette (`Ctrl+P`), auto next episode, sleep timer, picture-in-picture, profiles with parental lock, sync between computers through a cloud folder, in-app updates, dark / light themes and 26 languages.
 
-![AllStreams](docs/screenshots/search.png)
+![AllStreams](docs/screenshots/where-to-watch.png)
 
 ## Documentation
 
@@ -22,7 +22,7 @@ Multi-site search with filters and a "where to watch" view, continue watching, l
 
 ## Privacy
 
-Anonymous usage statistics use **Google Analytics 4** and are **optional**: on by default, can be turned off at any time in settings. Watched films are sent as "Film title (year)" page views with a new random id each time, so they cannot be linked to anyone. URLs and search text are never sent.
+Anonymous usage statistics use **Google Analytics 4** and are **optional**: on by default, can be turned off at any time in settings. Watched films are sent as "Film title (year)" page views with a new random id each time, so they cannot be linked to anyone. With the same consent, app errors are reported without file paths or addresses. URLs and search text are never sent.
 
 ## Install
 
@@ -32,7 +32,7 @@ Download the package for your system from the [latest release](https://github.co
 brew install --cask tanaydin/allstreams/allstreams
 ```
 
-The Windows installer and the Linux AppImage update themselves; the site list updates on every platform.
+The app checks for new versions and shows what changed; the Windows installer and the Linux AppImage update themselves. The site list updates on every platform without a new version, and a weekly check keeps it in step with [fmhy.net/video](https://fmhy.net/video).
 
 ## Quick start
 
@@ -43,4 +43,4 @@ npm test             # unit tests
 npm run test:e2e     # end-to-end test
 ```
 
-License: MIT
+License: [MIT](LICENSE)

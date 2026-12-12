@@ -6,7 +6,7 @@ Byggd på Electron; körs på Linux, Windows och macOS. Sajtlistan är sammanst�
 
 🌍 [English](README.en.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [Nederlands](README.nl.md) · [Svenska](README.sv.md) · [Polski](README.pl.md) · [Čeština](README.cs.md) · [Magyar](README.hu.md) · [Română](README.ro.md) · [Ελληνικά](README.el.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [العربية](README.ar.md) · [فارسی](README.fa.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-![Huvudskärm](screenshots/main.png)
+![Huvudskärm](screenshots/where-to-watch.png)
 
 ---
 
@@ -17,8 +17,9 @@ Byggd på Electron; körs på Linux, Windows och macOS. Sajtlistan är sammanst�
 - [Kortkommandon](#kortkommandon)
 - [Funktioner i detalj](#funktioner-i-detalj)
 - [Installation](#installation)
+- [Uppdateringar](#uppdateringar)
 - [Utveckling och bygge](#utveckling-och-bygge)
-- [Datamapp och säkerhetskopia](#datamapp-och-säkerhetskopia)
+- [Datamapp, synkronisering och säkerhetskopia](#datamapp-synkronisering-och-säkerhetskopia)
 - [Integritet](#integritet)
 - [Projektstruktur](#projektstruktur)
 - [Lägga till en sajt](#lägga-till-en-sajt)
@@ -32,11 +33,14 @@ Byggd på Electron; körs på Linux, Windows och macOS. Sajtlistan är sammanst�
 | | |
 |---|---|
 | 🛡️ **Skydd mot popup-fönster och annonser** | Nya fönster/popup-fönster, omdirigeringar till främmande sajter och annons-/spårningsförfrågningar blockeras. |
+| 🎞️ **Upptäck** | Trendande, populära, nya och högst betygsatta filmer och serier från TMDB, plus förslag utifrån det du har tittat på. |
 | 🔎 **Sök på alla sajter** | Söker efter en film eller serie på hundratals sajter samtidigt; resultaten visas per sajt eller sammanslagna per titel, med filter för år, typ och genre. |
 | 📍 **Var kan jag se den** | Välj en TMDB-träff och se live vilka sajter som har filmen, inklusive andra versioner och uppföljare. |
 | ⌨️ **Kommandopalett** | `Ctrl+P` hittar valfri sajt, sparad film, spellista, historikpost, profil eller kommando när du skriver några bokstäver. |
 | ⏯️ **Fortsätt där du slutade** | Varje film/avsnitt du tittar på registreras, videopositionen sparas var 5:e sekund och återställs när sidan öppnas igen. |
-| 📚 **Bibliotek** | Titta senare-lista, spellistor med objekt från olika sajter, tittarhistorik och tittarstatistik. |
+| 📚 **Bibliotek** | Titta senare-lista, spellistor med objekt från olika sajter, serierna du följer, tittarhistorik och tittarstatistik. |
+| 💬 **Undertexter** | Läs in en lokal undertextfil eller sök på OpenSubtitles (med din egen nyckel) och visa den över videon på vilken sajt som helst. |
+| ⏩ **Hoppa över intron** | Klickar på sajtens egen "Hoppa över intro"-knapp; `Ctrl+.` hoppar 85 sekunder för hand. |
 | ⏭️ **Spela nästa avsnitt automatiskt** | Nära slutet av ett avsnitt startar nästa efter en nedräkning på 10 sekunder. |
 | 🌙 **Insomningstimer** | Pausa videon (eller avsluta) efter 15–120 minuter eller när den aktuella videon slutar. |
 | ⭐ **Favoriter** | Öppna favoritsajter med en enda tangent: `Ctrl+1…9`. |
@@ -47,11 +51,18 @@ Byggd på Electron; körs på Linux, Windows och macOS. Sajtlistan är sammanst�
 | 🩺 **Hälsokontroll av sajter** | Upptäcker sajter som ligger nere eller har flyttat till en ny domän; uppdaterar en flyttad sajt med ett klick. |
 | 🎬 **TMDB-integration** | Med din egen TMDB-nyckel visar sökningen affischer, år, betyg och sammanfattning. |
 | 🌍 **26 språk** | 26 gränssnittsspråk; systemspråket identifieras automatiskt. |
+| ☁️ **Synkronisering** | Håll favoriter, bibliotek, historik och inställningar likadana på dina datorer via en mapp som synkroniseras av Dropbox, iCloud Drive, OneDrive eller Syncthing. |
 | 💾 **Säkerhetskopia** | Exportera / återställ profildata som en enda JSON-fil. |
+| 🔄 **Uppdateringar** | Appen söker efter nya versioner på GitHub och visar vad som har ändrats; Windows-installationsprogrammet och Linux-AppImage uppdaterar sig själva. Sajtlistan uppdateras utan en ny version. |
 
 ---
 
 ## Skärmbilder
+
+### Huvudfönster
+Filmens sida öppnad från sökningen: popup-fönster, omdirigeringar och annonser blockeras; verktygsfältet rymmer sökrutan, sajtväljaren, biblioteket, spara, bild-i-bild, minispelaren, undertexter, insomningstimern och favoriter.
+
+![Huvudfönster](screenshots/main.png)
 
 ### Sökning på flera sajter
 Sökningen börjar med dina favoritsajter och sprider sig till alla aktiverade sajter. Innehåller gruppfilter, senaste sökningar, filter för år / typ / genre, vyerna "Per sajt / Per titel" och vyn "var kan jag se den".
@@ -59,7 +70,7 @@ Sökningen börjar med dina favoritsajter och sprider sig till alla aktiverade s
 ![Sök](screenshots/search.png)
 
 ### Var kan jag se den
-Klicka på en TMDB-träff för att se vilka sajter som har den, live medan sökningen pågår. Andra år och uppföljare märks ut. Filtren för år, typ och genre finns ovanför resultaten; 🌙-märket i verktygsfältet visar en pågående insomningstimer.
+Klicka på en TMDB-träff för att se vilka sajter som har den, live medan sökningen pågår, med varje sajts svarstid. Andra år och uppföljare märks ut. Filtren för år, typ och genre finns ovanför resultaten.
 
 ![Var kan jag se den](screenshots/where-to-watch.png)
 
@@ -69,7 +80,7 @@ Klicka på en TMDB-träff för att se vilka sajter som har den, live medan sökn
 ![Kommandopalett](screenshots/palette.png)
 
 ### Bibliotek
-Fortsätt titta, Titta senare, Historik, Statistik och spellistor.
+Fortsätt titta (med återupptagningspositionen), Titta senare, Historik, Serier, Upptäck, Statistik och spellistor.
 
 ![Bibliotek](screenshots/library.png)
 
@@ -79,7 +90,7 @@ Tittartid den här veckan och totalt, färdiga videor, dagar i rad, de senaste 7
 ![Statistik](screenshots/statistics.png)
 
 ### Inställningar
-Profiler, föräldralås, språk, tema, startbeteende, samtidiga sökningar, insomningstimerns åtgärd, spela nästa avsnitt automatiskt, historik, annonsblockerare, sajtgrupper, TMDB-nyckel, statistik och säkerhetskopia.
+Indelade i kort med navigering vid sidan: Allmänt (profiler, språk, tema, start), Uppspelning, Sök och tjänster (samtidiga sökningar, nycklar för TMDB och OpenSubtitles), Webbplatser (grupper, enskilda sajter, hälsokontroll), Integritet och säkerhet (historik, statistik, föräldralås), Data och synkronisering (synkroniseringsmapp, säkerhetskopia) och Uppdateringar.
 
 ![Inställningar](screenshots/settings.png)
 
@@ -126,6 +137,7 @@ Programmenyn är dold, men alla dess kortkommandon fungerar. På macOS används 
 | `Ctrl + Shift + P` | Bild-i-bild |
 | `Ctrl + Shift + M` | Minispelare |
 | `Ctrl + Shift + S` | Insomningstimer |
+| `Ctrl + Shift + U` | Undertexter |
 
 ### Videospelare
 
@@ -138,6 +150,7 @@ Dessa fungerar när sajten har fokus, på sidans huvudvideo (även inuti en ifra
 | `Ctrl + ]` / `Ctrl + [` | Snabbare / långsammare (steg om 0,25×) |
 | `Ctrl + \` | Normal hastighet |
 | `Ctrl + Space` | Spela / pausa |
+| `Ctrl + .` | Hoppa 85 sekunder (intro) |
 
 ### Fönster
 
@@ -159,6 +172,7 @@ Dessa fungerar när sajten har fokus, på sidans huvudvideo (även inuti en ifra
 | 🔖 | Spara den här sidan |
 | ⧉ | Bild-i-bild |
 | ▣ | Minispelare |
+| 💬 | Undertexter |
 | 🌙 | Insomningstimer (visar återstående minuter medan den går) |
 | ☆ / ★ | Lägg till / ta bort favorit |
 | ⚙ | Inställningar |
@@ -185,6 +199,16 @@ Dessa fungerar när sajten har fokus, på sidans huvudvideo (även inuti en ifra
 - **Var kan jag se den:** klicka på en TMDB-träff för att lista sajterna som har filmen, uppdaterat live medan sökningen pågår. Exakta träffar (samma titel, år ± 1) kommer först, favoriter före; sedan andra år (nyinspelningar, märkta "annat år") och uppföljare (titel som börjar med filmens titel, märkta "relaterad").
 - Varje resultat kan läggas till i Titta senare eller en spellista via dess meny.
 
+### Upptäck
+- Bibliotek → Upptäck: För dig (förslag utifrån det du har tittat på), Trendar, Populärt, Nytt och Högst betyg, för filmer eller serier, med genrefilter. Kräver din TMDB-nyckel.
+- Klicka på en titel för att se var du kan titta på den.
+
+### Serier
+- Avsnittssidor känns igen (S02E05, "säsong 2 avsnitt 5"...) och serien listas under Bibliotek → Serier med det senast sedda avsnittet och en länk till nästa.
+
+### Undertexter
+- `Ctrl+Shift+U` eller 💬: läs in en lokal `.srt`- / `.vtt`-fil, eller sök på [OpenSubtitles](https://www.opensubtitles.com/consumers) med din egen API-nyckel, och visa den över sidans video, även inuti en iframe. Tidsinställningen kan förskjutas.
+
 ### Fortsätt titta och historik
 - Film-/avsnittssidor (inte en sajts start- eller söksidor) registreras med titel och omslagsbild (`og:image`).
 - Sidans huvudvideo (längre än en minut, även inuti en iframe) hittas och dess position sparas var 5:e sekund.
@@ -207,9 +231,11 @@ Dessa fungerar när sajten har fokus, på sidans huvudvideo (även inuti en ifra
 - **Spellistor:** objekt från valfri sajt; skapa, byt namn, ta bort, ändra ordning med dra och släpp. Vid uppspelning från en spellista hoppar du till föregående/nästa objekt med kortkommandon.
 
 ### Sajter
-- **450+ sajter** grupperade som filmer och serier, anime, tecknat, asiatiska dramer, live-tv, livesport, sportrepriser, klassiker, filmarkiv, indie, tittarfester med mera.
+- **480+ sajter** grupperade som filmer och serier, anime, tecknat, asiatiska dramer, live-tv, livesport, sportrepriser, klassiker, filmarkiv, indie, tittarfester med mera.
 - Grupper eller enskilda sajter kan inaktiveras i inställningarna.
 - **Öppna vid start:** första favoriten, senaste sajten, senaste sidan eller första sajten i listan.
+- **Listan uppdaterar sig själv:** installerade appar laddar ner `src/data/sites.js` från GitHub var 6:e timme (läses som data, körs aldrig, kontrolleras post för post) och använder den nya listan från nästa start; ingen ny version behövs.
+- **Veckokontroll:** ett GitHub Actions-arbetsflöde jämför listan med [fmhy.net/video](https://fmhy.net/video) varje måndag, testar varje sajt och öppnar en pull request som lägger till nya sajter, flyttar ändrade domäner och tar bort döda.
 
 ### Hälsokontroll av sajter
 - Körs på begäran från inställningarna, eller automatiskt en gång om dagen (1 minut efter start).
@@ -221,6 +247,7 @@ Dessa fungerar när sajten har fokus, på sidans huvudvideo (även inuti en ifra
 - **Bild-i-bild:** inbyggd PiP för sidans huvudvideo; faller tillbaka på minispelaren när sajten vägrar.
 - **Minispelare:** fönstret krymper till ett hörn av skärmen och ligger överst; tryck igen för att återställa.
 - **Tangentbordskontroller:** spolning, volym, hastighet och spela/pausa för huvudvideon (se [Videospelare](#videospelare)).
+- **Hoppa över intron:** sajtens egen "Hoppa över intro"-knapp (sammanfattning, eftertexter) klickas automatiskt; `Ctrl+.` hoppar 85 sekunder för hand. Kan stängas av i inställningarna.
 - **Spela nästa avsnitt automatiskt:** 15 sekunder före slutet söks sidan och dess spelarramar igenom efter en länk till "nästa avsnitt"; den följs efter en nedräkning på 10 sekunder som kan avbrytas eller hoppas över ("Spela nu"). Kan stängas av i inställningarna.
 - **Insomningstimer:** 15, 30, 45, 60, 90 eller 120 minuter, eller "När den här videon slutar"; "+10 min" förlänger den. En avisering kommer en minut innan. När den löper ut pausas videon och helskärmsläget lämnas, eller så avslutas appen (inställning). Automatisk uppspelning av nästa avsnitt hålls tillbaka medan timern väntar på att videon ska ta slut och i 5 minuter efter att den har löst ut.
 
@@ -249,20 +276,37 @@ Arabiska, tjeckiska, tyska, grekiska, engelska, spanska, persiska, franska, hind
 
 ## Installation
 
-Använd något av de byggda paketen (skapas i `dist/` av `npm run dist`):
+Ladda ner paketet för ditt system från [senaste versionen](https://github.com/tanaydin/AllStreams/releases/latest):
 
 | Plattform | Paket |
 |---|---|
-| Linux | `AllStreams-<version>.AppImage` eller `.deb` |
-| Windows | NSIS-installationsprogram eller portabel `.exe` |
-| macOS | `.dmg` |
+| Linux | `AllStreams-<version>-linux-x86_64.AppImage` eller `.deb` |
+| Windows | `AllStreams-<version>-win-setup-x64.exe` (installationsprogram; även arm64) eller `-win-portable.exe` |
+| macOS | `AllStreams-<version>-mac-arm64.dmg` (Apple silicon) eller `-mac-x64.dmg` (Intel) |
+
+macOS med Homebrew:
+
+```bash
+brew install --cask tanaydin/allstreams/allstreams
+```
 
 Linux AppImage:
 
 ```bash
-chmod +x AllStreams-1.0.0.AppImage
-./AllStreams-1.0.0.AppImage
+chmod +x AllStreams-*-linux-x86_64.AppImage
+./AllStreams-*-linux-x86_64.AppImage
 ```
+
+macOS-appen är ännu inte notariserad: om macOS säger att den är skadad, kör `xattr -dr com.apple.quarantine /Applications/AllStreams.app` en gång.
+
+---
+
+## Uppdateringar
+
+- Vid start och en gång om dagen frågar appen GitHub efter den senaste versionen (Inställningar → Uppdateringar kan stänga av detta; "Sök efter uppdateringar" där, i Om och i menyn söker direkt). Dialogen visar versionsinformationen och erbjuder Ladda ner / Senare / Hoppa över den här versionen.
+- **Windows-installationsprogrammet och Linux-AppImage** laddar ner uppdateringen i bakgrunden och installerar den vid omstart.
+- **macOS, `.deb` och den portabla `.exe`-filen** öppnar versionssidan; med Homebrew kör du `brew upgrade --cask allstreams`.
+- **Sajtlistan** uppdateras på alla plattformar utan en ny version (se [Sajter](#sajter)).
 
 ---
 
@@ -291,7 +335,9 @@ npm run test:e2e     # end-to-end smoke test in Electron, network blocked, tempo
 
 På Linux utan skärm kör du end-to-end-testet med `xvfb-run -a npm run test:e2e`.
 
-GitHub Actions (`.github/workflows/build.yml`) kör båda testsviterna och bygger sedan paket för Linux, Windows och macOS; en `v*`-tagg publicerar dem som en release.
+GitHub Actions (`.github/workflows/build.yml`) kör båda testsviterna och bygger sedan paket för Linux, Windows och macOS. En push till `main` publicerar en release när versionen i `package.json` ännu saknar taggen `v<version>` (höj versionen för att släppa); en pushad `v*`-tagg publicerar också en. Versionsinformationen hämtas från commit-meddelandet "Release x.y.z" och commitarna sedan föregående tagg (`scripts/release-notes.sh`), och Homebrew-tappen uppdateras efteråt.
+
+`.github/workflows/sites.yml` kör veckokontrollen av sajtlistan (`node scripts/site-report.js`; lägg till `--apply` för att redigera listan lokalt). Signering och notarisering för macOS startar när Apple-hemligheterna har angetts: se [macos-signing.md](macos-signing.md).
 
 ### Miljövariabler
 
@@ -301,11 +347,11 @@ GitHub Actions (`.github/workflows/build.yml`) kör båda testsviterna och bygge
 | `ALLSTREAMS_GA_SECRET` | API-hemlighet för GA4 Measurement Protocol (valfritt) |
 | `ALLSTREAMS_USER_DATA` | Använd en annan datamapp (används av testerna) |
 
-Om båda är tomma är statistiken helt avstängd och användaren tillfrågas aldrig. De kan också sparas i `src/data/analytics.local.json` (`{ "measurementId": "…", "apiSecret": "…" }`), som git ignorerar; i CI kommer de från hemligheterna `GA_MEASUREMENT_ID` och `GA_API_SECRET`.
+Om båda är tomma är statistiken helt avstängd och användaren tillfrågas aldrig. De kan också sparas i `src/data/analytics.local.json` (`{ "measurementId": "…", "apiSecret": "…" }`), som git ignorerar; i CI kommer de från hemligheterna `ALLSTREAMS_GA_ID` och `ALLSTREAMS_GA_SECRET`.
 
 ---
 
-## Datamapp och säkerhetskopia
+## Datamapp, synkronisering och säkerhetskopia
 
 All data finns i användardatamappen (utvecklings- och paketerade byggen delar den):
 
@@ -315,11 +361,13 @@ All data finns i användardatamappen (utvecklings- och paketerade byggen delar d
 | Windows | `%APPDATA%\allstreams\` |
 | macOS | `~/Library/Application Support/allstreams/` |
 
-Filer per profil: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`.
-Globala filer: `profiles.json` (profiler och deras PIN-hashar för föräldralåset), `site-health.json`, `site-overrides.json` (flyttade sajtdomäner), `search-templates.json` (cache för sökmallar), `analytics-id.json`.
+Filer per profil: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`.
+Globala filer: `profiles.json` (profiler och deras PIN-hashar för föräldralåset), `site-list.json` (sajtlistan nedladdad från GitHub), `site-health.json`, `site-overrides.json` (flyttade sajtdomäner), `search-templates.json` (cache för sökmallar), `sync.json` (den här datorns synkroniseringsmapp), `analytics-id.json`.
 Standardprofilen använder själva mappen; andra profiler finns i `profiles/<id>/`.
 
-**Säkerhetskopia:** Inställningar → Säkerhetskopia → Exportera… / Importera…. Den aktiva profilens inställningar, favoriter, bibliotek, historik och statistik skrivs till `allstreams-backup-YYYY-MM-DD.json`. Import kräver bekräftelse och startar om appen.
+**Synkronisering:** Inställningar → Data och synkronisering → Välj mapp…: välj på varje dator en mapp som Dropbox, iCloud Drive, OneDrive, Syncthing eller liknande håller synkroniserad. Den aktiva profilens favoriter, bibliotek, historik, serier, statistik och inställningar skrivs dit som `AllStreams-sync.json` (andra profiler: `AllStreams-sync-<name>.json`) när de ändras. När en dator hittar nyare data som en annan har skrivit frågar den om den ska läsa in den (appen startas om) eller behålla sin egen. Senaste sajt och sida förblir per dator.
+
+**Säkerhetskopia:** Inställningar → Data och synkronisering → Säkerhetskopia → Exportera… / Importera…. Den aktiva profilens inställningar, favoriter, bibliotek, historik och statistik skrivs till `allstreams-backup-YYYY-MM-DD.json`. Import kräver bekräftelse och startar om appen.
 
 ---
 
@@ -327,6 +375,7 @@ Standardprofilen använder själva mappen; andra profiler finns i `profiles/<id>
 
 - **Google Analytics 4** används för anonym användningsstatistik. Det är **valfritt**: det är påslaget som standard och kan när som helst stängas av i inställningarna. Byggen utan GA4-uppgifter skickar aldrig något.
 - Det som skickas: händelsenamn och grova värden (sajtnamn, version, språk, plattform) med ett slumpmässigt klient-ID (UUID). Efter två minuters verklig uppspelning skickas filmen en gång som en sidvisning med titeln **"Filmtitel (år)"** (året hämtas från sidan, eller från TMDB om du har angett en nyckel), med ett nytt slumpmässigt ID varje gång och en fast adress i stället för den verkliga, så att titlar kan räknas men aldrig kopplas till dig eller till varandra.
+- **Felrapporter** omfattas av samma samtycke: ohanterade fel och processer som kraschat skickas som `app_error`-händelser med feltypen, dess första rad rensad från filsökvägar, adresser, e-postadresser och id:n, var i appens kod det hände, versionen och plattformen. Samma fel skickas en gång per körning, högst 10 per körning.
 - Statistikförfrågningarna använder en egen session, skild från annonsblockeraren som skyddar sajterna.
 - URL:er och söktext skickas **aldrig**. Sökhistoriken skrivs aldrig till disk; tittarhistorik och statistik stannar på den här datorn och kan stängas av i inställningarna.
 
@@ -349,14 +398,22 @@ src/
 │   ├── lock.js           Parental lock (PIN hash, locked groups)
 │   ├── pin-prompt.js     PIN window
 │   ├── analytics.js      Optional anonymous statistics (GA4)
-│   ├── features/         IPC: search, library, history, player, palette, sleep timer, next episode, lock, profiles, backup, health…
-│   └── services/         Search engine, TMDB, site health, video detection, next episode, sleep timer, film titles, data stores
+│   ├── error-report.js   Anonymous error reports (with the statistics consent)
+│   ├── features/         IPC: search, library, history, player, palette, discover, subtitles, sleep timer, next episode,
+│   │                     intro skip, lock, profiles, backup, sync, updates, site list, health…
+│   └── services/         Search engine, TMDB, site health and probe, site list, sync file, update check, video detection,
+│                         next episode, sleep timer, subtitles, film titles, data stores
 ├── preload/index.js      Safe API bridge for the UI pages
-├── renderer/             UI pages: toolbar, search, library, palette, settings, PIN, about
+├── renderer/             UI pages: toolbar, search, library, palette, settings, subtitles, PIN, about
+│   ├── styles/           Stylesheets by area (styles.css imports them in cascade order)
+│   └── scripts/          One script per page, plus shared.js (helpers also used by main and tests)
 ├── data/sites.js         Site list
 ├── data/analytics.js     GA4 configuration (credentials: env or analytics.local.json)
 └── locales/*.json        26 language files
 test/                     Unit tests (*.test.js) and the end-to-end test (e2e/smoke.js)
+scripts/                  Weekly site list check (site-report.js, fmhy.js) and release notes
+packaging/homebrew/       Homebrew cask template
+docs/                     READMEs in 26 languages, screenshots, macOS signing guide
 ```
 
 ---
@@ -372,6 +429,8 @@ Lägg till en rad i `src/data/sites.js`:
 - `group`: grupp-id; dess visningsnamn är nyckeln `group_<id>` i språkfilerna.
 - `domains`: själva sajten och dess speglingsdomäner; navigering tillåts endast till dessa.
 
+När ändringen har pushats till `main` får installerade appar den nya sajten inom sex timmar, utan en ny release.
+
 ---
 
 ## Lägga till ett språk
@@ -384,6 +443,6 @@ Lägg till en rad i `src/data/sites.js`:
 
 ## Licens
 
-MIT
+MIT, se [LICENSE](../LICENSE).
 
 > AllStreams är bara en webbläsare; den varken lagrar eller distribuerar något innehåll. De listade tredjepartssajterna ansvarar för sitt innehåll och dess laglighet. Användarna ansvarar för att följa lagarna i sitt land.

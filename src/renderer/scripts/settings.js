@@ -1,0 +1,304 @@
+// ==================== sites.js ====================
+// Settings: enable / disable groups and single sites.
+// Part of this page; plain script sharing the page globals. Loaded before settings.js.
+
+// ---------- Enable / disable groups and sites ----------
+let T = {}, allSites = [], disabledGroups = new Set(), disabledSites = new Set();
+const open = new Set(); // groups expanded by the user
+
+function saveToggles() {
+  api.setSetting('disabledGroups', [...disabledGroups]);
+  api.setSetting('disabledSites', [...disabledSites]);
+}
+function renderTree() {
+  const tree = $('siteTree');
+  if (!allSites.length) return;
+  const filter = $('siteFilter').value.trim().toLowerCase();
+  tree.innerHTML = '';
+  const groups = [...new Set(allSites.map((s) => s.group))];
+  for (const g of groups) {
+    const label = T['group_' + g] || g;
+    const members = allSites.filter((s) => s.group === g);
+    const shown = filter ? members.filter((s) => s.name.toLowerCase().includes(filter) || label.toLowerCase().includes(filter)) : members;
+    if (!shown.length) continue;
+
+    const det = document.createElement('details');
+    det.className = 'site-group-row';
+    det.open = !!filter || open.has(g);
+    det.addEventListener('toggle', () => { if (!filter) det.open ? open.add(g) : open.delete(g); });
+
+    const sum = document.createElement('summary');
+    const gBox = document.createElement('input');
+    gBox.type = 'checkbox';
+    const groupOn = !disabledGroups.has(g);
+    const onCount = members.filter((s) => !disabledSites.has(s.name)).length;
+    gBox.checked = groupOn && onCount > 0;
+    gBox.indeterminate = groupOn && onCount > 0 && onCount < members.length;
+    gBox.addEventListener('click', (e) => e.stopPropagation());
+    gBox.addEventListener('change', () => {
+      if (gBox.checked) { disabledGroups.delete(g); members.forEach((s) => disabledSites.delete(s.name)); }
+      else disabledGroups.add(g);
+      saveToggles(); renderTree();
+    });
+    const name = document.createElement('span'); name.textContent = label;
+    const count = document.createElement('span'); count.className = 'lib-count';
+    count.textContent = (groupOn ? onCount : 0) + ' / ' + members.length;
+    sum.append(gBox, name, count);
+    det.appendChild(sum);
+
+    const list = document.createElement('div');
+    list.className = 'site-list';
+    for (const s of shown) {
+      const row = document.createElement('label');
+      row.className = 'check site-row' + (groupOn ? '' : ' off');
+      const box = document.createElement('input');
+      box.type = 'checkbox';
+      box.checked = groupOn && !disabledSites.has(s.name);
+      box.disabled = !groupOn;
+      box.addEventListener('change', () => {
+        box.checked ? disabledSites.delete(s.name) : disabledSites.add(s.name);
+        saveToggles(); renderTree();
+      });
+      const n = document.createElement('span'); n.textContent = s.name;
+      const u = document.createElement('span'); u.className = 'desc'; u.textContent = new URL(s.url).hostname;
+      row.append(box, n, healthBadge(s), u);
+      list.appendChild(row);
+    }
+    det.appendChild(list);
+    tree.appendChild(det);
+  }
+}
+$('siteFilter').addEventListener('input', renderTree);
+
+// ==================== profiles.js ====================
+// Settings: profiles.
+// Part of this page; plain script sharing the page globals. Loaded before settings.js.
+
+// ---------- Profiles ----------
+let profiles = { active: null, list: [] };
+function renderProfiles() {
+  const box = $('profileList');
+  box.innerHTML = '';
+  for (const p of profiles.list) {
+    const row = document.createElement('div');
+    row.className = 'profile-row' + (p.id === profiles.active ? ' active' : '');
+    const name = document.createElement('span');
+    name.className = 'profile-name';
+    name.textContent = (p.id === profiles.active ? '● ' : '○ ') + p.name;
+    row.appendChild(name);
+    if (p.id !== profiles.active) {
+      const sw = document.createElement('button');
+      sw.className = 'btn-secondary'; sw.textContent = T.profileSwitch;
+      sw.addEventListener('click', () => api.profileSwitch(p.id));
+      row.appendChild(sw);
+      if (!p.isDefault) {
+        const del = document.createElement('button');
+        del.className = 'btn-secondary'; del.textContent = T.delete;
+        del.addEventListener('click', () => api.profileDelete(p.id));
+        row.appendChild(del);
+      }
+    }
+    box.appendChild(row);
+  }
+  const active = profiles.list.find((p) => p.id === profiles.active);
+  if (active && document.activeElement !== $('profileName')) $('profileName').value = active.name;
+}
+const loadProfiles = () => api.profiles().then((p) => { profiles = p; renderProfiles(); });
+api.onProfilesChanged((p) => { profiles = p; renderProfiles(); });
+$('profileName').addEventListener('change', (e) => api.profileRename(profiles.active, e.target.value));
+$('profileNew').addEventListener('click', () => api.profileCreate());
+
+// ==================== lock.js ====================
+// Settings: parental lock (PIN, locked groups, ask on open).
+// Part of this page; plain script sharing the page globals. Loaded before settings.js.
+
+// ---------- Parental lock ----------
+let lockState = { hasPin: false, pinOnOpen: false, lockedGroups: [] };
+function renderLock() {
+  $('setPin').textContent = lockState.hasPin ? T.pinChange : T.pinSet;
+  $('lockOptions').hidden = !lockState.hasPin;
+  $('pinOnOpen').checked = lockState.pinOnOpen;
+  const box = $('lockGroups');
+  box.innerHTML = '';
+  const locked = new Set(lockState.lockedGroups);
+  for (const g of [...new Set(allSites.map((s) => s.group))]) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (locked.has(g) ? ' on' : '');
+    b.textContent = T['group_' + g] || g;
+    b.addEventListener('click', () => {
+      locked.has(g) ? locked.delete(g) : locked.add(g);
+      lockState.lockedGroups = [...locked];
+      api.lockGroups(lockState.lockedGroups);
+      renderLock();
+    });
+    box.appendChild(b);
+  }
+}
+$('newPin').addEventListener('input', () => { $('newPin').value = $('newPin').value.replace(/\D/g, ''); });
+$('setPin').addEventListener('click', async () => {
+  const r = await api.lockSetPin($('newPin').value);
+  $('pinStatus').textContent = r.ok ? T.pinSaved : T.pinInvalid;
+  if (r.ok) { $('newPin').value = ''; lockState = r.info; renderLock(); }
+});
+$('pinOnOpen').addEventListener('change', (e) => { lockState.pinOnOpen = e.target.checked; api.lockPinOnOpen(e.target.checked); });
+$('lockNow').addEventListener('click', () => api.lockNow());
+$('clearPin').addEventListener('click', async () => { lockState = await api.lockClear(); $('pinStatus').textContent = ''; renderLock(); });
+const loadLock = () => api.lockInfo().then((s) => { lockState = s; renderLock(); });
+
+// ==================== health.js ====================
+// Settings: site health check.
+// Part of this page; plain script sharing the page globals. Loaded before settings.js.
+
+// ---------- Site health check ----------
+function healthBadge(s) {
+  const b = document.createElement('span');
+  const h = s.health || {};
+  b.className = 'health health-' + (h.s || 'unknown');
+  b.textContent = h.s === 'down' ? '⚠ ' + T.healthDown : h.s === 'moved' ? '↪ ' + (T.healthMoved || '').replace('{host}', h.host) : '';
+  if (h.s === 'moved') {
+    // Moved to another domain: one click switches the site to its new address
+    const fix = document.createElement('button');
+    fix.type = 'button';
+    fix.className = 'link-btn';
+    fix.textContent = T.healthFix;
+    fix.addEventListener('click', (e) => { e.preventDefault(); api.siteFixDomain(s.name); });
+    b.append(' ', fix);
+  }
+  return b;
+}
+let healthInfo = { checkedAt: 0, running: null };
+function renderHealth() {
+  const r = healthInfo.running;
+  $('healthCheck').disabled = !!r;
+  const down = allSites.filter((s) => s.health && s.health.s !== 'ok' && s.health.s).length;
+  $('healthStatus').textContent = r ? (T.healthChecking || '').replace('{done}', r.done).replace('{total}', r.total)
+    : healthInfo.checkedAt ? (T.healthLast || '').replace('{date}', new Date(healthInfo.checkedAt).toLocaleString(document.documentElement.lang))
+      .replace('{n}', down) : '';
+}
+$('healthCheck').addEventListener('click', () => { api.healthCheck(); healthInfo.running = { done: 0, total: allSites.length }; renderHealth(); });
+api.onHealth((p) => { healthInfo = { ...healthInfo, ...p }; if (!p.running) healthInfo.running = null; renderHealth(); });
+api.healthInfo().then((p) => { healthInfo = p; renderHealth(); });
+api.onSitesChanged(() => api.sites().then((list) => { allSites = list; renderTree(); renderHealth(); }));
+
+// ==================== settings.js ====================
+// Settings window.
+// Talks to the main process only through window.api (see src/preload/index.js).
+
+function applyI18n(p) {
+  translatePage(p, 'settings');
+  T = p.strings;
+  renderTree();
+  renderHealth();
+  loadProfiles();
+  loadLock();
+  api.syncInfo().then(renderSync);
+}
+
+// ---------- Backup ----------
+$('backupExport').addEventListener('click', () => api.backupExport().then((r) => {
+  $('backupStatus').textContent = r.ok ? T.backupDone : '';
+  if (r.ok) $('backupStatus').title = r.file;
+}));
+$('backupImport').addEventListener('click', () => api.backupImport());
+
+// ---------- Sync folder ----------
+let syncState = { folder: '', lastSyncedAt: 0, error: '' };
+function renderSync(st = syncState) {
+  syncState = st;
+  const on = !!st.folder;
+  $('syncNow').hidden = !on;
+  $('syncOff').hidden = !on;
+  $('syncChoose').textContent = on ? T.syncChange : T.syncChoose;
+  let text = on ? fill(T.syncFolder, { folder: st.folder }) : T.syncNone;
+  if (on && st.lastSyncedAt) text += ' · ' + fill(T.syncLast, { time: new Date(st.lastSyncedAt).toLocaleString() });
+  if (on && st.error) text += ' · ' + T.syncFailed;
+  $('syncStatus').textContent = text || '';
+  $('syncStatus').title = st.error || '';
+}
+$('syncChoose').addEventListener('click', () => api.syncChoose().then(renderSync));
+$('syncNow').addEventListener('click', () => api.syncNow().then(renderSync));
+$('syncOff').addEventListener('click', () => api.syncOff().then(renderSync));
+
+Promise.all([api.getSettings(), api.i18n(), api.sites()]).then(([{ settings, languages, analyticsAvailable }, p, list]) => {
+  $('analyticsRow').hidden = !analyticsAvailable;
+  $('analytics').checked = settings.analytics === true;
+  allSites = list;
+  disabledGroups = new Set(settings.disabledGroups);
+  disabledSites = new Set(settings.disabledSites);
+  languages.forEach((l) => {
+    const o = document.createElement('option');
+    o.value = l.code; o.textContent = l.name + ' (' + l.code + ')';
+    $('language').appendChild(o);
+  });
+  $('language').value = settings.language;
+  $('startup').value = settings.startup;
+  $('theme').value = settings.theme || 'system';
+  for (let n = 1; n <= 12; n++) $('searchConcurrency').add(new Option(String(n), String(n)));
+  $('searchConcurrency').value = String(settings.searchConcurrency);
+  $('adblock').checked = settings.adblock;
+  $('saveHistory').checked = settings.saveHistory;
+  $('autoNext').checked = settings.autoNext !== false;
+  $('checkUpdates').checked = settings.checkUpdates !== false;
+  $('autoSkipIntro').checked = settings.autoSkipIntro !== false;
+  $('sleepAction').value = settings.sleepAction || 'pause';
+  $('tmdbKey').value = settings.tmdbKey || '';
+  $('opensubtitlesKey').value = settings.opensubtitlesKey || '';
+  applyI18n(p);
+});
+api.onI18n(applyI18n);
+
+// ---------- Side navigation: jump to a card, highlight the card in view ----------
+const navLinks = [...document.querySelectorAll('.settings-link')];
+const setActive = (id) => navLinks.forEach((a) => a.classList.toggle('active', a.dataset.section === id));
+navLinks.forEach((a) => a.addEventListener('click', (e) => {
+  e.preventDefault();
+  document.getElementById(a.dataset.section).scrollIntoView({ block: 'start' });
+  setActive(a.dataset.section);
+}));
+const scroller = document.querySelector('.settings-main');
+const updateActive = () => {
+  const top = scroller.getBoundingClientRect().top + 40;
+  let current = navLinks[0].dataset.section;
+  for (const a of navLinks) if (document.getElementById(a.dataset.section).getBoundingClientRect().top <= top) current = a.dataset.section;
+  // Scrolled to the end: the last cards may never reach the top
+  if (scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2) current = navLinks[navLinks.length - 1].dataset.section;
+  setActive(current);
+};
+scroller.addEventListener('scroll', updateActive, { passive: true });
+setActive(navLinks[0].dataset.section);
+$('language').addEventListener('change', (e) => api.setSetting('language', e.target.value));
+$('theme').addEventListener('change', (e) => api.setSetting('theme', e.target.value));
+$('startup').addEventListener('change', (e) => api.setSetting('startup', e.target.value));
+$('searchConcurrency').addEventListener('change', (e) => api.setSetting('searchConcurrency', Number(e.target.value)));
+$('sleepAction').addEventListener('change', (e) => api.setSetting('sleepAction', e.target.value));
+$('autoSkipIntro').addEventListener('change', (e) => api.setSetting('autoSkipIntro', e.target.checked));
+$('autoNext').addEventListener('change', (e) => api.setSetting('autoNext', e.target.checked));
+$('checkUpdates').addEventListener('change', (e) => api.setSetting('checkUpdates', e.target.checked));
+
+// Manual new version check (same as About)
+$('checkUpdate').addEventListener('click', async () => {
+  const btn = $('checkUpdate');
+  btn.disabled = true;
+  $('openUpdate').hidden = true;
+  $('updateNotes').hidden = true;
+  $('updateStatus').textContent = T.updateChecking;
+  const r = await api.checkUpdates();
+  btn.disabled = false;
+  if (r.status === 'available') {
+    $('updateStatus').textContent = fill(T.updateFound, { version: r.latest });
+    $('openUpdate').hidden = false;
+    $('updateNotes').textContent = r.notes || '';
+    $('updateNotes').hidden = !r.notes;
+  } else {
+    $('updateStatus').textContent = r.status === 'latest' ? T.updateLatest : T.updateFailed;
+  }
+});
+$('openUpdate').addEventListener('click', () => api.openUpdate());
+$('saveHistory').addEventListener('change', (e) => api.setSetting('saveHistory', e.target.checked));
+$('tmdbKey').addEventListener('change', (e) => api.setSetting('tmdbKey', e.target.value));
+$('opensubtitlesKey').addEventListener('change', (e) => api.setSetting('opensubtitlesKey', e.target.value));
+$('analytics').addEventListener('change', (e) => api.setSetting('analytics', e.target.checked));
+$('adblock').addEventListener('change', (e) => api.setSetting('adblock', e.target.checked));
+wireDialogClose();
+$('about').addEventListener('click', () => api.openAbout());

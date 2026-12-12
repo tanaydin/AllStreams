@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src https: http: data:; script-src 'self'">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-library">
+<nav class="lib-side">
+  <h2 class="section-title" data-t="library"></h2>
+  <button class="lib-nav" data-list="continue">⏯ <span data-t="continueWatching"></span> <span class="lib-count" id="continueCount"></span></button>
+  <button class="lib-nav" data-list="saved">🔖 <span data-t="savedFilms"></span> <span class="lib-count" id="savedCount"></span></button>
+  <button class="lib-nav" data-list="history">🕘 <span data-t="history"></span> <span class="lib-count" id="historyCount"></span></button>
+  <button class="lib-nav" data-list="series">📺 <span data-t="series"></span> <span class="lib-count" id="seriesCount"></span></button>
+  <button class="lib-nav" data-list="discover">🧭 <span data-t="discover"></span></button>
+  <button class="lib-nav" data-list="stats">📊 <span data-t="stats"></span></button>
+  <h2 class="section-title" data-t="playlists"></h2>
+  <div id="playlistNav"></div>
+  <button id="newPlaylist" class="btn-secondary">＋ <span data-t="newPlaylist"></span></button>
+  <button id="importPlaylist" class="btn-secondary">⤓ <span data-t="playlistImport"></span></button>
+  <p id="importStatus" class="desc import-status" hidden></p>
+</nav>
+<main class="lib-main">
+  <header class="lib-head">
+    <h1 id="title"></h1>
+    <input id="renameInput" class="rename-input" hidden maxlength="80">
+    <span class="spacer"></span>
+    <button id="playAll" class="btn-primary" data-t="play" hidden></button>
+    <button id="retryPending" class="btn-secondary" hidden></button>
+    <button id="exportPlaylist" class="btn-secondary" data-t="playlistExport" hidden></button>
+    <button id="rename" class="btn-secondary" data-t="rename" hidden></button>
+    <button id="delete" class="btn-secondary" data-t="deletePlaylist" hidden></button>
+    <button id="clearHistory" class="btn-secondary" data-t="clearHistory" hidden></button>
+    <button id="clearStats" class="btn-secondary" data-t="clearStats" hidden></button>
+  </header>
+  <p id="empty" class="empty" data-t="libraryEmpty" hidden></p>
+  <div id="grid" class="result-grid"></div>
+  <div id="stats" class="stats" hidden></div>
+  <div id="series" class="series-list" hidden></div>
+  <section id="discover" class="discover" hidden>
+    <div class="scope discover-controls">
+      <span id="discoverTabs" class="scope-chips"></span>
+      <span id="discoverKind" class="scope-chips">
+        <button type="button" class="chip" data-kind="movie" data-t="movie"></button>
+        <button type="button" class="chip" data-kind="tv" data-t="tvShow"></button>
+      </span>
+      <select id="discoverGenre"><option value="" data-t="anyGenre"></option></select>
+    </div>
+    <p id="discoverSeeds" class="desc" hidden></p>
+    <p id="discoverStatus" class="empty" hidden></p>
+    <div id="discoverKey" class="discover-key" hidden>
+      <p data-t="discoverNeedKey"></p>
+      <button type="button" id="discoverOpenSettings" class="btn-primary" data-t="settings"></button>
+    </div>
+    <div id="discoverGrid" class="result-grid"></div>
+  </section>
+</main>
+<script src="scripts/shared.js"></script>
+<script src="scripts/library.js"></script>
+</body>
+</html>

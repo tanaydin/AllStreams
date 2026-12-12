@@ -6,7 +6,7 @@ Xây dựng trên Electron; chạy trên Linux, Windows và macOS. Danh sách tr
 
 🌍 [English](README.en.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [Nederlands](README.nl.md) · [Svenska](README.sv.md) · [Polski](README.pl.md) · [Čeština](README.cs.md) · [Magyar](README.hu.md) · [Română](README.ro.md) · [Ελληνικά](README.el.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [العربية](README.ar.md) · [فارسی](README.fa.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-![Màn hình chính](screenshots/main.png)
+![Màn hình chính](screenshots/where-to-watch.png)
 
 ---
 
@@ -17,8 +17,9 @@ Xây dựng trên Electron; chạy trên Linux, Windows và macOS. Danh sách tr
 - [Phím tắt](#phím-tắt)
 - [Chi tiết tính năng](#chi-tiết-tính-năng)
 - [Cài đặt ứng dụng](#cài-đặt-ứng-dụng)
+- [Cập nhật](#cập-nhật)
 - [Phát triển và đóng gói](#phát-triển-và-đóng-gói)
-- [Thư mục dữ liệu và sao lưu](#thư-mục-dữ-liệu-và-sao-lưu)
+- [Thư mục dữ liệu, đồng bộ và sao lưu](#thư-mục-dữ-liệu-đồng-bộ-và-sao-lưu)
 - [Quyền riêng tư](#quyền-riêng-tư)
 - [Cấu trúc dự án](#cấu-trúc-dự-án)
 - [Thêm trang](#thêm-trang)
@@ -32,11 +33,14 @@ Xây dựng trên Electron; chạy trên Linux, Windows và macOS. Danh sách tr
 | | |
 |---|---|
 | 🛡️ **Chống cửa sổ bật lên và quảng cáo** | Chặn cửa sổ mới/bật lên, chuyển hướng sang trang khác và các yêu cầu quảng cáo/theo dõi. |
+| 🎞️ **Khám phá** | Phim lẻ và phim bộ thịnh hành, phổ biến, mới và được đánh giá cao từ TMDB, cùng các gợi ý dựa trên những gì bạn đã xem. |
 | 🔎 **Tìm trên mọi trang** | Tìm một phim lẻ hoặc phim bộ trên hàng trăm trang cùng lúc; kết quả hiển thị theo từng trang hoặc gộp theo tên phim, kèm bộ lọc năm, loại và thể loại. |
 | 📍 **Xem ở đâu** | Chọn một kết quả khớp từ TMDB và xem trực tiếp những trang nào có phim đó, kể cả các phiên bản khác và phần tiếp theo. |
 | ⌨️ **Bảng lệnh** | `Ctrl+P` tìm bất kỳ trang, phim đã lưu, danh sách phát, mục lịch sử, hồ sơ hoặc lệnh nào chỉ bằng vài chữ cái. |
 | ⏯️ **Xem tiếp từ chỗ đã dừng** | Mọi phim/tập bạn xem đều được ghi lại, vị trí video được lưu mỗi 5 giây và khôi phục khi mở lại trang. |
-| 📚 **Thư viện** | Danh sách Xem sau, danh sách phát chứa mục từ nhiều trang khác nhau, lịch sử xem và thống kê xem. |
+| 📚 **Thư viện** | Danh sách Xem sau, danh sách phát chứa mục từ nhiều trang khác nhau, các phim bộ bạn đang theo dõi, lịch sử xem và thống kê xem. |
+| 💬 **Phụ đề** | Tải tệp phụ đề trên máy hoặc tìm trên OpenSubtitles (bằng khóa của riêng bạn) và hiển thị lên video của bất kỳ trang nào. |
+| ⏩ **Bỏ qua đoạn mở đầu** | Bấm nút "Bỏ qua mở đầu" của chính trang; `Ctrl+.` tua thủ công 85 giây. |
 | ⏭️ **Tự động phát tập tiếp theo** | Gần cuối một tập, tập tiếp theo sẽ bắt đầu sau 10 giây đếm ngược. |
 | 🌙 **Hẹn giờ ngủ** | Tạm dừng video (hoặc thoát) sau 15–120 phút hoặc khi video hiện tại kết thúc. |
 | ⭐ **Yêu thích** | Mở trang yêu thích chỉ bằng một phím: `Ctrl+1…9`. |
@@ -47,11 +51,18 @@ Xây dựng trên Electron; chạy trên Linux, Windows và macOS. Danh sách tr
 | 🩺 **Kiểm tra tình trạng trang** | Phát hiện trang bị sập hoặc đã chuyển sang tên miền mới; cập nhật trang đã chuyển chỉ với một cú nhấp. |
 | 🎬 **Tích hợp TMDB** | Với khóa TMDB của riêng bạn, tìm kiếm sẽ hiển thị áp phích, năm, điểm đánh giá và tóm tắt. |
 | 🌍 **26 ngôn ngữ** | 26 ngôn ngữ giao diện; ngôn ngữ hệ thống được nhận diện tự động. |
+| ☁️ **Đồng bộ** | Giữ mục yêu thích, thư viện, lịch sử và cài đặt giống nhau trên các máy tính của bạn qua một thư mục được Dropbox, iCloud Drive, OneDrive hoặc Syncthing đồng bộ. |
 | 💾 **Sao lưu** | Xuất / khôi phục dữ liệu hồ sơ dưới dạng một tệp JSON duy nhất. |
+| 🔄 **Cập nhật** | Ứng dụng kiểm tra phiên bản mới trên GitHub và cho biết những gì đã thay đổi; trình cài đặt Windows và Linux AppImage tự cập nhật. Danh sách trang được cập nhật mà không cần phiên bản mới. |
 
 ---
 
 ## Ảnh chụp màn hình
+
+### Màn hình chính
+Trang của phim được mở từ kết quả tìm kiếm: cửa sổ bật lên, chuyển hướng và quảng cáo đều bị chặn; thanh công cụ chứa ô tìm kiếm, bộ chọn trang, thư viện, lưu, hình trong hình, trình phát mini, phụ đề, hẹn giờ ngủ và yêu thích.
+
+![Màn hình chính](screenshots/main.png)
 
 ### Tìm kiếm trên nhiều trang
 Tìm kiếm bắt đầu từ các trang yêu thích của bạn rồi lan sang mọi trang đang bật. Có bộ lọc nhóm, tìm kiếm gần đây, bộ lọc năm / loại / thể loại, chế độ xem "Theo trang / Theo tên phim" và chế độ "xem ở đâu".
@@ -59,7 +70,7 @@ Tìm kiếm bắt đầu từ các trang yêu thích của bạn rồi lan sang 
 ![Tìm kiếm](screenshots/search.png)
 
 ### Xem ở đâu
-Nhấp vào một kết quả khớp từ TMDB để xem những trang nào có phim đó, cập nhật trực tiếp trong khi tìm kiếm. Các năm khác và phần tiếp theo được gắn nhãn. Bộ lọc năm, loại và thể loại nằm phía trên kết quả; huy hiệu 🌙 trên thanh công cụ cho biết hẹn giờ ngủ đang chạy.
+Nhấp vào một kết quả khớp từ TMDB để xem những trang nào có phim đó, cập nhật trực tiếp trong khi tìm kiếm, kèm thời gian phản hồi của từng trang. Các năm khác và phần tiếp theo được gắn nhãn. Bộ lọc năm, loại và thể loại nằm phía trên kết quả.
 
 ![Xem ở đâu](screenshots/where-to-watch.png)
 
@@ -69,7 +80,7 @@ Nhấp vào một kết quả khớp từ TMDB để xem những trang nào có 
 ![Bảng lệnh](screenshots/palette.png)
 
 ### Thư viện
-Xem tiếp, Xem sau, Lịch sử, Thống kê và danh sách phát.
+Xem tiếp (kèm vị trí xem dở), Xem sau, Lịch sử, Phim bộ, Khám phá, Thống kê và danh sách phát.
 
 ![Thư viện](screenshots/library.png)
 
@@ -79,7 +90,7 @@ Thời gian xem trong tuần này và tổng cộng, số video đã xem xong, c
 ![Thống kê](screenshots/statistics.png)
 
 ### Cài đặt
-Hồ sơ, khóa trẻ em, ngôn ngữ, giao diện, hành vi khi khởi động, số tìm kiếm đồng thời, hành động của hẹn giờ ngủ, tự động phát tập tiếp theo, lịch sử, trình chặn quảng cáo, nhóm trang, khóa TMDB, thống kê sử dụng và sao lưu.
+Được chia thành các thẻ với thanh điều hướng bên cạnh: Chung (hồ sơ, ngôn ngữ, giao diện, khởi động), Phát, Tìm kiếm & dịch vụ (số tìm kiếm đồng thời, khóa TMDB và OpenSubtitles), Các trang (nhóm, từng trang, kiểm tra tình trạng), Quyền riêng tư & an toàn (lịch sử, thống kê, khóa trẻ em), Dữ liệu & đồng bộ (thư mục đồng bộ, sao lưu) và Cập nhật.
 
 ![Cài đặt](screenshots/settings.png)
 
@@ -126,6 +137,7 @@ Menu ứng dụng bị ẩn nhưng mọi phím tắt của nó vẫn hoạt đ�
 | `Ctrl + Shift + P` | Hình trong hình |
 | `Ctrl + Shift + M` | Trình phát mini |
 | `Ctrl + Shift + S` | Hẹn giờ ngủ |
+| `Ctrl + Shift + U` | Phụ đề |
 
 ### Trình phát video
 
@@ -138,6 +150,7 @@ Các phím này hoạt động khi trang đang được chọn, với video chí
 | `Ctrl + ]` / `Ctrl + [` | Nhanh hơn / chậm hơn (mỗi bước 0,25×) |
 | `Ctrl + \` | Tốc độ bình thường |
 | `Ctrl + Space` | Phát / tạm dừng |
+| `Ctrl + .` | Tua 85 giây (mở đầu) |
 
 ### Cửa sổ
 
@@ -159,6 +172,7 @@ Các phím này hoạt động khi trang đang được chọn, với video chí
 | 🔖 | Lưu trang này |
 | ⧉ | Hình trong hình |
 | ▣ | Trình phát mini |
+| 💬 | Phụ đề |
 | 🌙 | Hẹn giờ ngủ (hiện số phút còn lại khi đang chạy) |
 | ☆ / ★ | Thêm / xóa yêu thích |
 | ⚙ | Cài đặt |
@@ -185,6 +199,16 @@ Các phím này hoạt động khi trang đang được chọn, với video chí
 - **Xem ở đâu:** nhấp vào một kết quả khớp từ TMDB để liệt kê các trang có phim đó, cập nhật trực tiếp trong khi tìm kiếm. Kết quả khớp chính xác (cùng tên, năm ± 1) xếp đầu, trang yêu thích được ưu tiên; sau đó là các năm khác (bản làm lại, gắn nhãn "năm khác") và phần tiếp theo (tên bắt đầu bằng tên phim, gắn nhãn "liên quan").
 - Mọi kết quả đều có thể thêm vào Xem sau hoặc danh sách phát từ menu của nó.
 
+### Khám phá
+- Thư viện → Khám phá: Dành cho bạn (gợi ý từ những gì bạn đã xem), Thịnh hành, Phổ biến, Mới và Đánh giá cao, cho phim lẻ hoặc phim bộ, kèm bộ lọc thể loại. Cần khóa TMDB của bạn.
+- Nhấp vào một tựa phim để xem có thể xem nó ở đâu.
+
+### Phim bộ
+- Các trang tập phim được nhận diện (S02E05, "season 2 episode 5"...) và phim bộ được liệt kê trong Thư viện → Phim bộ kèm tập đã xem gần nhất và liên kết đến tập tiếp theo.
+
+### Phụ đề
+- `Ctrl+Shift+U` hoặc 💬: tải tệp `.srt` / `.vtt` trên máy, hoặc tìm trên [OpenSubtitles](https://www.opensubtitles.com/consumers) bằng khóa API của riêng bạn, rồi hiển thị lên video của trang, kể cả bên trong iframe. Có thể dịch chuyển thời gian.
+
 ### Xem tiếp và lịch sử
 - Trang phim/tập phim (không phải trang chủ hay trang tìm kiếm của trang) được ghi lại cùng tên và ảnh bìa (`og:image`).
 - Video chính của trang (dài hơn một phút, kể cả bên trong iframe) được tìm thấy và vị trí của nó được lưu mỗi 5 giây.
@@ -207,9 +231,11 @@ Các phím này hoạt động khi trang đang được chọn, với video chí
 - **Danh sách phát:** mục từ bất kỳ trang nào; tạo, đổi tên, xóa, sắp xếp lại bằng kéo thả. Khi phát từ danh sách phát, chuyển đến mục trước/tiếp theo bằng phím tắt.
 
 ### Các trang
-- **Hơn 450 trang** được nhóm thành phim lẻ và phim bộ, anime, hoạt hình, phim truyền hình châu Á, TV trực tiếp, thể thao trực tiếp, phát lại thể thao, phim kinh điển, kho lưu trữ phim, phim độc lập, xem chung và nhiều hơn nữa.
+- **Hơn 480 trang** được nhóm thành phim lẻ và phim bộ, anime, hoạt hình, phim truyền hình châu Á, TV trực tiếp, thể thao trực tiếp, phát lại thể thao, phim kinh điển, kho lưu trữ phim, phim độc lập, xem chung và nhiều hơn nữa.
 - Có thể tắt nhóm hoặc từng trang riêng lẻ trong cài đặt.
 - **Mở khi khởi động:** trang yêu thích đầu tiên, trang gần nhất, trang web gần nhất, hoặc trang đầu tiên trong danh sách.
+- **Danh sách tự cập nhật:** ứng dụng đã cài tải `src/data/sites.js` từ GitHub mỗi 6 giờ (đọc như dữ liệu, không bao giờ chạy, kiểm tra từng mục) và dùng danh sách mới từ lần khởi động tiếp theo; không cần phiên bản mới.
+- **Kiểm tra hằng tuần:** một workflow GitHub Actions so sánh danh sách với [fmhy.net/video](https://fmhy.net/video) vào mỗi thứ Hai, thăm dò từng trang và mở một pull request để thêm trang mới, chuyển các tên miền đã thay đổi và xóa các trang đã chết.
 
 ### Kiểm tra tình trạng trang
 - Chạy theo yêu cầu từ cài đặt, hoặc tự động mỗi ngày một lần (1 phút sau khi khởi động).
@@ -221,6 +247,7 @@ Các phím này hoạt động khi trang đang được chọn, với video chí
 - **Hình trong hình:** PiP gốc cho video chính của trang; chuyển sang trình phát mini khi trang không cho phép.
 - **Trình phát mini:** cửa sổ thu nhỏ về một góc màn hình và luôn nằm trên cùng; nhấn lần nữa để khôi phục.
 - **Điều khiển bằng bàn phím:** tua, âm lượng, tốc độ và phát/tạm dừng cho video chính (xem [Trình phát video](#trình-phát-video)).
+- **Bỏ qua đoạn mở đầu:** nút "Bỏ qua mở đầu" (tóm tắt, đoạn kết) của chính trang được tự động bấm; `Ctrl+.` tua thủ công 85 giây. Có thể tắt trong cài đặt.
 - **Tự động phát tập tiếp theo:** 15 giây trước khi kết thúc, trang và các khung trình phát của nó được tìm liên kết "tập tiếp theo"; liên kết được mở sau 10 giây đếm ngược, có thể hủy hoặc bỏ qua ("Phát ngay"). Có thể tắt trong cài đặt.
 - **Hẹn giờ ngủ:** 15, 30, 45, 60, 90 hoặc 120 phút, hoặc "Khi video này kết thúc"; "+10 phút" để kéo dài. Thông báo xuất hiện một phút trước đó. Khi hết giờ, video tạm dừng và thoát toàn màn hình, hoặc ứng dụng thoát (tùy cài đặt). Tự động phát tập tiếp theo bị tạm giữ khi hẹn giờ đang chờ video kết thúc và trong 5 phút sau khi hẹn giờ kích hoạt.
 
@@ -249,20 +276,37 @@ Tiếng Ả Rập, Séc, Đức, Hy Lạp, Anh, Tây Ban Nha, Ba Tư, Pháp, Hin
 
 ## Cài đặt ứng dụng
 
-Dùng một trong các gói đã đóng gói (được tạo vào `dist/` bởi `npm run dist`):
+Tải gói cho hệ thống của bạn từ [bản phát hành mới nhất](https://github.com/tanaydin/AllStreams/releases/latest):
 
 | Nền tảng | Gói |
 |---|---|
-| Linux | `AllStreams-<version>.AppImage` hoặc `.deb` |
-| Windows | Trình cài đặt NSIS hoặc `.exe` di động |
-| macOS | `.dmg` |
+| Linux | `AllStreams-<version>-linux-x86_64.AppImage` hoặc `.deb` |
+| Windows | `AllStreams-<version>-win-setup-x64.exe` (trình cài đặt; có cả arm64) hoặc `-win-portable.exe` |
+| macOS | `AllStreams-<version>-mac-arm64.dmg` (Apple silicon) hoặc `-mac-x64.dmg` (Intel) |
+
+macOS với Homebrew:
+
+```bash
+brew install --cask tanaydin/allstreams/allstreams
+```
 
 Linux AppImage:
 
 ```bash
-chmod +x AllStreams-1.0.0.AppImage
-./AllStreams-1.0.0.AppImage
+chmod +x AllStreams-*-linux-x86_64.AppImage
+./AllStreams-*-linux-x86_64.AppImage
 ```
+
+Ứng dụng macOS chưa được notarize: nếu macOS báo ứng dụng bị hỏng, hãy chạy `xattr -dr com.apple.quarantine /Applications/AllStreams.app` một lần.
+
+---
+
+## Cập nhật
+
+- Khi khởi động và mỗi ngày một lần, ứng dụng hỏi GitHub về bản phát hành mới nhất (có thể tắt trong Cài đặt → Cập nhật; nút "Kiểm tra cập nhật" ở đó, trong Giới thiệu và trong menu sẽ kiểm tra ngay). Thông báo hiển thị ghi chú phát hành và đưa ra các lựa chọn Tải xuống / Để sau / Bỏ qua phiên bản này.
+- **Trình cài đặt Windows và Linux AppImage** tải bản cập nhật ở chế độ nền và cài đặt khi khởi động lại.
+- **macOS, `.deb` và `.exe` di động** mở trang phát hành; với Homebrew hãy chạy `brew upgrade --cask allstreams`.
+- **Danh sách trang** được cập nhật trên mọi nền tảng mà không cần phiên bản mới (xem [Các trang](#các-trang)).
 
 ---
 
@@ -291,7 +335,9 @@ npm run test:e2e     # end-to-end smoke test in Electron, network blocked, tempo
 
 Trên Linux không có màn hình, hãy chạy kiểm thử đầu cuối bằng `xvfb-run -a npm run test:e2e`.
 
-GitHub Actions (`.github/workflows/build.yml`) chạy cả hai bộ kiểm thử, sau đó dựng gói cho Linux, Windows và macOS; thẻ `v*` sẽ phát hành chúng dưới dạng một bản release.
+GitHub Actions (`.github/workflows/build.yml`) chạy cả hai bộ kiểm thử, sau đó dựng gói cho Linux, Windows và macOS. Push lên `main` sẽ phát hành một bản release khi phiên bản trong `package.json` chưa có thẻ `v<phiên bản>` (tăng phiên bản để phát hành); push một thẻ `v*` cũng phát hành một bản. Ghi chú phát hành được lấy từ thông điệp commit "Release x.y.z" và các commit kể từ thẻ trước (`scripts/release-notes.sh`), sau đó Homebrew tap được cập nhật.
+
+`.github/workflows/sites.yml` chạy đợt kiểm tra danh sách trang hằng tuần (`node scripts/site-report.js`; thêm `--apply` để sửa danh sách trên máy). Việc ký và notarize ứng dụng macOS sẽ bắt đầu khi các secret của Apple được thiết lập: xem [macos-signing.md](macos-signing.md).
 
 ### Biến môi trường
 
@@ -301,11 +347,11 @@ GitHub Actions (`.github/workflows/build.yml`) chạy cả hai bộ kiểm thử
 | `ALLSTREAMS_GA_SECRET` | API secret của GA4 Measurement Protocol (tùy chọn) |
 | `ALLSTREAMS_USER_DATA` | Dùng một thư mục dữ liệu khác (được dùng bởi các bài kiểm thử) |
 
-Nếu cả hai đều trống, tính năng thống kê sẽ tắt hoàn toàn và người dùng không bao giờ bị hỏi. Cũng có thể lưu chúng trong `src/data/analytics.local.json` (`{ "measurementId": "…", "apiSecret": "…" }`), tệp này được git bỏ qua; trong CI chúng lấy từ các secret `GA_MEASUREMENT_ID` và `GA_API_SECRET`.
+Nếu cả hai đều trống, tính năng thống kê sẽ tắt hoàn toàn và người dùng không bao giờ bị hỏi. Cũng có thể lưu chúng trong `src/data/analytics.local.json` (`{ "measurementId": "…", "apiSecret": "…" }`), tệp này được git bỏ qua; trong CI chúng lấy từ các secret `ALLSTREAMS_GA_ID` và `ALLSTREAMS_GA_SECRET`.
 
 ---
 
-## Thư mục dữ liệu và sao lưu
+## Thư mục dữ liệu, đồng bộ và sao lưu
 
 Mọi dữ liệu nằm trong thư mục dữ liệu người dùng (bản phát triển và bản đóng gói dùng chung):
 
@@ -315,11 +361,13 @@ Mọi dữ liệu nằm trong thư mục dữ liệu người dùng (bản phát
 | Windows | `%APPDATA%\allstreams\` |
 | macOS | `~/Library/Application Support/allstreams/` |
 
-Tệp theo từng hồ sơ: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`.
-Tệp dùng chung: `profiles.json` (các hồ sơ và mã băm PIN khóa trẻ em của chúng), `site-health.json`, `site-overrides.json` (tên miền của các trang đã chuyển), `search-templates.json` (bộ nhớ đệm mẫu tìm kiếm), `analytics-id.json`.
+Tệp theo từng hồ sơ: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`.
+Tệp dùng chung: `profiles.json` (các hồ sơ và mã băm PIN khóa trẻ em của chúng), `site-list.json` (danh sách trang tải từ GitHub), `site-health.json`, `site-overrides.json` (tên miền của các trang đã chuyển), `search-templates.json` (bộ nhớ đệm mẫu tìm kiếm), `sync.json` (thư mục đồng bộ của máy tính này), `analytics-id.json`.
 Hồ sơ mặc định dùng chính thư mục này; các hồ sơ khác nằm trong `profiles/<id>/`.
 
-**Sao lưu:** Cài đặt → Sao lưu → Xuất… / Nhập…. Cài đặt, yêu thích, thư viện, lịch sử và thống kê của hồ sơ đang dùng được ghi vào `allstreams-backup-YYYY-MM-DD.json`. Khi nhập sẽ yêu cầu xác nhận và khởi động lại ứng dụng.
+**Đồng bộ:** Cài đặt → Dữ liệu & đồng bộ → Chọn thư mục…: trên mỗi máy tính, chọn một thư mục được Dropbox, iCloud Drive, OneDrive, Syncthing hoặc dịch vụ tương tự giữ đồng bộ. Mục yêu thích, thư viện, lịch sử, phim bộ, thống kê và cài đặt của hồ sơ đang dùng được ghi vào đó dưới dạng `AllStreams-sync.json` (các hồ sơ khác: `AllStreams-sync-<name>.json`) mỗi khi chúng thay đổi. Khi một máy tìm thấy dữ liệu mới hơn do máy khác ghi, nó sẽ hỏi bạn muốn tải dữ liệu đó (ứng dụng khởi động lại) hay giữ dữ liệu của mình. Trang và trang web gần nhất vẫn riêng cho từng máy.
+
+**Sao lưu:** Cài đặt → Dữ liệu & đồng bộ → Sao lưu → Xuất… / Nhập…. Cài đặt, yêu thích, thư viện, lịch sử và thống kê của hồ sơ đang dùng được ghi vào `allstreams-backup-YYYY-MM-DD.json`. Khi nhập sẽ yêu cầu xác nhận và khởi động lại ứng dụng.
 
 ---
 
@@ -327,6 +375,7 @@ Hồ sơ mặc định dùng chính thư mục này; các hồ sơ khác nằm t
 
 - **Google Analytics 4** được dùng cho thống kê sử dụng ẩn danh. Tính năng này là **tùy chọn**: được bật theo mặc định và có thể tắt bất cứ lúc nào trong phần cài đặt. Các bản dựng không có thông tin GA4 không bao giờ gửi bất cứ thứ gì.
 - Dữ liệu được gửi: tên sự kiện và các giá trị chung (tên trang, phiên bản, ngôn ngữ, nền tảng) kèm một mã khách ngẫu nhiên (UUID). Sau hai phút phát thực tế, phim được gửi một lần dưới dạng lượt xem trang có tiêu đề **"Tên phim (năm)"** (năm lấy từ trang, hoặc từ TMDB nếu bạn đã đặt khóa), mỗi lần với một mã ngẫu nhiên mới và một địa chỉ cố định thay cho địa chỉ thật, nên có thể đếm số lượt nhưng không bao giờ liên kết được với bạn hay với nhau.
+- **Báo cáo lỗi** được gửi với cùng sự đồng ý đó: các lỗi không được xử lý và các tiến trình bị sập được gửi dưới dạng sự kiện `app_error` kèm loại lỗi, dòng đầu tiên của lỗi đã được xóa đường dẫn tệp, địa chỉ, địa chỉ e-mail và ID, vị trí xảy ra trong mã của ứng dụng, phiên bản và nền tảng. Cùng một lỗi chỉ được gửi một lần mỗi lần chạy, tối đa 10 lỗi mỗi lần chạy.
 - Các yêu cầu thống kê dùng phiên riêng, tách biệt với trình chặn quảng cáo bảo vệ các trang.
 - URL và nội dung tìm kiếm **không bao giờ** được gửi. Lịch sử tìm kiếm không bao giờ được ghi xuống đĩa; lịch sử xem và thống kê chỉ nằm trên máy tính này và có thể tắt trong phần cài đặt.
 
@@ -349,14 +398,22 @@ src/
 │   ├── lock.js           Parental lock (PIN hash, locked groups)
 │   ├── pin-prompt.js     PIN window
 │   ├── analytics.js      Optional anonymous statistics (GA4)
-│   ├── features/         IPC: search, library, history, player, palette, sleep timer, next episode, lock, profiles, backup, health…
-│   └── services/         Search engine, TMDB, site health, video detection, next episode, sleep timer, film titles, data stores
+│   ├── error-report.js   Anonymous error reports (with the statistics consent)
+│   ├── features/         IPC: search, library, history, player, palette, discover, subtitles, sleep timer, next episode,
+│   │                     intro skip, lock, profiles, backup, sync, updates, site list, health…
+│   └── services/         Search engine, TMDB, site health and probe, site list, sync file, update check, video detection,
+│                         next episode, sleep timer, subtitles, film titles, data stores
 ├── preload/index.js      Safe API bridge for the UI pages
-├── renderer/             UI pages: toolbar, search, library, palette, settings, PIN, about
+├── renderer/             UI pages: toolbar, search, library, palette, settings, subtitles, PIN, about
+│   ├── styles/           Stylesheets by area (styles.css imports them in cascade order)
+│   └── scripts/          One script per page, plus shared.js (helpers also used by main and tests)
 ├── data/sites.js         Site list
 ├── data/analytics.js     GA4 configuration (credentials: env or analytics.local.json)
 └── locales/*.json        26 language files
 test/                     Unit tests (*.test.js) and the end-to-end test (e2e/smoke.js)
+scripts/                  Weekly site list check (site-report.js, fmhy.js) and release notes
+packaging/homebrew/       Homebrew cask template
+docs/                     READMEs in 26 languages, screenshots, macOS signing guide
 ```
 
 ---
@@ -372,6 +429,8 @@ Thêm một dòng vào `src/data/sites.js`:
 - `group`: id nhóm; tên hiển thị của nhóm là khóa `group_<id>` trong các tệp ngôn ngữ.
 - `domains`: chính trang đó và các tên miền bản sao; chỉ cho phép điều hướng đến những tên miền này.
 
+Sau khi được push lên `main`, các ứng dụng đã cài sẽ nhận trang mới trong vòng sáu giờ mà không cần bản phát hành.
+
 ---
 
 ## Thêm ngôn ngữ
@@ -384,6 +443,6 @@ Thêm một dòng vào `src/data/sites.js`:
 
 ## Giấy phép
 
-MIT
+MIT, xem [LICENSE](../LICENSE).
 
 > AllStreams chỉ là một trình duyệt; nó không lưu trữ hay phân phối bất kỳ nội dung nào. Các trang bên thứ ba được liệt kê chịu trách nhiệm về nội dung và tính hợp pháp của nội dung đó. Người dùng có trách nhiệm tuân thủ luật pháp của quốc gia mình.

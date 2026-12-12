@@ -6,7 +6,7 @@
 
 🌍 [English](README.en.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [Nederlands](README.nl.md) · [Svenska](README.sv.md) · [Polski](README.pl.md) · [Čeština](README.cs.md) · [Magyar](README.hu.md) · [Română](README.ro.md) · [Ελληνικά](README.el.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [العربية](README.ar.md) · [فارسی](README.fa.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-![主畫面](screenshots/main.png)
+![主畫面](screenshots/where-to-watch.png)
 
 ---
 
@@ -17,8 +17,9 @@
 - [鍵盤快速鍵](#鍵盤快速鍵)
 - [功能詳解](#功能詳解)
 - [安裝](#安裝)
+- [更新](#更新)
 - [開發與建置](#開發與建置)
-- [資料夾與備份](#資料夾與備份)
+- [資料夾、同步與備份](#資料夾同步與備份)
 - [隱私權](#隱私權)
 - [專案結構](#專案結構)
 - [新增網站](#新增網站)
@@ -32,11 +33,14 @@
 | | |
 |---|---|
 | 🛡️ **彈出視窗與廣告防護** | 封鎖新視窗/彈出視窗、導向外部網站的重新導向，以及廣告/追蹤器請求。 |
+| 🎞️ **探索** | 來自 TMDB 的熱門趨勢、人氣、最新和高評分電影與影集，以及根據你的觀看內容提供的推薦。 |
 | 🔎 **搜尋所有網站** | 同時在數百個網站上搜尋電影或影集；結果可依網站顯示或依標題合併，並提供年份、類型和類別篩選。 |
 | 📍 **在哪裡看** | 選擇一個 TMDB 相符結果，即時查看哪些網站有這部電影，包括其他版本和續集。 |
 | ⌨️ **命令面板** | `Ctrl+P` 只要輸入幾個字母，就能找到任何網站、已儲存的電影、播放清單、觀看紀錄、設定檔或命令。 |
 | ⏯️ **從上次停下的地方繼續** | 記錄你觀看的每部電影/每一集，每 5 秒儲存一次影片進度，重新開啟頁面時自動還原。 |
-| 📚 **媒體庫** | 稍後觀看清單、可收錄不同網站項目的播放清單、觀看紀錄以及觀看統計。 |
+| 📚 **媒體庫** | 稍後觀看清單、可收錄不同網站項目的播放清單、你追蹤的影集、觀看紀錄以及觀看統計。 |
+| 💬 **字幕** | 載入本機字幕檔，或（使用你自己的金鑰）搜尋 OpenSubtitles，並顯示在任何網站的影片上。 |
+| ⏩ **跳過片頭** | 自動點選網站本身的「跳過片頭」按鈕；`Ctrl+.` 可手動快轉 85 秒。 |
 | ⏭️ **自動播放下一集** | 一集快結束時，10 秒倒數後自動開始下一集。 |
 | 🌙 **睡眠定時** | 在 15–120 分鐘後或目前影片結束時暫停影片（或結束應用程式）。 |
 | ⭐ **我的最愛** | 一鍵開啟最愛的網站：`Ctrl+1…9`。 |
@@ -47,11 +51,18 @@
 | 🩺 **網站健康檢查** | 偵測已停止運作或遷移到新網域的網站；一鍵更新已遷移的網站。 |
 | 🎬 **TMDB 整合** | 使用你自己的 TMDB 金鑰，搜尋時會顯示海報、年份、評分和簡介。 |
 | 🌍 **26 種語言** | 26 種介面語言；自動偵測系統語言。 |
+| ☁️ **同步** | 透過 Dropbox、iCloud Drive、OneDrive 或 Syncthing 同步的資料夾，讓我的最愛、媒體庫、觀看紀錄和設定在你的多台電腦上保持一致。 |
 | 💾 **備份** | 將設定檔資料匯出 / 還原為單一 JSON 檔案。 |
+| 🔄 **更新** | 應用程式會在 GitHub 上檢查新版本並顯示更新內容；Windows 安裝版和 Linux AppImage 會自行更新。網站清單不需新版本即可更新。 |
 
 ---
 
 ## 螢幕截圖
+
+### 主畫面
+從搜尋開啟的影片頁面：彈出視窗、重新導向和廣告都會被封鎖；工具列包含搜尋框、網站選擇器、媒體庫、儲存、子母畫面、迷你播放器、字幕、睡眠定時和我的最愛。
+
+![主畫面](screenshots/main.png)
 
 ### 多網站搜尋
 搜尋會從你最愛的網站開始，再擴及所有已啟用的網站。提供群組篩選、最近搜尋、年份 / 類型 / 類別篩選、「依網站 / 依標題」檢視，以及「在哪裡看」檢視。
@@ -59,7 +70,7 @@
 ![搜尋](screenshots/search.png)
 
 ### 在哪裡看
-點選一個 TMDB 相符結果，即可在搜尋進行時即時看到哪些網站有它。其他年份的作品和續集會加上標籤。年份、類型和類別篩選位於結果上方；工具列中的 🌙 標記表示睡眠定時正在執行。
+點選一個 TMDB 相符結果，即可在搜尋進行時即時看到哪些網站有它，並顯示每個網站的回應時間。其他年份的作品和續集會加上標籤。年份、類型和類別篩選位於結果上方。
 
 ![在哪裡看](screenshots/where-to-watch.png)
 
@@ -69,7 +80,7 @@
 ![命令面板](screenshots/palette.png)
 
 ### 媒體庫
-繼續觀看、稍後觀看、觀看紀錄、統計和播放清單。
+繼續觀看（含續播位置）、稍後觀看、觀看紀錄、影集、探索、統計和播放清單。
 
 ![媒體庫](screenshots/library.png)
 
@@ -79,7 +90,7 @@
 ![統計](screenshots/statistics.png)
 
 ### 設定
-設定檔、家長鎖、語言、主題、啟動行為、同時搜尋數、睡眠定時結束動作、自動播放下一集、紀錄、廣告封鎖、網站群組、TMDB 金鑰、統計分析和備份。
+以卡片分組並搭配側邊導覽：一般（設定檔、語言、主題、啟動）、播放、搜尋與服務（同時搜尋數、TMDB 和 OpenSubtitles 金鑰）、網站（群組、個別網站、健康檢查）、隱私與安全（紀錄、統計、家長鎖）、資料與同步（同步資料夾、備份）以及更新。
 
 ![設定](screenshots/settings.png)
 
@@ -126,6 +137,7 @@
 | `Ctrl + Shift + P` | 子母畫面 |
 | `Ctrl + Shift + M` | 迷你播放器 |
 | `Ctrl + Shift + S` | 睡眠定時 |
+| `Ctrl + Shift + U` | 字幕 |
 
 ### 影片播放器
 
@@ -138,6 +150,7 @@
 | `Ctrl + ]` / `Ctrl + [` | 加快 / 放慢（每次 0.25×） |
 | `Ctrl + \` | 正常速度 |
 | `Ctrl + Space` | 播放 / 暫停 |
+| `Ctrl + .` | 快轉 85 秒（片頭） |
 
 ### 視窗
 
@@ -159,6 +172,7 @@
 | 🔖 | 儲存此頁面 |
 | ⧉ | 子母畫面 |
 | ▣ | 迷你播放器 |
+| 💬 | 字幕 |
 | 🌙 | 睡眠定時（執行時顯示剩餘分鐘數） |
 | ☆ / ★ | 加入 / 移除我的最愛 |
 | ⚙ | 設定 |
@@ -185,6 +199,16 @@
 - **在哪裡看：** 點選一個 TMDB 相符結果，即可列出有這部電影的網站，並在搜尋進行時即時更新。完全相符（標題相同，年份 ±1）排在最前，其中我的最愛優先；接著是其他年份的作品（重拍版，標示為「其他年份」）和續集（標題以該電影標題開頭，標示為「相關」）。
 - 任何結果都能從其選單加入稍後觀看或播放清單。
 
+### 探索
+- 媒體庫 → 探索：為你推薦（根據你的觀看內容提供的建議）、熱門趨勢、人氣、最新和高評分，可選電影或影集，並提供類別篩選。需要你自己的 TMDB 金鑰。
+- 點選標題即可查看在哪裡看。
+
+### 影集
+- 能辨識影集單集頁面（S02E05、「season 2 episode 5」……），並將該影集列在媒體庫 → 影集中，顯示最後觀看的一集以及下一集的連結。
+
+### 字幕
+- `Ctrl+Shift+U` 或 💬：載入本機 `.srt` / `.vtt` 檔案，或使用你自己的 API 金鑰搜尋 [OpenSubtitles](https://www.opensubtitles.com/consumers)，並顯示在頁面影片上，即使影片位於 iframe 中。可以調整字幕時間偏移。
+
 ### 繼續觀看與紀錄
 - 電影/影集單集頁面（而非網站首頁或搜尋頁）會連同標題和封面圖片（`og:image`）一起記錄。
 - 找出頁面的主要影片（長度超過一分鐘，即使位於 iframe 內），並每 5 秒儲存一次進度。
@@ -207,9 +231,11 @@
 - **播放清單：** 可收錄任何網站的項目；可建立、重新命名、刪除，並以拖放方式重新排序。從播放清單播放時，可用快速鍵跳到上一個/下一個項目。
 
 ### 網站
-- **450+ 個網站**，分為電影與影集、動畫、卡通、亞洲劇、電視直播、運動直播、運動重播、經典、電影典藏、獨立製作、一起看等群組。
+- **480+ 個網站**，分為電影與影集、動畫、卡通、亞洲劇、電視直播、運動直播、運動重播、經典、電影典藏、獨立製作、一起看等群組。
 - 可在設定中停用群組或個別網站。
 - **啟動時開啟：** 第一個最愛、上次的網站、上次的頁面，或清單中的第一個網站。
+- **清單自動更新：** 已安裝的應用程式每 6 小時從 GitHub 下載 `src/data/sites.js`（只當作資料讀取，從不執行，並逐筆檢查），並在下次啟動時使用新清單；不需要新版本。
+- **每週檢查：** 一個 GitHub Actions 工作流程每週一將清單與 [fmhy.net/video](https://fmhy.net/video) 比對，探測每個網站，並開啟一個 pull request：新增網站、遷移已變更的網域、移除失效的網站。
 
 ### 網站健康檢查
 - 可從設定中手動執行，或每天自動執行一次（啟動後 1 分鐘）。
@@ -221,6 +247,7 @@
 - **子母畫面：** 對頁面主要影片使用原生子母畫面；網站拒絕時改用迷你播放器。
 - **迷你播放器：** 視窗縮小到螢幕角落並保持置頂；再按一次即可還原。
 - **鍵盤控制：** 主影片的跳轉、音量、速度和播放/暫停（請參閱[影片播放器](#影片播放器)）。
+- **跳過片頭：** 自動點選網站本身的「跳過片頭」（前情提要、片尾）按鈕；`Ctrl+.` 可手動快轉 85 秒。可在設定中關閉。
 - **自動播放下一集：** 結束前 15 秒，會在頁面及其播放器框架中尋找「下一集」連結；10 秒倒數後前往，倒數可以取消或略過（「立即播放」）。可在設定中關閉。
 - **睡眠定時：** 15、30、45、60、90 或 120 分鐘，或「本影片結束時」；「+10 分鐘」可延長。結束前一分鐘會跳出通知。結束時影片會暫停並離開全螢幕，或結束應用程式（依設定而定）。在定時等待影片結束期間以及觸發後 5 分鐘內，自動播放下一集會暫停。
 
@@ -249,20 +276,37 @@
 
 ## 安裝
 
-使用已建置的套件之一（由 `npm run dist` 產生至 `dist/`）：
+從[最新 release](https://github.com/tanaydin/AllStreams/releases/latest) 下載適合你系統的套件：
 
 | 平台 | 套件 |
 |---|---|
-| Linux | `AllStreams-<version>.AppImage` 或 `.deb` |
-| Windows | NSIS 安裝程式或可攜式 `.exe` |
-| macOS | `.dmg` |
+| Linux | `AllStreams-<version>-linux-x86_64.AppImage` 或 `.deb` |
+| Windows | `AllStreams-<version>-win-setup-x64.exe`（安裝程式；也有 arm64 版）或 `-win-portable.exe` |
+| macOS | `AllStreams-<version>-mac-arm64.dmg`（Apple 晶片）或 `-mac-x64.dmg`（Intel） |
+
+macOS 使用 Homebrew：
+
+```bash
+brew install --cask tanaydin/allstreams/allstreams
+```
 
 Linux AppImage：
 
 ```bash
-chmod +x AllStreams-1.0.0.AppImage
-./AllStreams-1.0.0.AppImage
+chmod +x AllStreams-*-linux-x86_64.AppImage
+./AllStreams-*-linux-x86_64.AppImage
 ```
+
+macOS 版應用程式尚未經過公證（notarization）：如果 macOS 顯示應用程式已損毀，請執行一次 `xattr -dr com.apple.quarantine /Applications/AllStreams.app`。
+
+---
+
+## 更新
+
+- 應用程式會在啟動時及每天一次向 GitHub 查詢最新 release（可在設定 → 更新中關閉；該處、關於視窗和選單中的「檢查更新」會立即檢查）。提示視窗會顯示版本說明，並提供 下載 / 稍後 / 略過此版本。
+- **Windows 安裝版和 Linux AppImage** 會在背景下載更新，並於重新啟動時安裝。
+- **macOS、`.deb` 和可攜式 `.exe`** 會開啟 release 頁面；使用 Homebrew 時請執行 `brew upgrade --cask allstreams`。
+- **網站清單**在所有平台上都不需新版本即可更新（請參閱[網站](#網站)）。
 
 ---
 
@@ -291,7 +335,9 @@ npm run test:e2e     # end-to-end smoke test in Electron, network blocked, tempo
 
 在沒有顯示器的 Linux 上，請使用 `xvfb-run -a npm run test:e2e` 執行端對端測試。
 
-GitHub Actions（`.github/workflows/build.yml`）會執行兩套測試，接著建置 Linux、Windows 和 macOS 套件；推送 `v*` 標籤時會將其發布為 release。
+GitHub Actions（`.github/workflows/build.yml`）會執行兩套測試，接著建置 Linux、Windows 和 macOS 套件。當 `package.json` 中的版本還沒有 `v<version>` 標籤時，推送到 `main` 就會發布 release（要發布請提升版本號）；推送 `v*` 標籤也會發布。版本說明取自「Release x.y.z」提交訊息以及自上一個標籤以來的提交（`scripts/release-notes.sh`），之後會更新 Homebrew tap。
+
+`.github/workflows/sites.yml` 執行每週的網站清單檢查（`node scripts/site-report.js`；加上 `--apply` 可在本機修改清單）。設定好 Apple 的 secret 後，macOS 簽署與公證即會啟用：請參閱 [macos-signing.md](macos-signing.md)。
 
 ### 環境變數
 
@@ -301,11 +347,11 @@ GitHub Actions（`.github/workflows/build.yml`）會執行兩套測試，接著�
 | `ALLSTREAMS_GA_SECRET` | GA4 Measurement Protocol API secret（選用） |
 | `ALLSTREAMS_USER_DATA` | 使用其他資料夾（供測試使用） |
 
-若兩者皆為空，統計功能會完全關閉，且永遠不會詢問使用者。也可以存放在 git 會忽略的 `src/data/analytics.local.json` 中（`{ "measurementId": "…", "apiSecret": "…" }`）；在 CI 中則來自 `GA_MEASUREMENT_ID` 和 `GA_API_SECRET` 這兩個 secret。
+若兩者皆為空，統計功能會完全關閉，且永遠不會詢問使用者。也可以存放在 git 會忽略的 `src/data/analytics.local.json` 中（`{ "measurementId": "…", "apiSecret": "…" }`）；在 CI 中則來自 `ALLSTREAMS_GA_ID` 和 `ALLSTREAMS_GA_SECRET` 這兩個 secret。
 
 ---
 
-## 資料夾與備份
+## 資料夾、同步與備份
 
 所有資料都存放在使用者資料夾中（開發版與封裝版共用）：
 
@@ -315,11 +361,13 @@ GitHub Actions（`.github/workflows/build.yml`）會執行兩套測試，接著�
 | Windows | `%APPDATA%\allstreams\` |
 | macOS | `~/Library/Application Support/allstreams/` |
 
-各設定檔的檔案：`settings.json`、`favorites.json`、`library.json`、`history.json`、`stats.json`。
-全域檔案：`profiles.json`（設定檔及其家長鎖 PIN 雜湊值）、`site-health.json`、`site-overrides.json`（已遷移網站的網域）、`search-templates.json`（搜尋範本快取）、`analytics-id.json`。
+各設定檔的檔案：`settings.json`、`favorites.json`、`library.json`、`history.json`、`stats.json`、`series.json`。
+全域檔案：`profiles.json`（設定檔及其家長鎖 PIN 雜湊值）、`site-list.json`（從 GitHub 下載的網站清單）、`site-health.json`、`site-overrides.json`（已遷移網站的網域）、`search-templates.json`（搜尋範本快取）、`sync.json`（這台電腦的同步資料夾）、`analytics-id.json`。
 預設設定檔直接使用該資料夾；其他設定檔位於 `profiles/<id>/`。
 
-**備份：** 設定 → 備份 → 匯出… / 匯入…。使用中設定檔的設定、我的最愛、媒體庫、紀錄和統計會寫入 `allstreams-backup-YYYY-MM-DD.json`。匯入時會要求確認並重新啟動應用程式。
+**同步：** 設定 → 資料與同步 → 選擇資料夾…：在每台電腦上選擇一個由 Dropbox、iCloud Drive、OneDrive、Syncthing 或類似工具保持同步的資料夾。使用中設定檔的我的最愛、媒體庫、觀看紀錄、影集、統計和設定在有變更時會以 `AllStreams-sync.json`（其他設定檔：`AllStreams-sync-<name>.json`）寫入其中。當一台電腦發現另一台電腦寫入的較新資料時，會詢問要載入它（應用程式將重新啟動）還是保留自己的資料。上次的網站和頁面依電腦分別保存。
+
+**備份：** 設定 → 資料與同步 → 備份 → 匯出… / 匯入…。使用中設定檔的設定、我的最愛、媒體庫、紀錄和統計會寫入 `allstreams-backup-YYYY-MM-DD.json`。匯入時會要求確認並重新啟動應用程式。
 
 ---
 
@@ -327,6 +375,7 @@ GitHub Actions（`.github/workflows/build.yml`）會執行兩套測試，接著�
 
 - 匿名使用統計使用 **Google Analytics 4**。此功能為**選用**：預設為開啟，可隨時在設定中關閉。未設定 GA4 憑證的建置版本絕不傳送任何資料。
 - 傳送的內容：事件名稱與粗略數值（網站名稱、版本、語言、平台），附帶一個隨機用戶端 ID（UUID）。實際播放滿兩分鐘後，影片會以標題為 **「影片標題 (年份)」** 的網頁瀏覽傳送一次（年份取自頁面，或在設定金鑰時取自 TMDB），每次使用新的隨機 ID，並以固定網址取代真實網址，因此標題可以被計數，但永遠無法與你或彼此連結。
+- **錯誤報告**依循同一項同意：未攔截的錯誤和當機的處理程序會以 `app_error` 事件傳送，內容包含錯誤類型、已移除檔案路徑、網址、電子郵件地址和各種 ID 的錯誤第一行、錯誤在應用程式程式碼中發生的位置、版本和平台。同一個錯誤每次執行只會傳送一次，每次執行最多 10 筆。
 - 統計請求使用獨立的工作階段，與保護網站的廣告封鎖器分開。
 - 網址與搜尋文字**絕不**傳送。搜尋紀錄絕不寫入磁碟；觀看紀錄和統計只保留在這台電腦，並可在設定中關閉。
 
@@ -349,14 +398,22 @@ src/
 │   ├── lock.js           Parental lock (PIN hash, locked groups)
 │   ├── pin-prompt.js     PIN window
 │   ├── analytics.js      Optional anonymous statistics (GA4)
-│   ├── features/         IPC: search, library, history, player, palette, sleep timer, next episode, lock, profiles, backup, health…
-│   └── services/         Search engine, TMDB, site health, video detection, next episode, sleep timer, film titles, data stores
+│   ├── error-report.js   Anonymous error reports (with the statistics consent)
+│   ├── features/         IPC: search, library, history, player, palette, discover, subtitles, sleep timer, next episode,
+│   │                     intro skip, lock, profiles, backup, sync, updates, site list, health…
+│   └── services/         Search engine, TMDB, site health and probe, site list, sync file, update check, video detection,
+│                         next episode, sleep timer, subtitles, film titles, data stores
 ├── preload/index.js      Safe API bridge for the UI pages
-├── renderer/             UI pages: toolbar, search, library, palette, settings, PIN, about
+├── renderer/             UI pages: toolbar, search, library, palette, settings, subtitles, PIN, about
+│   ├── styles/           Stylesheets by area (styles.css imports them in cascade order)
+│   └── scripts/          One script per page, plus shared.js (helpers also used by main and tests)
 ├── data/sites.js         Site list
 ├── data/analytics.js     GA4 configuration (credentials: env or analytics.local.json)
 └── locales/*.json        26 language files
 test/                     Unit tests (*.test.js) and the end-to-end test (e2e/smoke.js)
+scripts/                  Weekly site list check (site-report.js, fmhy.js) and release notes
+packaging/homebrew/       Homebrew cask template
+docs/                     READMEs in 26 languages, screenshots, macOS signing guide
 ```
 
 ---
@@ -372,6 +429,8 @@ test/                     Unit tests (*.test.js) and the end-to-end test (e2e/sm
 - `group`：群組 ID；其顯示名稱為語言檔中的 `group_<id>` 鍵。
 - `domains`：網站本身及其鏡像網域；只允許導覽至這些網域。
 
+推送到 `main` 後，已安裝的應用程式會在六小時內取得新網站，不需要發布 release。
+
 ---
 
 ## 新增語言
@@ -384,6 +443,6 @@ test/                     Unit tests (*.test.js) and the end-to-end test (e2e/sm
 
 ## 授權
 
-MIT
+MIT，請參閱 [LICENSE](../LICENSE)。
 
 > AllStreams 只是一個瀏覽器；它不託管也不散布任何內容。所列的第三方網站須對其內容及其合法性負責。使用者有責任遵守所在國家的法律。

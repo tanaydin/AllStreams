@@ -6,7 +6,7 @@ Basiert auf Electron; läuft unter Linux, Windows und macOS. Die Website-Liste w
 
 🌍 [English](README.en.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [Nederlands](README.nl.md) · [Svenska](README.sv.md) · [Polski](README.pl.md) · [Čeština](README.cs.md) · [Magyar](README.hu.md) · [Română](README.ro.md) · [Ελληνικά](README.el.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [العربية](README.ar.md) · [فارسی](README.fa.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-![Hauptbildschirm](screenshots/main.png)
+![Hauptbildschirm](screenshots/where-to-watch.png)
 
 ---
 
@@ -17,8 +17,9 @@ Basiert auf Electron; läuft unter Linux, Windows und macOS. Die Website-Liste w
 - [Tastenkürzel](#tastenkürzel)
 - [Funktionen im Detail](#funktionen-im-detail)
 - [Installation](#installation)
+- [Updates](#updates)
 - [Entwicklung und Build](#entwicklung-und-build)
-- [Datenordner und Sicherung](#datenordner-und-sicherung)
+- [Datenordner, Synchronisierung und Sicherung](#datenordner-synchronisierung-und-sicherung)
 - [Datenschutz](#datenschutz)
 - [Projektstruktur](#projektstruktur)
 - [Eine Website hinzufügen](#eine-website-hinzufügen)
@@ -32,11 +33,14 @@ Basiert auf Electron; läuft unter Linux, Windows und macOS. Die Website-Liste w
 | | |
 |---|---|
 | 🛡️ **Schutz vor Popups und Werbung** | Neue Fenster/Popups, Weiterleitungen auf fremde Websites sowie Werbe- und Tracker-Anfragen werden blockiert. |
+| 🎞️ **Entdecken** | Angesagte, beliebte, neue und bestbewertete Filme und Serien von TMDB, dazu Vorschläge auf Basis dessen, was du gesehen hast. |
 | 🔎 **Alle Websites durchsuchen** | Sucht einen Film oder eine Serie gleichzeitig auf Hunderten Websites; Ergebnisse werden pro Website oder nach Titel zusammengefasst angezeigt, mit Filtern für Jahr, Typ und Genre. |
 | 📍 **Wo ansehen** | Wähle einen TMDB-Treffer und sieh live, welche Websites diesen Film haben, inklusive anderer Fassungen und Fortsetzungen. |
 | ⌨️ **Befehlspalette** | `Ctrl+P` findet jede Website, jeden gespeicherten Film, jede Playlist, jeden Verlaufseintrag, jedes Profil und jeden Befehl, wenn du ein paar Buchstaben tippst. |
 | ⏯️ **Dort weiterschauen, wo du aufgehört hast** | Jeder angesehene Film und jede Folge wird erfasst; die Videoposition wird alle 5 Sekunden gespeichert und beim erneuten Öffnen der Seite wiederhergestellt. |
-| 📚 **Bibliothek** | „Später ansehen“-Liste, Playlists mit Einträgen von verschiedenen Websites, Wiedergabeverlauf und Wiedergabestatistiken. |
+| 📚 **Bibliothek** | „Später ansehen“-Liste, Playlists mit Einträgen von verschiedenen Websites, die Serien, denen du folgst, Wiedergabeverlauf und Wiedergabestatistiken. |
+| 💬 **Untertitel** | Eine lokale Untertiteldatei laden oder OpenSubtitles durchsuchen (mit deinem eigenen Schlüssel) und sie über dem Video jeder Website anzeigen. |
+| ⏩ **Intros überspringen** | Klickt den „Intro überspringen“-Knopf der Website; `Ctrl+.` springt von Hand 85 Sekunden vor. |
 | ⏭️ **Nächste Folge automatisch** | Kurz vor dem Ende einer Folge startet die nächste nach einem 10-Sekunden-Countdown. |
 | 🌙 **Schlaftimer** | Das Video nach 15–120 Minuten oder am Ende des aktuellen Videos pausieren (oder die App beenden). |
 | ⭐ **Favoriten** | Lieblingsseiten mit einer einzigen Taste öffnen: `Ctrl+1…9`. |
@@ -47,11 +51,18 @@ Basiert auf Electron; läuft unter Linux, Windows und macOS. Die Website-Liste w
 | 🩺 **Website-Prüfung** | Erkennt Websites, die nicht erreichbar oder auf eine neue Domain umgezogen sind; aktualisiert eine umgezogene Website mit einem Klick. |
 | 🎬 **TMDB-Integration** | Mit deinem eigenen TMDB-Schlüssel zeigt die Suche Poster, Jahr, Bewertung und Inhaltsangabe. |
 | 🌍 **26 Sprachen** | 26 Oberflächensprachen; die Systemsprache wird automatisch erkannt. |
+| ☁️ **Synchronisierung** | Favoriten, Bibliothek, Verlauf und Einstellungen auf deinen Computern gleich halten, über einen Ordner, den Dropbox, iCloud Drive, OneDrive oder Syncthing synchronisiert. |
 | 💾 **Sicherung** | Profildaten als einzelne JSON-Datei exportieren / wiederherstellen. |
+| 🔄 **Updates** | Die App sucht auf GitHub nach neuen Versionen und zeigt, was sich geändert hat; der Windows-Installer und das Linux-AppImage aktualisieren sich selbst. Die Website-Liste aktualisiert sich ohne neue Version. |
 
 ---
 
 ## Screenshots
+
+### Hauptfenster
+Die Seite des Films, aus der Suche geöffnet: Popups, Weiterleitungen und Werbung werden blockiert; die Symbolleiste enthält das Suchfeld, die Website-Auswahl, Bibliothek, Speichern, Bild im Bild, Mini-Player, Untertitel, Schlaftimer und Favoriten.
+
+![Hauptfenster](screenshots/main.png)
 
 ### Suche über mehrere Websites
 Die Suche beginnt mit deinen Favoriten und weitet sich auf alle aktivierten Websites aus. Mit Gruppenfiltern, letzten Suchen, Filtern für Jahr / Typ / Genre, den Ansichten „Nach Seite / Nach Titel“ und der Ansicht „Wo ansehen“.
@@ -59,7 +70,7 @@ Die Suche beginnt mit deinen Favoriten und weitet sich auf alle aktivierten Webs
 ![Suche](screenshots/search.png)
 
 ### Wo ansehen
-Klicke auf einen TMDB-Treffer, um live während der Suche zu sehen, welche Websites ihn haben. Andere Jahre und Fortsetzungen werden markiert. Die Filter für Jahr, Typ und Genre stehen über den Ergebnissen; das 🌙-Symbol in der Symbolleiste zeigt einen laufenden Schlaftimer.
+Klicke auf einen TMDB-Treffer, um live während der Suche zu sehen, welche Websites ihn haben, mit der Antwortzeit jeder Website. Andere Jahre und Fortsetzungen werden markiert. Die Filter für Jahr, Typ und Genre stehen über den Ergebnissen.
 
 ![Wo ansehen](screenshots/where-to-watch.png)
 
@@ -69,7 +80,7 @@ Klicke auf einen TMDB-Treffer, um live während der Suche zu sehen, welche Websi
 ![Befehlspalette](screenshots/palette.png)
 
 ### Bibliothek
-Weiterschauen, Später ansehen, Verlauf, Statistiken und Playlists.
+Weiterschauen (mit der Fortsetzungsposition), Später ansehen, Verlauf, Serien, Entdecken, Statistiken und Playlists.
 
 ![Bibliothek](screenshots/library.png)
 
@@ -79,7 +90,7 @@ Wiedergabezeit dieser Woche und insgesamt, beendete Videos, Tage in Folge, die l
 ![Statistiken](screenshots/statistics.png)
 
 ### Einstellungen
-Profile, Kindersicherung, Sprache, Design, Startverhalten, gleichzeitige Suchen, Aktion des Schlaftimers, nächste Folge automatisch, Verlauf, Werbeblocker, Website-Gruppen, TMDB-Schlüssel, Analyse und Sicherung.
+In Karten gruppiert, mit seitlicher Navigation: Allgemein (Profile, Sprache, Design, Start), Wiedergabe, Suche & Dienste (gleichzeitige Suchen, TMDB- und OpenSubtitles-Schlüssel), Websites (Gruppen, einzelne Websites, Website-Prüfung), Datenschutz & Sicherheit (Verlauf, Statistiken, Kindersicherung), Daten & Synchronisierung (Sync-Ordner, Sicherung) und Updates.
 
 ![Einstellungen](screenshots/settings.png)
 
@@ -126,6 +137,7 @@ Das Anwendungsmenü ist ausgeblendet, aber alle seine Tastenkürzel funktioniere
 | `Ctrl + Shift + P` | Bild im Bild |
 | `Ctrl + Shift + M` | Mini-Player |
 | `Ctrl + Shift + S` | Schlaftimer |
+| `Ctrl + Shift + U` | Untertitel |
 
 ### Videoplayer
 
@@ -138,6 +150,7 @@ Diese funktionieren, solange die Website den Fokus hat, für das Hauptvideo der 
 | `Ctrl + ]` / `Ctrl + [` | Schneller / langsamer (in 0,25×-Schritten) |
 | `Ctrl + \` | Normale Geschwindigkeit |
 | `Ctrl + Space` | Wiedergabe / Pause |
+| `Ctrl + .` | 85 Sekunden überspringen (Intro) |
 
 ### Fenster
 
@@ -159,6 +172,7 @@ Diese funktionieren, solange die Website den Fokus hat, für das Hauptvideo der 
 | 🔖 | Diese Seite speichern |
 | ⧉ | Bild im Bild |
 | ▣ | Mini-Player |
+| 💬 | Untertitel |
 | 🌙 | Schlaftimer (zeigt während der Laufzeit die verbleibenden Minuten) |
 | ☆ / ★ | Favorit hinzufügen / entfernen |
 | ⚙ | Einstellungen |
@@ -185,6 +199,16 @@ Diese funktionieren, solange die Website den Fokus hat, für das Hauptvideo der 
 - **Wo ansehen:** Klicke auf einen TMDB-Treffer, um die Websites aufzulisten, die diesen Film haben, live aktualisiert während der Suche. Exakte Treffer (gleicher Titel, Jahr ± 1) kommen zuerst, Favoriten voran; danach andere Jahre (Neuverfilmungen, markiert mit „anderes Jahr“) und Fortsetzungen (Titel beginnt mit dem Filmtitel, markiert mit „verwandt“).
 - Jedes Ergebnis kann über sein Menü zu „Später ansehen“ oder einer Playlist hinzugefügt werden.
 
+### Entdecken
+- Bibliothek → Entdecken: Für dich (Vorschläge auf Basis dessen, was du gesehen hast), Im Trend, Beliebt, Neu und Bestbewertet, für Filme oder Serien, mit Genrefilter. Benötigt deinen TMDB-Schlüssel.
+- Klicke auf einen Titel, um zu sehen, wo er läuft.
+
+### Serien
+- Folgenseiten werden erkannt (S02E05, „Staffel 2 Folge 5“…) und die Serie erscheint unter Bibliothek → Serien mit der zuletzt gesehenen Folge und einem Link zur nächsten.
+
+### Untertitel
+- `Ctrl+Shift+U` oder 💬: eine lokale `.srt`- / `.vtt`-Datei laden oder [OpenSubtitles](https://www.opensubtitles.com/consumers) mit deinem eigenen API-Schlüssel durchsuchen und die Untertitel über dem Video der Seite anzeigen, auch in einem iframe. Das Timing lässt sich verschieben.
+
 ### Weiterschauen und Verlauf
 - Film- und Folgenseiten (nicht Start- oder Suchseiten einer Website) werden mit Titel und Titelbild (`og:image`) erfasst.
 - Das Hauptvideo der Seite (länger als eine Minute, auch innerhalb eines iframe) wird erkannt und seine Position alle 5 Sekunden gespeichert.
@@ -207,9 +231,11 @@ Diese funktionieren, solange die Website den Fokus hat, für das Hauptvideo der 
 - **Playlists:** Einträge von beliebigen Websites; erstellen, umbenennen, löschen, per Drag & Drop neu anordnen. Bei der Wiedergabe aus einer Playlist springst du mit Tastenkürzeln zum vorherigen/nächsten Eintrag.
 
 ### Websites
-- **Über 450 Websites**, gruppiert nach Filme & Serien, Anime, Zeichentrick, Asiatische Dramen, Live-TV, Live-Sport, Sport-Wiederholungen, Klassiker, Filmarchive, Indie, Watch-Partys und mehr.
+- **Über 480 Websites**, gruppiert nach Filme & Serien, Anime, Zeichentrick, Asiatische Dramen, Live-TV, Live-Sport, Sport-Wiederholungen, Klassiker, Filmarchive, Indie, Watch-Partys und mehr.
 - Gruppen oder einzelne Websites können in den Einstellungen deaktiviert werden.
 - **Beim Start öffnen:** erster Favorit, letzte Website, letzte Seite oder die erste Website der Liste.
+- **Die Liste aktualisiert sich selbst:** Installierte Apps laden `src/data/sites.js` alle 6 Stunden von GitHub herunter (als Daten gelesen, nie ausgeführt, Eintrag für Eintrag geprüft) und verwenden die neue Liste ab dem nächsten Start; eine neue Version ist nicht nötig.
+- **Wöchentliche Prüfung:** Ein GitHub-Actions-Workflow vergleicht die Liste jeden Montag mit [fmhy.net/video](https://fmhy.net/video), prüft jede Website und öffnet einen Pull Request, der neue Websites hinzufügt, geänderte Domains umzieht und tote entfernt.
 
 ### Website-Prüfung
 - Läuft auf Wunsch aus den Einstellungen oder automatisch einmal täglich (1 Minute nach dem Start).
@@ -221,6 +247,7 @@ Diese funktionieren, solange die Website den Fokus hat, für das Hauptvideo der 
 - **Bild im Bild:** natives Bild im Bild für das Hauptvideo der Seite; fällt auf den Mini-Player zurück, wenn die Website es verweigert.
 - **Mini-Player:** Das Fenster schrumpft in eine Bildschirmecke und bleibt im Vordergrund; erneut drücken zum Wiederherstellen.
 - **Tastatursteuerung:** Spulen, Lautstärke, Geschwindigkeit und Wiedergabe/Pause für das Hauptvideo (siehe [Videoplayer](#videoplayer)).
+- **Intros überspringen:** Der eigene „Intro überspringen“-Knopf der Website (auch Rückblick, Abspann) wird automatisch geklickt; `Ctrl+.` springt von Hand 85 Sekunden vor. Lässt sich in den Einstellungen ausschalten.
 - **Nächste Folge automatisch:** 15 Sekunden vor dem Ende werden die Seite und ihre Player-Frames nach einem Link „nächste Folge“ durchsucht; ihm wird nach einem 10-Sekunden-Countdown gefolgt, der abgebrochen oder übersprungen werden kann („Jetzt abspielen“). Kann in den Einstellungen deaktiviert werden.
 - **Schlaftimer:** 15, 30, 45, 60, 90 oder 120 Minuten oder „Wenn dieses Video endet“; „+10 Min.“ verlängert ihn. Eine Minute vorher kommt eine Benachrichtigung. Am Ende wird das Video pausiert und der Vollbildmodus verlassen oder die App beendet (Einstellung). Die automatische nächste Folge wird zurückgehalten, solange der Timer auf das Videoende wartet, und noch 5 Minuten nach seinem Auslösen.
 
@@ -249,20 +276,37 @@ Arabisch, Tschechisch, Deutsch, Griechisch, Englisch, Spanisch, Persisch, Franz�
 
 ## Installation
 
-Verwende eines der erstellten Pakete (von `npm run dist` in `dist/` erzeugt):
+Lade das Paket für dein System aus dem [neuesten Release](https://github.com/tanaydin/AllStreams/releases/latest) herunter:
 
 | Plattform | Paket |
 |---|---|
-| Linux | `AllStreams-<version>.AppImage` oder `.deb` |
-| Windows | NSIS-Installer oder portable `.exe` |
-| macOS | `.dmg` |
+| Linux | `AllStreams-<version>-linux-x86_64.AppImage` oder `.deb` |
+| Windows | `AllStreams-<version>-win-setup-x64.exe` (Installer; auch arm64) oder `-win-portable.exe` |
+| macOS | `AllStreams-<version>-mac-arm64.dmg` (Apple Silicon) oder `-mac-x64.dmg` (Intel) |
+
+macOS mit Homebrew:
+
+```bash
+brew install --cask tanaydin/allstreams/allstreams
+```
 
 Linux-AppImage:
 
 ```bash
-chmod +x AllStreams-1.0.0.AppImage
-./AllStreams-1.0.0.AppImage
+chmod +x AllStreams-*-linux-x86_64.AppImage
+./AllStreams-*-linux-x86_64.AppImage
 ```
+
+Die macOS-App ist noch nicht notarisiert: Meldet macOS, sie sei beschädigt, führe einmal `xattr -dr com.apple.quarantine /Applications/AllStreams.app` aus.
+
+---
+
+## Updates
+
+- Beim Start und einmal täglich fragt die App GitHub nach dem neuesten Release (unter Einstellungen → Updates abschaltbar; „Nach Updates suchen“ dort, im Fenster „Über“ und im Menü prüft sofort). Der Hinweis zeigt die Versionshinweise und bietet Herunterladen / Später / Diese Version überspringen an.
+- **Windows-Installer und Linux-AppImage** laden das Update im Hintergrund herunter und installieren es beim Neustart.
+- **macOS, `.deb` und die portable `.exe`** öffnen die Release-Seite; mit Homebrew `brew upgrade --cask allstreams` ausführen.
+- Die **Website-Liste** aktualisiert sich auf jeder Plattform ohne neue Version (siehe [Websites](#websites)).
 
 ---
 
@@ -291,7 +335,9 @@ npm run test:e2e     # end-to-end smoke test in Electron, network blocked, tempo
 
 Unter Linux ohne Display den End-to-End-Test mit `xvfb-run -a npm run test:e2e` ausführen.
 
-GitHub Actions (`.github/workflows/build.yml`) führt beide Testsuiten aus und baut dann Pakete für Linux, Windows und macOS; ein `v*`-Tag veröffentlicht sie als Release.
+GitHub Actions (`.github/workflows/build.yml`) führt beide Testsuiten aus und baut dann Pakete für Linux, Windows und macOS. Ein Push auf `main` veröffentlicht ein Release, wenn es für die Version in `package.json` noch kein Tag `v<version>` gibt (für ein Release die Version erhöhen); auch ein gepushtes `v*`-Tag veröffentlicht eines. Die Versionshinweise entstehen aus der Commit-Nachricht „Release x.y.z“ und den Commits seit dem vorherigen Tag (`scripts/release-notes.sh`), danach wird der Homebrew-Tap aktualisiert.
+
+`.github/workflows/sites.yml` führt die wöchentliche Prüfung der Website-Liste aus (`node scripts/site-report.js`; mit `--apply` wird die Liste lokal bearbeitet). Signierung und Notarisierung für macOS beginnen, sobald die Apple-Secrets gesetzt sind: siehe [macos-signing.md](macos-signing.md).
 
 ### Umgebungsvariablen
 
@@ -301,11 +347,11 @@ GitHub Actions (`.github/workflows/build.yml`) führt beide Testsuiten aus und b
 | `ALLSTREAMS_GA_SECRET` | GA4-Measurement-Protocol-API-Secret (optional) |
 | `ALLSTREAMS_USER_DATA` | Einen anderen Datenordner verwenden (von den Tests genutzt) |
 
-Sind beide leer, ist die Analyse vollständig deaktiviert und der Nutzer wird nie gefragt. Sie können auch in `src/data/analytics.local.json` (`{ "measurementId": "…", "apiSecret": "…" }`) hinterlegt werden, das von git ignoriert wird; in der CI kommen sie aus den Secrets `GA_MEASUREMENT_ID` und `GA_API_SECRET`.
+Sind beide leer, ist die Analyse vollständig deaktiviert und der Nutzer wird nie gefragt. Sie können auch in `src/data/analytics.local.json` (`{ "measurementId": "…", "apiSecret": "…" }`) hinterlegt werden, das von git ignoriert wird; in der CI kommen sie aus den Secrets `ALLSTREAMS_GA_ID` und `ALLSTREAMS_GA_SECRET`.
 
 ---
 
-## Datenordner und Sicherung
+## Datenordner, Synchronisierung und Sicherung
 
 Alle Daten liegen im Benutzerdatenordner (Entwicklungs- und paketierte Builds teilen ihn sich):
 
@@ -315,11 +361,13 @@ Alle Daten liegen im Benutzerdatenordner (Entwicklungs- und paketierte Builds te
 | Windows | `%APPDATA%\allstreams\` |
 | macOS | `~/Library/Application Support/allstreams/` |
 
-Dateien pro Profil: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`.
-Globale Dateien: `profiles.json` (Profile und die PIN-Hashes ihrer Kindersicherung), `site-health.json`, `site-overrides.json` (Domains umgezogener Websites), `search-templates.json` (Cache für Suchvorlagen), `analytics-id.json`.
+Dateien pro Profil: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`.
+Globale Dateien: `profiles.json` (Profile und die PIN-Hashes ihrer Kindersicherung), `site-list.json` (von GitHub heruntergeladene Website-Liste), `site-health.json`, `site-overrides.json` (Domains umgezogener Websites), `search-templates.json` (Cache für Suchvorlagen), `sync.json` (Sync-Ordner dieses Computers), `analytics-id.json`.
 Das Standardprofil verwendet den Ordner selbst; andere Profile liegen in `profiles/<id>/`.
 
-**Sicherung:** Einstellungen → Sicherung → Exportieren… / Importieren…. Einstellungen, Favoriten, Bibliothek, Verlauf und Statistiken des aktiven Profils werden in `allstreams-backup-YYYY-MM-DD.json` geschrieben. Der Import fragt nach einer Bestätigung und startet die App neu.
+**Synchronisierung:** Einstellungen → Daten & Synchronisierung → Ordner wählen…: Wähle auf jedem Computer einen Ordner, den Dropbox, iCloud Drive, OneDrive, Syncthing o. Ä. synchron hält. Favoriten, Bibliothek, Verlauf, Serien, Statistiken und Einstellungen des aktiven Profils werden bei jeder Änderung dort als `AllStreams-sync.json` gespeichert (andere Profile: `AllStreams-sync-<name>.json`). Findet ein Computer neuere Daten, die ein anderer geschrieben hat, fragt er, ob sie geladen werden sollen (die App startet neu) oder ob er seine eigenen behält. Die letzte Website und Seite bleiben pro Computer.
+
+**Sicherung:** Einstellungen → Daten & Synchronisierung → Sicherung → Exportieren… / Importieren…. Einstellungen, Favoriten, Bibliothek, Verlauf und Statistiken des aktiven Profils werden in `allstreams-backup-YYYY-MM-DD.json` geschrieben. Der Import fragt nach einer Bestätigung und startet die App neu.
 
 ---
 
@@ -327,6 +375,7 @@ Das Standardprofil verwendet den Ordner selbst; andere Profile liegen in `profil
 
 - Für anonyme Nutzungsstatistiken wird **Google Analytics 4** verwendet. Das ist **optional**: Es ist standardmäßig eingeschaltet und kann jederzeit in den Einstellungen ausgeschaltet werden. Builds ohne GA4-Zugangsdaten senden nie etwas.
 - Gesendet werden: Ereignisnamen und grobe Werte (Website-Name, Version, Sprache, Plattform) mit einer zufälligen Client-ID (UUID). Nach zwei Minuten tatsächlicher Wiedergabe wird der Film einmal als Seitenaufruf mit dem Titel **„Filmtitel (Jahr)“** gesendet (das Jahr stammt von der Seite oder von TMDB, falls du einen Schlüssel eingetragen hast), jedes Mal mit einer neuen zufälligen ID und einer festen Adresse statt der echten – Titel lassen sich so zählen, aber nie dir oder einander zuordnen.
+- **Fehlerberichte** werden mit derselben Zustimmung gesendet: Nicht abgefangene Fehler und abgestürzte Prozesse werden als `app_error`-Ereignisse gesendet, mit dem Fehlertyp, seiner ersten Zeile (bereinigt um Dateipfade, Adressen, E-Mail-Adressen und IDs), der Stelle im Code der App, an der er auftrat, der Version und der Plattform. Derselbe Fehler wird einmal pro Programmlauf gesendet, höchstens 10 pro Lauf.
 - Analyse-Anfragen nutzen eine eigene Sitzung, getrennt vom Werbeblocker, der die Websites schützt.
 - URLs und Suchtexte werden **nie** gesendet. Der Suchverlauf wird nie auf die Festplatte geschrieben; Wiedergabeverlauf und Statistiken bleiben auf diesem Computer und können in den Einstellungen deaktiviert werden.
 
@@ -349,14 +398,22 @@ src/
 │   ├── lock.js           Parental lock (PIN hash, locked groups)
 │   ├── pin-prompt.js     PIN window
 │   ├── analytics.js      Optional anonymous statistics (GA4)
-│   ├── features/         IPC: search, library, history, player, palette, sleep timer, next episode, lock, profiles, backup, health…
-│   └── services/         Search engine, TMDB, site health, video detection, next episode, sleep timer, film titles, data stores
+│   ├── error-report.js   Anonymous error reports (with the statistics consent)
+│   ├── features/         IPC: search, library, history, player, palette, discover, subtitles, sleep timer, next episode,
+│   │                     intro skip, lock, profiles, backup, sync, updates, site list, health…
+│   └── services/         Search engine, TMDB, site health and probe, site list, sync file, update check, video detection,
+│                         next episode, sleep timer, subtitles, film titles, data stores
 ├── preload/index.js      Safe API bridge for the UI pages
-├── renderer/             UI pages: toolbar, search, library, palette, settings, PIN, about
+├── renderer/             UI pages: toolbar, search, library, palette, settings, subtitles, PIN, about
+│   ├── styles/           Stylesheets by area (styles.css imports them in cascade order)
+│   └── scripts/          One script per page, plus shared.js (helpers also used by main and tests)
 ├── data/sites.js         Site list
 ├── data/analytics.js     GA4 configuration (credentials: env or analytics.local.json)
 └── locales/*.json        26 language files
 test/                     Unit tests (*.test.js) and the end-to-end test (e2e/smoke.js)
+scripts/                  Weekly site list check (site-report.js, fmhy.js) and release notes
+packaging/homebrew/       Homebrew cask template
+docs/                     READMEs in 26 languages, screenshots, macOS signing guide
 ```
 
 ---
@@ -372,6 +429,8 @@ Füge eine Zeile zu `src/data/sites.js` hinzu:
 - `group`: Gruppen-ID; ihr Anzeigename ist der Schlüssel `group_<id>` in den Sprachdateien.
 - `domains`: die Website selbst und ihre Spiegel-Domains; nur zu diesen ist Navigation erlaubt.
 
+Sobald die Änderung auf `main` gepusht ist, übernehmen installierte Apps die neue Website innerhalb von sechs Stunden, ohne Release.
+
 ---
 
 ## Eine Sprache hinzufügen
@@ -384,6 +443,6 @@ Füge eine Zeile zu `src/data/sites.js` hinzu:
 
 ## Lizenz
 
-MIT
+MIT, siehe [LICENSE](../LICENSE).
 
 > AllStreams ist nur ein Browser; es hostet oder verbreitet keine Inhalte. Die aufgeführten Websites Dritter sind für ihre Inhalte und deren Rechtmäßigkeit verantwortlich. Nutzer sind dafür verantwortlich, die Gesetze ihres Landes einzuhalten.

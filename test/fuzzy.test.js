@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { fuzzyMatch, fuzzyFilter } = require('../src/renderer/shared/fuzzy');
+const { fuzzyMatch, fuzzyFilter } = require('../src/renderer/scripts/shared');
 
 test('characters must appear in order', () => {
   assert.ok(fuzzyMatch('vmt', 'Vumeto').score >= 0);

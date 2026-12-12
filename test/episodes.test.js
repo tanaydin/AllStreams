@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { parseEpisode, seriesName, nextEpisodeUrl } = require('../src/main/services/episodes');
-const { qualityOf } = require('../src/renderer/shared/quality');
+const { qualityOf } = require('../src/renderer/scripts/shared');
 
 test('season and episode from common URL shapes', () => {
   assert.deepEqual(parseEpisode('https://x.to/watch/the-bear-s02e05'), { season: 2, episode: 5 });

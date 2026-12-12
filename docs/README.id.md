@@ -6,7 +6,7 @@ Dibangun di atas Electron; berjalan di Linux, Windows, dan macOS. Daftar situs d
 
 🌍 [English](README.en.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [Nederlands](README.nl.md) · [Svenska](README.sv.md) · [Polski](README.pl.md) · [Čeština](README.cs.md) · [Magyar](README.hu.md) · [Română](README.ro.md) · [Ελληνικά](README.el.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [العربية](README.ar.md) · [فارسی](README.fa.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-![Layar utama](screenshots/main.png)
+![Layar utama](screenshots/where-to-watch.png)
 
 ---
 
@@ -17,8 +17,9 @@ Dibangun di atas Electron; berjalan di Linux, Windows, dan macOS. Daftar situs d
 - [Pintasan keyboard](#pintasan-keyboard)
 - [Fitur secara rinci](#fitur-secara-rinci)
 - [Instalasi](#instalasi)
+- [Pembaruan](#pembaruan)
 - [Pengembangan dan build](#pengembangan-dan-build)
-- [Folder data dan cadangan](#folder-data-dan-cadangan)
+- [Folder data, sinkronisasi, dan cadangan](#folder-data-sinkronisasi-dan-cadangan)
 - [Privasi](#privasi)
 - [Struktur proyek](#struktur-proyek)
 - [Menambahkan situs](#menambahkan-situs)
@@ -32,11 +33,14 @@ Dibangun di atas Electron; berjalan di Linux, Windows, dan macOS. Daftar situs d
 | | |
 |---|---|
 | 🛡️ **Perlindungan popup dan iklan** | Jendela baru/popup, pengalihan ke situs asing, dan permintaan iklan/pelacak diblokir. |
+| 🎞️ **Jelajahi** | Film dan serial yang sedang tren, populer, baru, dan berating tertinggi dari TMDB, ditambah saran berdasarkan apa yang Anda tonton. |
 | 🔎 **Cari di semua situs** | Mencari film atau serial di ratusan situs sekaligus; hasil ditampilkan per situs atau digabung per judul, dengan filter tahun, jenis, dan genre. |
 | 📍 **Tonton di mana** | Pilih kecocokan TMDB dan lihat secara langsung situs mana yang memiliki film itu, termasuk versi lain dan sekuelnya. |
 | ⌨️ **Palet perintah** | `Ctrl+P` menemukan situs, film tersimpan, daftar putar, entri riwayat, profil, atau perintah apa pun dengan mengetik beberapa huruf. |
 | ⏯️ **Lanjutkan dari terakhir kali** | Setiap film/episode yang Anda tonton dicatat, posisi video disimpan setiap 5 detik dan dipulihkan saat halaman dibuka kembali. |
-| 📚 **Pustaka** | Daftar Tonton nanti, daftar putar berisi item dari berbagai situs, riwayat tontonan, dan statistik tontonan. |
+| 📚 **Pustaka** | Daftar Tonton nanti, daftar putar berisi item dari berbagai situs, serial yang Anda ikuti, riwayat tontonan, dan statistik tontonan. |
+| 💬 **Subtitle** | Muat file subtitle lokal atau cari di OpenSubtitles (dengan kunci Anda sendiri) dan tampilkan di atas video situs mana pun. |
+| ⏩ **Lewati intro** | Menekan tombol "Lewati intro" milik situs; `Ctrl+.` melompat 85 detik secara manual. |
 | ⏭️ **Putar episode berikutnya otomatis** | Menjelang akhir episode, episode berikutnya dimulai setelah hitungan mundur 10 detik. |
 | 🌙 **Pengatur waktu tidur** | Jeda video (atau tutup aplikasi) setelah 15–120 menit atau saat video yang diputar selesai. |
 | ⭐ **Favorit** | Buka situs favorit dengan satu tombol: `Ctrl+1…9`. |
@@ -47,11 +51,18 @@ Dibangun di atas Electron; berjalan di Linux, Windows, dan macOS. Daftar situs d
 | 🩺 **Pemeriksaan kesehatan situs** | Mendeteksi situs yang mati atau pindah ke domain baru; memperbarui situs yang pindah dengan satu klik. |
 | 🎬 **Integrasi TMDB** | Dengan kunci TMDB Anda sendiri, pencarian menampilkan poster, tahun, rating, dan sinopsis. |
 | 🌍 **26 bahasa** | 26 bahasa antarmuka; bahasa sistem terdeteksi secara otomatis. |
+| ☁️ **Sinkronisasi** | Jaga favorit, pustaka, riwayat, dan pengaturan tetap sama di komputer Anda melalui folder yang disinkronkan oleh Dropbox, iCloud Drive, OneDrive, atau Syncthing. |
 | 💾 **Cadangan** | Ekspor / pulihkan data profil sebagai satu file JSON. |
+| 🔄 **Pembaruan** | Aplikasi memeriksa versi baru di GitHub dan menampilkan apa yang berubah; penginstal Windows dan AppImage Linux memperbarui dirinya sendiri. Daftar situs diperbarui tanpa versi baru. |
 
 ---
 
 ## Tangkapan layar
+
+### Layar utama
+Halaman film yang dibuka dari pencarian: popup, pengalihan, dan iklan diblokir; bilah alat berisi kotak pencarian, pemilih situs, pustaka, simpan, gambar dalam gambar, pemutar mini, subtitle, pengatur waktu tidur, dan favorit.
+
+![Layar utama](screenshots/main.png)
 
 ### Pencarian multi-situs
 Pencarian dimulai dari situs favorit Anda lalu meluas ke setiap situs yang aktif. Dilengkapi filter grup, pencarian terbaru, filter tahun / jenis / genre, tampilan "Per situs / Per judul", dan tampilan "tonton di mana".
@@ -59,7 +70,7 @@ Pencarian dimulai dari situs favorit Anda lalu meluas ke setiap situs yang aktif
 ![Pencarian](screenshots/search.png)
 
 ### Tonton di mana
-Klik kecocokan TMDB untuk melihat situs mana yang memilikinya, secara langsung selama pencarian berjalan. Tahun lain dan sekuel diberi tanda. Filter tahun, jenis, dan genre berada di atas hasil; lencana 🌙 di bilah alat menunjukkan pengatur waktu tidur yang sedang berjalan.
+Klik kecocokan TMDB untuk melihat situs mana yang memilikinya, secara langsung selama pencarian berjalan, beserta waktu respons setiap situs. Tahun lain dan sekuel diberi tanda. Filter tahun, jenis, dan genre berada di atas hasil.
 
 ![Tonton di mana](screenshots/where-to-watch.png)
 
@@ -69,7 +80,7 @@ Klik kecocokan TMDB untuk melihat situs mana yang memilikinya, secara langsung s
 ![Palet perintah](screenshots/palette.png)
 
 ### Pustaka
-Lanjutkan menonton, Tonton nanti, Riwayat, Statistik, dan daftar putar.
+Lanjutkan menonton (dengan posisi lanjutan), Tonton nanti, Riwayat, Serial, Jelajahi, Statistik, dan daftar putar.
 
 ![Pustaka](screenshots/library.png)
 
@@ -79,7 +90,7 @@ Waktu tonton minggu ini dan total, video yang selesai, rentetan hari, 7 hari ter
 ![Statistik](screenshots/statistics.png)
 
 ### Pengaturan
-Profil, kunci orang tua, bahasa, tema, perilaku saat mulai, pencarian bersamaan, tindakan pengatur waktu tidur, putar episode berikutnya otomatis, riwayat, pemblokir iklan, grup situs, kunci TMDB, analitik, dan cadangan.
+Dikelompokkan dalam kartu dengan navigasi samping: Umum (profil, bahasa, tema, saat mulai), Pemutaran, Pencarian & layanan (pencarian bersamaan, kunci TMDB dan OpenSubtitles), Situs (grup, situs tunggal, pemeriksaan kesehatan), Privasi & keamanan (riwayat, statistik, kunci orang tua), Data & sinkronisasi (folder sinkronisasi, cadangan), dan Pembaruan.
 
 ![Pengaturan](screenshots/settings.png)
 
@@ -126,6 +137,7 @@ Menu aplikasi disembunyikan, tetapi semua pintasannya berfungsi. Di macOS gunaka
 | `Ctrl + Shift + P` | Gambar dalam gambar |
 | `Ctrl + Shift + M` | Pemutar mini |
 | `Ctrl + Shift + S` | Pengatur waktu tidur |
+| `Ctrl + Shift + U` | Subtitle |
 
 ### Pemutar video
 
@@ -138,6 +150,7 @@ Pintasan ini berfungsi saat situs sedang fokus, pada video utama halaman (bahkan
 | `Ctrl + ]` / `Ctrl + [` | Lebih cepat / lebih lambat (langkah 0,25×) |
 | `Ctrl + \` | Kecepatan normal |
 | `Ctrl + Space` | Putar / jeda |
+| `Ctrl + .` | Lompat 85 detik (intro) |
 
 ### Jendela
 
@@ -159,6 +172,7 @@ Pintasan ini berfungsi saat situs sedang fokus, pada video utama halaman (bahkan
 | 🔖 | Simpan halaman ini |
 | ⧉ | Gambar dalam gambar |
 | ▣ | Pemutar mini |
+| 💬 | Subtitle |
 | 🌙 | Pengatur waktu tidur (menampilkan sisa menit saat berjalan) |
 | ☆ / ★ | Tambahkan / hapus favorit |
 | ⚙ | Pengaturan |
@@ -185,6 +199,16 @@ Pintasan ini berfungsi saat situs sedang fokus, pada video utama halaman (bahkan
 - **Tonton di mana:** klik kecocokan TMDB untuk menampilkan situs yang memiliki film itu, diperbarui secara langsung selama pencarian berjalan. Kecocokan persis (judul sama, tahun ± 1) muncul lebih dulu, favorit di depan; lalu tahun lain (remake, ditandai "tahun lain") dan sekuel (judul yang diawali judul film, ditandai "terkait").
 - Setiap hasil dapat ditambahkan ke Tonton nanti atau daftar putar dari menunya.
 
+### Jelajahi
+- Pustaka → Jelajahi: Untuk Anda (saran dari apa yang Anda tonton), Tren, Populer, Baru, dan Rating tertinggi, untuk film atau serial, dengan filter genre. Memerlukan kunci TMDB Anda.
+- Klik judul untuk melihat di mana menontonnya.
+
+### Serial
+- Halaman episode dikenali (S02E05, "season 2 episode 5"...) dan serialnya dicantumkan di Pustaka → Serial beserta episode terakhir yang ditonton dan tautan ke episode berikutnya.
+
+### Subtitle
+- `Ctrl+Shift+U` atau 💬: muat file `.srt` / `.vtt` lokal, atau cari di [OpenSubtitles](https://www.opensubtitles.com/consumers) dengan kunci API Anda sendiri, lalu tampilkan di atas video halaman, bahkan di dalam iframe. Waktunya dapat digeser.
+
 ### Lanjutkan menonton dan riwayat
 - Halaman film/episode (bukan beranda atau halaman pencarian situs) dicatat beserta judul dan gambar sampulnya (`og:image`).
 - Video utama halaman (lebih dari satu menit, bahkan di dalam iframe) ditemukan dan posisinya disimpan setiap 5 detik.
@@ -207,9 +231,11 @@ Pintasan ini berfungsi saat situs sedang fokus, pada video utama halaman (bahkan
 - **Daftar putar:** item dari situs mana pun; buat, ganti nama, hapus, atur ulang dengan seret dan lepas. Saat memutar dari daftar putar, lompat ke item sebelumnya/berikutnya dengan pintasan.
 
 ### Situs
-- **450+ situs** dikelompokkan sebagai film & serial, anime, kartun, drama Asia, TV langsung, olahraga langsung, siaran ulang olahraga, klasik, arsip film, indie, nonton bareng, dan lainnya.
+- **480+ situs** dikelompokkan sebagai film & serial, anime, kartun, drama Asia, TV langsung, olahraga langsung, siaran ulang olahraga, klasik, arsip film, indie, nonton bareng, dan lainnya.
 - Grup atau situs tertentu dapat dinonaktifkan di pengaturan.
 - **Saat mulai buka:** favorit pertama, situs terakhir, halaman terakhir, atau situs pertama di daftar.
+- **Daftar memperbarui dirinya sendiri:** aplikasi yang terpasang mengunduh `src/data/sites.js` dari GitHub setiap 6 jam (dibaca sebagai data, tidak pernah dijalankan, diperiksa entri demi entri) dan memakai daftar baru sejak dimulai berikutnya; tidak perlu versi baru.
+- **Pemeriksaan mingguan:** alur kerja GitHub Actions membandingkan daftar dengan [fmhy.net/video](https://fmhy.net/video) setiap Senin, menguji setiap situs, dan membuka pull request yang menambahkan situs baru, memindahkan domain yang berubah, dan menghapus situs yang mati.
 
 ### Pemeriksaan kesehatan situs
 - Dijalankan sesuai permintaan dari pengaturan, atau otomatis sekali sehari (1 menit setelah aplikasi dimulai).
@@ -221,6 +247,7 @@ Pintasan ini berfungsi saat situs sedang fokus, pada video utama halaman (bahkan
 - **Gambar dalam gambar:** PiP bawaan untuk video utama halaman; beralih ke pemutar mini jika situs menolak.
 - **Pemutar mini:** jendela mengecil ke sudut layar dan tetap di atas; tekan lagi untuk memulihkan.
 - **Kontrol keyboard:** lompat, volume, kecepatan, dan putar/jeda untuk video utama (lihat [Pemutar video](#pemutar-video)).
+- **Lewati intro:** tombol "Lewati intro" (rekap, kredit) milik situs diklik secara otomatis; `Ctrl+.` melompat 85 detik secara manual. Dapat dimatikan di pengaturan.
 - **Putar episode berikutnya otomatis:** 15 detik sebelum akhir, halaman dan frame pemutarnya dicari tautan "episode berikutnya"; tautan itu diikuti setelah hitungan mundur 10 detik yang dapat dibatalkan atau dilewati ("Putar sekarang"). Dapat dimatikan di pengaturan.
 - **Pengatur waktu tidur:** 15, 30, 45, 60, 90, atau 120 menit, atau "Saat video ini selesai"; "+10 mnt" memperpanjangnya. Notifikasi muncul satu menit sebelumnya. Saat selesai, video dijeda dan layar penuh ditinggalkan, atau aplikasi ditutup (pengaturan). Putar episode berikutnya otomatis ditahan selama pengatur waktu menunggu akhir video dan selama 5 menit setelah berbunyi.
 
@@ -249,20 +276,37 @@ Arab, Ceko, Jerman, Yunani, Inggris, Spanyol, Persia, Prancis, Hindi, Hungaria, 
 
 ## Instalasi
 
-Gunakan salah satu paket yang sudah dibuat (dihasilkan ke `dist/` oleh `npm run dist`):
+Unduh paket untuk sistem Anda dari [rilis terbaru](https://github.com/tanaydin/AllStreams/releases/latest):
 
 | Platform | Paket |
 |---|---|
-| Linux | `AllStreams-<version>.AppImage` atau `.deb` |
-| Windows | Penginstal NSIS atau `.exe` portabel |
-| macOS | `.dmg` |
+| Linux | `AllStreams-<version>-linux-x86_64.AppImage` atau `.deb` |
+| Windows | `AllStreams-<version>-win-setup-x64.exe` (penginstal; juga arm64) atau `-win-portable.exe` |
+| macOS | `AllStreams-<version>-mac-arm64.dmg` (Apple silicon) atau `-mac-x64.dmg` (Intel) |
+
+macOS dengan Homebrew:
+
+```bash
+brew install --cask tanaydin/allstreams/allstreams
+```
 
 AppImage Linux:
 
 ```bash
-chmod +x AllStreams-1.0.0.AppImage
-./AllStreams-1.0.0.AppImage
+chmod +x AllStreams-*-linux-x86_64.AppImage
+./AllStreams-*-linux-x86_64.AppImage
 ```
+
+Aplikasi macOS belum dinotarisasi: jika macOS mengatakan aplikasi rusak, jalankan `xattr -dr com.apple.quarantine /Applications/AllStreams.app` sekali.
+
+---
+
+## Pembaruan
+
+- Saat mulai dan sekali sehari, aplikasi menanyakan rilis terbaru ke GitHub (dapat dimatikan di Pengaturan → Pembaruan; "Periksa pembaruan" di sana, di Tentang, dan di menu langsung memeriksa). Pemberitahuannya menampilkan catatan rilis dan menawarkan Unduh / Nanti / Lewati versi ini.
+- **Penginstal Windows dan AppImage Linux** mengunduh pembaruan di latar belakang dan memasangnya saat dimulai ulang.
+- **macOS, `.deb`, dan `.exe` portabel** membuka halaman rilis; dengan Homebrew jalankan `brew upgrade --cask allstreams`.
+- **Daftar situs** diperbarui di semua platform tanpa versi baru (lihat [Situs](#situs)).
 
 ---
 
@@ -291,7 +335,9 @@ npm run test:e2e     # end-to-end smoke test in Electron, network blocked, tempo
 
 Di Linux tanpa layar, jalankan pengujian end-to-end dengan `xvfb-run -a npm run test:e2e`.
 
-GitHub Actions (`.github/workflows/build.yml`) menjalankan kedua rangkaian pengujian, lalu membangun paket Linux, Windows, dan macOS; tag `v*` menerbitkannya sebagai rilis.
+GitHub Actions (`.github/workflows/build.yml`) menjalankan kedua rangkaian pengujian, lalu membangun paket Linux, Windows, dan macOS. Push ke `main` menerbitkan rilis jika versi di `package.json` belum memiliki tag `v<versi>` (naikkan versi untuk merilis); push tag `v*` juga menerbitkan rilis. Catatan rilis diambil dari pesan commit "Release x.y.z" dan commit sejak tag sebelumnya (`scripts/release-notes.sh`), lalu Homebrew tap diperbarui.
+
+`.github/workflows/sites.yml` menjalankan pemeriksaan mingguan daftar situs (`node scripts/site-report.js`; tambahkan `--apply` untuk mengubah daftar secara lokal). Penandatanganan dan notarisasi macOS dimulai begitu secret Apple diatur: lihat [macos-signing.md](macos-signing.md).
 
 ### Variabel lingkungan
 
@@ -301,11 +347,11 @@ GitHub Actions (`.github/workflows/build.yml`) menjalankan kedua rangkaian pengu
 | `ALLSTREAMS_GA_SECRET` | API secret GA4 Measurement Protocol (opsional) |
 | `ALLSTREAMS_USER_DATA` | Gunakan folder data lain (dipakai oleh pengujian) |
 
-Jika keduanya kosong, analitik sepenuhnya mati dan pengguna tidak pernah ditanya. Keduanya juga dapat disimpan di `src/data/analytics.local.json` (`{ "measurementId": "…", "apiSecret": "…" }`), yang diabaikan oleh git; di CI keduanya berasal dari secret `GA_MEASUREMENT_ID` dan `GA_API_SECRET`.
+Jika keduanya kosong, analitik sepenuhnya mati dan pengguna tidak pernah ditanya. Keduanya juga dapat disimpan di `src/data/analytics.local.json` (`{ "measurementId": "…", "apiSecret": "…" }`), yang diabaikan oleh git; di CI keduanya berasal dari secret `ALLSTREAMS_GA_ID` dan `ALLSTREAMS_GA_SECRET`.
 
 ---
 
-## Folder data dan cadangan
+## Folder data, sinkronisasi, dan cadangan
 
 Semua data berada di folder data pengguna (digunakan bersama oleh build pengembangan dan build terpaket):
 
@@ -315,11 +361,13 @@ Semua data berada di folder data pengguna (digunakan bersama oleh build pengemba
 | Windows | `%APPDATA%\allstreams\` |
 | macOS | `~/Library/Application Support/allstreams/` |
 
-File per profil: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`.
-File global: `profiles.json` (profil dan hash PIN kunci orang tuanya), `site-health.json`, `site-overrides.json` (domain situs yang pindah), `search-templates.json` (cache templat pencarian), `analytics-id.json`.
+File per profil: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`.
+File global: `profiles.json` (profil dan hash PIN kunci orang tuanya), `site-list.json` (daftar situs yang diunduh dari GitHub), `site-health.json`, `site-overrides.json` (domain situs yang pindah), `search-templates.json` (cache templat pencarian), `sync.json` (folder sinkronisasi komputer ini), `analytics-id.json`.
 Profil bawaan menggunakan folder itu sendiri; profil lain berada di `profiles/<id>/`.
 
-**Cadangan:** Pengaturan → Cadangan → Ekspor… / Impor…. Pengaturan, favorit, pustaka, riwayat, dan statistik profil aktif ditulis ke `allstreams-backup-YYYY-MM-DD.json`. Impor meminta konfirmasi dan memulai ulang aplikasi.
+**Sinkronisasi:** Pengaturan → Data & sinkronisasi → Pilih folder…: di setiap komputer, pilih folder yang disinkronkan oleh Dropbox, iCloud Drive, OneDrive, Syncthing, atau layanan serupa. Favorit, pustaka, riwayat, serial, statistik, dan pengaturan profil aktif ditulis ke sana sebagai `AllStreams-sync.json` (profil lain: `AllStreams-sync-<name>.json`) setiap kali berubah. Saat sebuah komputer menemukan data lebih baru yang ditulis komputer lain, ia bertanya apakah akan memuatnya (aplikasi dimulai ulang) atau mempertahankan datanya sendiri. Situs dan halaman terakhir tetap per komputer.
+
+**Cadangan:** Pengaturan → Data & sinkronisasi → Cadangan → Ekspor… / Impor…. Pengaturan, favorit, pustaka, riwayat, dan statistik profil aktif ditulis ke `allstreams-backup-YYYY-MM-DD.json`. Impor meminta konfirmasi dan memulai ulang aplikasi.
 
 ---
 
@@ -327,6 +375,7 @@ Profil bawaan menggunakan folder itu sendiri; profil lain berada di `profiles/<i
 
 - **Google Analytics 4** digunakan untuk statistik penggunaan anonim. Fitur ini **opsional**: aktif secara bawaan dan dapat dimatikan kapan saja di pengaturan. Build tanpa kredensial GA4 tidak pernah mengirim apa pun.
 - Yang dikirim: nama peristiwa dan nilai umum (nama situs, versi, bahasa, platform) dengan ID klien acak (UUID). Setelah dua menit pemutaran nyata, film dikirim satu kali sebagai tampilan halaman berjudul **"Judul film (tahun)"** (tahun diambil dari halaman, atau dari TMDB jika Anda mengatur kunci), dengan ID acak baru setiap kali dan alamat tetap sebagai ganti alamat sebenarnya, sehingga judul dapat dihitung tetapi tidak pernah dapat dikaitkan dengan Anda atau satu sama lain.
+- **Laporan kesalahan** dikirim dengan persetujuan yang sama: kesalahan yang tidak tertangani dan proses yang mogok dikirim sebagai peristiwa `app_error` dengan jenis kesalahan, baris pertamanya yang sudah dibersihkan dari path file, alamat, alamat e-mail, dan ID, lokasi terjadinya di kode aplikasi, versi, dan platform. Kesalahan yang sama dikirim sekali per jalannya aplikasi, paling banyak 10 per jalannya aplikasi.
 - Permintaan analitik menggunakan sesinya sendiri, terpisah dari pemblokir iklan yang melindungi situs.
 - URL dan teks pencarian **tidak pernah** dikirim. Riwayat pencarian tidak pernah ditulis ke disk; riwayat tontonan dan statistik tetap di komputer ini dan dapat dimatikan di pengaturan.
 
@@ -349,14 +398,22 @@ src/
 │   ├── lock.js           Parental lock (PIN hash, locked groups)
 │   ├── pin-prompt.js     PIN window
 │   ├── analytics.js      Optional anonymous statistics (GA4)
-│   ├── features/         IPC: search, library, history, player, palette, sleep timer, next episode, lock, profiles, backup, health…
-│   └── services/         Search engine, TMDB, site health, video detection, next episode, sleep timer, film titles, data stores
+│   ├── error-report.js   Anonymous error reports (with the statistics consent)
+│   ├── features/         IPC: search, library, history, player, palette, discover, subtitles, sleep timer, next episode,
+│   │                     intro skip, lock, profiles, backup, sync, updates, site list, health…
+│   └── services/         Search engine, TMDB, site health and probe, site list, sync file, update check, video detection,
+│                         next episode, sleep timer, subtitles, film titles, data stores
 ├── preload/index.js      Safe API bridge for the UI pages
-├── renderer/             UI pages: toolbar, search, library, palette, settings, PIN, about
+├── renderer/             UI pages: toolbar, search, library, palette, settings, subtitles, PIN, about
+│   ├── styles/           Stylesheets by area (styles.css imports them in cascade order)
+│   └── scripts/          One script per page, plus shared.js (helpers also used by main and tests)
 ├── data/sites.js         Site list
 ├── data/analytics.js     GA4 configuration (credentials: env or analytics.local.json)
 └── locales/*.json        26 language files
 test/                     Unit tests (*.test.js) and the end-to-end test (e2e/smoke.js)
+scripts/                  Weekly site list check (site-report.js, fmhy.js) and release notes
+packaging/homebrew/       Homebrew cask template
+docs/                     READMEs in 26 languages, screenshots, macOS signing guide
 ```
 
 ---
@@ -372,6 +429,8 @@ Tambahkan satu baris ke `src/data/sites.js`:
 - `group`: id grup; nama tampilannya adalah kunci `group_<id>` di file bahasa.
 - `domains`: situs itu sendiri dan domain mirror-nya; navigasi hanya diizinkan ke domain ini.
 
+Setelah di-push ke `main`, aplikasi yang terpasang mendapatkan situs baru dalam enam jam, tanpa rilis.
+
 ---
 
 ## Menambahkan bahasa
@@ -384,6 +443,6 @@ Tambahkan satu baris ke `src/data/sites.js`:
 
 ## Lisensi
 
-MIT
+MIT, lihat [LICENSE](../LICENSE).
 
 > AllStreams hanyalah peramban; aplikasi ini tidak menghosting atau mendistribusikan konten apa pun. Situs pihak ketiga yang tercantum bertanggung jawab atas konten dan legalitasnya. Pengguna bertanggung jawab untuk mematuhi hukum di negaranya.

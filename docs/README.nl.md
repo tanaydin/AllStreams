@@ -6,7 +6,7 @@ Gebouwd op Electron; draait op Linux, Windows en macOS. De sitelijst is samenges
 
 🌍 [English](README.en.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [Nederlands](README.nl.md) · [Svenska](README.sv.md) · [Polski](README.pl.md) · [Čeština](README.cs.md) · [Magyar](README.hu.md) · [Română](README.ro.md) · [Ελληνικά](README.el.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [العربية](README.ar.md) · [فارسی](README.fa.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-![Hoofdscherm](screenshots/main.png)
+![Hoofdscherm](screenshots/where-to-watch.png)
 
 ---
 
@@ -17,8 +17,9 @@ Gebouwd op Electron; draait op Linux, Windows en macOS. De sitelijst is samenges
 - [Sneltoetsen](#sneltoetsen)
 - [Functies in detail](#functies-in-detail)
 - [Installatie](#installatie)
+- [Updates](#updates)
 - [Ontwikkelen en bouwen](#ontwikkelen-en-bouwen)
-- [Gegevensmap en back-up](#gegevensmap-en-back-up)
+- [Gegevensmap, synchronisatie en back-up](#gegevensmap-synchronisatie-en-back-up)
 - [Privacy](#privacy)
 - [Projectstructuur](#projectstructuur)
 - [Een site toevoegen](#een-site-toevoegen)
@@ -32,11 +33,14 @@ Gebouwd op Electron; draait op Linux, Windows en macOS. De sitelijst is samenges
 | | |
 |---|---|
 | 🛡️ **Bescherming tegen pop-ups en advertenties** | Nieuwe vensters/pop-ups, doorverwijzingen naar vreemde sites en advertentie-/trackerverzoeken worden geblokkeerd. |
+| 🎞️ **Ontdekken** | Trending, populaire, nieuwe en best beoordeelde films en series van TMDB, plus suggesties op basis van wat je hebt bekeken. |
 | 🔎 **Zoeken op alle sites** | Zoekt een film of serie op honderden sites tegelijk; resultaten worden per site getoond of per titel samengevoegd, met filters op jaar, type en genre. |
 | 📍 **Waar te kijken** | Kies een TMDB-treffer en zie live welke sites die film hebben, inclusief andere versies en vervolgen. |
 | ⌨️ **Opdrachtpalet** | `Ctrl+P` vindt elke site, bewaarde film, afspeellijst, geschiedenisitem, elk profiel of commando door een paar letters te typen. |
 | ⏯️ **Verder waar je gebleven was** | Elke film/aflevering die je bekijkt wordt vastgelegd; de videopositie wordt elke 5 seconden opgeslagen en hersteld wanneer de pagina opnieuw opent. |
-| 📚 **Bibliotheek** | Later kijken-lijst, afspeellijsten met items van verschillende sites, kijkgeschiedenis en kijkstatistieken. |
+| 📚 **Bibliotheek** | Later kijken-lijst, afspeellijsten met items van verschillende sites, de series die je volgt, kijkgeschiedenis en kijkstatistieken. |
+| 💬 **Ondertitels** | Laad een lokaal ondertitelbestand of zoek op OpenSubtitles (met je eigen sleutel) en toon het over de video van elke site. |
+| ⏩ **Intro's overslaan** | Klikt op de eigen knop "Intro overslaan" van de site; `Ctrl+.` slaat handmatig 85 seconden over. |
 | ⏭️ **Volgende aflevering automatisch** | Vlak voor het einde van een aflevering start de volgende na een aftelling van 10 seconden. |
 | 🌙 **Slaaptimer** | Pauzeer de video (of sluit af) na 15–120 minuten of wanneer de huidige video afloopt. |
 | ⭐ **Favorieten** | Open favoriete sites met één toets: `Ctrl+1…9`. |
@@ -47,11 +51,18 @@ Gebouwd op Electron; draait op Linux, Windows en macOS. De sitelijst is samenges
 | 🩺 **Sitestatuscontrole** | Detecteert sites die offline zijn of naar een nieuw domein zijn verhuisd; werkt een verhuisde site met één klik bij. |
 | 🎬 **TMDB-integratie** | Met je eigen TMDB-sleutel toont het zoeken posters, jaar, beoordeling en samenvatting. |
 | 🌍 **26 talen** | 26 interfacetalen; de systeemtaal wordt automatisch herkend. |
+| ☁️ **Synchronisatie** | Houd favorieten, bibliotheek, geschiedenis en instellingen gelijk op je computers via een map die door Dropbox, iCloud Drive, OneDrive of Syncthing wordt gesynchroniseerd. |
 | 💾 **Back-up** | Profielgegevens exporteren / herstellen als één JSON-bestand. |
+| 🔄 **Updates** | De app controleert op GitHub of er nieuwe versies zijn en toont wat er is veranderd; het Windows-installatieprogramma en de Linux-AppImage werken zichzelf bij. De sitelijst wordt bijgewerkt zonder nieuwe versie. |
 
 ---
 
 ## Schermafbeeldingen
+
+### Hoofdscherm
+De pagina van de film, geopend vanuit het zoeken: pop-ups, doorverwijzingen en advertenties worden geblokkeerd; de werkbalk bevat het zoekvak, de sitekiezer, bibliotheek, bewaren, beeld-in-beeld, minispeler, ondertitels, slaaptimer en favorieten.
+
+![Hoofdscherm](screenshots/main.png)
 
 ### Zoeken op meerdere sites
 Het zoeken begint bij je favoriete sites en breidt zich uit naar alle ingeschakelde sites. Inclusief groepsfilters, recente zoekopdrachten, filters op jaar / type / genre, de weergaven "Per site / Per titel" en de weergave "waar te kijken".
@@ -59,7 +70,7 @@ Het zoeken begint bij je favoriete sites en breidt zich uit naar alle ingeschake
 ![Zoeken](screenshots/search.png)
 
 ### Waar te kijken
-Klik op een TMDB-treffer om te zien welke sites hem hebben, live terwijl het zoeken loopt. Andere jaren en vervolgen worden gemarkeerd. De filters op jaar, type en genre staan boven de resultaten; het 🌙-label in de werkbalk toont een lopende slaaptimer.
+Klik op een TMDB-treffer om te zien welke sites hem hebben, live terwijl het zoeken loopt, met de reactietijd van elke site. Andere jaren en vervolgen worden gemarkeerd. De filters op jaar, type en genre staan boven de resultaten.
 
 ![Waar te kijken](screenshots/where-to-watch.png)
 
@@ -69,7 +80,7 @@ Klik op een TMDB-treffer om te zien welke sites hem hebben, live terwijl het zoe
 ![Opdrachtpalet](screenshots/palette.png)
 
 ### Bibliotheek
-Verder kijken, Later kijken, Geschiedenis, Statistieken en afspeellijsten.
+Verder kijken (met de hervatpositie), Later kijken, Geschiedenis, Series, Ontdekken, Statistieken en afspeellijsten.
 
 ![Bibliotheek](screenshots/library.png)
 
@@ -79,7 +90,7 @@ Kijktijd deze week en in totaal, voltooide video's, reeks dagen, de laatste 7 da
 ![Statistieken](screenshots/statistics.png)
 
 ### Instellingen
-Profielen, ouderlijk toezicht, taal, thema, opstartgedrag, gelijktijdige zoekopdrachten, actie van de slaaptimer, volgende aflevering automatisch, geschiedenis, advertentieblokkering, sitegroepen, TMDB-sleutel, analytics en back-up.
+Ingedeeld in kaarten met navigatie aan de zijkant: Algemeen (profielen, taal, thema, opstarten), Afspelen, Zoeken & diensten (gelijktijdige zoekopdrachten, TMDB- en OpenSubtitles-sleutels), Sites (groepen, afzonderlijke sites, statuscontrole), Privacy & veiligheid (geschiedenis, statistieken, ouderlijk toezicht), Gegevens & synchronisatie (synchronisatiemap, back-up) en Updates.
 
 ![Instellingen](screenshots/settings.png)
 
@@ -126,6 +137,7 @@ Het applicatiemenu is verborgen, maar alle sneltoetsen werken. Gebruik op macOS 
 | `Ctrl + Shift + P` | Beeld-in-beeld |
 | `Ctrl + Shift + M` | Minispeler |
 | `Ctrl + Shift + S` | Slaaptimer |
+| `Ctrl + Shift + U` | Ondertitels |
 
 ### Videospeler
 
@@ -138,6 +150,7 @@ Deze werken wanneer de site de focus heeft, op de hoofdvideo van de pagina (ook 
 | `Ctrl + ]` / `Ctrl + [` | Sneller / langzamer (stappen van 0,25×) |
 | `Ctrl + \` | Normale snelheid |
 | `Ctrl + Space` | Afspelen / pauzeren |
+| `Ctrl + .` | 85 seconden overslaan (intro) |
 
 ### Vensters
 
@@ -159,6 +172,7 @@ Deze werken wanneer de site de focus heeft, op de hoofdvideo van de pagina (ook 
 | 🔖 | Deze pagina bewaren |
 | ⧉ | Beeld-in-beeld |
 | ▣ | Minispeler |
+| 💬 | Ondertitels |
 | 🌙 | Slaaptimer (toont de resterende minuten zolang hij loopt) |
 | ☆ / ★ | Favoriet toevoegen / verwijderen |
 | ⚙ | Instellingen |
@@ -185,6 +199,16 @@ Deze werken wanneer de site de focus heeft, op de hoofdvideo van de pagina (ook 
 - **Waar te kijken:** klik op een TMDB-treffer om de sites te tonen die die film hebben, live bijgewerkt terwijl het zoeken loopt. Exacte treffers (zelfde titel, jaar ± 1) komen eerst, favorieten vooraan; daarna andere jaren (remakes, gemarkeerd als "ander jaar") en vervolgen (titel die begint met de titel van de film, gemarkeerd als "verwant").
 - Elk resultaat kan via het menu aan Later kijken of een afspeellijst worden toegevoegd.
 
+### Ontdekken
+- Bibliotheek → Ontdekken: Voor jou (suggesties op basis van wat je hebt bekeken), Trending, Populair, Nieuw en Best beoordeeld, voor films of series, met een genrefilter. Vereist je TMDB-sleutel.
+- Klik op een titel om te zien waar je hem kunt kijken.
+
+### Series
+- Afleveringspagina's worden herkend (S02E05, "seizoen 2 aflevering 5"...) en de serie verschijnt onder Bibliotheek → Series met de laatst bekeken aflevering en een link naar de volgende.
+
+### Ondertitels
+- `Ctrl+Shift+U` of 💬: laad een lokaal `.srt`- / `.vtt`-bestand, of zoek op [OpenSubtitles](https://www.opensubtitles.com/consumers) met je eigen API-sleutel, en toon het over de video van de pagina, ook binnen een iframe. De timing kan worden verschoven.
+
 ### Verder kijken en geschiedenis
 - Film-/afleveringspagina's (niet de start- of zoekpagina's van een site) worden vastgelegd met hun titel en omslagafbeelding (`og:image`).
 - De hoofdvideo van de pagina (langer dan één minuut, ook binnen een iframe) wordt gevonden en de positie wordt elke 5 seconden opgeslagen.
@@ -207,9 +231,11 @@ Deze werken wanneer de site de focus heeft, op de hoofdvideo van de pagina (ook 
 - **Afspeellijsten:** items van elke site; aanmaken, hernoemen, verwijderen, herschikken met slepen en neerzetten. Tijdens het afspelen vanuit een afspeellijst spring je met sneltoetsen naar het vorige/volgende item.
 
 ### Sites
-- **450+ sites**, gegroepeerd als films en series, anime, tekenfilms, Aziatische drama's, live-tv, live sport, sportherhalingen, klassiekers, filmarchieven, indie, samen kijken en meer.
+- **480+ sites**, gegroepeerd als films en series, anime, tekenfilms, Aziatische drama's, live-tv, live sport, sportherhalingen, klassiekers, filmarchieven, indie, samen kijken en meer.
 - Groepen of afzonderlijke sites kunnen in de instellingen worden uitgeschakeld.
 - **Bij opstarten openen:** eerste favoriet, laatste site, laatste pagina of de eerste site in de lijst.
+- **De lijst werkt zichzelf bij:** geïnstalleerde apps downloaden `src/data/sites.js` elke 6 uur van GitHub (gelezen als gegevens, nooit uitgevoerd, item voor item gecontroleerd) en gebruiken de nieuwe lijst vanaf de volgende start; er is geen nieuwe versie nodig.
+- **Wekelijkse controle:** een GitHub Actions-workflow vergelijkt de lijst elke maandag met [fmhy.net/video](https://fmhy.net/video), test elke site en opent een pull request dat nieuwe sites toevoegt, gewijzigde domeinen bijwerkt en dode sites verwijdert.
 
 ### Sitestatuscontrole
 - Draait op verzoek vanuit de instellingen, of automatisch eenmaal per dag (1 minuut na het opstarten).
@@ -221,6 +247,7 @@ Deze werken wanneer de site de focus heeft, op de hoofdvideo van de pagina (ook 
 - **Beeld-in-beeld:** native PiP voor de hoofdvideo van de pagina; valt terug op de minispeler als de site weigert.
 - **Minispeler:** het venster krimpt naar een hoek van het scherm en blijft bovenaan; druk opnieuw om te herstellen.
 - **Toetsenbordbediening:** spoelen, volume, snelheid en afspelen/pauzeren voor de hoofdvideo (zie [Videospeler](#videospeler)).
+- **Intro's overslaan:** de eigen knop "Intro overslaan" (samenvatting, aftiteling) van de site wordt automatisch aangeklikt; `Ctrl+.` slaat handmatig 85 seconden over. Kan in de instellingen worden uitgeschakeld.
 - **Volgende aflevering automatisch:** 15 seconden voor het einde worden de pagina en de spelerframes doorzocht op een link naar de "volgende aflevering"; die wordt gevolgd na een aftelling van 10 seconden die je kunt annuleren of overslaan ("Nu afspelen"). Kan in de instellingen worden uitgeschakeld.
 - **Slaaptimer:** 15, 30, 45, 60, 90 of 120 minuten, of "Als deze video afloopt"; "+10 min" verlengt hem. Eén minuut van tevoren komt een melding. Als hij afloopt, pauzeert de video en wordt volledig scherm verlaten, of sluit de app af (instelling). Volgende aflevering automatisch wordt aangehouden zolang de timer op het einde van de video wacht en tot 5 minuten nadat hij is afgegaan.
 
@@ -249,20 +276,37 @@ Arabisch, Tsjechisch, Duits, Grieks, Engels, Spaans, Perzisch, Frans, Hindi, Hon
 
 ## Installatie
 
-Gebruik een van de gebouwde pakketten (aangemaakt in `dist/` door `npm run dist`):
+Download het pakket voor je systeem uit de [nieuwste release](https://github.com/tanaydin/AllStreams/releases/latest):
 
 | Platform | Pakket |
 |---|---|
-| Linux | `AllStreams-<version>.AppImage` of `.deb` |
-| Windows | NSIS-installatieprogramma of draagbare `.exe` |
-| macOS | `.dmg` |
+| Linux | `AllStreams-<version>-linux-x86_64.AppImage` of `.deb` |
+| Windows | `AllStreams-<version>-win-setup-x64.exe` (installatieprogramma; ook arm64) of `-win-portable.exe` |
+| macOS | `AllStreams-<version>-mac-arm64.dmg` (Apple silicon) of `-mac-x64.dmg` (Intel) |
+
+macOS met Homebrew:
+
+```bash
+brew install --cask tanaydin/allstreams/allstreams
+```
 
 Linux AppImage:
 
 ```bash
-chmod +x AllStreams-1.0.0.AppImage
-./AllStreams-1.0.0.AppImage
+chmod +x AllStreams-*-linux-x86_64.AppImage
+./AllStreams-*-linux-x86_64.AppImage
 ```
+
+De macOS-app is nog niet genotariseerd: als macOS meldt dat hij beschadigd is, voer dan eenmalig `xattr -dr com.apple.quarantine /Applications/AllStreams.app` uit.
+
+---
+
+## Updates
+
+- Bij het opstarten en eenmaal per dag vraagt de app GitHub naar de nieuwste release (Instellingen → Updates kan dit uitzetten; "Zoeken naar updates" daar, in Over en in het menu controleert meteen). De melding toont de release-opmerkingen en biedt Downloaden / Later / Deze versie overslaan.
+- **Het Windows-installatieprogramma en de Linux-AppImage** downloaden de update op de achtergrond en installeren hem bij het herstarten.
+- **macOS, `.deb` en de draagbare `.exe`** openen de releasepagina; voer met Homebrew `brew upgrade --cask allstreams` uit.
+- De **sitelijst** wordt op elk platform bijgewerkt zonder nieuwe versie (zie [Sites](#sites)).
 
 ---
 
@@ -291,7 +335,9 @@ npm run test:e2e     # end-to-end smoke test in Electron, network blocked, tempo
 
 Voer op Linux zonder beeldscherm de end-to-endtest uit met `xvfb-run -a npm run test:e2e`.
 
-GitHub Actions (`.github/workflows/build.yml`) draait beide testsuites en bouwt daarna pakketten voor Linux, Windows en macOS; een `v*`-tag publiceert ze als release.
+GitHub Actions (`.github/workflows/build.yml`) draait beide testsuites en bouwt daarna pakketten voor Linux, Windows en macOS. Een push naar `main` publiceert een release wanneer de versie in `package.json` nog geen tag `v<versie>` heeft (verhoog de versie om uit te brengen); een gepushte `v*`-tag publiceert er ook een. De release-opmerkingen komen uit het commitbericht "Release x.y.z" en de commits sinds de vorige tag (`scripts/release-notes.sh`), en daarna wordt de Homebrew-tap bijgewerkt.
+
+`.github/workflows/sites.yml` voert de wekelijkse controle van de sitelijst uit (`node scripts/site-report.js`; voeg `--apply` toe om de lijst lokaal te bewerken). Ondertekening en notarisatie voor macOS starten zodra de Apple-secrets zijn ingesteld: zie [macos-signing.md](macos-signing.md).
 
 ### Omgevingsvariabelen
 
@@ -301,11 +347,11 @@ GitHub Actions (`.github/workflows/build.yml`) draait beide testsuites en bouwt 
 | `ALLSTREAMS_GA_SECRET` | GA4 Measurement Protocol-API-geheim (optioneel) |
 | `ALLSTREAMS_USER_DATA` | Een andere gegevensmap gebruiken (gebruikt door de tests) |
 
-Als beide leeg zijn, is analytics volledig uitgeschakeld en wordt het de gebruiker nooit gevraagd. Ze kunnen ook worden bewaard in `src/data/analytics.local.json` (`{ "measurementId": "…", "apiSecret": "…" }`), dat door git wordt genegeerd; in CI komen ze uit de secrets `GA_MEASUREMENT_ID` en `GA_API_SECRET`.
+Als beide leeg zijn, is analytics volledig uitgeschakeld en wordt het de gebruiker nooit gevraagd. Ze kunnen ook worden bewaard in `src/data/analytics.local.json` (`{ "measurementId": "…", "apiSecret": "…" }`), dat door git wordt genegeerd; in CI komen ze uit de secrets `ALLSTREAMS_GA_ID` en `ALLSTREAMS_GA_SECRET`.
 
 ---
 
-## Gegevensmap en back-up
+## Gegevensmap, synchronisatie en back-up
 
 Alle gegevens staan in de map met gebruikersgegevens (ontwikkel- en verpakte builds delen deze):
 
@@ -315,11 +361,13 @@ Alle gegevens staan in de map met gebruikersgegevens (ontwikkel- en verpakte bui
 | Windows | `%APPDATA%\allstreams\` |
 | macOS | `~/Library/Application Support/allstreams/` |
 
-Bestanden per profiel: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`.
-Globale bestanden: `profiles.json` (profielen en hun pincode-hashes voor ouderlijk toezicht), `site-health.json`, `site-overrides.json` (verhuisde sitedomeinen), `search-templates.json` (cache van zoeksjablonen), `analytics-id.json`.
+Bestanden per profiel: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`.
+Globale bestanden: `profiles.json` (profielen en hun pincode-hashes voor ouderlijk toezicht), `site-list.json` (sitelijst gedownload van GitHub), `site-health.json`, `site-overrides.json` (verhuisde sitedomeinen), `search-templates.json` (cache van zoeksjablonen), `sync.json` (synchronisatiemap van deze computer), `analytics-id.json`.
 Het standaardprofiel gebruikt de map zelf; andere profielen staan in `profiles/<id>/`.
 
-**Back-up:** Instellingen → Back-up → Exporteren… / Importeren…. De instellingen, favorieten, bibliotheek, geschiedenis en statistieken van het actieve profiel worden naar `allstreams-backup-YYYY-MM-DD.json` geschreven. Importeren vraagt om bevestiging en herstart de app.
+**Synchronisatie:** Instellingen → Gegevens & synchronisatie → Map kiezen…: kies op elke computer een map die Dropbox, iCloud Drive, OneDrive, Syncthing of iets vergelijkbaars synchroon houdt. De favorieten, bibliotheek, geschiedenis, series, statistieken en instellingen van het actieve profiel worden daar bij elke wijziging opgeslagen als `AllStreams-sync.json` (andere profielen: `AllStreams-sync-<name>.json`). Als een computer nieuwere gegevens vindt die door een andere zijn geschreven, vraagt hij of hij die moet laden (de app herstart) of zijn eigen gegevens moet houden. De laatste site en pagina blijven per computer.
+
+**Back-up:** Instellingen → Gegevens & synchronisatie → Back-up → Exporteren… / Importeren…. De instellingen, favorieten, bibliotheek, geschiedenis en statistieken van het actieve profiel worden naar `allstreams-backup-YYYY-MM-DD.json` geschreven. Importeren vraagt om bevestiging en herstart de app.
 
 ---
 
@@ -327,6 +375,7 @@ Het standaardprofiel gebruikt de map zelf; andere profielen staan in `profiles/<
 
 - Voor anonieme gebruiksstatistieken wordt **Google Analytics 4** gebruikt. Dit is **optioneel**: het staat standaard aan en kan op elk moment in de instellingen worden uitgezet. Builds zonder GA4-gegevens versturen nooit iets.
 - Verstuurd worden: namen van gebeurtenissen en grove waarden (sitenaam, versie, taal, platform) met een willekeurige client-ID (UUID). Na twee minuten echt afspelen wordt de film één keer verstuurd als paginaweergave met de titel **"Filmtitel (jaar)"** (het jaar komt van de pagina, of van TMDB als je een sleutel hebt ingesteld), elke keer met een nieuwe willekeurige ID en een vast adres in plaats van het echte, zodat titels geteld kunnen worden maar nooit aan jou of aan elkaar gekoppeld.
+- **Foutrapporten** vallen onder dezelfde toestemming: niet-afgevangen fouten en gecrashte processen worden verstuurd als `app_error`-gebeurtenissen met het fouttype, de eerste regel ervan ontdaan van bestandspaden, adressen, e-mailadressen en ID's, de plek in de code van de app waar het gebeurde, de versie en het platform. Dezelfde fout wordt één keer per sessie verstuurd, maximaal 10 per sessie.
 - Analyticsverzoeken gebruiken een eigen sessie, los van de advertentieblokkering die de sites beschermt.
 - URL’s en zoekteksten worden **nooit** verstuurd. De zoekgeschiedenis wordt nooit naar schijf geschreven; kijkgeschiedenis en statistieken blijven op deze computer en kunnen in de instellingen worden uitgezet.
 
@@ -349,14 +398,22 @@ src/
 │   ├── lock.js           Parental lock (PIN hash, locked groups)
 │   ├── pin-prompt.js     PIN window
 │   ├── analytics.js      Optional anonymous statistics (GA4)
-│   ├── features/         IPC: search, library, history, player, palette, sleep timer, next episode, lock, profiles, backup, health…
-│   └── services/         Search engine, TMDB, site health, video detection, next episode, sleep timer, film titles, data stores
+│   ├── error-report.js   Anonymous error reports (with the statistics consent)
+│   ├── features/         IPC: search, library, history, player, palette, discover, subtitles, sleep timer, next episode,
+│   │                     intro skip, lock, profiles, backup, sync, updates, site list, health…
+│   └── services/         Search engine, TMDB, site health and probe, site list, sync file, update check, video detection,
+│                         next episode, sleep timer, subtitles, film titles, data stores
 ├── preload/index.js      Safe API bridge for the UI pages
-├── renderer/             UI pages: toolbar, search, library, palette, settings, PIN, about
+├── renderer/             UI pages: toolbar, search, library, palette, settings, subtitles, PIN, about
+│   ├── styles/           Stylesheets by area (styles.css imports them in cascade order)
+│   └── scripts/          One script per page, plus shared.js (helpers also used by main and tests)
 ├── data/sites.js         Site list
 ├── data/analytics.js     GA4 configuration (credentials: env or analytics.local.json)
 └── locales/*.json        26 language files
 test/                     Unit tests (*.test.js) and the end-to-end test (e2e/smoke.js)
+scripts/                  Weekly site list check (site-report.js, fmhy.js) and release notes
+packaging/homebrew/       Homebrew cask template
+docs/                     READMEs in 26 languages, screenshots, macOS signing guide
 ```
 
 ---
@@ -372,6 +429,8 @@ Voeg een regel toe aan `src/data/sites.js`:
 - `group`: groeps-ID; de weergavenaam is de sleutel `group_<id>` in de taalbestanden.
 - `domains`: de site zelf en de mirrordomeinen; navigatie is alleen naar deze domeinen toegestaan.
 
+Zodra de wijziging naar `main` is gepusht, krijgen geïnstalleerde apps de nieuwe site binnen zes uur, zonder release.
+
 ---
 
 ## Een taal toevoegen
@@ -384,6 +443,6 @@ Voeg een regel toe aan `src/data/sites.js`:
 
 ## Licentie
 
-MIT
+MIT, zie [LICENSE](../LICENSE).
 
 > AllStreams is slechts een browser; het host of verspreidt geen inhoud. De vermelde sites van derden zijn verantwoordelijk voor hun inhoud en de rechtmatigheid daarvan. Gebruikers zijn verantwoordelijk voor het naleven van de wetten van hun land.

@@ -1,7 +1,7 @@
 // "For you": TMDB recommendations built from what was watched.
 // Watched titles are looked up on TMDB, each one's recommendations are merged, and titles
 // recommended by several watched films rank first. Already watched titles are left out.
-const { titleKey } = require('../../renderer/shared/title-key');
+const { titleKey } = require('../../renderer/scripts/shared');
 
 const MAX_SEEDS = 8;
 const MAX_RESULTS = 24;

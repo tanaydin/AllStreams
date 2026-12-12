@@ -21,7 +21,7 @@ function registerSubtitles({ ui, nav }) {
   const state = () => (current ? { on: true, label: current.label, offset: current.offset, count: current.cues.length } : { on: false });
   const sendState = () => {
     for (const w of BrowserWindow.getAllWindows()) {
-      if (!w.isDestroyed() && w.webContents.getURL().includes('/subtitles/')) w.webContents.send('subtitle-state', state());
+      if (!w.isDestroyed() && w.webContents.getURL().includes('/renderer/subtitles.html')) w.webContents.send('subtitle-state', state());
     }
   };
 

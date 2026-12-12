@@ -1,11 +1,11 @@
-/* AllStreams: the one stylesheet every renderer page links. The rules live in css/, by area;
+/* AllStreams: the one stylesheet every renderer page links. The rules live in styles/, by area;
    the import order is the cascade order (base first). */
-@import url("css/base.css");
-@import url("css/cards.css");
-@import url("css/dialogs.css");
-@import url("css/toolbar.css");
-@import url("css/search.css");
-@import url("css/library.css");
-@import url("css/settings.css");
-@import url("css/palette.css");
-@import url("css/subtitles.css");
+@import url("styles/base.css");
+@import url("styles/cards.css");
+@import url("styles/dialogs.css");
+@import url("styles/toolbar.css");
+@import url("styles/search.css");
+@import url("styles/library.css");
+@import url("styles/settings.css");
+@import url("styles/palette.css");
+@import url("styles/subtitles.css");

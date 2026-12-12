@@ -1,0 +1,22 @@
+/* ==================== Subtitle window ==================== */
+
+.page-subtitles main { gap: 12px; }
+.sub-form {
+  display: flex; flex-direction: column; gap: 8px;
+  .row-actions { display: flex; gap: 6px; align-items: center; flex-wrap: nowrap; }
+  select { flex: 1 1 auto; min-width: 110px; }
+  .text-input.sub-num { flex: 0 0 84px; width: 84px; min-width: 0; }
+}
+.sub-current {
+  display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 10px; background: var(--surface-hover);
+  .row-actions { display: flex; gap: 6px; align-items: center; }
+}
+.sub-current-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sub-offset { min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
+.sub-results { display: flex; flex-direction: column; gap: 4px; flex: 1; overflow-y: auto; min-height: 120px; }
+.sub-row {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: start; padding: 8px 10px; border-radius: 8px; background: transparent; color: inherit;
+  &:hover { background: var(--surface-hover); }
+}
+.sub-name { font-size: 13px; word-break: break-all; }
+.sub-meta { font-size: 12px; color: var(--text-muted); }

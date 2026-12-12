@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { titleKey } = require('../src/renderer/shared/title-key');
+const { titleKey } = require('../src/renderer/scripts/shared');
 
 test('same film with different decorations matches', () => {
   const k = titleKey('The Matrix');
@@ -19,7 +19,7 @@ test('accents and non-latin scripts', () => {
 });
 
 test('film match: exact, other year, sequel, unrelated', () => {
-  const { filmMatch, yearOf } = require('../src/renderer/shared/title-key');
+  const { filmMatch, yearOf } = require('../src/renderer/scripts/shared');
   const dune = { title: 'Dune', year: '2021' };
   assert.equal(yearOf('Dune (2021)'), 2021);
   assert.equal(filmMatch('Watch Dune 2021 HD', dune), 3);

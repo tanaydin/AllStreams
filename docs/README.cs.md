@@ -6,7 +6,7 @@ Postaveno na Electronu; běží na Linuxu, Windows a macOS. Seznam webů je sest
 
 🌍 [English](README.en.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [Nederlands](README.nl.md) · [Svenska](README.sv.md) · [Polski](README.pl.md) · [Čeština](README.cs.md) · [Magyar](README.hu.md) · [Română](README.ro.md) · [Ελληνικά](README.el.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [العربية](README.ar.md) · [فارسی](README.fa.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-![Hlavní obrazovka](screenshots/main.png)
+![Hlavní obrazovka](screenshots/where-to-watch.png)
 
 ---
 
@@ -17,8 +17,9 @@ Postaveno na Electronu; běží na Linuxu, Windows a macOS. Seznam webů je sest
 - [Klávesové zkratky](#klávesové-zkratky)
 - [Funkce podrobně](#funkce-podrobně)
 - [Instalace](#instalace)
+- [Aktualizace](#aktualizace)
 - [Vývoj a sestavení](#vývoj-a-sestavení)
-- [Datová složka a záloha](#datová-složka-a-záloha)
+- [Datová složka, synchronizace a záloha](#datová-složka-synchronizace-a-záloha)
 - [Soukromí](#soukromí)
 - [Struktura projektu](#struktura-projektu)
 - [Přidání webu](#přidání-webu)
@@ -32,11 +33,14 @@ Postaveno na Electronu; běží na Linuxu, Windows a macOS. Seznam webů je sest
 | | |
 |---|---|
 | 🛡️ **Ochrana před vyskakovacími okny a reklamami** | Nová okna/vyskakovací okna, přesměrování na cizí weby a požadavky reklam a sledovačů jsou blokovány. |
+| 🎞️ **Objevovat** | Trendy, oblíbené, nové a nejlépe hodnocené filmy a seriály z TMDB a k tomu tipy podle toho, co jste sledovali. |
 | 🔎 **Hledání na všech webech** | Vyhledá film nebo seriál na stovkách webů najednou; výsledky se zobrazují podle webu nebo sloučené podle názvu, s filtry roku, typu a žánru. |
 | 📍 **Kde sledovat** | Vyberte shodu z TMDB a živě uvidíte, které weby daný film mají, včetně jiných verzí a pokračování. |
 | ⌨️ **Paleta příkazů** | `Ctrl+P` najde libovolný web, uložený film, playlist, položku historie, profil nebo příkaz po napsání několika písmen. |
 | ⏯️ **Pokračujte tam, kde jste skončili** | Každý sledovaný film/díl se zaznamená, pozice videa se ukládá každých 5 sekund a po opětovném otevření stránky se obnoví. |
-| 📚 **Knihovna** | Seznam Přehrát později, playlisty s položkami z různých webů, historie sledování a statistiky sledování. |
+| 📚 **Knihovna** | Seznam Přehrát později, playlisty s položkami z různých webů, seriály, které sledujete, historie sledování a statistiky sledování. |
+| 💬 **Titulky** | Načtěte místní soubor s titulky nebo je vyhledejte na OpenSubtitles (s vlastním klíčem) a zobrazte je přes video libovolného webu. |
+| ⏩ **Přeskakování úvodů** | Klikne na vlastní tlačítko webu „Přeskočit úvod“; `Ctrl+.` ručně přeskočí 85 sekund. |
 | ⏭️ **Automaticky další díl** | Ke konci dílu se po 10sekundovém odpočtu spustí další. |
 | 🌙 **Časovač vypnutí** | Pozastaví video (nebo ukončí aplikaci) po 15–120 minutách nebo po skončení aktuálního videa. |
 | ⭐ **Oblíbené** | Oblíbené weby otevřete jedinou klávesou: `Ctrl+1…9`. |
@@ -47,11 +51,18 @@ Postaveno na Electronu; běží na Linuxu, Windows a macOS. Seznam webů je sest
 | 🩺 **Kontrola webů** | Rozpozná weby, které nefungují nebo se přesunuly na novou doménu; přesunutý web aktualizuje jedním kliknutím. |
 | 🎬 **Integrace TMDB** | S vlastním klíčem TMDB zobrazuje vyhledávání plakáty, rok, hodnocení a popis. |
 | 🌍 **26 jazyků** | 26 jazyků rozhraní; jazyk systému se rozpozná automaticky. |
+| ☁️ **Synchronizace** | Udržujte oblíbené, knihovnu, historii a nastavení stejné na všech svých počítačích pomocí složky synchronizované přes Dropbox, iCloud Drive, OneDrive nebo Syncthing. |
 | 💾 **Záloha** | Export / obnovení dat profilu jako jediného souboru JSON. |
+| 🔄 **Aktualizace** | Aplikace kontroluje na GitHubu nové verze a ukazuje, co se změnilo; instalátor pro Windows a AppImage pro Linux se aktualizují samy. Seznam webů se aktualizuje bez nové verze. |
 
 ---
 
 ## Snímky obrazovky
+
+### Hlavní obrazovka
+Stránka filmu otevřená z hledání: vyskakovací okna, přesměrování a reklamy jsou blokovány; panel nástrojů obsahuje vyhledávací pole, výběr webu, knihovnu, uložení, obraz v obraze, miniaturní přehrávač, titulky, časovač vypnutí a oblíbené.
+
+![Hlavní obrazovka](screenshots/main.png)
 
 ### Hledání na více webech
 Hledání začíná u vašich oblíbených webů a rozšiřuje se na všechny povolené weby. Obsahuje filtry skupin, nedávná hledání, filtry roku / typu / žánru, zobrazení „Podle webu / Podle názvu“ a zobrazení „kde sledovat“.
@@ -59,7 +70,7 @@ Hledání začíná u vašich oblíbených webů a rozšiřuje se na všechny po
 ![Hledání](screenshots/search.png)
 
 ### Kde sledovat
-Klikněte na shodu z TMDB a uvidíte, které weby ji mají, živě během hledání. Jiné roky a pokračování jsou označeny. Filtry roku, typu a žánru jsou nad výsledky; odznak 🌙 na panelu nástrojů ukazuje běžící časovač vypnutí.
+Klikněte na shodu z TMDB a uvidíte, které weby ji mají, živě během hledání, s dobou odezvy každého webu. Jiné roky a pokračování jsou označeny. Filtry roku, typu a žánru jsou nad výsledky.
 
 ![Kde sledovat](screenshots/where-to-watch.png)
 
@@ -69,7 +80,7 @@ Klikněte na shodu z TMDB a uvidíte, které weby ji mají, živě během hledá
 ![Paleta příkazů](screenshots/palette.png)
 
 ### Knihovna
-Pokračovat ve sledování, Přehrát později, Historie, Statistiky a playlisty.
+Pokračovat ve sledování (s pozicí pro obnovení), Přehrát později, Historie, Seriály, Objevovat, Statistiky a playlisty.
 
 ![Knihovna](screenshots/library.png)
 
@@ -79,7 +90,7 @@ Doba sledování tento týden a celkem, dokončená videa, série dní, posledn�
 ![Statistiky](screenshots/statistics.png)
 
 ### Nastavení
-Profily, rodičovský zámek, jazyk, motiv, chování při spuštění, souběžná hledání, akce časovače vypnutí, automatické přehrání dalšího dílu, historie, blokování reklam, skupiny webů, klíč TMDB, analytika a záloha.
+Rozdělené do karet s boční navigací: Obecné (profily, jazyk, motiv, spuštění), Přehrávání, Vyhledávání a služby (souběžná hledání, klíče TMDB a OpenSubtitles), Weby (skupiny, jednotlivé weby, kontrola webů), Soukromí a zabezpečení (historie, statistiky, rodičovský zámek), Data a synchronizace (složka synchronizace, záloha) a Aktualizace.
 
 ![Nastavení](screenshots/settings.png)
 
@@ -126,6 +137,7 @@ Nabídka aplikace je skrytá, ale všechny její zkratky fungují. Na macOS pou�
 | `Ctrl + Shift + P` | Obraz v obraze |
 | `Ctrl + Shift + M` | Miniaturní přehrávač |
 | `Ctrl + Shift + S` | Časovač vypnutí |
+| `Ctrl + Shift + U` | Titulky |
 
 ### Videopřehrávač
 
@@ -138,6 +150,7 @@ Fungují, když má web fokus, pro hlavní video stránky (i uvnitř iframe):
 | `Ctrl + ]` / `Ctrl + [` | Rychleji / pomaleji (po 0,25×) |
 | `Ctrl + \` | Normální rychlost |
 | `Ctrl + Space` | Přehrát / pozastavit |
+| `Ctrl + .` | Přeskočit 85 sekund (úvod) |
 
 ### Okna
 
@@ -159,6 +172,7 @@ Fungují, když má web fokus, pro hlavní video stránky (i uvnitř iframe):
 | 🔖 | Uložit tuto stránku |
 | ⧉ | Obraz v obraze |
 | ▣ | Miniaturní přehrávač |
+| 💬 | Titulky |
 | 🌙 | Časovač vypnutí (během běhu ukazuje zbývající minuty) |
 | ☆ / ★ | Přidat / odebrat z oblíbených |
 | ⚙ | Nastavení |
@@ -185,6 +199,16 @@ Fungují, když má web fokus, pro hlavní video stránky (i uvnitř iframe):
 - **Kde sledovat:** kliknutím na shodu z TMDB zobrazíte weby, které daný film mají, živě aktualizované během hledání. Nejprve jsou přesné shody (stejný název, rok ± 1), oblíbené na začátku; poté jiné roky (remaky, označené „jiný rok“) a pokračování (název začínající názvem filmu, označené „související“).
 - Každý výsledek lze z jeho nabídky přidat do Přehrát později nebo do playlistu.
 
+### Objevovat
+- Knihovna → Objevovat: Pro vás (tipy podle toho, co jste sledovali), Trendy, Oblíbené, Novinky a Nejlépe hodnocené, pro filmy nebo seriály, s filtrem žánru. Vyžaduje váš klíč TMDB.
+- Kliknutím na název zjistíte, kde ho sledovat.
+
+### Seriály
+- Stránky dílů se rozpoznají (S02E05, „řada 2 díl 5“...) a seriál se objeví v Knihovna → Seriály s posledním zhlédnutým dílem a odkazem na další.
+
+### Titulky
+- `Ctrl+Shift+U` nebo 💬: načtěte místní soubor `.srt` / `.vtt`, nebo vyhledejte na [OpenSubtitles](https://www.opensubtitles.com/consumers) s vlastním klíčem API, a zobrazte titulky přes video stránky, i uvnitř iframe. Časování lze posunout.
+
 ### Pokračování ve sledování a historie
 - Stránky filmů/dílů (ne domovské ani vyhledávací stránky webu) se zaznamenávají s názvem a titulním obrázkem (`og:image`).
 - Hlavní video stránky (delší než jedna minuta, i uvnitř iframe) je nalezeno a jeho pozice se ukládá každých 5 sekund.
@@ -207,9 +231,11 @@ Fungují, když má web fokus, pro hlavní video stránky (i uvnitř iframe):
 - **Playlisty:** položky z libovolného webu; vytváření, přejmenování, mazání, změna pořadí přetažením. Při přehrávání z playlistu přeskočíte na předchozí/další položku zkratkami.
 
 ### Weby
-- **Přes 450 webů** seskupených do kategorií filmy a seriály, anime, kreslené filmy, asijská dramata, živá TV, živý sport, sportovní záznamy, klasika, filmové archivy, nezávislá tvorba, společné sledování a další.
+- **Přes 480 webů** seskupených do kategorií filmy a seriály, anime, kreslené filmy, asijská dramata, živá TV, živý sport, sportovní záznamy, klasika, filmové archivy, nezávislá tvorba, společné sledování a další.
 - Skupiny nebo jednotlivé weby lze v nastavení vypnout.
 - **Při spuštění otevřít:** první oblíbený, poslední web, poslední stránku nebo první web v seznamu.
+- **Seznam se aktualizuje sám:** nainstalované aplikace každých 6 hodin stahují `src/data/sites.js` z GitHubu (čte se jako data, nikdy se nespouští, kontroluje se položku po položce) a nový seznam použijí od příštího spuštění; nová verze není potřeba.
+- **Týdenní kontrola:** workflow GitHub Actions každé pondělí porovná seznam s [fmhy.net/video](https://fmhy.net/video), otestuje každý web a otevře pull request, který přidá nové weby, přesune změněné domény a odstraní nefunkční.
 
 ### Kontrola webů
 - Spouští se na požádání z nastavení nebo automaticky jednou denně (1 minutu po spuštění).
@@ -221,6 +247,7 @@ Fungují, když má web fokus, pro hlavní video stránky (i uvnitř iframe):
 - **Obraz v obraze:** nativní obraz v obraze pro hlavní video stránky; pokud to web odmítne, použije se miniaturní přehrávač.
 - **Miniaturní přehrávač:** okno se zmenší do rohu obrazovky a zůstane navrchu; dalším stisknutím se obnoví.
 - **Ovládání klávesnicí:** přetáčení, hlasitost, rychlost a přehrát/pozastavit pro hlavní video (viz [Videopřehrávač](#videopřehrávač)).
+- **Přeskakování úvodů:** na vlastní tlačítko webu „Přeskočit úvod“ (rekapitulace, titulky) se klikne automaticky; `Ctrl+.` ručně přeskočí 85 sekund. Lze vypnout v nastavení.
 - **Automaticky další díl:** 15 sekund před koncem se na stránce a v rámcích jejího přehrávače hledá odkaz na „další díl“; otevře se po 10sekundovém odpočtu, který lze zrušit nebo přeskočit („Přehrát hned“). Lze vypnout v nastavení.
 - **Časovač vypnutí:** 15, 30, 45, 60, 90 nebo 120 minut, nebo „Po skončení tohoto videa“; „+10 min“ ho prodlouží. Minutu předem přijde oznámení. Po uplynutí se video pozastaví a opustí se celá obrazovka, nebo se aplikace ukončí (nastavení). Automatické přehrání dalšího dílu je pozdrženo, dokud časovač čeká na konec videa, a 5 minut po jeho spuštění.
 
@@ -249,20 +276,37 @@ Arabština, čeština, němčina, řečtina, angličtina, španělština, peršt
 
 ## Instalace
 
-Použijte jeden ze sestavených balíčků (vytváří je `npm run dist` do `dist/`):
+Stáhněte balíček pro svůj systém z [nejnovějšího vydání](https://github.com/tanaydin/AllStreams/releases/latest):
 
 | Platforma | Balíček |
 |---|---|
-| Linux | `AllStreams-<version>.AppImage` nebo `.deb` |
-| Windows | Instalátor NSIS nebo přenosný `.exe` |
-| macOS | `.dmg` |
+| Linux | `AllStreams-<version>-linux-x86_64.AppImage` nebo `.deb` |
+| Windows | `AllStreams-<version>-win-setup-x64.exe` (instalátor; také arm64) nebo `-win-portable.exe` |
+| macOS | `AllStreams-<version>-mac-arm64.dmg` (Apple silicon) nebo `-mac-x64.dmg` (Intel) |
+
+macOS s Homebrew:
+
+```bash
+brew install --cask tanaydin/allstreams/allstreams
+```
 
 Linux AppImage:
 
 ```bash
-chmod +x AllStreams-1.0.0.AppImage
-./AllStreams-1.0.0.AppImage
+chmod +x AllStreams-*-linux-x86_64.AppImage
+./AllStreams-*-linux-x86_64.AppImage
 ```
+
+Aplikace pro macOS zatím není notarizovaná: pokud macOS hlásí, že je poškozená, spusťte jednou `xattr -dr com.apple.quarantine /Applications/AllStreams.app`.
+
+---
+
+## Aktualizace
+
+- Při spuštění a jednou denně se aplikace ptá GitHubu na nejnovější vydání (v Nastavení → Aktualizace to lze vypnout; „Zkontrolovat aktualizace“ tamtéž, v okně O aplikaci a v nabídce zkontroluje hned). Výzva ukazuje poznámky k vydání a nabízí Stáhnout / Později / Přeskočit tuto verzi.
+- **Instalátor pro Windows a AppImage pro Linux** stáhnou aktualizaci na pozadí a nainstalují ji při restartu.
+- **macOS, `.deb` a přenosný `.exe`** otevřou stránku vydání; s Homebrew spusťte `brew upgrade --cask allstreams`.
+- **Seznam webů** se aktualizuje na všech platformách bez nové verze (viz [Weby](#weby)).
 
 ---
 
@@ -291,7 +335,9 @@ npm run test:e2e     # end-to-end smoke test in Electron, network blocked, tempo
 
 Na Linuxu bez displeje spusťte end-to-end test pomocí `xvfb-run -a npm run test:e2e`.
 
-GitHub Actions (`.github/workflows/build.yml`) spustí obě sady testů a poté sestaví balíčky pro Linux, Windows a macOS; tag `v*` je zveřejní jako release.
+GitHub Actions (`.github/workflows/build.yml`) spustí obě sady testů a poté sestaví balíčky pro Linux, Windows a macOS. Push do `main` zveřejní release, pokud verze v `package.json` ještě nemá tag `v<verze>` (pro vydání zvyšte verzi); release zveřejní i pushnutý tag `v*`. Poznámky k vydání vznikají ze zprávy commitu „Release x.y.z“ a z commitů od předchozího tagu (`scripts/release-notes.sh`) a poté se aktualizuje Homebrew tap.
+
+`.github/workflows/sites.yml` spouští týdenní kontrolu seznamu webů (`node scripts/site-report.js`; přidejte `--apply` pro úpravu seznamu lokálně). Podepisování a notarizace pro macOS se spustí, jakmile budou nastaveny secrets od Apple: viz [macos-signing.md](macos-signing.md).
 
 ### Proměnné prostředí
 
@@ -301,11 +347,11 @@ GitHub Actions (`.github/workflows/build.yml`) spustí obě sady testů a poté 
 | `ALLSTREAMS_GA_SECRET` | API secret pro GA4 Measurement Protocol (volitelné) |
 | `ALLSTREAMS_USER_DATA` | Použít jinou datovou složku (používají testy) |
 
-Pokud jsou obě prázdné, analytika je zcela vypnutá a uživatel není nikdy dotázán. Lze je také uložit do `src/data/analytics.local.json` (`{ "measurementId": "…", "apiSecret": "…" }`), který git ignoruje; v CI pocházejí ze secrets `GA_MEASUREMENT_ID` a `GA_API_SECRET`.
+Pokud jsou obě prázdné, analytika je zcela vypnutá a uživatel není nikdy dotázán. Lze je také uložit do `src/data/analytics.local.json` (`{ "measurementId": "…", "apiSecret": "…" }`), který git ignoruje; v CI pocházejí ze secrets `ALLSTREAMS_GA_ID` a `ALLSTREAMS_GA_SECRET`.
 
 ---
 
-## Datová složka a záloha
+## Datová složka, synchronizace a záloha
 
 Všechna data jsou ve složce uživatelských dat (sdílí ji vývojová i zabalená verze):
 
@@ -315,11 +361,13 @@ Všechna data jsou ve složce uživatelských dat (sdílí ji vývojová i zabal
 | Windows | `%APPDATA%\allstreams\` |
 | macOS | `~/Library/Application Support/allstreams/` |
 
-Soubory pro každý profil: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`.
-Globální soubory: `profiles.json` (profily a hashe PIN jejich rodičovského zámku), `site-health.json`, `site-overrides.json` (domény přesunutých webů), `search-templates.json` (mezipaměť šablon hledání), `analytics-id.json`.
+Soubory pro každý profil: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`.
+Globální soubory: `profiles.json` (profily a hashe PIN jejich rodičovského zámku), `site-list.json` (seznam webů stažený z GitHubu), `site-health.json`, `site-overrides.json` (domény přesunutých webů), `search-templates.json` (mezipaměť šablon hledání), `sync.json` (složka synchronizace tohoto počítače), `analytics-id.json`.
 Výchozí profil používá samotnou složku; ostatní profily jsou v `profiles/<id>/`.
 
-**Záloha:** Nastavení → Záloha → Exportovat… / Importovat…. Nastavení, oblíbené, knihovna, historie a statistiky aktivního profilu se zapíší do `allstreams-backup-YYYY-MM-DD.json`. Import vyžaduje potvrzení a restartuje aplikaci.
+**Synchronizace:** Nastavení → Data a synchronizace → Vybrat složku…: na každém počítači vyberte složku, kterou synchronizuje Dropbox, iCloud Drive, OneDrive, Syncthing nebo podobná služba. Oblíbené, knihovna, historie, seriály, statistiky a nastavení aktivního profilu se tam při každé změně zapisují jako `AllStreams-sync.json` (ostatní profily: `AllStreams-sync-<name>.json`). Když počítač najde novější data zapsaná jiným počítačem, zeptá se, zda je načíst (aplikace se restartuje), nebo ponechat vlastní. Poslední web a stránka zůstávají pro každý počítač zvlášť.
+
+**Záloha:** Nastavení → Data a synchronizace → Záloha → Exportovat… / Importovat…. Nastavení, oblíbené, knihovna, historie a statistiky aktivního profilu se zapíší do `allstreams-backup-YYYY-MM-DD.json`. Import vyžaduje potvrzení a restartuje aplikaci.
 
 ---
 
@@ -327,6 +375,7 @@ Výchozí profil používá samotnou složku; ostatní profily jsou v `profiles/
 
 - Pro anonymní statistiky používání se používá **Google Analytics 4**. Je to **volitelné**: ve výchozím stavu je zapnuto a v nastavení ho lze kdykoli vypnout. Sestavení bez přístupových údajů GA4 nikdy nic neodesílají.
 - Odesílá se: názvy událostí a hrubé hodnoty (název webu, verze, jazyk, platforma) s náhodným ID klienta (UUID). Po dvou minutách skutečného přehrávání se jednou odešle film jako zobrazení stránky s názvem **„Název filmu (rok)“** (rok pochází ze stránky, nebo z TMDB, pokud jste nastavili klíč), pokaždé s novým náhodným ID a s pevnou adresou místo skutečné, takže názvy lze spočítat, ale nikdy propojit s vámi ani mezi sebou.
+- **Hlášení chyb** se řídí stejným souhlasem: neošetřené chyby a spadlé procesy se odesílají jako události `app_error` s typem chyby, jejím prvním řádkem očištěným od cest k souborům, adres, e-mailových adres a ID, místem v kódu aplikace, kde k chybě došlo, verzí a platformou. Stejná chyba se odešle jednou za běh, nejvýše 10 za běh.
 - Požadavky analytiky používají vlastní relaci, oddělenou od blokování reklam, které chrání weby.
 - Adresy URL a hledaný text se **nikdy** neodesílají. Historie vyhledávání se nikdy nezapisuje na disk; historie a statistiky sledování zůstávají v tomto počítači a lze je vypnout v nastavení.
 
@@ -349,14 +398,22 @@ src/
 │   ├── lock.js           Parental lock (PIN hash, locked groups)
 │   ├── pin-prompt.js     PIN window
 │   ├── analytics.js      Optional anonymous statistics (GA4)
-│   ├── features/         IPC: search, library, history, player, palette, sleep timer, next episode, lock, profiles, backup, health…
-│   └── services/         Search engine, TMDB, site health, video detection, next episode, sleep timer, film titles, data stores
+│   ├── error-report.js   Anonymous error reports (with the statistics consent)
+│   ├── features/         IPC: search, library, history, player, palette, discover, subtitles, sleep timer, next episode,
+│   │                     intro skip, lock, profiles, backup, sync, updates, site list, health…
+│   └── services/         Search engine, TMDB, site health and probe, site list, sync file, update check, video detection,
+│                         next episode, sleep timer, subtitles, film titles, data stores
 ├── preload/index.js      Safe API bridge for the UI pages
-├── renderer/             UI pages: toolbar, search, library, palette, settings, PIN, about
+├── renderer/             UI pages: toolbar, search, library, palette, settings, subtitles, PIN, about
+│   ├── styles/           Stylesheets by area (styles.css imports them in cascade order)
+│   └── scripts/          One script per page, plus shared.js (helpers also used by main and tests)
 ├── data/sites.js         Site list
 ├── data/analytics.js     GA4 configuration (credentials: env or analytics.local.json)
 └── locales/*.json        26 language files
 test/                     Unit tests (*.test.js) and the end-to-end test (e2e/smoke.js)
+scripts/                  Weekly site list check (site-report.js, fmhy.js) and release notes
+packaging/homebrew/       Homebrew cask template
+docs/                     READMEs in 26 languages, screenshots, macOS signing guide
 ```
 
 ---
@@ -372,6 +429,8 @@ Přidejte řádek do `src/data/sites.js`:
 - `group`: ID skupiny; její zobrazovaný název je klíč `group_<id>` v jazykových souborech.
 - `domains`: samotný web a jeho zrcadlové domény; navigace je povolena jen na ně.
 
+Po odeslání do `main` dostanou nainstalované aplikace nový web do šesti hodin, bez nového vydání.
+
 ---
 
 ## Přidání jazyka
@@ -384,6 +443,6 @@ Přidejte řádek do `src/data/sites.js`:
 
 ## Licence
 
-MIT
+MIT, viz [LICENSE](../LICENSE).
 
 > AllStreams je pouze prohlížeč; nehostuje ani nešíří žádný obsah. Za svůj obsah a jeho zákonnost odpovídají uvedené weby třetích stran. Uživatelé odpovídají za dodržování zákonů své země.

@@ -6,7 +6,7 @@ Electron で構築され、Linux、Windows、macOS で動作します。サイ�
 
 🌍 [English](README.en.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [Nederlands](README.nl.md) · [Svenska](README.sv.md) · [Polski](README.pl.md) · [Čeština](README.cs.md) · [Magyar](README.hu.md) · [Română](README.ro.md) · [Ελληνικά](README.el.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [العربية](README.ar.md) · [فارسی](README.fa.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-![メイン画面](screenshots/main.png)
+![メイン画面](screenshots/where-to-watch.png)
 
 ---
 
@@ -17,8 +17,9 @@ Electron で構築され、Linux、Windows、macOS で動作します。サイ�
 - [キーボードショートカット](#キーボードショートカット)
 - [機能の詳細](#機能の詳細)
 - [インストール](#インストール)
+- [アップデート](#アップデート)
 - [開発とビルド](#開発とビルド)
-- [データフォルダとバックアップ](#データフォルダとバックアップ)
+- [データフォルダ、同期、バックアップ](#データフォルダ同期バックアップ)
 - [プライバシー](#プライバシー)
 - [プロジェクト構成](#プロジェクト構成)
 - [サイトの追加](#サイトの追加)
@@ -32,11 +33,14 @@ Electron で構築され、Linux、Windows、macOS で動作します。サイ�
 | | |
 |---|---|
 | 🛡️ **ポップアップ・広告対策** | 新しいウィンドウやポップアップ、外部サイトへのリダイレクト、広告・トラッカーのリクエストをブロックします。 |
+| 🎞️ **見つける** | TMDB のトレンド、人気、新着、高評価の映画やシリーズに加え、視聴履歴にもとづくおすすめを表示します。 |
 | 🔎 **全サイト検索** | 映画やシリーズを数百のサイトで一度に検索します。結果はサイト別、またはタイトル別にまとめて表示され、年・種類・ジャンルで絞り込めます。 |
 | 📍 **どこで見られるか** | TMDB の候補を選ぶと、その映画がどのサイトにあるかをリアルタイムで確認できます（別バージョンや続編も含む）。 |
 | ⌨️ **コマンドパレット** | `Ctrl+P` で、サイト、保存した映画、プレイリスト、履歴、プロフィール、コマンドを数文字入力するだけで見つけられます。 |
 | ⏯️ **続きから再生** | 視聴した映画やエピソードはすべて記録され、動画の再生位置は 5 秒ごとに保存され、ページを再び開くと復元されます。 |
-| 📚 **ライブラリ** | 後で見るリスト、複数サイトのアイテムを含むプレイリスト、視聴履歴、視聴統計。 |
+| 📚 **ライブラリ** | 後で見るリスト、複数サイトのアイテムを含むプレイリスト、フォロー中のシリーズ、視聴履歴、視聴統計。 |
+| 💬 **字幕** | ローカルの字幕ファイルを読み込むか、OpenSubtitles を（自分のキーで）検索して、どのサイトの動画にも重ねて表示します。 |
+| ⏩ **イントロのスキップ** | サイトの「イントロをスキップ」ボタンを自動で押します。`Ctrl+.` で手動で 85 秒スキップします。 |
 | ⏭️ **次のエピソードを自動再生** | エピソードの終わり近くになると、10 秒のカウントダウンの後に次のエピソードが始まります。 |
 | 🌙 **スリープタイマー** | 15〜120 分後、または再生中の動画が終わったときに動画を一時停止（またはアプリを終了）します。 |
 | ⭐ **お気に入り** | お気に入りサイトをワンキーで開けます: `Ctrl+1…9`。 |
@@ -47,11 +51,18 @@ Electron で構築され、Linux、Windows、macOS で動作します。サイ�
 | 🩺 **サイトのヘルスチェック** | ダウンしているサイトや新しいドメインに移転したサイトを検出し、移転したサイトをワンクリックで更新します。 |
 | 🎬 **TMDB 連携** | 自分の TMDB キーを使うと、検索結果にポスター、公開年、評価、あらすじが表示されます。 |
 | 🌍 **26 言語** | 26 のインターフェース言語に対応し、システムの言語を自動検出します。 |
+| ☁️ **同期** | Dropbox、iCloud Drive、OneDrive、Syncthing で同期されるフォルダを通じて、お気に入り、ライブラリ、履歴、設定を複数のコンピューターで同じに保ちます。 |
 | 💾 **バックアップ** | プロフィールのデータを一つの JSON ファイルとしてエクスポート／復元できます。 |
+| 🔄 **アップデート** | アプリが GitHub で新しいバージョンを確認し、変更内容を表示します。Windows インストーラー版と Linux AppImage は自動で更新されます。サイト一覧は新しいバージョンなしで更新されます。 |
 
 ---
 
 ## スクリーンショット
+
+### メイン画面
+検索から開いた映画のページ。ポップアップ、リダイレクト、広告はブロックされます。ツールバーには検索ボックス、サイト選択、ライブラリ、保存、ピクチャー・イン・ピクチャー、ミニプレーヤー、字幕、スリープタイマー、お気に入りが並びます。
+
+![メイン画面](screenshots/main.png)
 
 ### 複数サイト検索
 検索はお気に入りのサイトから始まり、有効なすべてのサイトへと広がります。グループフィルター、最近の検索、年／種類／ジャンルのフィルター、「サイト別／タイトル別」表示、「どこで見られるか」表示を備えています。
@@ -59,7 +70,7 @@ Electron で構築され、Linux、Windows、macOS で動作します。サイ�
 ![検索](screenshots/search.png)
 
 ### どこで見られるか
-TMDB の候補をクリックすると、検索の進行に合わせて、それがどのサイトにあるかがリアルタイムで表示されます。別の年の作品や続編にはタグが付きます。年・種類・ジャンルのフィルターは結果の上にあり、ツールバーの 🌙 バッジは作動中のスリープタイマーを示します。
+TMDB の候補をクリックすると、検索の進行に合わせて、それがどのサイトにあるかが各サイトの応答時間とともにリアルタイムで表示されます。別の年の作品や続編にはタグが付きます。年・種類・ジャンルのフィルターは結果の上にあります。
 
 ![どこで見られるか](screenshots/where-to-watch.png)
 
@@ -69,7 +80,7 @@ TMDB の候補をクリックすると、検索の進行に合わせて、それ
 ![コマンドパレット](screenshots/palette.png)
 
 ### ライブラリ
-続きを見る、後で見る、履歴、統計、プレイリスト。
+続きを見る（再開位置付き）、後で見る、履歴、シリーズ、見つける、統計、プレイリスト。
 
 ![ライブラリ](screenshots/library.png)
 
@@ -79,7 +90,7 @@ TMDB の候補をクリックすると、検索の進行に合わせて、それ
 ![統計](screenshots/statistics.png)
 
 ### 設定
-プロフィール、ペアレンタルロック、言語、テーマ、起動時の動作、同時検索数、スリープタイマーの動作、次のエピソードの自動再生、履歴、広告ブロッカー、サイトグループ、TMDB キー、アナリティクス、バックアップ。
+サイドナビゲーション付きのカードにまとめられています: 一般（プロフィール、言語、テーマ、起動時）、再生、検索とサービス（同時検索数、TMDB と OpenSubtitles のキー）、サイト（グループ、個別のサイト、ヘルスチェック）、プライバシーと安全（履歴、統計、ペアレンタルロック）、データと同期（同期フォルダ、バックアップ）、アップデート。
 
 ![設定](screenshots/settings.png)
 
@@ -126,6 +137,7 @@ TMDB の候補をクリックすると、検索の進行に合わせて、それ
 | `Ctrl + Shift + P` | ピクチャー・イン・ピクチャー |
 | `Ctrl + Shift + M` | ミニプレーヤー |
 | `Ctrl + Shift + S` | スリープタイマー |
+| `Ctrl + Shift + U` | 字幕 |
 
 ### 動画プレーヤー
 
@@ -138,6 +150,7 @@ TMDB の候補をクリックすると、検索の進行に合わせて、それ
 | `Ctrl + ]` / `Ctrl + [` | 速く／遅く（0.25× 刻み） |
 | `Ctrl + \` | 通常の速度 |
 | `Ctrl + Space` | 再生／一時停止 |
+| `Ctrl + .` | 85 秒スキップ（イントロ） |
 
 ### ウィンドウ
 
@@ -159,6 +172,7 @@ TMDB の候補をクリックすると、検索の進行に合わせて、それ
 | 🔖 | このページを保存 |
 | ⧉ | ピクチャー・イン・ピクチャー |
 | ▣ | ミニプレーヤー |
+| 💬 | 字幕 |
 | 🌙 | スリープタイマー（作動中は残り時間を分単位で表示） |
 | ☆ / ★ | お気に入りに追加／削除 |
 | ⚙ | 設定 |
@@ -185,6 +199,16 @@ TMDB の候補をクリックすると、検索の進行に合わせて、それ
 - **どこで見られるか:** TMDB の候補をクリックすると、その映画があるサイトが一覧表示され、検索の進行に合わせてリアルタイムで更新されます。完全一致（同じタイトル、年 ±1）が先頭に、お気に入りが優先して表示されます。続いて別の年の作品（リメイク、「別の年」タグ付き）と続編（タイトルが映画のタイトルで始まるもの、「関連」タグ付き）が表示されます。
 - どの結果もメニューから「後で見る」やプレイリストに追加できます。
 
+### 見つける
+- ライブラリ → 見つける: あなたへのおすすめ（視聴履歴にもとづく提案）、トレンド、人気、新着、高評価を、映画またはシリーズごとにジャンルフィルター付きで表示します。自分の TMDB キーが必要です。
+- タイトルをクリックすると、どこで見られるかを確認できます。
+
+### シリーズ
+- エピソードのページ（S02E05、「season 2 episode 5」など）を認識し、そのシリーズをライブラリ → シリーズに、最後に見たエピソードと次のエピソードへのリンク付きで一覧表示します。
+
+### 字幕
+- `Ctrl+Shift+U` または 💬: ローカルの `.srt` ／ `.vtt` ファイルを読み込むか、自分の API キーで [OpenSubtitles](https://www.opensubtitles.com/consumers) を検索し、ページの動画に重ねて表示します（iframe 内でも可）。タイミングをずらすこともできます。
+
 ### 続きを見ると履歴
 - 映画・エピソードのページ（サイトのホームや検索ページは除く）が、タイトルとカバー画像（`og:image`）とともに記録されます。
 - ページのメイン動画（1 分を超えるもの、iframe 内も含む）を検出し、再生位置を 5 秒ごとに保存します。
@@ -207,9 +231,11 @@ TMDB の候補をクリックすると、検索の進行に合わせて、それ
 - **プレイリスト:** どのサイトのアイテムでも追加可能。作成、名前の変更、削除、ドラッグ＆ドロップでの並べ替えができます。プレイリストから再生中は、ショートカットで前後のアイテムに移動できます。
 
 ### サイト
-- **450 以上のサイト** を、映画・シリーズ、アニメ、カートゥーン、アジアドラマ、ライブ TV、ライブスポーツ、スポーツのリプレイ、クラシック、映画アーカイブ、インディー、ウォッチパーティーなどのグループに分類。
+- **480 以上のサイト** を、映画・シリーズ、アニメ、カートゥーン、アジアドラマ、ライブ TV、ライブスポーツ、スポーツのリプレイ、クラシック、映画アーカイブ、インディー、ウォッチパーティーなどのグループに分類。
 - 設定でグループや個別のサイトを無効にできます。
 - **起動時に開く:** 最初のお気に入り、最後のサイト、最後のページ、または一覧の最初のサイト。
+- **一覧は自動で更新:** インストール済みのアプリは 6 時間ごとに GitHub から `src/data/sites.js` をダウンロードし（データとして読み込むだけで実行はせず、項目ごとに検証します）、次回の起動から新しい一覧を使用します。新しいバージョンは不要です。
+- **毎週のチェック:** GitHub Actions のワークフローが毎週月曜日に一覧を [fmhy.net/video](https://fmhy.net/video) と比較し、すべてのサイトを調べて、新しいサイトの追加、変更されたドメインの移転、停止したサイトの削除を行うプルリクエストを作成します。
 
 ### サイトのヘルスチェック
 - 設定から手動で、または 1 日 1 回自動で（起動の 1 分後に）実行されます。
@@ -221,6 +247,7 @@ TMDB の候補をクリックすると、検索の進行に合わせて、それ
 - **ピクチャー・イン・ピクチャー:** ページのメイン動画をネイティブ PiP で表示します。サイトが拒否した場合はミニプレーヤーに切り替わります。
 - **ミニプレーヤー:** ウィンドウが画面の隅に縮小して最前面に表示されます。もう一度押すと元に戻ります。
 - **キーボード操作:** メイン動画のシーク、音量、速度、再生／一時停止（[動画プレーヤー](#動画プレーヤー) を参照）。
+- **イントロのスキップ:** サイトの「イントロをスキップ」（あらすじ、エンドロール）ボタンを自動で押します。`Ctrl+.` で手動で 85 秒スキップします。設定でオフにできます。
 - **次のエピソードを自動再生:** 終了の 15 秒前に、ページとそのプレーヤーフレームから「次のエピソード」のリンクを探します。見つかると 10 秒のカウントダウンの後に移動します。カウントダウンはキャンセルまたはスキップ（「今すぐ再生」）できます。設定でオフにできます。
 - **スリープタイマー:** 15、30、45、60、90、120 分、または「この動画が終わったら」。「+10 分」で延長できます。終了の 1 分前に通知が表示されます。終了すると動画が一時停止して全画面表示が解除されるか、アプリが終了します（設定による）。タイマーが動画の終わりを待っている間と、作動後 5 分間は、次のエピソードの自動再生は保留されます。
 
@@ -249,20 +276,37 @@ TMDB の候補をクリックすると、検索の進行に合わせて、それ
 
 ## インストール
 
-ビルド済みパッケージのいずれかを使用してください（`npm run dist` で `dist/` に生成されます）:
+[最新リリース](https://github.com/tanaydin/AllStreams/releases/latest) からお使いのシステム用のパッケージをダウンロードしてください:
 
 | プラットフォーム | パッケージ |
 |---|---|
-| Linux | `AllStreams-<version>.AppImage` または `.deb` |
-| Windows | NSIS インストーラーまたはポータブル版 `.exe` |
-| macOS | `.dmg` |
+| Linux | `AllStreams-<version>-linux-x86_64.AppImage` または `.deb` |
+| Windows | `AllStreams-<version>-win-setup-x64.exe`（インストーラー、arm64 版もあり）または `-win-portable.exe` |
+| macOS | `AllStreams-<version>-mac-arm64.dmg`（Apple シリコン）または `-mac-x64.dmg`（Intel） |
+
+macOS で Homebrew を使う場合:
+
+```bash
+brew install --cask tanaydin/allstreams/allstreams
+```
 
 Linux AppImage:
 
 ```bash
-chmod +x AllStreams-1.0.0.AppImage
-./AllStreams-1.0.0.AppImage
+chmod +x AllStreams-*-linux-x86_64.AppImage
+./AllStreams-*-linux-x86_64.AppImage
 ```
+
+macOS 版はまだ公証（notarization）されていません。macOS に「壊れている」と表示された場合は、`xattr -dr com.apple.quarantine /Applications/AllStreams.app` を一度実行してください。
+
+---
+
+## アップデート
+
+- 起動時と 1 日 1 回、アプリは GitHub に最新リリースを問い合わせます（設定 → アップデートでオフにできます。そこ、「このアプリについて」、メニューにある「アップデートを確認」ですぐに確認できます）。通知にはリリースノートが表示され、「ダウンロード」／「後で」／「このバージョンをスキップ」を選べます。
+- **Windows インストーラー版と Linux AppImage** はバックグラウンドで更新をダウンロードし、再起動時にインストールします。
+- **macOS、`.deb`、ポータブル版 `.exe`** はリリースページを開きます。Homebrew の場合は `brew upgrade --cask allstreams` を実行してください。
+- **サイト一覧** はすべてのプラットフォームで新しいバージョンなしに更新されます（[サイト](#サイト) を参照）。
 
 ---
 
@@ -291,7 +335,9 @@ npm run test:e2e     # end-to-end smoke test in Electron, network blocked, tempo
 
 ディスプレイのない Linux では、エンドツーエンドテストを `xvfb-run -a npm run test:e2e` で実行してください。
 
-GitHub Actions（`.github/workflows/build.yml`）は両方のテストスイートを実行した後、Linux、Windows、macOS のパッケージをビルドします。`v*` タグを付けるとリリースとして公開されます。
+GitHub Actions（`.github/workflows/build.yml`）は両方のテストスイートを実行した後、Linux、Windows、macOS のパッケージをビルドします。`package.json` のバージョンにまだ `v<version>` タグがない場合、`main` へのプッシュでリリースが公開されます（リリースするにはバージョンを上げます）。`v*` タグをプッシュしても公開されます。リリースノートは「Release x.y.z」のコミットメッセージと前のタグ以降のコミットから作成され（`scripts/release-notes.sh`）、その後 Homebrew tap が更新されます。
+
+`.github/workflows/sites.yml` は毎週のサイト一覧チェックを実行します（`node scripts/site-report.js`。`--apply` を付けるとローカルで一覧を編集します）。macOS の署名と公証は Apple のシークレットを設定すると有効になります: [macos-signing.md](macos-signing.md) を参照してください。
 
 ### 環境変数
 
@@ -301,11 +347,11 @@ GitHub Actions（`.github/workflows/build.yml`）は両方のテストスイー�
 | `ALLSTREAMS_GA_SECRET` | GA4 Measurement Protocol の API シークレット（任意） |
 | `ALLSTREAMS_USER_DATA` | 別のデータフォルダを使用（テストで使用） |
 
-両方が空の場合、アナリティクスは完全にオフになり、ユーザーに確認されることもありません。これらは git に無視される `src/data/analytics.local.json`（`{ "measurementId": "…", "apiSecret": "…" }`）に保存しておくこともできます。CI では `GA_MEASUREMENT_ID` と `GA_API_SECRET` のシークレットから取得されます。
+両方が空の場合、アナリティクスは完全にオフになり、ユーザーに確認されることもありません。これらは git に無視される `src/data/analytics.local.json`（`{ "measurementId": "…", "apiSecret": "…" }`）に保存しておくこともできます。CI では `ALLSTREAMS_GA_ID` と `ALLSTREAMS_GA_SECRET` のシークレットから取得されます。
 
 ---
 
-## データフォルダとバックアップ
+## データフォルダ、同期、バックアップ
 
 すべてのデータはユーザーデータフォルダに保存されます（開発版とパッケージ版で共有）:
 
@@ -315,11 +361,13 @@ GitHub Actions（`.github/workflows/build.yml`）は両方のテストスイー�
 | Windows | `%APPDATA%\allstreams\` |
 | macOS | `~/Library/Application Support/allstreams/` |
 
-プロフィールごとのファイル: `settings.json`、`favorites.json`、`library.json`、`history.json`、`stats.json`。
-共通ファイル: `profiles.json`（プロフィールとそのペアレンタルロック PIN のハッシュ）、`site-health.json`、`site-overrides.json`（移転したサイトのドメイン）、`search-templates.json`（検索テンプレートのキャッシュ）、`analytics-id.json`。
+プロフィールごとのファイル: `settings.json`、`favorites.json`、`library.json`、`history.json`、`stats.json`、`series.json`。
+共通ファイル: `profiles.json`（プロフィールとそのペアレンタルロック PIN のハッシュ）、`site-list.json`（GitHub からダウンロードしたサイト一覧）、`site-health.json`、`site-overrides.json`（移転したサイトのドメイン）、`search-templates.json`（検索テンプレートのキャッシュ）、`sync.json`（このコンピューターの同期フォルダ）、`analytics-id.json`。
 既定のプロフィールはフォルダ自体を使用し、その他のプロフィールは `profiles/<id>/` に保存されます。
 
-**バックアップ:** 設定 → バックアップ → エクスポート… ／ インポート…。アクティブなプロフィールの設定、お気に入り、ライブラリ、履歴、統計が `allstreams-backup-YYYY-MM-DD.json` に書き出されます。インポート時には確認が求められ、アプリが再起動します。
+**同期:** 設定 → データと同期 → フォルダーを選択…: 各コンピューターで、Dropbox、iCloud Drive、OneDrive、Syncthing などが同期しているフォルダを選びます。アクティブなプロフィールのお気に入り、ライブラリ、履歴、シリーズ、統計、設定は、変更されるたびにそこへ `AllStreams-sync.json`（その他のプロフィール: `AllStreams-sync-<name>.json`）として書き出されます。別のコンピューターが書き込んだ新しいデータが見つかると、それを読み込む（アプリが再起動します）か、手元のデータを保持するかを尋ねます。最後のサイトとページはコンピューターごとに保持されます。
+
+**バックアップ:** 設定 → データと同期 → バックアップ → エクスポート… ／ インポート…。アクティブなプロフィールの設定、お気に入り、ライブラリ、履歴、統計が `allstreams-backup-YYYY-MM-DD.json` に書き出されます。インポート時には確認が求められ、アプリが再起動します。
 
 ---
 
@@ -327,6 +375,7 @@ GitHub Actions（`.github/workflows/build.yml`）は両方のテストスイー�
 
 - 匿名の利用統計には **Google Analytics 4** を使用します。これは**任意**です。初期設定ではオンになっており、設定からいつでもオフにできます。GA4 の認証情報なしでビルドされたアプリは何も送信しません。
 - 送信される内容：イベント名と大まかな値（サイト名、バージョン、言語、プラットフォーム）をランダムなクライアント ID（UUID）とともに送信します。実際に 2 分間再生されると、映画が **「映画のタイトル（公開年）」** というタイトルのページビューとして 1 回だけ送信されます（公開年はページから、またはキーを設定していれば TMDB から取得されます）。毎回新しいランダム ID を使い、実際のアドレスの代わりに固定のアドレスを送ります。そのためタイトルは集計できますが、あなたや他のタイトルと結び付けられることはありません。
+- **エラーレポート** も同じ同意にもとづきます: 捕捉されなかったエラーやクラッシュしたプロセスは、エラーの種類、ファイルパス・アドレス・メールアドレス・ID を取り除いた最初の 1 行、アプリのコード内の発生箇所、バージョン、プラットフォームを含む `app_error` イベントとして送信されます。同じエラーは 1 回の実行につき 1 度だけ、1 回の実行で最大 10 件まで送信されます。
 - アナリティクスのリクエストは、サイトを保護する広告ブロッカーとは別の専用セッションを使用します。
 - URL と検索テキストは**決して**送信されません。検索履歴はディスクに書き込まれず、視聴履歴と統計はこのパソコンにのみ保存され、設定でオフにできます。
 
@@ -349,14 +398,22 @@ src/
 │   ├── lock.js           Parental lock (PIN hash, locked groups)
 │   ├── pin-prompt.js     PIN window
 │   ├── analytics.js      Optional anonymous statistics (GA4)
-│   ├── features/         IPC: search, library, history, player, palette, sleep timer, next episode, lock, profiles, backup, health…
-│   └── services/         Search engine, TMDB, site health, video detection, next episode, sleep timer, film titles, data stores
+│   ├── error-report.js   Anonymous error reports (with the statistics consent)
+│   ├── features/         IPC: search, library, history, player, palette, discover, subtitles, sleep timer, next episode,
+│   │                     intro skip, lock, profiles, backup, sync, updates, site list, health…
+│   └── services/         Search engine, TMDB, site health and probe, site list, sync file, update check, video detection,
+│                         next episode, sleep timer, subtitles, film titles, data stores
 ├── preload/index.js      Safe API bridge for the UI pages
-├── renderer/             UI pages: toolbar, search, library, palette, settings, PIN, about
+├── renderer/             UI pages: toolbar, search, library, palette, settings, subtitles, PIN, about
+│   ├── styles/           Stylesheets by area (styles.css imports them in cascade order)
+│   └── scripts/          One script per page, plus shared.js (helpers also used by main and tests)
 ├── data/sites.js         Site list
 ├── data/analytics.js     GA4 configuration (credentials: env or analytics.local.json)
 └── locales/*.json        26 language files
 test/                     Unit tests (*.test.js) and the end-to-end test (e2e/smoke.js)
+scripts/                  Weekly site list check (site-report.js, fmhy.js) and release notes
+packaging/homebrew/       Homebrew cask template
+docs/                     READMEs in 26 languages, screenshots, macOS signing guide
 ```
 
 ---
@@ -372,6 +429,8 @@ test/                     Unit tests (*.test.js) and the end-to-end test (e2e/sm
 - `group`: グループ ID。表示名は言語ファイル内の `group_<id>` キーです。
 - `domains`: サイト自身とそのミラードメイン。移動はこれらに対してのみ許可されます。
 
+`main` にプッシュされると、インストール済みのアプリはリリースなしで 6 時間以内に新しいサイトを取り込みます。
+
 ---
 
 ## 言語の追加
@@ -384,6 +443,6 @@ test/                     Unit tests (*.test.js) and the end-to-end test (e2e/sm
 
 ## ライセンス
 
-MIT
+MIT、[LICENSE](../LICENSE) を参照。
 
 > AllStreams は単なるブラウザであり、いかなるコンテンツもホストまたは配布しません。掲載されている第三者のサイトが、そのコンテンツと合法性について責任を負います。利用者は自国の法律を遵守する責任があります。

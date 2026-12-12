@@ -6,7 +6,7 @@ Electron alapú; Linuxon, Windowson és macOS-en fut. A webhelylista a [fmhy.net
 
 🌍 [English](README.en.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [Nederlands](README.nl.md) · [Svenska](README.sv.md) · [Polski](README.pl.md) · [Čeština](README.cs.md) · [Magyar](README.hu.md) · [Română](README.ro.md) · [Ελληνικά](README.el.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [العربية](README.ar.md) · [فارسی](README.fa.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-![Főképernyő](screenshots/main.png)
+![Főképernyő](screenshots/where-to-watch.png)
 
 ---
 
@@ -17,8 +17,9 @@ Electron alapú; Linuxon, Windowson és macOS-en fut. A webhelylista a [fmhy.net
 - [Billentyűparancsok](#billentyűparancsok)
 - [Funkciók részletesen](#funkciók-részletesen)
 - [Telepítés](#telepítés)
+- [Frissítések](#frissítések)
 - [Fejlesztés és buildelés](#fejlesztés-és-buildelés)
-- [Adatmappa és biztonsági mentés](#adatmappa-és-biztonsági-mentés)
+- [Adatmappa, szinkronizálás és biztonsági mentés](#adatmappa-szinkronizálás-és-biztonsági-mentés)
 - [Adatvédelem](#adatvédelem)
 - [Projektszerkezet](#projektszerkezet)
 - [Webhely hozzáadása](#webhely-hozzáadása)
@@ -32,11 +33,14 @@ Electron alapú; Linuxon, Windowson és macOS-en fut. A webhelylista a [fmhy.net
 | | |
 |---|---|
 | 🛡️ **Védelem a felugró ablakok és hirdetések ellen** | Az új ablakok/felugró ablakok, az idegen oldalakra történő átirányítások és a hirdetési/követő kérések blokkolva vannak. |
+| 🎞️ **Felfedezés** | Felkapott, népszerű, új és legjobbra értékelt filmek és sorozatok a TMDB-ből, valamint ajánlások a megnézettek alapján. |
 | 🔎 **Keresés minden webhelyen** | Egy filmet vagy sorozatot egyszerre több száz webhelyen keres; az eredmények oldalanként vagy cím szerint összevonva jelennek meg, év-, típus- és műfajszűrőkkel. |
 | 📍 **Hol nézhető** | Válasszon egy TMDB-találatot, és élőben láthatja, mely oldalakon érhető el az adott film, a más változatokat és folytatásokat is beleértve. |
 | ⌨️ **Parancspaletta** | A `Ctrl+P` néhány betű begépelésével megtalál bármely webhelyet, mentett filmet, lejátszási listát, előzménybejegyzést, profilt vagy parancsot. |
 | ⏯️ **Folytatás ott, ahol abbahagyta** | Minden megnézett film/epizód rögzítésre kerül, a videó pozíciója 5 másodpercenként mentődik, és az oldal újbóli megnyitásakor visszaáll. |
-| 📚 **Könyvtár** | Megnézem később lista, különböző oldalakról származó elemeket tartalmazó lejátszási listák, megtekintési előzmények és megtekintési statisztika. |
+| 📚 **Könyvtár** | Megnézem később lista, különböző oldalakról származó elemeket tartalmazó lejátszási listák, a követett sorozatok, megtekintési előzmények és megtekintési statisztika. |
+| 💬 **Feliratok** | Töltsön be egy helyi feliratfájlt, vagy keressen az OpenSubtitles-ön (saját kulccsal), és jelenítse meg bármely webhely videóján. |
+| ⏩ **Intrók átugrása** | Rákattint a webhely saját „Intro átugrása” gombjára; a `Ctrl+.` kézzel 85 másodpercet ugrik előre. |
 | ⏭️ **Következő rész automatikusan** | Egy epizód vége felé a következő egy 10 másodperces visszaszámlálás után elindul. |
 | 🌙 **Elalvási időzítő** | A videó szüneteltetése (vagy kilépés) 15–120 perc után, vagy amikor az aktuális videó véget ér. |
 | ⭐ **Kedvencek** | Kedvenc webhelyek megnyitása egyetlen billentyűvel: `Ctrl+1…9`. |
@@ -47,11 +51,18 @@ Electron alapú; Linuxon, Windowson és macOS-en fut. A webhelylista a [fmhy.net
 | 🩺 **Webhelyek állapotának ellenőrzése** | Felismeri a nem elérhető vagy új domainre költözött oldalakat; egy kattintással frissíti a költözött oldalt. |
 | 🎬 **TMDB-integráció** | Saját TMDB-kulccsal a keresés plakátot, évet, értékelést és összefoglalót mutat. |
 | 🌍 **26 nyelv** | 26 felületi nyelv; a rendszer nyelvét automatikusan felismeri. |
+| ☁️ **Szinkronizálás** | A kedvencek, a könyvtár, az előzmények és a beállítások azonosak maradnak az összes számítógépén egy Dropbox, iCloud Drive, OneDrive vagy Syncthing által szinkronizált mappán keresztül. |
 | 💾 **Biztonsági mentés** | A profiladatok exportálása / visszaállítása egyetlen JSON-fájlként. |
+| 🔄 **Frissítések** | Az alkalmazás a GitHubon keresi az új verziókat, és megmutatja, mi változott; a Windows-telepítő és a Linux AppImage önmagát frissíti. A webhelylista új verzió nélkül is frissül. |
 
 ---
 
 ## Képernyőképek
+
+### Főképernyő
+A film keresésből megnyitott oldala: a felugró ablakok, az átirányítások és a hirdetések blokkolva vannak; az eszköztáron található a keresőmező, a webhelyválasztó, a könyvtár, a mentés, a kép a képben, a minilejátszó, a feliratok, az elalvási időzítő és a kedvencek.
+
+![Főképernyő](screenshots/main.png)
 
 ### Keresés több webhelyen
 A keresés a kedvenc webhelyekkel kezdődik, majd minden engedélyezett oldalra kiterjed. Csoportszűrőket, legutóbbi kereséseket, év- / típus- / műfajszűrőket, „Oldal szerint / Cím szerint” nézeteket és a „hol nézhető” nézetet tartalmazza.
@@ -59,7 +70,7 @@ A keresés a kedvenc webhelyekkel kezdődik, majd minden engedélyezett oldalra 
 ![Keresés](screenshots/search.png)
 
 ### Hol nézhető
-Kattintson egy TMDB-találatra, és a keresés közben élőben láthatja, mely oldalakon érhető el. A más évek és a folytatások címkét kapnak. Az év-, típus- és műfajszűrők a találatok felett vannak; az eszköztár 🌙 jelvénye a futó elalvási időzítőt mutatja.
+Kattintson egy TMDB-találatra, és a keresés közben élőben láthatja, mely oldalakon érhető el, az egyes oldalak válaszidejével együtt. A más évek és a folytatások címkét kapnak. Az év-, típus- és műfajszűrők a találatok felett vannak.
 
 ![Hol nézhető](screenshots/where-to-watch.png)
 
@@ -69,7 +80,7 @@ Kattintson egy TMDB-találatra, és a keresés közben élőben láthatja, mely 
 ![Parancspaletta](screenshots/palette.png)
 
 ### Könyvtár
-Folytatás, Megnézem később, Előzmények, Statisztika és lejátszási listák.
+Folytatás (a folytatási pozícióval), Megnézem később, Előzmények, Sorozatok, Felfedezés, Statisztika és lejátszási listák.
 
 ![Könyvtár](screenshots/library.png)
 
@@ -79,7 +90,7 @@ Nézési idő ezen a héten és összesen, befejezett videók, napi sorozat, az 
 ![Statisztika](screenshots/statistics.png)
 
 ### Beállítások
-Profilok, szülői felügyelet, nyelv, téma, indítási viselkedés, egyidejű keresések, az elalvási időzítő művelete, következő rész automatikus lejátszása, előzmények, hirdetésblokkoló, webhelycsoportok, TMDB-kulcs, analitika és biztonsági mentés.
+Kártyákba csoportosítva, oldalsó navigációval: Általános (profilok, nyelv, téma, indítás), Lejátszás, Keresés és szolgáltatások (egyidejű keresések, TMDB- és OpenSubtitles-kulcs), Webhelyek (csoportok, egyes webhelyek, állapotellenőrzés), Adatvédelem és biztonság (előzmények, statisztika, szülői felügyelet), Adatok és szinkronizálás (szinkronizálási mappa, biztonsági mentés) és Frissítések.
 
 ![Beállítások](screenshots/settings.png)
 
@@ -126,6 +137,7 @@ Az alkalmazás menüje rejtett, de minden billentyűparancsa működik. macOS-en
 | `Ctrl + Shift + P` | Kép a képben |
 | `Ctrl + Shift + M` | Minilejátszó |
 | `Ctrl + Shift + S` | Elalvási időzítő |
+| `Ctrl + Shift + U` | Feliratok |
 
 ### Videólejátszó
 
@@ -138,6 +150,7 @@ Ezek akkor működnek, amikor a webhely van fókuszban, az oldal fő videóján 
 | `Ctrl + ]` / `Ctrl + [` | Gyorsabb / lassabb (0,25×-es lépések) |
 | `Ctrl + \` | Normál sebesség |
 | `Ctrl + Space` | Lejátszás / szünet |
+| `Ctrl + .` | 85 másodperc átugrása (intro) |
 
 ### Ablakok
 
@@ -159,6 +172,7 @@ Ezek akkor működnek, amikor a webhely van fókuszban, az oldal fő videóján 
 | 🔖 | Oldal mentése |
 | ⧉ | Kép a képben |
 | ▣ | Minilejátszó |
+| 💬 | Feliratok |
 | 🌙 | Elalvási időzítő (futás közben a hátralévő perceket mutatja) |
 | ☆ / ★ | Kedvenc hozzáadása / eltávolítása |
 | ⚙ | Beállítások |
@@ -185,6 +199,16 @@ Ezek akkor működnek, amikor a webhely van fókuszban, az oldal fő videóján 
 - **Hol nézhető:** kattintson egy TMDB-találatra az adott filmet kínáló webhelyek listájához, amely a keresés közben élőben frissül. Elöl a pontos egyezések (azonos cím, év ± 1), azon belül a kedvencek; utánuk a más évek (remake-ek, „más év” címkével) és a folytatások (a film címével kezdődő cím, „kapcsolódó” címkével).
 - Bármely eredmény a menüjéből hozzáadható a Megnézem később listához vagy egy lejátszási listához.
 
+### Felfedezés
+- Könyvtár → Felfedezés: Neked (ajánlások a megnézettek alapján), Felkapott, Népszerű, Új és Legjobbra értékelt, filmekhez vagy sorozatokhoz, műfajszűrővel. Saját TMDB-kulcs szükséges hozzá.
+- Kattintson egy címre, hogy lássa, hol nézhető.
+
+### Sorozatok
+- Az epizódoldalakat felismeri (S02E05, „2. évad 5. rész”...), és a sorozat megjelenik a Könyvtár → Sorozatok alatt az utoljára megnézett epizóddal és a következőre mutató hivatkozással.
+
+### Feliratok
+- `Ctrl+Shift+U` vagy 💬: töltsön be egy helyi `.srt` / `.vtt` fájlt, vagy keressen az [OpenSubtitles](https://www.opensubtitles.com/consumers) oldalon saját API-kulccsal, és jelenítse meg az oldal videóján, akár iframe-en belül is. Az időzítés eltolható.
+
 ### Folytatás és előzmények
 - A film-/epizódoldalak (nem a webhely kezdő- vagy keresőoldalai) a címükkel és borítóképükkel (`og:image`) együtt rögzítésre kerülnek.
 - Az oldal fő videója (egy percnél hosszabb, akár iframe-en belül is) felismerésre kerül, és pozíciója 5 másodpercenként mentődik.
@@ -207,9 +231,11 @@ Ezek akkor működnek, amikor a webhely van fókuszban, az oldal fő videóján 
 - **Lejátszási listák:** bármely webhely elemei; létrehozás, átnevezés, törlés, átrendezés húzással. Lejátszási listából való lejátszás közben billentyűparancsokkal ugorhat az előző/következő elemre.
 
 ### Webhelyek
-- **450+ webhely** csoportosítva: filmek és sorozatok, anime, rajzfilmek, ázsiai drámák, élő TV, élő sport, sportismétlések, klasszikusok, filmarchívumok, független filmek, közös nézés és még sok más.
+- **480+ webhely** csoportosítva: filmek és sorozatok, anime, rajzfilmek, ázsiai drámák, élő TV, élő sport, sportismétlések, klasszikusok, filmarchívumok, független filmek, közös nézés és még sok más.
 - Csoportok vagy egyes webhelyek letilthatók a beállításokban.
 - **Indításkor megnyitás:** első kedvenc, utolsó webhely, utolsó oldal vagy a lista első webhelye.
+- **A lista magától frissül:** a telepített alkalmazások 6 óránként letöltik a `src/data/sites.js` fájlt a GitHubról (adatként olvassák, soha nem futtatják, és bejegyzésenként ellenőrzik), és a következő indítástól az új listát használják; ehhez nincs szükség új verzióra.
+- **Heti ellenőrzés:** egy GitHub Actions munkafolyamat minden hétfőn összeveti a listát a [fmhy.net/video](https://fmhy.net/video) oldallal, minden webhelyet megvizsgál, és pull requestet nyit, amely hozzáadja az új webhelyeket, átírja a megváltozott domaineket és eltávolítja a megszűnteket.
 
 ### Webhelyek állapotának ellenőrzése
 - Igény szerint a beállításokból, vagy automatikusan naponta egyszer fut (1 perccel az indítás után).
@@ -221,6 +247,7 @@ Ezek akkor működnek, amikor a webhely van fókuszban, az oldal fő videóján 
 - **Kép a képben:** natív PiP az oldal fő videójához; ha a webhely nem engedi, a minilejátszóra vált.
 - **Minilejátszó:** az ablak a képernyő egyik sarkába zsugorodik és felül marad; a visszaállításhoz nyomja meg újra.
 - **Billentyűzetes vezérlés:** ugrás, hangerő, sebesség és lejátszás/szünet a fő videóhoz (lásd [Videólejátszó](#videólejátszó)).
+- **Intrók átugrása:** a webhely saját „Intro átugrása” (összefoglaló, stáblista) gombjára automatikusan rákattint; a `Ctrl+.` kézzel 85 másodpercet ugrik előre. A beállításokban kikapcsolható.
 - **Következő rész automatikusan:** 15 másodperccel a vége előtt az oldalon és a lejátszó keretein belül „következő epizód” hivatkozást keres; ezt egy 10 másodperces visszaszámlálás után követi, amely megszakítható vagy átugorható („Lejátszás most”). A beállításokban kikapcsolható.
 - **Elalvási időzítő:** 15, 30, 45, 60, 90 vagy 120 perc, vagy „Amikor ez a videó véget ér”; a „+10 perc” meghosszabbítja. Egy perccel előtte értesítés érkezik. Lejártakor a videó szünetel és kilép a teljes képernyőből, vagy az alkalmazás bezárul (beállítás). A következő rész automatikus lejátszása szünetel, amíg az időzítő a videó végére vár, és a lejárta után 5 percig.
 
@@ -249,20 +276,37 @@ Arab, cseh, német, görög, angol, spanyol, perzsa, francia, hindi, magyar, ind
 
 ## Telepítés
 
-Használja az egyik elkészített csomagot (az `npm run dist` a `dist/` mappába készíti őket):
+Töltse le a rendszerének megfelelő csomagot a [legújabb kiadásból](https://github.com/tanaydin/AllStreams/releases/latest):
 
 | Platform | Csomag |
 |---|---|
-| Linux | `AllStreams-<version>.AppImage` vagy `.deb` |
-| Windows | NSIS telepítő vagy hordozható `.exe` |
-| macOS | `.dmg` |
+| Linux | `AllStreams-<version>-linux-x86_64.AppImage` vagy `.deb` |
+| Windows | `AllStreams-<version>-win-setup-x64.exe` (telepítő; arm64-hez is) vagy `-win-portable.exe` |
+| macOS | `AllStreams-<version>-mac-arm64.dmg` (Apple silicon) vagy `-mac-x64.dmg` (Intel) |
+
+macOS-en Homebrew-val:
+
+```bash
+brew install --cask tanaydin/allstreams/allstreams
+```
 
 Linux AppImage:
 
 ```bash
-chmod +x AllStreams-1.0.0.AppImage
-./AllStreams-1.0.0.AppImage
+chmod +x AllStreams-*-linux-x86_64.AppImage
+./AllStreams-*-linux-x86_64.AppImage
 ```
+
+A macOS-alkalmazás még nincs hitelesítve (notarizálva): ha a macOS azt jelzi, hogy sérült, futtassa egyszer a `xattr -dr com.apple.quarantine /Applications/AllStreams.app` parancsot.
+
+---
+
+## Frissítések
+
+- Indításkor és naponta egyszer az alkalmazás lekérdezi a GitHubtól a legújabb kiadást (ez a Beállítások → Frissítések alatt kikapcsolható; az ottani, a Névjegy ablakban és a menüben található „Frissítések keresése” azonnal ellenőriz). Az értesítés megmutatja a kiadási megjegyzéseket, és felkínálja a Letöltés / Később / Verzió kihagyása lehetőséget.
+- A **Windows-telepítő és a Linux AppImage** a háttérben letölti a frissítést, és újraindításkor telepíti.
+- **macOS-en, a `.deb` és a hordozható `.exe` esetén** a kiadás oldala nyílik meg; Homebrew-val futtassa a `brew upgrade --cask allstreams` parancsot.
+- A **webhelylista** minden platformon új verzió nélkül frissül (lásd [Webhelyek](#webhelyek)).
 
 ---
 
@@ -291,7 +335,9 @@ npm run test:e2e     # end-to-end smoke test in Electron, network blocked, tempo
 
 Kijelző nélküli Linuxon a végponttól végpontig tartó tesztet így futtassa: `xvfb-run -a npm run test:e2e`.
 
-A GitHub Actions (`.github/workflows/build.yml`) mindkét tesztcsomagot lefuttatja, majd Linux-, Windows- és macOS-csomagokat készít; egy `v*` címke kiadásként teszi közzé őket.
+A GitHub Actions (`.github/workflows/build.yml`) mindkét tesztcsomagot lefuttatja, majd Linux-, Windows- és macOS-csomagokat készít. A `main` ágra történő push kiadást tesz közzé, ha a `package.json` fájlban szereplő verzióhoz még nincs `v<version>` címke (kiadáshoz emelje a verziószámot); egy `v*` címke push-olása szintén kiadást tesz közzé. A kiadási megjegyzések a „Release x.y.z” commit üzenetéből és az előző címke óta készült commitokból állnak össze (`scripts/release-notes.sh`), utána pedig a Homebrew tap is frissül.
+
+A `.github/workflows/sites.yml` futtatja a heti webhelylista-ellenőrzést (`node scripts/site-report.js`; a `--apply` kapcsolóval a lista helyben szerkeszthető). A macOS-aláírás és -hitelesítés az Apple-titkok beállítása után indul el: lásd [macos-signing.md](macos-signing.md).
 
 ### Környezeti változók
 
@@ -301,11 +347,11 @@ A GitHub Actions (`.github/workflows/build.yml`) mindkét tesztcsomagot lefuttat
 | `ALLSTREAMS_GA_SECRET` | GA4 Measurement Protocol API titok (opcionális) |
 | `ALLSTREAMS_USER_DATA` | Másik adatmappa használata (a tesztek használják) |
 
-Ha mindkettő üres, az analitika teljesen ki van kapcsolva, és a felhasználó soha nem kap kérdést. Ezek a `src/data/analytics.local.json` fájlban is tárolhatók (`{ "measurementId": "…", "apiSecret": "…" }`), amelyet a git figyelmen kívül hagy; CI-ben a `GA_MEASUREMENT_ID` és `GA_API_SECRET` titkokból származnak.
+Ha mindkettő üres, az analitika teljesen ki van kapcsolva, és a felhasználó soha nem kap kérdést. Ezek a `src/data/analytics.local.json` fájlban is tárolhatók (`{ "measurementId": "…", "apiSecret": "…" }`), amelyet a git figyelmen kívül hagy; CI-ben a `ALLSTREAMS_GA_ID` és `ALLSTREAMS_GA_SECRET` titkokból származnak.
 
 ---
 
-## Adatmappa és biztonsági mentés
+## Adatmappa, szinkronizálás és biztonsági mentés
 
 Minden adat a felhasználói adatmappában található (a fejlesztői és a csomagolt buildek közösen használják):
 
@@ -315,11 +361,13 @@ Minden adat a felhasználói adatmappában található (a fejlesztői és a csom
 | Windows | `%APPDATA%\allstreams\` |
 | macOS | `~/Library/Application Support/allstreams/` |
 
-Profilonkénti fájlok: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`.
-Globális fájlok: `profiles.json` (profilok és szülői felügyeleti PIN-hash-eik), `site-health.json`, `site-overrides.json` (költözött webhelyek domainjei), `search-templates.json` (keresési sablon gyorsítótár), `analytics-id.json`.
+Profilonkénti fájlok: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`.
+Globális fájlok: `profiles.json` (profilok és szülői felügyeleti PIN-hash-eik), `site-list.json` (a GitHubról letöltött webhelylista), `site-health.json`, `site-overrides.json` (költözött webhelyek domainjei), `search-templates.json` (keresési sablon gyorsítótár), `sync.json` (ennek a számítógépnek a szinkronizálási mappája), `analytics-id.json`.
 Az alapértelmezett profil magát a mappát használja; a többi profil a `profiles/<id>/` mappában található.
 
-**Biztonsági mentés:** Beállítások → Biztonsági mentés → Exportálás… / Importálás…. Az aktív profil beállításai, kedvencei, könyvtára, előzményei és statisztikái az `allstreams-backup-YYYY-MM-DD.json` fájlba íródnak. Az importálás megerősítést kér, és újraindítja az alkalmazást.
+**Szinkronizálás:** Beállítások → Adatok és szinkronizálás → Mappa választása…: minden számítógépen válasszon egy mappát, amelyet a Dropbox, az iCloud Drive, a OneDrive, a Syncthing vagy egy hasonló szolgáltatás szinkronban tart. Az aktív profil kedvencei, könyvtára, előzményei, sorozatai, statisztikái és beállításai változáskor `AllStreams-sync.json` néven íródnak oda (a többi profil: `AllStreams-sync-<name>.json`). Ha egy számítógép egy másik által írt újabb adatokat talál, megkérdezi, hogy betöltse-e őket (az alkalmazás újraindul), vagy megtartsa a sajátjait. Az utolsó webhely és oldal számítógépenként külön marad.
+
+**Biztonsági mentés:** Beállítások → Adatok és szinkronizálás → Biztonsági mentés → Exportálás… / Importálás…. Az aktív profil beállításai, kedvencei, könyvtára, előzményei és statisztikái az `allstreams-backup-YYYY-MM-DD.json` fájlba íródnak. Az importálás megerősítést kér, és újraindítja az alkalmazást.
 
 ---
 
@@ -327,6 +375,7 @@ Az alapértelmezett profil magát a mappát használja; a többi profil a `profi
 
 - A névtelen használati statisztikákhoz a **Google Analytics 4** szolgáltatást használjuk. Ez **opcionális**: alapértelmezetten be van kapcsolva, és a beállításokban bármikor kikapcsolható. A GA4-azonosítók nélkül készült buildek soha nem küldenek semmit.
 - Elküldött adatok: eseménynevek és durva értékek (oldal neve, verzió, nyelv, platform) egy véletlen ügyfélazonosítóval (UUID). Két perc tényleges lejátszás után a film egyszer elküldésre kerül oldalmegtekintésként **„Film címe (év)”** címmel (az év az oldalról, vagy kulcs megadása esetén a TMDB-ből származik), minden alkalommal új véletlen azonosítóval és a valódi helyett rögzített címmel, így a címek megszámolhatók, de soha nem köthetők hozzád vagy egymáshoz.
+- A **hibajelentések** ugyanazzal a hozzájárulással kerülnek elküldésre: a nem kezelt hibák és az összeomlott folyamatok `app_error` eseményként mennek el a hiba típusával, a fájlútvonalaktól, címektől, e-mail-címektől és azonosítóktól megtisztított első sorával, azzal, hogy az alkalmazás kódjában hol történt, valamint a verzióval és a platformmal. Ugyanaz a hiba futásonként egyszer kerül elküldésre, futásonként legfeljebb 10.
 - Az analitikai kérések saját munkamenetet használnak, elkülönítve a webhelyeket védő hirdetésblokkolótól.
 - URL-eket és keresett szöveget **soha** nem küld. A keresési előzmények soha nem kerülnek lemezre; a megtekintési előzmények és a statisztika ezen a számítógépen maradnak, és a beállításokban kikapcsolhatók.
 
@@ -349,14 +398,22 @@ src/
 │   ├── lock.js           Parental lock (PIN hash, locked groups)
 │   ├── pin-prompt.js     PIN window
 │   ├── analytics.js      Optional anonymous statistics (GA4)
-│   ├── features/         IPC: search, library, history, player, palette, sleep timer, next episode, lock, profiles, backup, health…
-│   └── services/         Search engine, TMDB, site health, video detection, next episode, sleep timer, film titles, data stores
+│   ├── error-report.js   Anonymous error reports (with the statistics consent)
+│   ├── features/         IPC: search, library, history, player, palette, discover, subtitles, sleep timer, next episode,
+│   │                     intro skip, lock, profiles, backup, sync, updates, site list, health…
+│   └── services/         Search engine, TMDB, site health and probe, site list, sync file, update check, video detection,
+│                         next episode, sleep timer, subtitles, film titles, data stores
 ├── preload/index.js      Safe API bridge for the UI pages
-├── renderer/             UI pages: toolbar, search, library, palette, settings, PIN, about
+├── renderer/             UI pages: toolbar, search, library, palette, settings, subtitles, PIN, about
+│   ├── styles/           Stylesheets by area (styles.css imports them in cascade order)
+│   └── scripts/          One script per page, plus shared.js (helpers also used by main and tests)
 ├── data/sites.js         Site list
 ├── data/analytics.js     GA4 configuration (credentials: env or analytics.local.json)
 └── locales/*.json        26 language files
 test/                     Unit tests (*.test.js) and the end-to-end test (e2e/smoke.js)
+scripts/                  Weekly site list check (site-report.js, fmhy.js) and release notes
+packaging/homebrew/       Homebrew cask template
+docs/                     READMEs in 26 languages, screenshots, macOS signing guide
 ```
 
 ---
@@ -372,6 +429,8 @@ Adjon egy sort a `src/data/sites.js` fájlhoz:
 - `group`: csoportazonosító; megjelenített neve a nyelvi fájlok `group_<id>` kulcsa.
 - `domains`: maga a webhely és tükördomainjei; a navigáció csak ezekre engedélyezett.
 
+Miután a `main` ágra került, a telepített alkalmazások hat órán belül, kiadás nélkül megkapják az új webhelyet.
+
 ---
 
 ## Nyelv hozzáadása
@@ -384,6 +443,6 @@ Adjon egy sort a `src/data/sites.js` fájlhoz:
 
 ## Licenc
 
-MIT
+MIT, lásd [LICENSE](../LICENSE).
 
 > Az AllStreams csupán egy böngésző; nem tárol és nem terjeszt semmilyen tartalmat. A felsorolt harmadik féltől származó webhelyek felelősek a tartalmukért és annak jogszerűségéért. A felhasználók felelősek saját országuk törvényeinek betartásáért.

@@ -25,14 +25,14 @@ const check = (name, ok, info = '') => { checks.push({ name, ok: !!ok, info }); 
 
 app.on('web-contents-created', (_e, wc) => {
   wc.on('console-message', (ev) => {
-    if (ev.level === 'error' && wc.getURL().includes('/src/renderer/')) errors.push(path.basename(path.dirname(wc.getURL())) + ': ' + ev.message);
+    if (ev.level === 'error' && wc.getURL().includes('/src/renderer/')) errors.push(path.basename(wc.getURL().split(/[?#]/)[0], '.html') + ': ' + ev.message);
   });
 });
 
 require('../../src/main/index.js');
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const page = (name) => webContents.getAllWebContents().find((c) => c.getURL().includes(`/renderer/${name}/`));
+const page = (name) => webContents.getAllWebContents().find((c) => c.getURL().includes(`/renderer/${name}.html`));
 
 app.whenReady().then(async () => {
   // No network: sites and the ad blocker list fail fast, nothing leaves the machine
