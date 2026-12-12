@@ -86,6 +86,7 @@
   "healthChecking": "確認中 {done} / {total}…",
   "healthDown": "接続できません",
   "healthMoved": "{host} に移転",
+  "healthSpeed": "前回のサイトチェックでの応答時間",
   "healthLast": "最終確認：{date} · 問題あり {n} 件",
   "groupBySite": "サイト別",
   "groupByTitle": "タイトル別",

@@ -86,6 +86,7 @@
   "healthChecking": "Kontrol ediliyor {done} / {total}…",
   "healthDown": "erişilemiyor",
   "healthMoved": "{host} adresine taşınmış",
+  "healthSpeed": "Son site kontrolündeki yanıt süresi",
   "healthLast": "Son kontrol: {date} · {n} sorunlu",
   "groupBySite": "Siteye göre",
   "groupByTitle": "Başlığa göre",

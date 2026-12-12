@@ -86,6 +86,7 @@
   "healthChecking": "در حال بررسی {done} / {total}…",
   "healthDown": "در دسترس نیست",
   "healthMoved": "به {host} منتقل شده",
+  "healthSpeed": "زمان پاسخ در آخرین بررسی سایت‌ها",
   "healthLast": "آخرین بررسی: {date} · {n} مورد مشکل‌دار",
   "groupBySite": "بر اساس سایت",
   "groupByTitle": "بر اساس عنوان",

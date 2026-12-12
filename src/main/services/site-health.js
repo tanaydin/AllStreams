@@ -1,5 +1,5 @@
 // Site health check: is each site reachable, and does it still live on its own domains?
-// Results are kept in site-health.json: { checkedAt, sites: { <name>: { s, host?, code? } } }
+// Results are kept in site-health.json: { checkedAt, sites: { <name>: { s, host?, code?, ms? } } }
 //   s: 'ok' | 'down' (no answer / error page) | 'moved' (redirects to a foreign domain)
 // electron is loaded only when a check runs, so unit tests can run without the Electron binary
 const { readGlobal: readJson, writeGlobal: writeJson } = require('../store');

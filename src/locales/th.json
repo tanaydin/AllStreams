@@ -86,6 +86,7 @@
   "healthChecking": "กำลังตรวจสอบ {done} / {total}…",
   "healthDown": "เข้าถึงไม่ได้",
   "healthMoved": "ย้ายไปที่ {host}",
+  "healthSpeed": "เวลาตอบสนองในการตรวจสอบเว็บไซต์ครั้งล่าสุด",
   "healthLast": "ตรวจล่าสุด: {date} · มีปัญหา {n} แห่ง",
   "groupBySite": "ตามเว็บไซต์",
   "groupByTitle": "ตามชื่อเรื่อง",

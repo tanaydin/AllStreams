@@ -72,7 +72,7 @@ async function main() {
   }
 
   const lines = [`Checked ${sites.length} sites against [FMHY video](https://fmhy.net/video) (${parsed.entries.length} entries)` +
-    (probes.size ? ` and probed each from GitHub Actions.` : '.'), ''];
+    (probes.size ? ' and probed each.' : '.'), ''];
   const section = (title, items, note) => {
     if (!items.length) return;
     lines.push(`### ${title} (${items.length})`, '');
@@ -85,10 +85,19 @@ async function main() {
   section('Removed', removed.map((s) => li(s, 'no longer on FMHY, ' + why(st(s)))));
   section('To review: down, but still on FMHY', down.map((s) => li(s, st(s).code ? 'HTTP ' + st(s).code : 'no answer')),
     'Often temporary, or the site blocks data center addresses. Not changed.');
-  section('To review: redirects to another domain', redirected.map((s) => li(s, '→ ' + st(s).host)),
+  const secs = (ms) => (ms / 1000).toFixed(1) + ' s';
+  section('To review: redirects to another domain', redirected.map((s) => li(s, '→ ' + st(s).host + (st(s).ms ? ' · ' + secs(st(s).ms) : ''))),
     'The site may have moved; add the new domain if it is the same site. Not changed.');
   section('To review: no longer on FMHY, but still up', goneUp.map((s) => li(s)), 'FMHY may have dropped it for a reason. Not changed.');
   if (lines.length === 2) lines.push('Nothing to change.');
+  // How fast the working sites answered (first response, redirects included)
+  const timed = sites.filter((s) => st(s).s === 'ok' && st(s).ms > 0).sort((a, b) => st(b).ms - st(a).ms);
+  if (timed.length) {
+    const ms = timed.map((s) => st(s).ms).sort((a, b) => a - b);
+    const fast = ms.filter((x) => x < 1000).length;
+    section('Response times', timed.slice(0, 15).map((s) => li(s, secs(st(s).ms))),
+      `Median ${secs(ms[Math.floor(ms.length / 2)])}; ${Math.round(100 * fast / ms.length)}% of ${ms.length} working sites answered within 1 s. Slowest ${Math.min(15, timed.length)}:`);
+  }
   const report = lines.join('\n');
 
   const outFile = opt('--out');

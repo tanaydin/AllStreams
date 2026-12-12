@@ -86,6 +86,7 @@
   "healthChecking": "Se verifică {done} / {total}…",
   "healthDown": "inaccesibil",
   "healthMoved": "mutat pe {host}",
+  "healthSpeed": "Timp de răspuns la ultima verificare a site-urilor",
   "healthLast": "Ultima verificare: {date} · {n} cu probleme",
   "groupBySite": "După site",
   "groupByTitle": "După titlu",

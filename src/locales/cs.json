@@ -86,6 +86,7 @@
   "healthChecking": "Kontrola {done} / {total}…",
   "healthDown": "nedostupný",
   "healthMoved": "přesunut na {host}",
+  "healthSpeed": "Doba odezvy při poslední kontrole webů",
   "healthLast": "Poslední kontrola: {date} · s problémy: {n}",
   "groupBySite": "Podle webu",
   "groupByTitle": "Podle názvu",

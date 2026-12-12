@@ -86,6 +86,7 @@
   "healthChecking": "Memeriksa {done} / {total}…",
   "healthDown": "tidak dapat diakses",
   "healthMoved": "pindah ke {host}",
+  "healthSpeed": "Waktu respons pada pemeriksaan situs terakhir",
   "healthLast": "Pemeriksaan terakhir: {date} · {n} bermasalah",
   "groupBySite": "Per situs",
   "groupByTitle": "Per judul",

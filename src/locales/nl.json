@@ -86,6 +86,7 @@
   "healthChecking": "Controleren {done} / {total}…",
   "healthDown": "niet bereikbaar",
   "healthMoved": "verhuisd naar {host}",
+  "healthSpeed": "Reactietijd bij de laatste sitecontrole",
   "healthLast": "Laatste controle: {date} · {n} met problemen",
   "groupBySite": "Per site",
   "groupByTitle": "Per titel",

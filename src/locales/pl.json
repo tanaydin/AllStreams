@@ -86,6 +86,7 @@
   "healthChecking": "Sprawdzanie {done} / {total}…",
   "healthDown": "niedostępna",
   "healthMoved": "przeniesiona na {host}",
+  "healthSpeed": "Czas odpowiedzi podczas ostatniego sprawdzenia stron",
   "healthLast": "Ostatnie sprawdzenie: {date} · {n} z problemami",
   "groupBySite": "Według strony",
   "groupByTitle": "Według tytułu",

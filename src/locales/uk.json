@@ -86,6 +86,7 @@
   "healthChecking": "Перевірка {done} / {total}…",
   "healthDown": "недоступний",
   "healthMoved": "переїхав на {host}",
+  "healthSpeed": "Час відповіді під час останньої перевірки сайтів",
   "healthLast": "Остання перевірка: {date} · проблем: {n}",
   "groupBySite": "За сайтами",
   "groupByTitle": "За назвою",

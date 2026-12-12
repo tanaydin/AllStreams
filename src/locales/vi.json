@@ -86,6 +86,7 @@
   "healthChecking": "Đang kiểm tra {done} / {total}…",
   "healthDown": "không truy cập được",
   "healthMoved": "đã chuyển sang {host}",
+  "healthSpeed": "Thời gian phản hồi trong lần kiểm tra trang gần nhất",
   "healthLast": "Kiểm tra lần cuối: {date} · {n} có lỗi",
   "groupBySite": "Theo trang",
   "groupByTitle": "Theo tên phim",

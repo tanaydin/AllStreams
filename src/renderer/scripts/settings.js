@@ -156,6 +156,14 @@ function healthBadge(s) {
   const h = s.health || {};
   b.className = 'health health-' + (h.s || 'unknown');
   b.textContent = h.s === 'down' ? '⚠ ' + T.healthDown : h.s === 'moved' ? '↪ ' + (T.healthMoved || '').replace('{host}', h.host) : '';
+  // How long the site took to answer in the last check (first response, redirects included)
+  if (h.ms > 0 && h.s !== 'down') {
+    const sp = document.createElement('span');
+    sp.className = 'speed-tag ' + (h.ms < 1000 ? 'fast' : h.ms < 3000 ? 'mid' : 'slow');
+    sp.textContent = '⏱ ' + (h.ms < 10000 ? (h.ms / 1000).toFixed(1) : Math.round(h.ms / 1000)) + ' s';
+    sp.title = T.healthSpeed || '';
+    b.append(h.s === 'moved' ? ' ' : '', sp);
+  }
   if (h.s === 'moved') {
     // Moved to another domain: one click switches the site to its new address
     const fix = document.createElement('button');

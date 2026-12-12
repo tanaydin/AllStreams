@@ -86,6 +86,7 @@
   "healthChecking": "जाँच हो रही है {done} / {total}…",
   "healthDown": "उपलब्ध नहीं",
   "healthMoved": "{host} पर चली गई",
+  "healthSpeed": "पिछली साइट जाँच में प्रतिक्रिया समय",
   "healthLast": "अंतिम जाँच: {date} · {n} में समस्या",
   "groupBySite": "साइट के अनुसार",
   "groupByTitle": "शीर्षक के अनुसार",

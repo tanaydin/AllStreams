@@ -86,6 +86,7 @@
   "healthChecking": "Verificando {done} / {total}…",
   "healthDown": "inacessível",
   "healthMoved": "movido para {host}",
+  "healthSpeed": "Tempo de resposta na última verificação dos sites",
   "healthLast": "Última verificação: {date} · {n} com problemas",
   "groupBySite": "Por site",
   "groupByTitle": "Por título",

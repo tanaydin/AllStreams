@@ -74,3 +74,22 @@ test('TMDB providers: one country, sorted, safe link', () => {
   assert.strictEqual(mapProviders(results, 'DE'), null);
   assert.strictEqual(mapProviders({ DE: { link: '' } }, 'DE'), null);
 });
+
+test('site probe: answer time is measured, redirects included', async () => {
+  const { probeSite } = require('../src/main/services/site-probe');
+  const site = { url: 'https://a.example/', domains: ['a.example'] };
+  const res = (status, headers = {}) => ({ status, headers: { get: (k) => headers[k.toLowerCase()] || null }, body: null });
+  let hop = 0;
+  const fetchFn = async () => {
+    await new Promise((r) => setTimeout(r, 30));
+    return hop++ === 0 ? res(302, { location: '/home' }) : res(200);
+  };
+  const r = await probeSite(site, fetchFn);
+  assert.strictEqual(r.s, 'ok');
+  assert.ok(r.ms >= 55 && r.ms < 2000, String(r.ms)); // two answers of ~30 ms
+  const away = await probeSite({ ...site, url: 'https://b.example/' }, async () => res(200));
+  assert.strictEqual(away.s, 'moved');
+  assert.ok(away.ms >= 0);
+  const down = await probeSite(site, async () => { throw new Error('offline'); });
+  assert.deepStrictEqual(down, { s: 'down' });
+});

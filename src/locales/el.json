@@ -86,6 +86,7 @@
   "healthChecking": "Έλεγχος {done} / {total}…",
   "healthDown": "μη προσβάσιμος",
   "healthMoved": "μεταφέρθηκε στο {host}",
+  "healthSpeed": "Χρόνος απόκρισης στον τελευταίο έλεγχο ιστότοπων",
   "healthLast": "Τελευταίος έλεγχος: {date} · {n} με προβλήματα",
   "groupBySite": "Ανά ιστότοπο",
   "groupByTitle": "Ανά τίτλο",

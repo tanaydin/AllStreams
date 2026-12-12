@@ -86,6 +86,7 @@
   "healthChecking": "جارٍ الفحص {done} / {total}…",
   "healthDown": "غير متاح",
   "healthMoved": "انتقل إلى {host}",
+  "healthSpeed": "زمن الاستجابة في آخر فحص للمواقع",
   "healthLast": "آخر فحص: {date} · {n} بها مشاكل",
   "groupBySite": "حسب الموقع",
   "groupByTitle": "حسب العنوان",

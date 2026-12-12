@@ -12,6 +12,8 @@ process.env.ALLSTREAMS_GA_SECRET = '';
 // Sync folder (Settings → Sync): "Sync now" must write the profile's file there
 const syncDir = fs.mkdtempSync(path.join(os.tmpdir(), 'allstreams-e2e-sync-'));
 fs.writeFileSync(path.join(dataDir, 'sync.json'), JSON.stringify({ folder: syncDir }));
+// A site check result with response times, shown next to the sites in settings
+fs.writeFileSync(path.join(dataDir, 'site-health.json'), JSON.stringify({ checkedAt: Date.now(), sites: { Catflix: { s: 'ok', ms: 420 }, Vumeto: { s: 'ok', ms: 4800 } } }));
 fs.writeFileSync(path.join(dataDir, 'settings.json'), JSON.stringify({ language: 'en', startup: 'first', adblock: false }));
 // One series being watched
 fs.writeFileSync(path.join(dataDir, 'series.json'), JSON.stringify([{ key: 'dark|Catflix', name: 'Dark', site: 'Catflix', img: '',
@@ -21,7 +23,17 @@ const { app, BrowserWindow, ipcMain, webContents, session, Menu } = require('ele
 
 const errors = [];
 const checks = [];
-const check = (name, ok, info = '') => { checks.push({ name, ok: !!ok, info }); };
+// Each result is printed at once, so a run that hangs shows where it stopped
+const line = (c) => `${c.ok ? 'ok    ' : 'FAIL  '} ${c.name}${c.info ? '  (' + c.info + ')' : ''}`;
+const check = (name, ok, info = '') => { const c = { name, ok: !!ok, info }; checks.push(c); console.log(line(c)); };
+// A step that never returns (a native dialog, a page that does not answer) fails the run
+// instead of hanging the CI job
+const WATCHDOG_MS = 6 * 60 * 1000;
+setTimeout(() => {
+  console.log(`FAIL   timed out after ${WATCHDOG_MS / 60000} min; last check: ${checks.length ? checks[checks.length - 1].name : 'none'}`);
+  console.log('E2E FAILED');
+  process.exit(1);
+}, WATCHDOG_MS).unref();
 
 app.on('web-contents-created', (_e, wc) => {
   wc.on('console-message', (ev) => {
@@ -32,6 +44,8 @@ app.on('web-contents-created', (_e, wc) => {
 require('../../src/main/index.js');
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+// Resolves true as soon as cond() is true, false after ms
+const until = async (cond, ms) => { for (const end = Date.now() + ms; Date.now() < end; await wait(250)) if (cond()) return true; return !!cond(); };
 const page = (name) => webContents.getAllWebContents().find((c) => c.getURL().includes(`/renderer/${name}.html`));
 
 app.whenReady().then(async () => {
@@ -48,7 +62,8 @@ app.whenReady().then(async () => {
     const overflow = await tb.executeJavaScript("(() => { const b = document.querySelector('.bar'); return b.scrollWidth - b.clientWidth; })()");
     check('toolbar fits on one line', overflow <= 0, 'overflow ' + overflow);
 
-    for (const p of ['search', 'library']) check(p + ' panel loaded', page(p) && !page(p).isLoading());
+    // Hidden panels can take longer than the 5 s above on slow machines (macOS CI): wait for them
+    for (const p of ['search', 'library']) check(p + ' panel loaded', await until(() => page(p) && !page(p).isLoading(), 20000));
     await tb.executeJavaScript("api.togglePanel('library', true)");
     await wait(500);
     check('library opens on "continue watching"', await page('library').executeJavaScript("document.querySelector('.lib-nav.active').dataset.list === 'continue'"));
@@ -59,6 +74,8 @@ app.whenReady().then(async () => {
     check('settings window opens', !!settings);
     if (settings) {
       check('settings: site tree', await settings.executeJavaScript("document.querySelectorAll('.site-group-row').length > 5"));
+      const speeds = await settings.executeJavaScript("[...document.querySelectorAll('.site-row .speed-tag')].map((x) => x.className.split(' ').pop() + ' ' + x.textContent).join('|')");
+      check('settings: site check response times shown', speeds === 'fast ⏱ 0.4 s|slow ⏱ 4.8 s' || speeds === 'slow ⏱ 4.8 s|fast ⏱ 0.4 s', speeds);
       check('settings: profiles', await settings.executeJavaScript("document.querySelectorAll('.profile-row').length === 1"));
       // No network here, so a manual update check must end in "could not check"
       await settings.executeJavaScript("document.getElementById('checkUpdate').click()");
@@ -276,8 +293,12 @@ app.whenReady().then(async () => {
   } catch (e) {
     check('test run', false, e.stack);
   }
-  for (const c of checks) console.log(`${c.ok ? 'ok    ' : 'FAIL  '} ${c.name}${c.info ? '  (' + c.info + ')' : ''}`);
+  const failed = checks.filter((c) => !c.ok);
+  if (failed.length) console.log('\nFailed:\n' + failed.map(line).join('\n'));
+  console.log(`${checks.length - failed.length}/${checks.length} passed`);
   console.log(code === 0 ? 'E2E PASSED' : 'E2E FAILED');
-  fs.rmSync(dataDir, { recursive: true, force: true });
+  // Windows keeps the open data files locked: a folder that cannot be removed must not stop
+  // the exit
+  for (const dir of [dataDir, syncDir]) { try { fs.rmSync(dir, { recursive: true, force: true }); } catch { /* still in use */ } }
   app.exit(code);
 });

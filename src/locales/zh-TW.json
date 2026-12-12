@@ -86,6 +86,7 @@
   "healthChecking": "正在檢查 {done} / {total}…",
   "healthDown": "無法連線",
   "healthMoved": "已遷移至 {host}",
+  "healthSpeed": "上次網站檢查中的回應時間",
   "healthLast": "上次檢查：{date} · {n} 個有問題",
   "groupBySite": "依網站",
   "groupByTitle": "依標題",

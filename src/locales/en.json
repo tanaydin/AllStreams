@@ -86,6 +86,7 @@
   "healthChecking": "Checking {done} / {total}…",
   "healthDown": "not reachable",
   "healthMoved": "moved to {host}",
+  "healthSpeed": "Response time in the last site check",
   "healthLast": "Last check: {date} · {n} with problems",
   "groupBySite": "By site",
   "groupByTitle": "By title",

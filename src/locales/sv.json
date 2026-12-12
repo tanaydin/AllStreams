@@ -86,6 +86,7 @@
   "healthChecking": "Kontrollerar {done} / {total}…",
   "healthDown": "nås inte",
   "healthMoved": "flyttad till {host}",
+  "healthSpeed": "Svarstid vid den senaste webbplatskontrollen",
   "healthLast": "Senaste kontroll: {date} · {n} med problem",
   "groupBySite": "Per sajt",
   "groupByTitle": "Per titel",

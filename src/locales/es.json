@@ -86,6 +86,7 @@
   "healthChecking": "Comprobando {done} / {total}…",
   "healthDown": "no disponible",
   "healthMoved": "trasladado a {host}",
+  "healthSpeed": "Tiempo de respuesta en la última comprobación de sitios",
   "healthLast": "Última comprobación: {date} · {n} con problemas",
   "groupBySite": "Por sitio",
   "groupByTitle": "Por título",

@@ -86,6 +86,7 @@
   "healthChecking": "점검 중 {done} / {total}…",
   "healthDown": "접속 불가",
   "healthMoved": "{host}(으)로 이전됨",
+  "healthSpeed": "마지막 사이트 점검의 응답 시간",
   "healthLast": "마지막 점검: {date} · 문제 {n}개",
   "groupBySite": "사이트별",
   "groupByTitle": "제목별",

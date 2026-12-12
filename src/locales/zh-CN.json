@@ -86,6 +86,7 @@
   "healthChecking": "正在检查 {done} / {total}…",
   "healthDown": "无法访问",
   "healthMoved": "已迁移至 {host}",
+  "healthSpeed": "上次站点检查中的响应时间",
   "healthLast": "上次检查：{date} · {n} 个有问题",
   "groupBySite": "按站点",
   "groupByTitle": "按标题",

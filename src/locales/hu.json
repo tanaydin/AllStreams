@@ -86,6 +86,7 @@
   "healthChecking": "Ellenőrzés {done} / {total}…",
   "healthDown": "nem elérhető",
   "healthMoved": "átköltözött ide: {host}",
+  "healthSpeed": "Válaszidő a legutóbbi oldalellenőrzéskor",
   "healthLast": "Utolsó ellenőrzés: {date} · {n} hibás",
   "groupBySite": "Oldal szerint",
   "groupByTitle": "Cím szerint",
