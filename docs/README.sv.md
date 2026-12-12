@@ -243,14 +243,15 @@ Dessa fungerar när sajten har fokus, på sidans huvudvideo (även inuti en ifra
 - **480+ sajter** grupperade som filmer och serier, anime, tecknat, asiatiska dramer, live-tv, livesport, sportrepriser, klassiker, filmarkiv, indie, tittarfester med mera.
 - Grupper eller enskilda sajter kan inaktiveras i inställningarna.
 - **Öppna vid start:** första favoriten, senaste sajten, senaste sidan eller första sajten i listan.
-- **Listan uppdaterar sig själv:** installerade appar laddar ner `src/data/sites.js` från GitHub var 6:e timme (läses som data, körs aldrig, kontrolleras post för post) och använder den nya listan från nästa start; ingen ny version behövs.
+- **Listan uppdaterar sig själv:** installerade appar laddar ner `src/data/sites.js` från GitHub var 6:e timme (läses som data, körs aldrig, kontrolleras post för post) och använder den nya listan direkt, utan omstart; ingen ny version behövs.
 - **Veckokontroll:** ett GitHub Actions-arbetsflöde jämför listan med [fmhy.net/video](https://fmhy.net/video) varje måndag, testar varje sajt och öppnar en pull request som lägger till nya sajter, flyttar ändrade domäner och tar bort döda.
 
 ### Hälsokontroll av sajter
 - Körs på begäran från inställningarna, eller automatiskt en gång om dagen (1 minut efter start).
-- Kontrollerar varje sajt i en separat session med 12 parallella förfrågningar: **ok**, **nere** eller **flyttad** (omdirigerar till en främmande domän).
+- Kontrollerar varje sajt i en separat session med 24 parallella förfrågningar: **ok**, **nere** eller **flyttad** (omdirigerar till en främmande domän).
 - Sajter bakom Cloudflare-kontroller räknas som uppe.
 - En flyttad sajt byts till sin nya domän med ett klick.
+- Varje webbplats svarstid (omdirigeringar inräknade) visas bredvid: grön under 1 s, orange över 3 s. Webbplatser som inte svarar eller har flyttat kan stängas av med ett klick, och det kan ångras i 10 sekunder.
 
 ### Spelare
 - **Bild-i-bild:** inbyggd PiP för sidans huvudvideo; faller tillbaka på minispelaren när sajten vägrar.

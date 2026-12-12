@@ -243,14 +243,15 @@ También funcionan las teclas multimedia del teclado y los auriculares, incluso 
 - **Más de 480 sitios** agrupados en películas y series, anime, dibujos animados, dramas asiáticos, TV en directo, deportes en directo, repeticiones deportivas, clásicos, archivos de cine, indie, watch parties y más.
 - Los grupos o sitios individuales se pueden desactivar en los ajustes.
 - **Al iniciar, abrir:** el primer favorito, el último sitio, la última página o el primer sitio de la lista.
-- **La lista se actualiza sola:** las aplicaciones instaladas descargan `src/data/sites.js` de GitHub cada 6 horas (se lee como datos, nunca se ejecuta, y se comprueba entrada por entrada) y usan la nueva lista desde el siguiente inicio; no hace falta una nueva versión.
+- **La lista se actualiza sola:** las aplicaciones instaladas descargan `src/data/sites.js` de GitHub cada 6 horas (se lee como datos, nunca se ejecuta, y se comprueba entrada por entrada) y usan la nueva lista al momento, sin reiniciar; no hace falta una nueva versión.
 - **Comprobación semanal:** un flujo de trabajo de GitHub Actions compara la lista con [fmhy.net/video](https://fmhy.net/video) cada lunes, prueba todos los sitios y abre un pull request que añade los sitios nuevos, traslada los dominios cambiados y elimina los caídos.
 
 ### Comprobación de sitios
 - Se ejecuta a petición desde los ajustes o automáticamente una vez al día (1 minuto después del inicio).
-- Comprueba cada sitio en una sesión separada con 12 solicitudes en paralelo: **ok**, **caído** o **trasladado** (redirige a un dominio ajeno).
+- Comprueba cada sitio en una sesión separada con 24 solicitudes en paralelo: **ok**, **caído** o **trasladado** (redirige a un dominio ajeno).
 - Los sitios protegidos por desafíos de Cloudflare cuentan como activos.
 - Un sitio trasladado se cambia a su nuevo dominio con un clic.
+- El tiempo de respuesta de cada sitio (con redirecciones) se muestra a su lado: verde por debajo de 1 s, naranja por encima de 3 s. Los sitios caídos o trasladados se pueden desactivar con un clic, y deshacerlo durante 10 segundos.
 
 ### Reproductor
 - **Imagen en imagen:** imagen en imagen nativa para el vídeo principal de la página; recurre al minirreproductor si el sitio lo impide.

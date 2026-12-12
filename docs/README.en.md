@@ -243,14 +243,15 @@ The keyboard's and headset's media keys work too, also while AllStreams is in th
 - **480+ sites** grouped as movies & series, anime, cartoons, Asian dramas, live TV, live sports, sports replays, classics, film archives, indie, watch parties and more.
 - Groups or single sites can be disabled in settings.
 - **On startup open:** first favorite, last site, last page, or the first site in the list.
-- **The list updates itself:** installed apps download `src/data/sites.js` from GitHub every 6 hours (read as data, never run, checked entry by entry) and use the new list from their next start; no new version is needed.
+- **The list updates itself:** installed apps download `src/data/sites.js` from GitHub every 6 hours (read as data, never run, checked entry by entry) and use the new list right away, without a restart; no new version is needed.
 - **Weekly check:** a GitHub Actions workflow compares the list with [fmhy.net/video](https://fmhy.net/video) every Monday, probes every site and opens a pull request that adds new sites, moves changed domains and removes dead ones.
 
 ### Site health check
 - Runs on demand from settings, or automatically once a day (1 minute after startup).
-- Checks every site in a separate session with 12 parallel requests: **ok**, **down** or **moved** (redirects to a foreign domain).
+- Checks every site in a separate session with 24 parallel requests: **ok**, **down** or **moved** (redirects to a foreign domain).
 - Sites behind Cloudflare challenges count as up.
 - A moved site is switched to its new domain with one click.
+- Each site's response time (redirects included) is shown next to it: green under 1 s, orange over 3 s. Sites found down or moved can be turned off in one click, with an undo for 10 seconds.
 
 ### Player
 - **Picture-in-picture:** native PiP for the page's main video; falls back to the mini player when the site refuses.

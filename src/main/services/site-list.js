@@ -1,6 +1,6 @@
 // Site list updates without a new app version: src/data/sites.js on GitHub's main branch is
 // downloaded, read as data (never run as code: a JS file from the network must not execute)
-// and checked entry by entry. The result is cached and used from the next start.
+// and checked entry by entry. The result is used at once (catalog.updateSites) and cached for the next start.
 
 const SOURCE_URL = 'https://raw.githubusercontent.com/tanaydin/AllStreams/main/src/data/sites.js';
 const CACHE_FILE = 'site-list.json';

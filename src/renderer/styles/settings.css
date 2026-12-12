@@ -153,7 +153,13 @@ label.setting-row { cursor: pointer; }
 
 /* ==================== Settings: site health ==================== */
 
-.health-row { display: flex; align-items: center; gap: 10px; }
+.health-row {
+  display: flex; align-items: center; gap: 10px;
+  /* One line: the buttons keep their width, the status text gives way (cut with "…", full text
+     on hover) */
+  & button { white-space: nowrap; flex-shrink: 0; }
+  & #healthStatus { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
 .health { font-size: 11px; white-space: nowrap; }
 .health-down { color: #e5534b; }
 .health-moved { color: #d4a72c; }

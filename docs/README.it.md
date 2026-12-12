@@ -243,14 +243,15 @@ Funzionano anche i tasti multimediali della tastiera e delle cuffie, anche quand
 - **Oltre 480 siti** raggruppati in film e serie, anime, cartoni animati, drama asiatici, TV in diretta, sport in diretta, replay sportivi, classici, archivi cinematografici, indipendenti, watch party e altro.
 - Gruppi o singoli siti possono essere disattivati nelle impostazioni.
 - **All'avvio apri:** primo preferito, ultimo sito, ultima pagina o il primo sito dell'elenco.
-- **L'elenco si aggiorna da solo:** le app installate scaricano `src/data/sites.js` da GitHub ogni 6 ore (letto come dati, mai eseguito, controllato voce per voce) e usano il nuovo elenco dall'avvio successivo; non serve una nuova versione.
+- **L'elenco si aggiorna da solo:** le app installate scaricano `src/data/sites.js` da GitHub ogni 6 ore (letto come dati, mai eseguito, controllato voce per voce) e usano subito il nuovo elenco, senza riavvio; non serve una nuova versione.
 - **Controllo settimanale:** un workflow di GitHub Actions confronta l'elenco con [fmhy.net/video](https://fmhy.net/video) ogni lunedì, verifica ogni sito e apre una pull request che aggiunge i nuovi siti, sposta i domini cambiati e rimuove quelli non più attivi.
 
 ### Controllo stato dei siti
 - Si avvia su richiesta dalle impostazioni, o automaticamente una volta al giorno (1 minuto dopo l'avvio).
-- Controlla ogni sito in una sessione separata con 12 richieste parallele: **ok**, **non raggiungibile** o **spostato** (reindirizza a un dominio esterno).
+- Controlla ogni sito in una sessione separata con 24 richieste parallele: **ok**, **non raggiungibile** o **spostato** (reindirizza a un dominio esterno).
 - I siti protetti dalle verifiche di Cloudflare sono considerati attivi.
 - Un sito spostato viene passato al nuovo dominio con un clic.
+- Accanto a ogni sito compare il tempo di risposta (reindirizzamenti inclusi): verde sotto 1 s, arancione oltre 3 s. I siti non raggiungibili o spostati si disattivano con un clic, annullabile per 10 secondi.
 
 ### Lettore
 - **Picture-in-picture:** PiP nativo per il video principale della pagina; ripiega sul mini lettore quando il sito lo rifiuta.

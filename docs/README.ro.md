@@ -243,14 +243,15 @@ Funcționează și tastele media ale tastaturii și căștilor, chiar și când 
 - **Peste 480 de site-uri** grupate în filme și seriale, anime, desene animate, drame asiatice, TV live, sport live, reluări sportive, clasice, arhive de filme, indie, vizionări în grup și altele.
 - Grupurile sau site-urile individuale pot fi dezactivate din setări.
 - **La pornire deschide:** primul favorit, ultimul site, ultima pagină sau primul site din listă.
-- **Lista se actualizează singură:** aplicațiile instalate descarcă `src/data/sites.js` de pe GitHub la fiecare 6 ore (citit ca date, niciodată executat, verificat intrare cu intrare) și folosesc noua listă de la următoarea pornire; nu este nevoie de o versiune nouă.
+- **Lista se actualizează singură:** aplicațiile instalate descarcă `src/data/sites.js` de pe GitHub la fiecare 6 ore (citit ca date, niciodată executat, verificat intrare cu intrare) și folosesc imediat noua listă, fără repornire; nu este nevoie de o versiune nouă.
 - **Verificare săptămânală:** un workflow GitHub Actions compară lista cu [fmhy.net/video](https://fmhy.net/video) în fiecare luni, testează fiecare site și deschide un pull request care adaugă site-urile noi, mută domeniile schimbate și le elimină pe cele moarte.
 
 ### Verificarea stării site-urilor
 - Rulează la cerere din setări sau automat o dată pe zi (la 1 minut după pornire).
-- Verifică fiecare site într-o sesiune separată, cu 12 cereri paralele: **ok**, **căzut** sau **mutat** (redirecționează către un domeniu străin).
+- Verifică fiecare site într-o sesiune separată, cu 24 cereri paralele: **ok**, **căzut** sau **mutat** (redirecționează către un domeniu străin).
 - Site-urile aflate în spatele verificărilor Cloudflare sunt considerate funcționale.
 - Un site mutat este trecut pe noul domeniu cu un singur clic.
+- Lângă fiecare site apare timpul de răspuns (cu redirecționări): verde sub 1 s, portocaliu peste 3 s. Site-urile căzute sau mutate pot fi dezactivate cu un clic, cu anulare posibilă timp de 10 secunde.
 
 ### Player
 - **Imagine în imagine:** PiP nativ pentru videoclipul principal al paginii; revine la mini player când site-ul refuză.

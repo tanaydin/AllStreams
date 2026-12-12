@@ -48,7 +48,7 @@ contextBridge.exposeInMainWorld('api', {
   playlistStep: (d) => ipcRenderer.send('playlist-step', d),
   // Site health
   healthInfo: () => ipcRenderer.invoke('health-info'),
-  healthCheck: () => ipcRenderer.send('health-check'),
+  healthCheck: (opts) => ipcRenderer.send('health-check', opts),
   onHealth: (cb) => ipcRenderer.on('health', (_e, p) => cb(p)),
   // Player
   pip: () => ipcRenderer.send('pip'),

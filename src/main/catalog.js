@@ -10,8 +10,10 @@ const siteList = require('./services/site-list');
 const bundledGroups = [...new Set(bundledSites.map((s) => s.group || 'other'))];
 
 // The newer site list downloaded from GitHub (features/site-list.js), if one was saved and is
-// still valid; otherwise the list that came with the app. Chosen once at startup: open pages
-// refer to sites by their place in the list, so it does not change while the app runs.
+// still valid; otherwise the list that came with the app. Open pages refer to sites by their
+// place in the list, so while the app runs a newer list is applied without moving any site
+// (updateSites): changed sites are updated in place, new ones added at the end, removed ones
+// only marked.
 function startupSites() {
   try {
     const cached = readGlobal(siteList.CACHE_FILE, null);
@@ -23,7 +25,7 @@ function startupSites() {
 const startup = startupSites();
 const sites = startup.list;
 
-// Group ids in list order
+// Group ids in list order (kept as the same array, updated in place)
 const groupIds = [...new Set(sites.map((s) => s.group || 'other'))];
 
 // Does the URL belong to one of the site's own domains?
@@ -37,7 +39,7 @@ function siteAllows(site, url) {
 const byName = (name) => sites.findIndex((s) => s.name === name);
 
 // Not switched off in settings (by group or individually) and not hidden by the parental lock
-const isEnabled = (site) => !settings.disabledGroups.includes(site.group) && !settings.disabledSites.includes(site.name)
+const isEnabled = (site) => !site.removed && !settings.disabledGroups.includes(site.group) && !settings.disabledSites.includes(site.name)
   && !lock.groupHidden(site.group);
 
 // Not reachable at the last health check: shown as inactive and skipped by search / next site
@@ -77,7 +79,8 @@ const favoritesApi = {
 // ---------- Site fixes made by the user (shared by all profiles) ----------
 // site-overrides.json: { <name>: { url, domains: [] } } e.g. after a site moved to a new domain
 function applyOverrides() {
-  const o = readGlobal('site-overrides.json', {});
+  let o = {};
+  try { o = readGlobal('site-overrides.json', {}); } catch { /* no user data folder (unit tests) */ }
   for (const s of sites) {
     const v = o[s.name];
     if (!v) continue;
@@ -98,7 +101,30 @@ function moveSite(name, host) {
   return true;
 }
 
-// What renderer pages receive
-const publicList = () => sites.map((s) => ({ name: s.name, url: s.url, group: s.group || 'other', enabled: isEnabled(s), down: isDown(s), health: health.status(s.name) }));
+// A newer list while the app runs (already checked by services/site-list.js). No site changes
+// its place: open pages, search results and menus keep pointing at the right site.
+// Returns { added, changed, removed } counts.
+function updateSites(next) {
+  const incoming = new Map(next.map((s) => [s.name, s]));
+  let added = 0, changed = 0, removed = 0;
+  for (const s of sites) {
+    const n = incoming.get(s.name);
+    incoming.delete(s.name);
+    if (!n) { if (!s.removed) { s.removed = true; removed++; } continue; }
+    const was = s.removed;
+    delete s.removed;
+    if (was || s.url !== n.url || (s.group || 'other') !== (n.group || 'other') || s.domains.join() !== n.domains.join()) {
+      Object.assign(s, { url: n.url, group: n.group || 'other', domains: [...n.domains] });
+      changed++;
+    }
+  }
+  for (const n of incoming.values()) { sites.push({ group: n.group || 'other', name: n.name, url: n.url, domains: [...n.domains] }); added++; }
+  applyOverrides(); // the user's own fixes (a moved site) still win
+  groupIds.splice(0, groupIds.length, ...new Set(sites.filter((s) => !s.removed).map((s) => s.group || 'other')));
+  return { added, changed, removed };
+}
 
-module.exports = { applyOverrides, moveSite, sites, bundledGroups, siteListSource: startup.source, groupIds, siteAllows, byName, isEnabled, isDown, isUsable, siteOfItem, favorites: favoritesApi, publicList };
+// What renderer pages receive (removed sites stay in place, marked, so the indexes hold)
+const publicList = () => sites.map((s) => ({ name: s.name, url: s.url, group: s.group || 'other', enabled: isEnabled(s), down: isDown(s), health: health.status(s.name), ...(s.removed ? { removed: true } : {}) }));
+
+module.exports = { applyOverrides, moveSite, updateSites, sites, bundledGroups, siteListSource: startup.source, groupIds, siteAllows, byName, isEnabled, isDown, isUsable, siteOfItem, favorites: favoritesApi, publicList };

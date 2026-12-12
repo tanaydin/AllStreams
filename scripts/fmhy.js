@@ -79,6 +79,10 @@ function compare(sites, fmhy) {
   const added = [];
   const moved = [];
   const seen = new Set();
+  // Names are keys (settings, favorites, statistics): one already in the list gets its group's
+  // name added, as in "Matchora (Live Sports)"
+  const taken = new Set(sites.map((s) => s.name.toLowerCase()));
+  const groupName = (g) => require('../src/locales/en.json')['group_' + g] || g;
   for (const e of fmhy.entries) {
     if (e.domains.some((d) => coveredBy(ours, d))) continue;
     const same = byKey.get(key(e.name) + '|' + e.group);
@@ -89,7 +93,11 @@ function compare(sites, fmhy) {
     const k = key(e.name);
     if (!k || seen.has(k)) continue;
     seen.add(k);
-    added.push({ group: e.group, name: e.name, url: e.url, domains: e.domains });
+    let name = e.name;
+    if (taken.has(name.toLowerCase())) name = `${e.name} (${groupName(e.group)})`;
+    if (taken.has(name.toLowerCase())) continue; // that one is in the list too
+    taken.add(name.toLowerCase());
+    added.push({ group: e.group, name, url: e.url, domains: e.domains });
   }
   const gone = sites.filter((s) => !s.domains.some((d) => [...fmhy.hosts].some((h) => h === d || h.endsWith('.' + d))));
   return { added, moved, gone };

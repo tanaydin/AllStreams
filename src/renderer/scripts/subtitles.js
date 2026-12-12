@@ -4,6 +4,7 @@
 const LANGS = ['tr', 'en', 'de', 'fr', 'es', 'it', 'pt-BR', 'pt-PT', 'nl', 'pl', 'ru', 'uk', 'sv', 'cs', 'ro', 'hu', 'el',
   'ar', 'fa', 'he', 'hi', 'zh-CN', 'zh-TW', 'ja', 'ko', 'id', 'vi', 'th', 'da', 'fi', 'no', 'bg', 'hr', 'sr'];
 let T = {}, hasKey = false;
+let tmdb = null; // { kind, id } of what is playing; dropped once the user changes the name
 
 function applyI18n(p) {
   T = p.strings;
@@ -51,11 +52,12 @@ $('form').addEventListener('submit', async (e) => {
   if (!hasKey) { status(T.subtitleNeedKey); return; }
   status(T.loading);
   $('results').textContent = '';
-  const r = await api.subtitleSearch({ query: $('query').value, lang: $('lang').value, year: $('year').value, season: $('season').value, episode: $('episode').value });
+  const r = await api.subtitleSearch({ query: $('query').value, lang: $('lang').value, year: $('year').value, season: $('season').value, episode: $('episode').value, tmdb });
   if (!r.ok) { status(errorText(r.error)); return; }
   status(r.results.length ? '' : T.subtitleNoResults);
   renderResults(r.results);
 });
+$('query').addEventListener('input', () => { tmdb = null; });
 $('file').addEventListener('click', async () => afterUse(await api.subtitleFile()));
 $('earlier').addEventListener('click', async () => drawState(await api.subtitleOffset(-0.5)));
 $('later').addEventListener('click', async () => drawState(await api.subtitleOffset(0.5)));
@@ -70,6 +72,7 @@ Promise.all([api.subtitleInfo(), api.i18n()]).then(([info, p]) => {
   if (!LANGS.includes(info.lang)) { const o = document.createElement('option'); o.value = info.lang; $('lang').append(o); }
   $('lang').value = info.lang;
   $('query').value = info.query || '';
+  tmdb = info.tmdb || null;
   $('year').value = info.year || '';
   $('season').value = info.season || '';
   $('episode').value = info.episode || '';

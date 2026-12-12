@@ -243,14 +243,15 @@ As teclas de mídia do teclado e do fone de ouvido também funcionam, inclusive 
 - **Mais de 480 sites** agrupados em filmes e séries, anime, desenhos animados, doramas asiáticos, TV ao vivo, esportes ao vivo, reprises de esportes, clássicos, arquivos de filmes, independentes, sessões coletivas e mais.
 - Grupos ou sites individuais podem ser desativados nas configurações.
 - **Ao iniciar, abrir:** primeiro favorito, último site, última página ou o primeiro site da lista.
-- **A lista se atualiza sozinha:** os apps instalados baixam `src/data/sites.js` do GitHub a cada 6 horas (lido como dados, nunca executado, verificado entrada por entrada) e usam a nova lista a partir da próxima inicialização; não é preciso uma nova versão.
+- **A lista se atualiza sozinha:** os apps instalados baixam `src/data/sites.js` do GitHub a cada 6 horas (lido como dados, nunca executado, verificado entrada por entrada) e usam a nova lista na hora, sem reiniciar; não é preciso uma nova versão.
 - **Verificação semanal:** um workflow do GitHub Actions compara a lista com [fmhy.net/video](https://fmhy.net/video) toda segunda-feira, testa cada site e abre um pull request que adiciona sites novos, atualiza domínios alterados e remove os que saíram do ar.
 
 ### Verificação de saúde dos sites
 - É executada sob demanda nas configurações ou automaticamente uma vez por dia (1 minuto após a inicialização).
-- Verifica cada site em uma sessão separada com 12 requisições paralelas: **ok**, **fora do ar** ou **mudou** (redireciona para um domínio externo).
+- Verifica cada site em uma sessão separada com 24 requisições paralelas: **ok**, **fora do ar** ou **mudou** (redireciona para um domínio externo).
 - Sites protegidos por desafios do Cloudflare contam como no ar.
 - Um site que mudou é trocado para o novo domínio com um clique.
+- O tempo de resposta de cada site (com redirecionamentos) aparece ao lado: verde abaixo de 1 s, laranja acima de 3 s. Sites fora do ar ou que mudaram podem ser desativados com um clique, com 10 segundos para desfazer.
 
 ### Player
 - **Picture-in-picture:** PiP nativo para o vídeo principal da página; recorre ao miniplayer quando o site não permite.

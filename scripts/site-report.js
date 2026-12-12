@@ -17,7 +17,7 @@ const { probeSite } = require('../src/main/services/site-probe');
 const { parseSitesSource, checkSites } = require('../src/main/services/site-list');
 
 const SITES_FILE = path.join(__dirname, '..', 'src', 'data', 'sites.js');
-const CONCURRENCY = 16;
+const CONCURRENCY = 24;
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36';
 
 const args = process.argv.slice(2);

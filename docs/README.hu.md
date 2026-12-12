@@ -243,14 +243,15 @@ A billentyűzet és a headset médiabillentyűi is működnek, akkor is, ha az A
 - **480+ webhely** csoportosítva: filmek és sorozatok, anime, rajzfilmek, ázsiai drámák, élő TV, élő sport, sportismétlések, klasszikusok, filmarchívumok, független filmek, közös nézés és még sok más.
 - Csoportok vagy egyes webhelyek letilthatók a beállításokban.
 - **Indításkor megnyitás:** első kedvenc, utolsó webhely, utolsó oldal vagy a lista első webhelye.
-- **A lista magától frissül:** a telepített alkalmazások 6 óránként letöltik a `src/data/sites.js` fájlt a GitHubról (adatként olvassák, soha nem futtatják, és bejegyzésenként ellenőrzik), és a következő indítástól az új listát használják; ehhez nincs szükség új verzióra.
+- **A lista magától frissül:** a telepített alkalmazások 6 óránként letöltik a `src/data/sites.js` fájlt a GitHubról (adatként olvassák, soha nem futtatják, és bejegyzésenként ellenőrzik), és azonnal az új listát használják, újraindítás nélkül; ehhez nincs szükség új verzióra.
 - **Heti ellenőrzés:** egy GitHub Actions munkafolyamat minden hétfőn összeveti a listát a [fmhy.net/video](https://fmhy.net/video) oldallal, minden webhelyet megvizsgál, és pull requestet nyit, amely hozzáadja az új webhelyeket, átírja a megváltozott domaineket és eltávolítja a megszűnteket.
 
 ### Webhelyek állapotának ellenőrzése
 - Igény szerint a beállításokból, vagy automatikusan naponta egyszer fut (1 perccel az indítás után).
-- Minden webhelyet külön munkamenetben, 12 párhuzamos kéréssel ellenőriz: **rendben**, **nem elérhető** vagy **költözött** (idegen domainre irányít át).
+- Minden webhelyet külön munkamenetben, 24 párhuzamos kéréssel ellenőriz: **rendben**, **nem elérhető** vagy **költözött** (idegen domainre irányít át).
 - A Cloudflare-ellenőrzés mögötti oldalak elérhetőnek számítanak.
 - A költözött webhely egy kattintással átállítható az új domainre.
+- Minden oldal mellett látszik a válaszidő (átirányításokkal együtt): 1 mp alatt zöld, 3 mp felett narancs. A nem válaszoló vagy költözött oldalak egy kattintással kikapcsolhatók, 10 másodpercig visszavonható.
 
 ### Lejátszó
 - **Kép a képben:** natív PiP az oldal fő videójához; ha a webhely nem engedi, a minilejátszóra vált.

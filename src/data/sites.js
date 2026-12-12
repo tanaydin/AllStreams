@@ -1,7 +1,7 @@
 // Allowed sites, grouped (source: fmhy.net/video). group is an id; its display name is the locale key "group_<id>". Add a new site by appending to this list.
 // domains: the site itself plus mirror domains; navigation to these is allowed.
 // Changes pushed to the main branch reach installed apps without a new version: they download this
-// file (read as data, never run), check every entry and use the new list from their next start.
+// file (read as data, never run), check every entry and use the new list at once, without a restart.
 // Keep it a plain list of { group, name, url, domains } with string values, or the apps skip it.
 module.exports = [
   { group: "movies", name: "Vumeto", url: "https://vumeto.live/", domains: ["vumeto.live"] },
@@ -486,5 +486,6 @@ module.exports = [
   { group: "sportsReplays", name: "Rugby24", url: "https://rugby24.net/", domains: ["rugby24.net"] },
   { group: "sportsReplays", name: "Sportarr", url: "https://sportarr.net/", domains: ["sportarr.net"] },
   { group: "sportsReplays", name: "XWD", url: "https://xtreme-wrestling-downloads.com/", domains: ["xtreme-wrestling-downloads.com"] },
+  { group: "sportsReplays", name: "NontonGP (Sports Replays)", url: "https://replay.nontonx.com/", domains: ["replay.nontonx.com"] },
   { group: "other", name: "WatchOrbit", url: "https://watchorbit.me/", domains: ["watchorbit.me"] },
 ];

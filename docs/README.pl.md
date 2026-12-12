@@ -243,14 +243,15 @@ Działają też klawisze multimedialne klawiatury i słuchawek, nawet gdy AllStr
 - **Ponad 480 witryn** pogrupowanych jako filmy i seriale, anime, kreskówki, dramy azjatyckie, telewizja na żywo, sport na żywo, powtórki sportowe, klasyka, archiwa filmowe, kino niezależne, wspólne oglądanie i inne.
 - Grupy lub pojedyncze witryny można wyłączyć w ustawieniach.
 - **Przy starcie otwórz:** pierwszą ulubioną, ostatnią witrynę, ostatnią stronę lub pierwszą witrynę z listy.
-- **Lista aktualizuje się sama:** zainstalowane aplikacje co 6 godzin pobierają `src/data/sites.js` z GitHuba (odczytywany jako dane, nigdy nie uruchamiany, sprawdzany wpis po wpisie) i używają nowej listy od następnego uruchomienia; nowa wersja nie jest potrzebna.
+- **Lista aktualizuje się sama:** zainstalowane aplikacje co 6 godzin pobierają `src/data/sites.js` z GitHuba (odczytywany jako dane, nigdy nie uruchamiany, sprawdzany wpis po wpisie) i od razu używają nowej listy, bez ponownego uruchamiania; nowa wersja nie jest potrzebna.
 - **Cotygodniowe sprawdzanie:** w każdy poniedziałek workflow GitHub Actions porównuje listę z [fmhy.net/video](https://fmhy.net/video), sprawdza każdą witrynę i otwiera pull request, który dodaje nowe witryny, przenosi zmienione domeny i usuwa martwe.
 
 ### Sprawdzanie stanu witryn
 - Uruchamiane na żądanie z ustawień lub automatycznie raz dziennie (1 minutę po starcie).
-- Sprawdza każdą witrynę w osobnej sesji z 12 równoległymi żądaniami: **działa**, **nie działa** lub **przeniesiona** (przekierowuje do obcej domeny).
+- Sprawdza każdą witrynę w osobnej sesji z 24 równoległymi żądaniami: **działa**, **nie działa** lub **przeniesiona** (przekierowuje do obcej domeny).
 - Witryny za weryfikacją Cloudflare są uznawane za działające.
 - Przeniesioną witrynę można przełączyć na nową domenę jednym kliknięciem.
+- Obok każdej strony widać czas odpowiedzi (z przekierowaniami): zielony poniżej 1 s, pomarańczowy powyżej 3 s. Strony niedostępne lub przeniesione można wyłączyć jednym kliknięciem, z możliwością cofnięcia przez 10 sekund.
 
 ### Odtwarzacz
 - **Obraz w obrazie:** natywny PiP dla głównego wideo strony; gdy witryna odmawia, używany jest miniodtwarzacz.

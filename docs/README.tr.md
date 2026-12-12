@@ -243,14 +243,15 @@ Klavyenin ve kulaklığın medya tuşları da çalışır, AllStreams arka pland
 - Film & dizi, anime, çizgi film, Asya dizileri, canlı TV, canlı spor, spor tekrarları, klasikler, film arşivleri, bağımsız yapımlar, izleme partileri ve daha fazlası olmak üzere gruplanmış **480+ site**.
 - Gruplar veya tek tek siteler ayarlardan devre dışı bırakılabilir.
 - **Açılışta:** ilk favori, son açılan site, son açılan sayfa veya listedeki ilk site.
-- **Liste kendini günceller:** kurulu uygulamalar `src/data/sites.js` dosyasını 6 saatte bir GitHub'dan indirir (veri olarak okunur, asla çalıştırılmaz, kayıt kayıt denetlenir) ve yeni listeyi bir sonraki açılışta kullanır; yeni sürüm gerekmez.
+- **Liste kendini günceller:** kurulu uygulamalar `src/data/sites.js` dosyasını 6 saatte bir GitHub'dan indirir (veri olarak okunur, asla çalıştırılmaz, kayıt kayıt denetlenir) ve yeni listeyi yeniden başlatmadan hemen kullanır; yeni sürüm gerekmez.
 - **Haftalık kontrol:** bir GitHub Actions iş akışı her pazartesi listeyi [fmhy.net/video](https://fmhy.net/video) ile karşılaştırır, her siteyi yoklar ve yeni siteleri ekleyen, değişen alan adlarını taşıyan ve ölü siteleri kaldıran bir pull request açar.
 
 ### Site sağlık kontrolü
 - Ayarlardan istenildiğinde ya da günde bir kez otomatik (açılıştan 1 dk sonra) çalışır.
-- Her siteyi ayrı bir oturumla, 12 paralel istekle kontrol eder: **çalışıyor**, **kapalı** veya **taşınmış** (yabancı alan adına yönlendiriyor).
+- Her siteyi ayrı bir oturumla, 24 paralel istekle kontrol eder: **çalışıyor**, **kapalı** veya **taşınmış** (yabancı alan adına yönlendiriyor).
 - Cloudflare korumalı siteler çalışıyor kabul edilir.
 - Taşınan bir site tek tıkla yeni alan adına güncellenir.
+- Her sitenin yanıt süresi (yönlendirmeler dahil) yanında gösterilir: 1 sn altı yeşil, 3 sn üstü turuncu. Yanıt vermeyen ya da taşınmış siteler tek tıkla kapatılabilir; 10 saniye boyunca geri alınabilir.
 
 ### Oynatıcı
 - **Resim içinde resim:** Sayfadaki ana video için yerel PiP; site izin vermezse otomatik olarak mini oynatıcıya geçer.

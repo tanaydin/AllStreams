@@ -243,14 +243,15 @@ Auch die Medientasten von Tastatur und Headset funktionieren, selbst wenn AllStr
 - **Über 480 Websites**, gruppiert nach Filme & Serien, Anime, Zeichentrick, Asiatische Dramen, Live-TV, Live-Sport, Sport-Wiederholungen, Klassiker, Filmarchive, Indie, Watch-Partys und mehr.
 - Gruppen oder einzelne Websites können in den Einstellungen deaktiviert werden.
 - **Beim Start öffnen:** erster Favorit, letzte Website, letzte Seite oder die erste Website der Liste.
-- **Die Liste aktualisiert sich selbst:** Installierte Apps laden `src/data/sites.js` alle 6 Stunden von GitHub herunter (als Daten gelesen, nie ausgeführt, Eintrag für Eintrag geprüft) und verwenden die neue Liste ab dem nächsten Start; eine neue Version ist nicht nötig.
+- **Die Liste aktualisiert sich selbst:** Installierte Apps laden `src/data/sites.js` alle 6 Stunden von GitHub herunter (als Daten gelesen, nie ausgeführt, Eintrag für Eintrag geprüft) und verwenden die neue Liste sofort, ohne Neustart; eine neue Version ist nicht nötig.
 - **Wöchentliche Prüfung:** Ein GitHub-Actions-Workflow vergleicht die Liste jeden Montag mit [fmhy.net/video](https://fmhy.net/video), prüft jede Website und öffnet einen Pull Request, der neue Websites hinzufügt, geänderte Domains umzieht und tote entfernt.
 
 ### Website-Prüfung
 - Läuft auf Wunsch aus den Einstellungen oder automatisch einmal täglich (1 Minute nach dem Start).
-- Prüft jede Website in einer separaten Sitzung mit 12 parallelen Anfragen: **ok**, **nicht erreichbar** oder **umgezogen** (Weiterleitung auf eine fremde Domain).
+- Prüft jede Website in einer separaten Sitzung mit 24 parallelen Anfragen: **ok**, **nicht erreichbar** oder **umgezogen** (Weiterleitung auf eine fremde Domain).
 - Websites hinter Cloudflare-Prüfungen gelten als erreichbar.
 - Eine umgezogene Website wird mit einem Klick auf ihre neue Domain umgestellt.
+- Die Antwortzeit jeder Seite (inklusive Weiterleitungen) steht daneben: grün unter 1 s, orange über 3 s. Nicht erreichbare oder umgezogene Seiten lassen sich mit einem Klick ausschalten, 10 Sekunden lang rückgängig machbar.
 
 ### Player
 - **Bild im Bild:** natives Bild im Bild für das Hauptvideo der Seite; fällt auf den Mini-Player zurück, wenn die Website es verweigert.

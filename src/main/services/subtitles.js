@@ -86,11 +86,16 @@ function mapResults(json) {
   return out.sort((x, y) => y.downloads - x.downloads);
 }
 
-async function searchSubtitles({ query, year, season, episode, lang, key, fetchFn = fetch }) {
-  const p = new URLSearchParams({ query: String(query).slice(0, 200), languages: lang });
-  if (year) p.set('year', year);
+// tmdb: { kind, id } of the title when known: a film is found by its id, an episode by its
+// series' id (parent_tmdb_id) with season and episode; far more precise than the name
+async function searchSubtitles({ query, year, season, episode, lang, key, tmdb, fetchFn = fetch }) {
+  const p = new URLSearchParams({ languages: lang });
+  if (tmdb && tmdb.id) p.set(tmdb.kind === 'tv' ? 'parent_tmdb_id' : 'tmdb_id', String(Number(tmdb.id)));
+  else p.set('query', String(query).slice(0, 200));
+  if (year && !(tmdb && tmdb.id)) p.set('year', year);
   if (season) p.set('season_number', season);
   if (episode) p.set('episode_number', episode);
+  p.sort(); // the API asks for sorted parameters (otherwise it answers with a redirect)
   const r = await fetchFn(API + '/subtitles?' + p, { headers: headers(key) });
   if (r.status === 401 || r.status === 403) throw new Error('key');
   if (!r.ok) throw new Error('http ' + r.status);

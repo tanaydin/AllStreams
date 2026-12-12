@@ -243,14 +243,15 @@ Ook de mediatoetsen van toetsenbord en headset werken, zelfs als AllStreams op d
 - **480+ sites**, gegroepeerd als films en series, anime, tekenfilms, Aziatische drama's, live-tv, live sport, sportherhalingen, klassiekers, filmarchieven, indie, samen kijken en meer.
 - Groepen of afzonderlijke sites kunnen in de instellingen worden uitgeschakeld.
 - **Bij opstarten openen:** eerste favoriet, laatste site, laatste pagina of de eerste site in de lijst.
-- **De lijst werkt zichzelf bij:** geïnstalleerde apps downloaden `src/data/sites.js` elke 6 uur van GitHub (gelezen als gegevens, nooit uitgevoerd, item voor item gecontroleerd) en gebruiken de nieuwe lijst vanaf de volgende start; er is geen nieuwe versie nodig.
+- **De lijst werkt zichzelf bij:** geïnstalleerde apps downloaden `src/data/sites.js` elke 6 uur van GitHub (gelezen als gegevens, nooit uitgevoerd, item voor item gecontroleerd) en gebruiken de nieuwe lijst meteen, zonder herstart; er is geen nieuwe versie nodig.
 - **Wekelijkse controle:** een GitHub Actions-workflow vergelijkt de lijst elke maandag met [fmhy.net/video](https://fmhy.net/video), test elke site en opent een pull request dat nieuwe sites toevoegt, gewijzigde domeinen bijwerkt en dode sites verwijdert.
 
 ### Sitestatuscontrole
 - Draait op verzoek vanuit de instellingen, of automatisch eenmaal per dag (1 minuut na het opstarten).
-- Controleert elke site in een aparte sessie met 12 parallelle verzoeken: **ok**, **offline** of **verhuisd** (doorverwijzing naar een vreemd domein).
+- Controleert elke site in een aparte sessie met 24 parallelle verzoeken: **ok**, **offline** of **verhuisd** (doorverwijzing naar een vreemd domein).
 - Sites achter Cloudflare-controles gelden als online.
 - Een verhuisde site wordt met één klik naar het nieuwe domein omgezet.
+- De reactietijd van elke site (inclusief doorverwijzingen) staat ernaast: groen onder 1 s, oranje boven 3 s. Onbereikbare of verhuisde sites zijn met één klik uit te schakelen, 10 seconden lang ongedaan te maken.
 
 ### Speler
 - **Beeld-in-beeld:** native PiP voor de hoofdvideo van de pagina; valt terug op de minispeler als de site weigert.

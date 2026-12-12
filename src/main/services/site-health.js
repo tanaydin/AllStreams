@@ -6,7 +6,8 @@ const { readGlobal: readJson, writeGlobal: writeJson } = require('../store');
 const { probeSite } = require('./site-probe');
 
 const TIMEOUT_MS = 15000;
-const CONCURRENCY = 12;
+const CONCURRENCY = 24;
+const RETRY_CONCURRENCY = 4; // second try for sites that did not answer, under less load
 
 let data = null;
 const load = () => data || (data = readJson('site-health.json', { checkedAt: 0, sites: {} }));
@@ -27,10 +28,16 @@ const probe = (site) => probeSite(site, (url, opts) => getSession().fetch(url, o
 
 let running = null; // { done, total }
 
-// Check every site; onProgress({ done, total }) after each one
-async function checkAll(sites, onProgress) {
+// Sites the last check found down or moved
+const problemNames = () => Object.entries(load().sites).filter(([, st]) => st.s === 'down' || st.s === 'moved').map(([n]) => n);
+
+// Check every site, or with only (names) just those; onProgress({ done, total }) after each one.
+// A partial check updates only its sites and keeps the time of the last full check.
+async function checkAll(allSites, onProgress, { only } = {}) {
   if (running) return;
-  running = { done: 0, total: sites.length };
+  const sites = only ? allSites.filter((s) => only.includes(s.name)) : allSites;
+  if (!sites.length) return;
+  running = { done: 0, total: sites.length, partial: !!only };
   const results = {};
   let next = 0;
   const worker = async () => {
@@ -43,7 +50,14 @@ async function checkAll(sites, onProgress) {
   };
   try {
     await Promise.all(Array.from({ length: CONCURRENCY }, worker));
-    data = { checkedAt: Date.now(), sites: results };
+    // Many requests at once can time out on a slow connection: a site counts as down only when
+    // a second, quieter try fails too
+    const retry = sites.filter((s) => results[s.name].s === 'down');
+    let r = 0;
+    await Promise.all(Array.from({ length: Math.min(RETRY_CONCURRENCY, retry.length) }, async () => {
+      while (r < retry.length) { const site = retry[r++]; results[site.name] = await probe(site); }
+    }));
+    data = only ? { checkedAt: load().checkedAt, sites: { ...load().sites, ...results } } : { checkedAt: Date.now(), sites: results };
     writeJson('site-health.json', data);
   } finally { running = null; }
 }
@@ -56,4 +70,4 @@ function setStatus(name, st) {
 
 const info = () => ({ checkedAt: load().checkedAt, running });
 
-module.exports = { status, setStatus, checkAll, info };
+module.exports = { status, setStatus, checkAll, info, problemNames };

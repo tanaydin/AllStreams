@@ -48,3 +48,10 @@ test('applyChanges edits the list text in place', () => {
   assert.deepEqual(list.map((s) => s.name), ['Alpha', 'Beta', 'Gamma', 'Delta', 'Sporty']);
   assert.deepEqual(list[1], { group: 'movies', name: 'Beta', url: 'https://beta.new/', domains: ['beta.new', 'beta.old'] });
 });
+
+test('an added site whose name is already in the list gets its group name', () => {
+  const sites = [{ group: 'liveSports', name: 'NontonGP', url: 'https://esp32.nontonx.com/', domains: ['esp32.nontonx.com'] }];
+  const parsed = { entries: [{ group: 'sportsReplays', name: 'NontonGP', url: 'https://replay.nontonx.com/', domains: ['replay.nontonx.com'] }], hosts: new Set(['esp32.nontonx.com', 'replay.nontonx.com']) };
+  const { added } = compare(sites, parsed);
+  assert.deepEqual(added.map((a) => a.name), ['NontonGP (Sports Replays)']);
+});

@@ -37,7 +37,7 @@ test('OpenSubtitles results are mapped and sorted by downloads', async () => {
   let url = '';
   const fetchFn = async (u, o) => { url = u; assert.equal(o.headers['Api-Key'], 'k'); return { ok: true, status: 200, json: async () => json }; };
   const r = await sub.searchSubtitles({ query: 'Dune', year: 2021, lang: 'tr', key: 'k', fetchFn });
-  assert.match(url, /query=Dune&languages=tr&year=2021/);
+  assert.match(url, /languages=tr&query=Dune&year=2021/); // sorted, as the API asks
   assert.deepEqual(r.map((x) => [x.fileId, x.hi]), [[2, true], [1, false]]);
   await assert.rejects(sub.searchSubtitles({ query: 'x', lang: 'tr', key: 'bad', fetchFn: async () => ({ ok: false, status: 401 }) }), /key/);
 });

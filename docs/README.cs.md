@@ -243,14 +243,15 @@ Fungují i multimediální klávesy klávesnice a sluchátek, a to i když je Al
 - **Přes 480 webů** seskupených do kategorií filmy a seriály, anime, kreslené filmy, asijská dramata, živá TV, živý sport, sportovní záznamy, klasika, filmové archivy, nezávislá tvorba, společné sledování a další.
 - Skupiny nebo jednotlivé weby lze v nastavení vypnout.
 - **Při spuštění otevřít:** první oblíbený, poslední web, poslední stránku nebo první web v seznamu.
-- **Seznam se aktualizuje sám:** nainstalované aplikace každých 6 hodin stahují `src/data/sites.js` z GitHubu (čte se jako data, nikdy se nespouští, kontroluje se položku po položce) a nový seznam použijí od příštího spuštění; nová verze není potřeba.
+- **Seznam se aktualizuje sám:** nainstalované aplikace každých 6 hodin stahují `src/data/sites.js` z GitHubu (čte se jako data, nikdy se nespouští, kontroluje se položku po položce) a nový seznam použijí hned, bez restartu; nová verze není potřeba.
 - **Týdenní kontrola:** workflow GitHub Actions každé pondělí porovná seznam s [fmhy.net/video](https://fmhy.net/video), otestuje každý web a otevře pull request, který přidá nové weby, přesune změněné domény a odstraní nefunkční.
 
 ### Kontrola webů
 - Spouští se na požádání z nastavení nebo automaticky jednou denně (1 minutu po spuštění).
-- Kontroluje každý web v samostatné relaci s 12 paralelními požadavky: **ok**, **nedostupný** nebo **přesunutý** (přesměrovává na cizí doménu).
+- Kontroluje každý web v samostatné relaci s 24 paralelními požadavky: **ok**, **nedostupný** nebo **přesunutý** (přesměrovává na cizí doménu).
 - Weby za ověřením Cloudflare se počítají jako dostupné.
 - Přesunutý web se jedním kliknutím přepne na novou doménu.
+- U každého webu je uvedena doba odezvy (včetně přesměrování): zeleně pod 1 s, oranžově nad 3 s. Nedostupné nebo přesunuté weby lze vypnout jedním kliknutím, 10 sekund to jde vrátit.
 
 ### Přehrávač
 - **Obraz v obraze:** nativní obraz v obraze pro hlavní video stránky; pokud to web odmítne, použije se miniaturní přehrávač.

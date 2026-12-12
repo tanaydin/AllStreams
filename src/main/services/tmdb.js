@@ -102,6 +102,13 @@ async function tmdbLatestEpisode(name, key, knownId) {
   return { id, latest: ep ? { season: ep.season_number, episode: ep.episode_number, air: String(ep.air_date || '') } : null };
 }
 
+// Title and year of one film / show (original language title as a fallback)
+async function tmdbDetails(kind, id, key) {
+  const j = await tmdbGet(`/${kind === 'tv' ? 'tv' : 'movie'}/${Number(id)}`, {}, key, 'en');
+  const title = j.title || j.name || j.original_title || j.original_name || '';
+  return { title, year: (j.release_date || j.first_air_date || '').slice(0, 4) };
+}
+
 async function searchTmdb(query, key, language) {
   const v3 = isV3(key);
   const u = new URL('https://api.themoviedb.org/3/search/multi');
@@ -152,4 +159,4 @@ async function tmdbGenreLists(key, language) {
   return out;
 }
 
-module.exports = { searchTmdb, tmdbGenres, tmdbList, discoverParams, tmdbRecommendations, tmdbGenreLists, mapItem, mapProviders, tmdbProviders, tmdbLatestEpisode };
+module.exports = { searchTmdb, tmdbGenres, tmdbList, discoverParams, tmdbRecommendations, tmdbGenreLists, mapItem, mapProviders, tmdbProviders, tmdbLatestEpisode, tmdbDetails };

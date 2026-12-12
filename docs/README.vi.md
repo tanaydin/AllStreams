@@ -243,14 +243,15 @@ Các phím đa phương tiện của bàn phím và tai nghe cũng hoạt độn
 - **Hơn 480 trang** được nhóm thành phim lẻ và phim bộ, anime, hoạt hình, phim truyền hình châu Á, TV trực tiếp, thể thao trực tiếp, phát lại thể thao, phim kinh điển, kho lưu trữ phim, phim độc lập, xem chung và nhiều hơn nữa.
 - Có thể tắt nhóm hoặc từng trang riêng lẻ trong cài đặt.
 - **Mở khi khởi động:** trang yêu thích đầu tiên, trang gần nhất, trang web gần nhất, hoặc trang đầu tiên trong danh sách.
-- **Danh sách tự cập nhật:** ứng dụng đã cài tải `src/data/sites.js` từ GitHub mỗi 6 giờ (đọc như dữ liệu, không bao giờ chạy, kiểm tra từng mục) và dùng danh sách mới từ lần khởi động tiếp theo; không cần phiên bản mới.
+- **Danh sách tự cập nhật:** ứng dụng đã cài tải `src/data/sites.js` từ GitHub mỗi 6 giờ (đọc như dữ liệu, không bao giờ chạy, kiểm tra từng mục) và dùng ngay danh sách mới mà không cần khởi động lại; không cần phiên bản mới.
 - **Kiểm tra hằng tuần:** một workflow GitHub Actions so sánh danh sách với [fmhy.net/video](https://fmhy.net/video) vào mỗi thứ Hai, thăm dò từng trang và mở một pull request để thêm trang mới, chuyển các tên miền đã thay đổi và xóa các trang đã chết.
 
 ### Kiểm tra tình trạng trang
 - Chạy theo yêu cầu từ cài đặt, hoặc tự động mỗi ngày một lần (1 phút sau khi khởi động).
-- Kiểm tra mọi trang trong một phiên riêng với 12 yêu cầu song song: **ổn**, **sập** hoặc **đã chuyển** (chuyển hướng sang tên miền khác).
+- Kiểm tra mọi trang trong một phiên riêng với 24 yêu cầu song song: **ổn**, **sập** hoặc **đã chuyển** (chuyển hướng sang tên miền khác).
 - Các trang nằm sau kiểm tra của Cloudflare được tính là đang hoạt động.
 - Trang đã chuyển được đổi sang tên miền mới chỉ với một cú nhấp.
+- Thời gian phản hồi của từng trang (gồm cả chuyển hướng) hiện bên cạnh: xanh dưới 1 giây, cam trên 3 giây. Các trang không phản hồi hoặc đã chuyển có thể tắt bằng một cú nhấp, và hoàn tác được trong 10 giây.
 
 ### Trình phát
 - **Hình trong hình:** PiP gốc cho video chính của trang; chuyển sang trình phát mini khi trang không cho phép.

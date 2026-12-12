@@ -7,7 +7,8 @@ const { t } = require('../i18n');
 const analytics = require('../analytics');
 const { sites } = require('../catalog');
 const filmTitle = require('../services/film-title');
-const { parseEpisode, seriesName } = require('../services/episodes');
+const { nowPlaying } = require('../services/now-playing');
+const { tmdbDetails, searchTmdb } = require('../services/tmdb');
 const sub = require('../services/subtitles');
 const { inFrames } = require('../services/video');
 
@@ -47,18 +48,22 @@ function registerSubtitles({ ui, nav }) {
   wc.on('did-frame-finish-load', (_e, isMain) => { if (current && !isMain) setTimeout(() => show().catch(() => {}), 1500); });
 
   // What is playing: film name, year and episode, to fill in the search
-  ipcMain.handle('subtitle-info', () => {
+  // (page metadata, the TMDB id in the address and the user's TMDB key: services/now-playing.js)
+  ipcMain.handle('subtitle-info', async () => {
     const site = sites.find((s) => s === nav.current);
-    const { name, year } = filmTitle.splitYear(filmTitle.cleanTitle(wc.getTitle(), site));
-    const ep = parseEpisode(wc.getURL(), wc.getTitle());
-    let query = (ep && seriesName(wc.getTitle(), site && site.name)) || name || '';
-    // A site's home page is not a film
-    if (site && query.toLowerCase() === site.name.toLowerCase()) query = '';
+    const key = settings.tmdbKey;
+    const info = await wc.executeJavaScript(filmTitle.pageInfoScript, true).catch(() => null);
+    const np = await nowPlaying({
+      url: wc.getURL(), title: wc.getTitle(), info, siteName: site && site.name,
+      tmdbDetails: key ? (kind, id) => tmdbDetails(kind, id, key) : null,
+      tmdbSearch: key ? (name) => searchTmdb(name, key, 'en') : null,
+    });
     return {
-      query,
-      year: ep ? null : year,
-      season: ep ? ep.season : null,
-      episode: ep ? ep.episode : null,
+      query: np.query,
+      year: np.year || null,
+      season: np.season,
+      episode: np.episode,
+      tmdb: np.tmdb,
       lang: settings.subtitleLang || sub.osLang(settings.language),
       hasKey: !!settings.opensubtitlesKey,
       state: state(),
@@ -75,6 +80,7 @@ function registerSubtitles({ ui, nav }) {
       const results = await sub.searchSubtitles({
         query: q.query.trim(), lang, key,
         year: Number(q.year) || null, season: Number(q.season) || null, episode: Number(q.episode) || null,
+        tmdb: q.tmdb && Number(q.tmdb.id) > 0 ? { kind: q.tmdb.kind === 'tv' ? 'tv' : 'movie', id: Number(q.tmdb.id) } : null,
       });
       return { ok: true, results: results.slice(0, 60) };
     } catch (e) {

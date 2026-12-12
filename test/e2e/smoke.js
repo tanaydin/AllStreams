@@ -13,7 +13,8 @@ process.env.ALLSTREAMS_GA_SECRET = '';
 const syncDir = fs.mkdtempSync(path.join(os.tmpdir(), 'allstreams-e2e-sync-'));
 fs.writeFileSync(path.join(dataDir, 'sync.json'), JSON.stringify({ folder: syncDir }));
 // A site check result with response times, shown next to the sites in settings
-fs.writeFileSync(path.join(dataDir, 'site-health.json'), JSON.stringify({ checkedAt: Date.now(), sites: { Catflix: { s: 'ok', ms: 420 }, Vumeto: { s: 'ok', ms: 4800 } } }));
+fs.writeFileSync(path.join(dataDir, 'site-health.json'), JSON.stringify({ checkedAt: Date.now(), sites: { Catflix: { s: 'ok', ms: 420 }, Vumeto: { s: 'ok', ms: 4800 },
+  SweetFox: { s: 'down' }, FlyStream: { s: 'moved', host: 'elsewhere.example', ms: 900 } } }));
 fs.writeFileSync(path.join(dataDir, 'settings.json'), JSON.stringify({ language: 'en', startup: 'first', adblock: false }));
 // One series being watched
 fs.writeFileSync(path.join(dataDir, 'series.json'), JSON.stringify([{ key: 'dark|Catflix', name: 'Dark', site: 'Catflix', img: '',
@@ -50,7 +51,10 @@ const page = (name) => webContents.getAllWebContents().find((c) => c.getURL().in
 
 app.whenReady().then(async () => {
   // No network: sites and the ad blocker list fail fast, nothing leaves the machine
-  session.defaultSession.webRequest.onBeforeRequest({ urls: ['http://*/*', 'https://*/*'] }, (_d, cb) => cb({ cancel: true }));
+  // (the site check uses its own session: blocked too)
+  for (const ses of [session.defaultSession, session.fromPartition('health-check')]) {
+    ses.webRequest.onBeforeRequest({ urls: ['http://*/*', 'https://*/*'] }, (_d, cb) => cb({ cancel: true }));
+  }
   let code = 1;
   try {
     await wait(5000);
@@ -75,7 +79,28 @@ app.whenReady().then(async () => {
     if (settings) {
       check('settings: site tree', await settings.executeJavaScript("document.querySelectorAll('.site-group-row').length > 5"));
       const speeds = await settings.executeJavaScript("[...document.querySelectorAll('.site-row .speed-tag')].map((x) => x.className.split(' ').pop() + ' ' + x.textContent).join('|')");
-      check('settings: site check response times shown', speeds === 'fast ⏱ 0.4 s|slow ⏱ 4.8 s' || speeds === 'slow ⏱ 4.8 s|fast ⏱ 0.4 s', speeds);
+      check('settings: site check response times shown', /fast ⏱ 0\.4 s/.test(speeds) && /slow ⏱ 4\.8 s/.test(speeds), speeds);
+      // One click turns off the sites the check found down or moved; "undo" turns them back on
+      const { settings: st } = require('../../src/main/settings');
+      const btnText = await settings.executeJavaScript("(() => { const b = document.getElementById('healthDisable'); return b.hidden ? '' : b.textContent; })()");
+      await settings.executeJavaScript("document.getElementById('healthDisable').click()");
+      await wait(500);
+      const off = ['SweetFox', 'FlyStream'].every((n) => st.disabledSites.includes(n));
+      await settings.executeJavaScript("document.getElementById('healthDisable').click()");
+      await wait(500);
+      const back = !st.disabledSites.includes('SweetFox') && !st.disabledSites.includes('FlyStream');
+      check('settings: turn off problem sites, then undo', btnText === 'Turn off 2 problem sites' && off && back, `${btnText} | off ${off} | back ${back}`);
+      // "↻ N" checks only the problem sites again (no network here, so they stay down); the
+      // other results and the time of the full check are kept
+      const healthSvc = require('../../src/main/services/site-health');
+      const before = healthSvc.info().checkedAt;
+      const again = await settings.executeJavaScript("(() => { const b = document.getElementById('healthRecheck'); return b.hidden ? '' : b.textContent; })()");
+      await settings.executeJavaScript("document.getElementById('healthRecheck').click()");
+      await until(() => !healthSvc.info().running, 30000);
+      await wait(300);
+      const kept = healthSvc.status('Catflix').ms === 420 && healthSvc.info().checkedAt === before;
+      const rechecked = healthSvc.status('SweetFox').s === 'down' && healthSvc.status('FlyStream').s === 'down';
+      check('settings: re-check only the problem sites', again === '↻ 2' && kept && rechecked, `${again} | kept ${kept} | rechecked ${rechecked}`);
       check('settings: profiles', await settings.executeJavaScript("document.querySelectorAll('.profile-row').length === 1"));
       // No network here, so a manual update check must end in "could not check"
       await settings.executeJavaScript("document.getElementById('checkUpdate').click()");
@@ -288,6 +313,25 @@ app.whenReady().then(async () => {
     const { countryOf } = require('../../src/main/analytics');
     const sysCountry = countryOf(app.getLocaleCountryCode());
     check('analytics country from the region setting', countryOf('tr') === 'TR' && countryOf('419') === '' && countryOf('') === '' && /^([A-Z]{2})?$/.test(sysCountry), JSON.stringify(sysCountry));
+    // A newer site list is used at once, without a restart: a new site shows up, a dropped one
+    // goes, and every other site keeps its place (the toolbar's value is still the same site)
+    {
+      const catalog = require('../../src/main/catalog');
+      const bus = require('../../src/main/bus');
+      const curBefore = await tb.executeJavaScript("document.getElementById('sites').selectedOptions[0] && document.getElementById('sites').selectedOptions[0].textContent");
+      const dropped = catalog.sites.find((s) => s.name !== 'Catflix' && !s.removed && catalog.isEnabled(s));
+      const next = catalog.sites.filter((s) => !s.removed && s !== dropped).map((s) => ({ group: s.group, name: s.name, url: s.url, domains: [...s.domains] }));
+      next.push({ group: 'movies', name: 'Live Added Site', url: 'https://live-added.example/', domains: ['live-added.example'] });
+      const r = catalog.updateSites(next);
+      bus.emit('sites-changed');
+      await wait(1500);
+      const names = await tb.executeJavaScript("[...document.querySelectorAll('#sites option')].map((o) => o.textContent)");
+      const curAfter = await tb.executeJavaScript("document.getElementById('sites').selectedOptions[0] && document.getElementById('sites').selectedOptions[0].textContent");
+      const shown = names.some((n) => n.includes('Live Added Site'));
+      const gone = !names.some((n) => n.trim() === dropped.name);
+      check('site list update applied without a restart', r.added === 1 && r.removed === 1 && shown && gone && curAfter === curBefore,
+        `${JSON.stringify(r)} | new shown ${shown} | ${dropped.name} gone ${gone} | current ${curBefore} -> ${curAfter}`);
+    }
     check('no script errors on local pages', errors.length === 0, errors.join(' | '));
     code = checks.every((c) => c.ok) ? 0 : 1;
   } catch (e) {

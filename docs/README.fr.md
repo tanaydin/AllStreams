@@ -243,14 +243,15 @@ Les touches multimédia du clavier et du casque fonctionnent aussi, même quand 
 - **Plus de 480 sites** regroupés en films et séries, animes, dessins animés, dramas asiatiques, TV en direct, sports en direct, rediffusions sportives, classiques, archives de films, indépendants, soirées de visionnage et plus encore.
 - Des groupes ou des sites individuels peuvent être désactivés dans les paramètres.
 - **Au démarrage, ouvrir :** le premier favori, le dernier site, la dernière page ou le premier site de la liste.
-- **La liste se met à jour toute seule :** les applications installées téléchargent `src/data/sites.js` depuis GitHub toutes les 6 heures (lu comme des données, jamais exécuté, vérifié entrée par entrée) et utilisent la nouvelle liste dès le démarrage suivant ; aucune nouvelle version n'est nécessaire.
+- **La liste se met à jour toute seule :** les applications installées téléchargent `src/data/sites.js` depuis GitHub toutes les 6 heures (lu comme des données, jamais exécuté, vérifié entrée par entrée) et utilisent aussitôt la nouvelle liste, sans redémarrage ; aucune nouvelle version n'est nécessaire.
 - **Vérification hebdomadaire :** un workflow GitHub Actions compare chaque lundi la liste avec [fmhy.net/video](https://fmhy.net/video), teste chaque site et ouvre une pull request qui ajoute les nouveaux sites, déplace les domaines modifiés et retire les sites morts.
 
 ### Vérification de l'état des sites
 - S'exécute à la demande depuis les paramètres, ou automatiquement une fois par jour (1 minute après le démarrage).
-- Vérifie chaque site dans une session séparée avec 12 requêtes parallèles : **ok**, **hors service** ou **déplacé** (redirige vers un domaine étranger).
+- Vérifie chaque site dans une session séparée avec 24 requêtes parallèles : **ok**, **hors service** ou **déplacé** (redirige vers un domaine étranger).
 - Les sites protégés par des défis Cloudflare sont considérés comme en ligne.
 - Un site déplacé est basculé vers son nouveau domaine en un clic.
+- Le temps de réponse de chaque site (redirections comprises) s'affiche à côté : vert sous 1 s, orange au-delà de 3 s. Les sites injoignables ou déplacés peuvent être désactivés en un clic, avec une annulation possible pendant 10 secondes.
 
 ### Lecteur
 - **Image dans l'image :** PiP natif pour la vidéo principale de la page ; bascule sur le mini-lecteur lorsque le site le refuse.

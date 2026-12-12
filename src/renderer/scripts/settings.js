@@ -38,7 +38,7 @@ function renderTree() {
     gBox.addEventListener('change', () => {
       if (gBox.checked) { disabledGroups.delete(g); members.forEach((s) => disabledSites.delete(s.name)); }
       else disabledGroups.add(g);
-      saveToggles(); renderTree();
+      saveToggles(); renderTree(); renderHealth();
     });
     const name = document.createElement('span'); name.textContent = label;
     const count = document.createElement('span'); count.className = 'lib-count';
@@ -57,7 +57,7 @@ function renderTree() {
       box.disabled = !groupOn;
       box.addEventListener('change', () => {
         box.checked ? disabledSites.delete(s.name) : disabledSites.add(s.name);
-        saveToggles(); renderTree();
+        saveToggles(); renderTree(); renderHealth();
       });
       const n = document.createElement('span'); n.textContent = s.name;
       const u = document.createElement('span'); u.className = 'desc'; u.textContent = new URL(s.url).hostname;
@@ -180,14 +180,60 @@ function renderHealth() {
   const r = healthInfo.running;
   $('healthCheck').disabled = !!r;
   const down = allSites.filter((s) => s.health && s.health.s !== 'ok' && s.health.s).length;
-  $('healthStatus').textContent = r ? (T.healthChecking || '').replace('{done}', r.done).replace('{total}', r.total)
-    : healthInfo.checkedAt ? (T.healthLast || '').replace('{date}', new Date(healthInfo.checkedAt).toLocaleString(document.documentElement.lang))
-      .replace('{n}', down) : '';
+  // Check again only the sites with problems (also the ones turned off): are they back?
+  const again = $('healthRecheck');
+  again.textContent = '↻ ' + down;
+  again.title = fill(T.healthRecheck || '{n}', { n: down });
+  again.hidden = !!r || !down;
+  $('healthCheck').disabled = !!r;
+  // After a check: turn off, in one go, the sites that did not answer or moved elsewhere
+  const btn = $('healthDisable');
+  if (undoDisable) {
+    btn.textContent = '↶ ' + fill(T.healthDisableUndo || '{n}', { n: undoDisable.length });
+    btn.hidden = false;
+  } else {
+    const n = problemSites().length;
+    btn.textContent = fill(T.healthDisable || '{n}', { n });
+    btn.hidden = !!r || !n;
+  }
+  // One line: short date, and without "· N with problems" while the button already shows the count
+  const date = new Date(healthInfo.checkedAt).toLocaleString(document.documentElement.lang, { year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  const last = fill(T.healthLast || '', { date, n: down });
+  const text = r ? fill(T.healthChecking || '', { done: r.done, total: r.total })
+    : healthInfo.checkedAt ? (btn.hidden ? last : last.split(' · ')[0]) : '';
+  const st = $('healthStatus');
+  st.textContent = text;
+  st.title = r ? '' : healthInfo.checkedAt ? last : '';
+  // Long button labels (some languages) leave little room: the date alone still fits
+  if (!r && healthInfo.checkedAt && st.scrollWidth > st.clientWidth) st.textContent = date;
 }
+// Problem sites (down, or moved and not fixed) that are still turned on
+const problemSites = () => allSites.filter((s) => s.health && (s.health.s === 'down' || s.health.s === 'moved')
+  && !disabledSites.has(s.name) && !disabledGroups.has(s.group)).map((s) => s.name);
+let undoDisable = null, undoTimer = null; // names just turned off, for a short "undo"
+$('healthDisable').addEventListener('click', () => {
+  clearTimeout(undoTimer);
+  if (undoDisable) {
+    for (const name of undoDisable) disabledSites.delete(name);
+    undoDisable = null;
+  } else {
+    undoDisable = problemSites();
+    for (const name of undoDisable) disabledSites.add(name);
+    undoTimer = setTimeout(() => { undoDisable = null; renderHealth(); }, 10000);
+  }
+  saveToggles(); renderTree(); renderHealth();
+});
 $('healthCheck').addEventListener('click', () => { api.healthCheck(); healthInfo.running = { done: 0, total: allSites.length }; renderHealth(); });
+$('healthRecheck').addEventListener('click', () => {
+  const n = allSites.filter((s) => s.health && (s.health.s === 'down' || s.health.s === 'moved')).length;
+  api.healthCheck({ problems: true });
+  healthInfo.running = { done: 0, total: n, partial: true };
+  renderHealth();
+});
 api.onHealth((p) => { healthInfo = { ...healthInfo, ...p }; if (!p.running) healthInfo.running = null; renderHealth(); });
 api.healthInfo().then((p) => { healthInfo = p; renderHealth(); });
-api.onSitesChanged(() => api.sites().then((list) => { allSites = list; renderTree(); renderHealth(); }));
+// Sites dropped from the list while the app runs stay in it, marked removed: not shown here
+api.onSitesChanged(() => api.sites().then((list) => { allSites = list.filter((s) => !s.removed); renderTree(); renderHealth(); }));
 
 // ==================== settings.js ====================
 // Settings window.
@@ -231,7 +277,7 @@ $('syncOff').addEventListener('click', () => api.syncOff().then(renderSync));
 Promise.all([api.getSettings(), api.i18n(), api.sites()]).then(([{ settings, languages, analyticsAvailable }, p, list]) => {
   $('analyticsRow').hidden = !analyticsAvailable;
   $('analytics').checked = settings.analytics === true;
-  allSites = list;
+  allSites = list.filter((s) => !s.removed);
   disabledGroups = new Set(settings.disabledGroups);
   disabledSites = new Set(settings.disabledSites);
   languages.forEach((l) => {

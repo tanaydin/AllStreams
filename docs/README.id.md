@@ -243,14 +243,15 @@ Tombol media keyboard dan headset juga berfungsi, bahkan saat AllStreams berada 
 - **480+ situs** dikelompokkan sebagai film & serial, anime, kartun, drama Asia, TV langsung, olahraga langsung, siaran ulang olahraga, klasik, arsip film, indie, nonton bareng, dan lainnya.
 - Grup atau situs tertentu dapat dinonaktifkan di pengaturan.
 - **Saat mulai buka:** favorit pertama, situs terakhir, halaman terakhir, atau situs pertama di daftar.
-- **Daftar memperbarui dirinya sendiri:** aplikasi yang terpasang mengunduh `src/data/sites.js` dari GitHub setiap 6 jam (dibaca sebagai data, tidak pernah dijalankan, diperiksa entri demi entri) dan memakai daftar baru sejak dimulai berikutnya; tidak perlu versi baru.
+- **Daftar memperbarui dirinya sendiri:** aplikasi yang terpasang mengunduh `src/data/sites.js` dari GitHub setiap 6 jam (dibaca sebagai data, tidak pernah dijalankan, diperiksa entri demi entri) dan langsung memakai daftar baru tanpa mulai ulang; tidak perlu versi baru.
 - **Pemeriksaan mingguan:** alur kerja GitHub Actions membandingkan daftar dengan [fmhy.net/video](https://fmhy.net/video) setiap Senin, menguji setiap situs, dan membuka pull request yang menambahkan situs baru, memindahkan domain yang berubah, dan menghapus situs yang mati.
 
 ### Pemeriksaan kesehatan situs
 - Dijalankan sesuai permintaan dari pengaturan, atau otomatis sekali sehari (1 menit setelah aplikasi dimulai).
-- Memeriksa setiap situs dalam sesi terpisah dengan 12 permintaan paralel: **ok**, **mati**, atau **pindah** (mengalihkan ke domain asing).
+- Memeriksa setiap situs dalam sesi terpisah dengan 24 permintaan paralel: **ok**, **mati**, atau **pindah** (mengalihkan ke domain asing).
 - Situs di balik tantangan Cloudflare dianggap aktif.
 - Situs yang pindah dialihkan ke domain barunya dengan satu klik.
+- Waktu respons setiap situs (termasuk pengalihan) ditampilkan di sebelahnya: hijau di bawah 1 dtk, oranye di atas 3 dtk. Situs yang mati atau pindah bisa dimatikan dengan satu klik, dan bisa diurungkan selama 10 detik.
 
 ### Pemutar
 - **Gambar dalam gambar:** PiP bawaan untuk video utama halaman; beralih ke pemutar mini jika situs menolak.

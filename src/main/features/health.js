@@ -13,14 +13,15 @@ function registerHealth({ ui }) {
     for (const w of BrowserWindow.getAllWindows()) if (!w.isDestroyed()) w.webContents.send('health', p);
     ui.toPanels('health', p);
   };
-  const run = async () => {
-    await health.checkAll(sites, (p) => broadcast({ running: p }));
+  // problems: only the sites the last check found down or moved, to see whether they are back
+  const run = async (problems) => {
+    await health.checkAll(sites.filter((s) => !s.removed), (p) => broadcast({ running: p }), problems ? { only: health.problemNames() } : {});
     broadcast(health.info());
     bus.emit('sites-changed');
   };
 
   ipcMain.handle('health-info', () => health.info());
-  ipcMain.on('health-check', () => run());
+  ipcMain.on('health-check', (_e, opts) => run(!!(opts && opts.problems)));
   // A site moved to another domain: use the new address from now on
   ipcMain.on('site-fix-domain', (_e, name) => {
     const st = health.status(name);
@@ -33,8 +34,8 @@ function registerHealth({ ui }) {
   // Once a day: shortly after startup if the last check is older than a day,
   // then every hour see whether a day has passed (the app may stay open for days)
   const due = () => !health.info().running && Date.now() - health.info().checkedAt > DAY_MS;
-  setTimeout(() => { if (due()) run(); }, AUTO_DELAY_MS);
-  setInterval(() => { if (due()) run(); }, HOUR_MS);
+  setTimeout(() => { if (due()) run(false); }, AUTO_DELAY_MS);
+  setInterval(() => { if (due()) run(false); }, HOUR_MS);
 }
 
 module.exports = { registerHealth };
