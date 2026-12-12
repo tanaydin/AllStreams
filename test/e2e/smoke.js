@@ -183,6 +183,11 @@ app.whenReady().then(async () => {
     await wait(6000);
     const over = await site.executeJavaScript("[!!document.getElementById('ad'), document.body.dataset.cc || '', !!document.getElementById('note')].join()");
     check('pop-up on the video closed, player controls and plain layers kept', over === 'false,,true', over);
+    // The "Download" arrow ad inside a player frame (no video yet): its plain × is clicked, the
+    // Download link is not
+    const pf = site.mainFrame.framesInSubtree.find((f) => f.url.endsWith('overlay-frame.html'));
+    const frameAd = pf ? await pf.executeJavaScript("[!!document.getElementById('ad'), document.body.dataset.dl || ''].join()") : 'no frame';
+    check('ad over the player frame closed with its ×, Download not clicked', frameAd === 'false,', frameAd);
 
     // Theme
     ipcMain.emit('set-setting', {}, 'theme', 'light');

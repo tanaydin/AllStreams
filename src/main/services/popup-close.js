@@ -125,34 +125,62 @@ const popupScript = (force = false) => `(() => {
     return text.slice(0, 40);
   }
 
-  // A layer on top of the video (or of the player frame, seen from the page around it): closed
-  // with its own close button when it has one; anything that is the player's own UI is left alone
-  const players = [...document.querySelectorAll('video, iframe')].filter((v) => {
+  // A layer on top of the video (or of the player frame, seen from the page around it, or —
+  // inside a player frame that has no video yet — of the frame itself): closed with its own
+  // close button (×, an icon in its corner…); the player's own controls are never touched, and
+  // links that lead away ("Download") are never clicked
+  const surfaces = [...document.querySelectorAll('video, iframe')].filter((v) => {
     if (!visible(v)) return false;
     const b = v.getBoundingClientRect();
     return b.width >= 280 && b.height >= 158;
-  });
-  for (const v of players) {
-    const b = v.getBoundingClientRect();
+  }).map((v) => ({ v, b: v.getBoundingClientRect() }));
+  if (window !== window.top && !surfaces.length && vw >= 280 && vh >= 158) surfaces.push({ v: null, b: { left: 0, top: 0, width: vw, height: vh } });
+  const area = (r) => r.width * r.height;
+  // A close control of a layer: a close mark by name or text (any tag), or a small clickable
+  // icon in the layer's top corner
+  const closeOf = (layer) => {
+    const lr = layer.getBoundingClientRect();
+    const all = [...layer.querySelectorAll('*')].filter((el) => visible(el) && safe(el) && !PLAYER_UI.test(attrs(el)));
+    const small = (el) => { const r = el.getBoundingClientRect(); return r.width <= 64 && r.height <= 64; };
+    return all.find((el) => CLOSE_ATTR.test(attrs(el)) && small(el))
+      || all.find((el) => small(el) && CLOSE_TEXT.test(textOf(el)) && ![...el.children].some((c) => CLOSE_TEXT.test(textOf(c))))
+      || all.find((el) => {
+        const r = el.getBoundingClientRect();
+        return r.width <= 40 && r.height <= 40 && !textOf(el).replace(/[×✕✖✗xX]/g, '') &&
+          r.right >= lr.right - 48 && r.top <= lr.top + 48 && getComputedStyle(el).cursor === 'pointer';
+      });
+  };
+  const press = (el) => {
+    const r = el.getBoundingClientRect(), o = { bubbles: true, cancelable: true, view: window, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 };
+    for (const t of ['pointerdown', 'mousedown', 'pointerup', 'mouseup']) el.dispatchEvent(new (t.startsWith('pointer') ? PointerEvent : MouseEvent)(t, o));
+    el.click();
+  };
+  for (const { v, b } of surfaces) {
     for (const [fx, fy] of [[0.5, 0.5], [0.3, 0.35], [0.7, 0.35], [0.3, 0.65], [0.7, 0.65]]) {
       const x = b.left + b.width * fx, y = b.top + b.height * fy;
       if (x < 0 || y < 0 || x >= vw || y >= vh) continue;
       const top = document.elementFromPoint(x, y);
-      if (!top || top === v || top.contains(v)) continue;
-      // The whole covering layer: up to the last parent that does not hold the video
+      if (!top || top === v || (v && top.contains(v)) || top === document.body || top === document.documentElement) continue;
+      // The whole covering layer: up to the last parent that does not hold the video (in a frame
+      // without one: that still covers less than most of it)
       let layer = top;
-      while (layer.parentElement && layer.parentElement !== document.body && !layer.parentElement.contains(v)) layer = layer.parentElement;
-      if (layer.contains(v) || (!FORCE && layer.dataset.asOverlayDone)) continue;
+      const up = (p) => p && p !== document.body && p !== document.documentElement && (v ? !p.contains(v) : area(p.getBoundingClientRect()) < area(b) * 0.8);
+      while (up(layer.parentElement)) layer = layer.parentElement;
+      if ((v && layer.contains(v)) || layer.querySelector('video')) continue;
       const lr = layer.getBoundingClientRect();
       if (lr.width < 120 || lr.height < 60 || PLAYER_UI.test(attrs(layer))) continue;
+      if (!v && area(lr) >= area(b) * 0.8) continue;
+      // Tried twice already (a few seconds apart): leave it, unless the user asked
+      const tries = Number(layer.dataset.asOverlayDone || 0);
+      if (!FORCE && tries >= 2) continue;
       const ltext = textOf(layer).slice(0, 600);
-      const controls = [...layer.querySelectorAll('button, a, [role="button"], [class*="close" i], [aria-label]')]
-        .filter((el) => visible(el) && safe(el) && !PLAYER_UI.test(attrs(el)));
-      let target = controls.find((el) => CLOSE_ATTR.test(attrs(el)) || CLOSE_TEXT.test(textOf(el)));
-      if (!target && NOTICE.test(ltext)) target = controls.find((el) => DISMISS.test(textOf(el)));
+      let target = closeOf(layer);
+      if (!target && NOTICE.test(ltext)) {
+        target = [...layer.querySelectorAll('button, a, [role="button"]')].find((el) => visible(el) && safe(el) && DISMISS.test(textOf(el)));
+      }
       if (!target) continue;
-      layer.dataset.asOverlayDone = '1';
-      target.click();
+      layer.dataset.asOverlayDone = String(tries + 1);
+      press(target);
       return ltext.slice(0, 40) || '✕';
     }
   }
