@@ -103,7 +103,23 @@ function portableScript({ target, newExe }) {
 const portableElevateArgs = (script) => ['-NoProfile', '-NonInteractive', '-Command',
   `Start-Process -FilePath cmd.exe -ArgumentList '/c "${String(script).replace(/["']/g, '')}"' -Verb RunAs -WindowStyle Hidden`];
 
+// Runs the installer in its own session (setsid), not as a plain child of the app: if the app
+// quits, crashes or its terminal is closed while dpkg is unpacking, dpkg still finishes instead
+// of leaving the package half-installed. Resolves on exit code 0. pkexec exits with 126 / 127
+// when the password prompt is cancelled or refused.
+function runInOwnSession(cmd, args, spawn = require('child_process').spawn) {
+  return new Promise((resolve, reject) => {
+    const p = spawn(cmd, args, { detached: true, stdio: 'ignore' });
+    p.on('error', reject);
+    p.on('exit', (code, signal) => {
+      if (code === 0) return resolve();
+      const why = code === 126 || code === 127 ? 'the password prompt was cancelled' : signal ? 'stopped by ' + signal : 'exit code ' + code;
+      reject(new Error(cmd + ': ' + why));
+    });
+  });
+}
+
 // pkexec arguments that install a downloaded .deb (Linux only: always a POSIX path)
 const debInstallArgs = (file) => ['dpkg', '-i', path.posix.resolve(file)];
 
-module.exports = { packageKind, assetName, assetUrl, appBundle, translocated, macTarget, macSwapScript, macScript, portableScript, portableElevateArgs, debInstallArgs };
+module.exports = { packageKind, assetName, assetUrl, appBundle, translocated, macTarget, macSwapScript, macScript, portableScript, portableElevateArgs, debInstallArgs, runInOwnSession };

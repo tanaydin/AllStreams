@@ -145,7 +145,8 @@ function registerUpdates({ ui }) {
       if (kind === 'deb') {
         const file = path.join(os.tmpdir(), name);
         await download(url, file);
-        await run('pkexec', selfUpdate.debInstallArgs(file)); // the system asks for the password
+        // The system asks for the password; the install goes on even if the app quits meanwhile
+        await selfUpdate.runInOwnSession('pkexec', selfUpdate.debInstallArgs(file));
         fs.rm(file, { force: true }, () => {});
         if (await askRestart(version)) { app.relaunch(); app.quit(); }
         return;

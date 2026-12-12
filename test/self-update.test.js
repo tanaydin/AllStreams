@@ -108,3 +108,15 @@ test('self-update: an app run from Downloads is installed to Applications; eleva
   assert.equal(args[0], '-NoProfile');
   assert.match(args[3], /Start-Process -FilePath cmd\.exe -ArgumentList '\/c "C:\\Temp\\allstreams-update\.cmd"' -Verb RunAs/);
 });
+
+test('self-update: the installer runs in its own session and reports how it ended', { skip: process.platform === 'win32' }, async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'allstreams-su-'));
+  const out = path.join(dir, 'pgid');
+  await u.runInOwnSession('/bin/sh', ['-c', `ps -o pgid= -p $$ > '${out}'`]);
+  const own = Number(fs.readFileSync(out, 'utf8').trim());
+  const mine = Number(require('child_process').execFileSync('ps', ['-o', 'pgid=', '-p', String(process.pid)]).toString().trim());
+  assert.ok(own > 0 && own !== mine, `own process group (${own} vs ${mine}): a closing app or terminal does not stop it`);
+  await assert.rejects(u.runInOwnSession('/bin/sh', ['-c', 'exit 126']), /password prompt was cancelled/);
+  await assert.rejects(u.runInOwnSession('/bin/sh', ['-c', 'exit 3']), /exit code 3/);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
