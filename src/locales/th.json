@@ -244,6 +244,7 @@
   "legalProvidersIn": "บริการถูกลิขสิทธิ์ใน {country}",
   "legalProvidersSource": "ข้อมูล: JustWatch ผ่าน TMDB",
   "legalProvidersMore": "ดูเพิ่มเติมที่ TMDB ↗",
+  "legalProviderOpen": "{name} — เปิดบน TMDB",
   "legal_flatrate": "สมัครสมาชิก",
   "legal_free": "ฟรี",
   "legal_ads": "ฟรีแบบมีโฆษณา",

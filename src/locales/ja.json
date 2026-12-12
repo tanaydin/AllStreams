@@ -244,6 +244,7 @@
   "legalProvidersIn": "{country} の公式サービス",
   "legalProvidersSource": "データ：JustWatch(TMDB 経由)",
   "legalProvidersMore": "TMDB で詳しく見る ↗",
+  "legalProviderOpen": "{name} — TMDB で開く",
   "legal_flatrate": "見放題",
   "legal_free": "無料",
   "legal_ads": "広告付き無料",

@@ -244,6 +244,7 @@
   "legalProvidersIn": "Servicii oficiale: {country}",
   "legalProvidersSource": "Date: JustWatch, prin TMDB.",
   "legalProvidersMore": "Mai mult pe TMDB ↗",
+  "legalProviderOpen": "{name} — deschide pe TMDB",
   "legal_flatrate": "Abonament",
   "legal_free": "Gratuit",
   "legal_ads": "Gratuit cu reclame",

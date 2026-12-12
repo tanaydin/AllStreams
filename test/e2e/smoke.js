@@ -73,7 +73,9 @@ app.whenReady().then(async () => {
     check('library opens on "continue watching"', await page('library').executeJavaScript("document.querySelector('.lib-nav.active').dataset.list === 'continue'"));
 
     ipcMain.emit('open-settings');
-    await wait(2000);
+    // A new window can take a while on slow machines (macOS CI)
+    await until(() => page('settings') && !page('settings').isLoading(), 20000);
+    await wait(500);
     const settings = page('settings');
     check('settings window opens', !!settings);
     if (settings) {
@@ -118,7 +120,7 @@ app.whenReady().then(async () => {
     const settingsWin = BrowserWindow.getAllWindows().find((w) => w.webContents === settings);
     if (settingsWin) settingsWin.close();
     await tb.executeJavaScript("api.togglePanel('library', false)");
-    const site = BrowserWindow.getAllWindows()[0].contentView.children[0].webContents;
+    const site = win.contentView.children[0].webContents;
     await site.loadFile(path.join(__dirname, 'fixtures', 'episode.html'));
     site.focus();
     site.sendInputEvent({ type: 'keyDown', keyCode: 'Right', modifiers: ['control'] });
@@ -250,6 +252,28 @@ app.whenReady().then(async () => {
     check('where to watch lists exact match first, then other year and sequel', where.rows.join('|') === 'Dune (2021) 1080p|Dune (1984)|Dune: Part Two' && where.tags === 2, JSON.stringify(where));
     check('site comparison: quality badge and response times', where.quality === 1 && where.speeds === 2, JSON.stringify(where));
     check('year filter hides TMDB matches', where.before === 1 && where.after === 0, JSON.stringify(where));
+
+    // Official services: one line per kind, and a click on a service opens the TMDB page
+    {
+      const { shell } = require('electron');
+      const realOpen = shell.openExternal;
+      let opened = '';
+      shell.openExternal = async (u) => { opened = u; };
+      ipcMain.removeHandler('tmdb-providers');
+      const chips = (n) => ['Netflix', 'Prime Video', 'Disney Plus', 'Apple TV Plus', 'Max', 'Paramount Plus', 'MUBI', 'BluTV'].slice(0, n).map((name) => ({ name, logo: '' }));
+      ipcMain.handle('tmdb-providers', () => ({ link: 'https://www.themoviedb.org/movie/438631-dune/watch?locale=TR', country: 'TR', flatrate: chips(8), free: [], ads: [], rent: chips(3), buy: [] }));
+      const legal = await page('search').executeJavaScript(`(async () => {
+        showWhere({ id: 438631, title: 'Dune', year: '2021', type: 'movie', overview: '' });
+        await new Promise((r) => setTimeout(r, 800));
+        const rows = [...document.querySelectorAll('.where-legal-row')];
+        const oneLine = rows.every((r) => r.getBoundingClientRect().height < 50);
+        rows[1].querySelector('.provider').click();
+        return rows.length + '|' + oneLine;
+      })()`);
+      await wait(500);
+      check('official services: one line each, a click opens TMDB', legal === '2|true' && opened.startsWith('https://www.themoviedb.org/movie/438631'), `${legal} | ${opened}`);
+      shell.openExternal = realOpen;
+    }
     await tb.executeJavaScript("api.togglePanel('search', false)");
 
     // Series and discover views
@@ -297,7 +321,8 @@ app.whenReady().then(async () => {
     const animeShown = await tb.executeJavaScript("[...document.querySelectorAll('#sites optgroup')].some((g) => /anime/i.test(g.label))");
     check('locked group hidden from the site list', !animeShown);
     ipcMain.emit('open-settings');
-    await wait(1500);
+    await until(() => page('pin') && !page('pin').isLoading(), 20000);
+    await wait(300);
     const pin = page('pin');
     check('settings ask for the PIN', !!pin && !page('settings'));
     if (pin) {
@@ -305,7 +330,7 @@ app.whenReady().then(async () => {
       check('wrong PIN rejected', wrong.ok === false);
       // The PIN window closes on success, so its pending call may never return
       await pin.executeJavaScript("api.pinSubmit('4821')").catch(() => {});
-      await wait(2000);
+      await until(() => page('settings') && lock.isUnlocked(), 20000);
       check('right PIN opens settings', !!page('settings') && lock.isUnlocked());
     }
 

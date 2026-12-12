@@ -102,13 +102,20 @@
 .watchlist-title { color: var(--text); }
 .where-legal { max-width: 760px; margin-bottom: 16px; }
 .where-legal-row {
-  display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;
-  & .desc { min-width: 120px; }
+  display: flex; align-items: center; gap: 8px; margin-bottom: 8px;
+  & .desc { flex: 0 0 120px; }
 }
+/* One line: logos side by side, scrolling sideways when there are too many */
+.provider-list { display: flex; gap: 6px; min-width: 0; overflow-x: auto; scrollbar-width: thin; padding-bottom: 2px; }
 .provider {
-  display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px 3px 3px;
-  border: 1px solid var(--border); border-radius: 8px; font-size: 12px;
-  & img { width: 26px; height: 26px; border-radius: 6px; }
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px 3px 3px;
+  border: 1px solid var(--border); border-radius: 8px; font-size: 12px; white-space: nowrap;
+  & img { width: 30px; height: 30px; border-radius: 6px; }
+  &.logo-only { padding: 2px; }
+}
+button.provider {
+  background: transparent; color: inherit; font: inherit; cursor: pointer;
+  &:hover { border-color: var(--accent); background: var(--surface-hover); }
 }
 .where-legal-note { font-size: 11px; }
 .where-list { display: flex; flex-direction: column; gap: 6px; max-width: 760px; }

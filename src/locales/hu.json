@@ -244,6 +244,7 @@
   "legalProvidersIn": "Hivatalos szolgáltatók: {country}",
   "legalProvidersSource": "Adatok: JustWatch, a TMDB-n keresztül.",
   "legalProvidersMore": "Továbbiak a TMDB-n ↗",
+  "legalProviderOpen": "{name} — megnyitás a TMDB-n",
   "legal_flatrate": "Előfizetés",
   "legal_free": "Ingyenes",
   "legal_ads": "Ingyenes, reklámokkal",

@@ -244,6 +244,7 @@
   "legalProvidersIn": "{country} में आधिकारिक सेवाएँ",
   "legalProvidersSource": "डेटा: JustWatch, TMDB के ज़रिए।",
   "legalProvidersMore": "TMDB पर और देखें ↗",
+  "legalProviderOpen": "{name} — TMDB पर खोलें",
   "legal_flatrate": "सब्सक्रिप्शन",
   "legal_free": "मुफ़्त",
   "legal_ads": "विज्ञापनों के साथ मुफ़्त",

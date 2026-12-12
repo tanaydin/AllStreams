@@ -244,6 +244,7 @@
   "legalProvidersIn": "Officiella tjänster i {country}",
   "legalProvidersSource": "Data: JustWatch, via TMDB.",
   "legalProvidersMore": "Mer på TMDB ↗",
+  "legalProviderOpen": "{name} — öppna på TMDB",
   "legal_flatrate": "Abonnemang",
   "legal_free": "Gratis",
   "legal_ads": "Gratis med reklam",

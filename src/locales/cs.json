@@ -244,6 +244,7 @@
   "legalProvidersIn": "Oficiální služby: {country}",
   "legalProvidersSource": "Data: JustWatch, prostřednictvím TMDB.",
   "legalProvidersMore": "Více na TMDB ↗",
+  "legalProviderOpen": "{name} — otevřít na TMDB",
   "legal_flatrate": "Předplatné",
   "legal_free": "Zdarma",
   "legal_ads": "Zdarma s reklamami",

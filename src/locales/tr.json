@@ -244,6 +244,7 @@
   "legalProvidersIn": "{country} için resmî platformlar",
   "legalProvidersSource": "Veri: JustWatch, TMDB üzerinden.",
   "legalProvidersMore": "TMDB'de daha fazlası ↗",
+  "legalProviderOpen": "{name} — TMDB'de aç",
   "legal_flatrate": "Abonelik",
   "legal_free": "Ücretsiz",
   "legal_ads": "Reklamlı ücretsiz",

@@ -244,6 +244,7 @@
   "legalProvidersIn": "{country}의 공식 서비스",
   "legalProvidersSource": "데이터: JustWatch, TMDB 제공",
   "legalProvidersMore": "TMDB에서 더 보기 ↗",
+  "legalProviderOpen": "{name} — TMDB에서 열기",
   "legal_flatrate": "구독",
   "legal_free": "무료",
   "legal_ads": "광고 포함 무료",
