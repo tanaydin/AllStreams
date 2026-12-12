@@ -87,6 +87,21 @@ Seguir viendo (con la posición de reanudación), Ver más tarde, Historial, Ser
 
 ![Biblioteca](screenshots/library.png)
 
+### Series
+Cada serie que ves, con el último episodio, un botón «Siguiente episodio» y la etiqueta «Nuevo» cuando se ha emitido uno más reciente (TMDB).
+
+![Series](screenshots/series.png)
+
+### Calendario de estrenos
+Los episodios de tus series emitidos la última semana y los previstos para los próximos dos meses, día a día.
+
+![Calendario de estrenos](screenshots/calendar.png)
+
+### Descubrir
+Recomendaciones «Para ti» basadas en tu historial, además de las listas de tendencias, populares, novedades y mejor valoradas de TMDB.
+
+![Descubrir](screenshots/discover.png)
+
 ### Estadísticas de visionado (tema claro)
 Tiempo de visionado esta semana y en total, vídeos terminados, racha de días, los últimos 7 días y los sitios más vistos.
 
@@ -196,7 +211,7 @@ También funcionan las teclas multimedia del teclado y los auriculares, incluso 
 
 ### Búsqueda en varios sitios
 - Primero se buscan los favoritos y luego todos los demás sitios activados, empezando por los que mejor funcionan en este ordenador: con qué frecuencia respondió un sitio, si tuvo resultados y con qué rapidez, aprendido de búsquedas anteriores (las recientes cuentan más). Pasa el ratón sobre el nombre de un sitio para ver sus cifras.
-- El número de sitios buscados a la vez es configurable (1–24, 6 por defecto).
+- El número de sitios buscados a la vez es configurable (1–24 o todos los sitios a la vez, 6 por defecto; el cambio se aplica también a la búsqueda en curso).
 - Los grupos en los que buscar se pueden elegir en la pantalla de búsqueda.
 - Los resultados pueden mostrarse **por sitio** o **agrupados por título**.
 - Las búsquedas se mantienen en memoria durante la sesión; repetir una muestra los resultados al instante. Se listan las 30 últimas búsquedas (nunca se escriben en disco).

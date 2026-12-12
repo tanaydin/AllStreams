@@ -289,6 +289,7 @@ Promise.all([api.getSettings(), api.i18n(), api.sites()]).then(([{ settings, lan
   $('startup').value = settings.startup;
   $('theme').value = settings.theme || 'system';
   for (let n = 1; n <= 24; n++) $('searchConcurrency').add(new Option(String(n), String(n)));
+  $('searchConcurrency').add(new Option(T.allSites, '0')); // every site at once
   $('searchConcurrency').value = String(settings.searchConcurrency);
   $('adblock').checked = settings.adblock;
   $('saveHistory').checked = settings.saveHistory;

@@ -87,6 +87,21 @@ Continua a guardare (con la posizione di ripresa), Guarda più tardi, Cronologia
 
 ![Libreria](screenshots/library.png)
 
+### Serie
+Ogni serie che guardi, con l’ultimo episodio, un pulsante «Episodio successivo» e l’etichetta «Nuovo» quando ne è uscito uno più recente (TMDB).
+
+![Serie](screenshots/series.png)
+
+### Calendario delle uscite
+Gli episodi delle tue serie usciti nell’ultima settimana e quelli previsti nei prossimi due mesi, giorno per giorno.
+
+![Calendario delle uscite](screenshots/calendar.png)
+
+### Scopri
+Consigli «Per te» basati sulla cronologia, più le liste di tendenze, popolari, novità e più votati di TMDB.
+
+![Scopri](screenshots/discover.png)
+
 ### Statistiche di visione (tema chiaro)
 Tempo di visione di questa settimana e totale, video terminati, giorni consecutivi, gli ultimi 7 giorni e i siti più guardati.
 
@@ -196,7 +211,7 @@ Funzionano anche i tasti multimediali della tastiera e delle cuffie, anche quand
 
 ### Ricerca su più siti
 - Vengono cercati prima i preferiti, poi tutti gli altri siti abilitati, a partire da quelli che funzionano meglio su questo computer: quanto spesso un sito ha risposto, ha avuto risultati e quanto velocemente, appreso dalle ricerche precedenti (quelle recenti contano di più). Passa il mouse sul nome di un sito per vederne i numeri.
-- Il numero di siti cercati contemporaneamente è regolabile (1–24, predefinito 6).
+- Il numero di siti cercati contemporaneamente è regolabile (1–24 o tutti i siti insieme, predefinito 6; la modifica vale anche per la ricerca in corso).
 - I gruppi in cui cercare possono essere scelti nella schermata di ricerca.
 - I risultati possono essere mostrati **per sito** o **uniti per titolo**.
 - Le ricerche restano in memoria per la sessione; ripeterne una mostra i risultati all'istante. Sono elencate le ultime 30 ricerche (mai scritte su disco).

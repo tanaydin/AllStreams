@@ -87,6 +87,21 @@ Folytatás (a folytatási pozícióval), Megnézem később, Előzmények, Soroz
 
 ![Könyvtár](screenshots/library.png)
 
+### Sorozatok
+Minden nézett sorozat az utolsó epizóddal, „Következő epizód” gombbal és „Új” címkével, ha újabb epizód jelent meg (TMDB).
+
+![Sorozatok](screenshots/series.png)
+
+### Megjelenési naptár
+A sorozataid elmúlt héten megjelent és a következő két hónapban érkező epizódjai, napról napra.
+
+![Megjelenési naptár](screenshots/calendar.png)
+
+### Felfedezés
+„Neked” ajánlások a megtekintési előzmények alapján, valamint felkapott, népszerű, új és legjobbra értékelt listák a TMDB-ről.
+
+![Felfedezés](screenshots/discover.png)
+
 ### Megtekintési statisztika (világos téma)
 Nézési idő ezen a héten és összesen, befejezett videók, napi sorozat, az utolsó 7 nap és a legtöbbet nézett webhelyek.
 
@@ -196,7 +211,7 @@ A billentyűzet és a headset médiabillentyűi is működnek, akkor is, ha az A
 
 ### Keresés több webhelyen
 - Először a kedvencekben keres, majd az összes többi engedélyezett webhelyen, elöl azokkal, amelyek ezen a számítógépen a legjobban működnek: milyen gyakran válaszolt egy webhely, volt-e találata és milyen gyorsan, a korábbi keresésekből tanulva (a legutóbbiak számítanak a legtöbbet). Vigye az egeret egy webhely neve fölé a számai megtekintéséhez.
-- Az egyszerre keresett webhelyek száma állítható (1–24, alapértelmezés: 6).
+- Az egyszerre keresett webhelyek száma állítható (1–24 vagy az összes webhely egyszerre, alapértelmezés: 6; a változás a folyamatban lévő keresésre is érvényes).
 - A keresendő csoportok a keresési képernyőn választhatók ki.
 - Az eredmények megjeleníthetők **oldal szerint** vagy **cím szerint összevonva**.
 - A keresések a munkamenet alatt a memóriában maradnak; egy keresés megismétlésekor az eredmények azonnal megjelennek. Az utolsó 30 keresés listázva van (soha nem kerülnek lemezre).

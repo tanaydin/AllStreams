@@ -87,6 +87,21 @@ Lanjutkan menonton (dengan posisi lanjutan), Tonton nanti, Riwayat, Serial, Jela
 
 ![Pustaka](screenshots/library.png)
 
+### Serial
+Setiap serial yang Anda tonton, dengan episode terakhir, tombol "Episode berikutnya" dan label "Baru" saat episode yang lebih baru tayang (TMDB).
+
+![Serial](screenshots/series.png)
+
+### Kalender rilis
+Episode serial Anda yang tayang minggu lalu dan yang dijadwalkan dalam dua bulan ke depan, per hari.
+
+![Kalender rilis](screenshots/calendar.png)
+
+### Jelajahi
+Rekomendasi "Untuk Anda" dari riwayat tontonan, ditambah daftar tren, populer, baru, dan rating tertinggi dari TMDB.
+
+![Jelajahi](screenshots/discover.png)
+
 ### Statistik tontonan (tema terang)
 Waktu tonton minggu ini dan total, video yang selesai, rentetan hari, 7 hari terakhir, dan situs yang paling banyak ditonton.
 
@@ -196,7 +211,7 @@ Tombol media keyboard dan headset juga berfungsi, bahkan saat AllStreams berada 
 
 ### Pencarian multi-situs
 - Favorit dicari lebih dulu, lalu setiap situs aktif lainnya, dimulai dari yang paling baik kinerjanya di komputer ini: seberapa sering situs merespons, memberikan hasil, dan seberapa cepat, dipelajari dari pencarian sebelumnya (yang terbaru paling diperhitungkan). Arahkan kursor ke nama situs untuk melihat angkanya.
-- Jumlah situs yang dicari bersamaan dapat diatur (1–24, bawaan 6).
+- Jumlah situs yang dicari bersamaan dapat diatur (1–24 atau semua situs sekaligus, bawaan 6; perubahan juga berlaku untuk pencarian yang sedang berjalan).
 - Grup yang dicari dapat dipilih di layar pencarian.
 - Hasil dapat ditampilkan **per situs** atau **digabung per judul**.
 - Pencarian disimpan di memori selama sesi; mengulanginya menampilkan hasil secara instan. 30 pencarian terakhir ditampilkan (tidak pernah ditulis ke disk).

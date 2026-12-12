@@ -87,6 +87,21 @@ Continuă vizionarea (cu poziția de reluare), De vizionat mai târziu, Istoric,
 
 ![Bibliotecă](screenshots/library.png)
 
+### Seriale
+Fiecare serial urmărit, cu ultimul episod, un buton „Episodul următor” și eticheta „Nou” când a apărut un episod mai recent (TMDB).
+
+![Seriale](screenshots/series.png)
+
+### Calendarul lansărilor
+Episoadele serialelor tale apărute în ultima săptămână și cele programate în următoarele două luni, zi de zi.
+
+![Calendarul lansărilor](screenshots/calendar.png)
+
+### Descoperă
+Recomandări „Pentru tine” din istoricul vizionărilor, plus listele în tendințe, populare, noi și cele mai apreciate de pe TMDB.
+
+![Descoperă](screenshots/discover.png)
+
 ### Statistici de vizionare (tema luminoasă)
 Timpul de vizionare din această săptămână și total, videoclipuri terminate, zile consecutive, ultimele 7 zile și cele mai vizionate site-uri.
 
@@ -196,7 +211,7 @@ Funcționează și tastele media ale tastaturii și căștilor, chiar și când 
 
 ### Căutare pe mai multe site-uri
 - Favoritele sunt căutate primele, apoi toate celelalte site-uri activate, începând cu cele care funcționează cel mai bine pe acest computer: cât de des a răspuns un site, dacă a avut rezultate și cât de repede, învățat din căutările anterioare (cele recente contează cel mai mult). Ține cursorul pe numele unui site pentru a-i vedea cifrele.
-- Numărul de site-uri căutate simultan este reglabil (1–24, implicit 6).
+- Numărul de site-uri căutate simultan este reglabil (1–24 sau toate site-urile deodată, implicit 6; schimbarea se aplică și căutării în curs).
 - Grupurile de căutat pot fi alese din ecranul de căutare.
 - Rezultatele pot fi afișate **după site** sau **grupate după titlu**.
 - Căutările sunt păstrate în memorie pe durata sesiunii; repetarea uneia afișează rezultatele instantaneu. Sunt listate ultimele 30 de căutări (niciodată scrise pe disc).

@@ -87,6 +87,21 @@ Devam et (kalınan konumla), Sonra izle, Geçmiş, Diziler, Keşfet, İstatistik
 
 ![Kütüphane](screenshots/library.png)
 
+### Diziler
+İzlediğin her dizi; son bölümü, "Sıradaki bölüm" düğmesi ve daha yeni bir bölüm yayınlandığında "Yeni" etiketiyle (TMDB).
+
+![Diziler](screenshots/series.png)
+
+### Yayın takvimi
+Dizilerinin son bir haftada çıkan ve önümüzdeki iki ayda çıkacak bölümleri, gün gün.
+
+![Yayın takvimi](screenshots/calendar.png)
+
+### Keşfet
+İzleme geçmişinden oluşturulan "Sana özel" öneriler; ayrıca TMDB'den trend, popüler, yeni ve en yüksek puanlı listeler.
+
+![Keşfet](screenshots/discover.png)
+
 ### İzleme istatistikleri (açık tema)
 Bu haftaki ve toplam izleme süresi, bitirilen videolar, gün serisi, son 7 gün ve en çok izlenen siteler.
 
@@ -196,7 +211,7 @@ Klavyenin ve kulaklığın medya tuşları da çalışır, AllStreams arka pland
 
 ### Çoklu site araması
 - Favoriler önce, ardından diğer etkin siteler aranır; bu bilgisayarda en iyi çalışanlar önce gelir: bir sitenin ne sıklıkla yanıt verdiği, sonuç bulup bulmadığı ve ne kadar hızlı olduğu önceki aramalardan öğrenilir (son aramalar daha ağır basar). Bir sitenin sayılarını görmek için fareyi adının üzerine getir.
-- Aynı anda aranan site sayısı ayarlanabilir (1–24, varsayılan 6).
+- Aynı anda aranan site sayısı ayarlanabilir (1–24 ya da tüm siteler aynı anda, varsayılan 6; değişiklik süren aramaya da uygulanır).
 - Hangi grupların aranacağı arama ekranından seçilebilir.
 - Sonuçlar **siteye göre** veya **başlığa göre birleştirilmiş** gösterilebilir.
 - Aramalar oturum boyunca hafızada tutulur; aynı arama tekrarlanınca sonuçlar anında gösterilir. Son 30 arama listelenir (diske yazılmaz).

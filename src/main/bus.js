@@ -9,6 +9,7 @@
 //   'language'       the UI language changed
 //   'library'        library or history data changed
 //   'site-opening'   ({ keepPlaylist }) a site/page is about to be opened
+//   'search-concurrency' (n) sites searched at the same time changed: the running search follows
 const { EventEmitter } = require('events');
 
 module.exports = new EventEmitter();

@@ -87,6 +87,21 @@ Reprendre la lecture (avec la position de reprise), À regarder plus tard, Histo
 
 ![Bibliothèque](screenshots/library.png)
 
+### Séries
+Chaque série que vous regardez, avec le dernier épisode, un bouton « Épisode suivant » et une étiquette « Nouveau » quand un épisode plus récent est sorti (TMDB).
+
+![Séries](screenshots/series.png)
+
+### Calendrier des sorties
+Les épisodes de vos séries sortis la semaine dernière et ceux prévus dans les deux prochains mois, jour par jour.
+
+![Calendrier des sorties](screenshots/calendar.png)
+
+### Découvrir
+Des recommandations « Pour vous » tirées de votre historique, et les listes tendances, populaires, nouveautés et mieux notés de TMDB.
+
+![Découvrir](screenshots/discover.png)
+
 ### Statistiques de visionnage (thème clair)
 Temps de visionnage cette semaine et au total, vidéos terminées, série de jours, les 7 derniers jours et les sites les plus regardés.
 
@@ -196,7 +211,7 @@ Les touches multimédia du clavier et du casque fonctionnent aussi, même quand 
 
 ### Recherche multi-sites
 - Les favoris sont recherchés en premier, puis tous les autres sites activés, en commençant par ceux qui fonctionnent le mieux sur cet ordinateur : à quelle fréquence un site a répondu, a eu des résultats et à quelle vitesse, appris des recherches précédentes (les plus récentes comptent le plus). Survolez le nom d'un site pour voir ses chiffres.
-- Le nombre de sites recherchés simultanément est réglable (1–24, 6 par défaut).
+- Le nombre de sites recherchés simultanément est réglable (1–24 ou tous les sites à la fois, 6 par défaut ; un changement s’applique aussi à la recherche en cours).
 - Les groupes à rechercher peuvent être choisis sur l'écran de recherche.
 - Les résultats peuvent être affichés **par site** ou **regroupés par titre**.
 - Les recherches sont conservées en mémoire pendant la session ; en répéter une affiche les résultats instantanément. Les 30 dernières recherches sont listées (jamais écrites sur le disque).

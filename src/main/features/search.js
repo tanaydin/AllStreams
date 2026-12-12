@@ -118,6 +118,7 @@ function registerSearch({ ui, nav }) {
     broadcastRecent();
   });
   ipcMain.handle('search-recent', () => summary());
+  bus.on('search-concurrency', (n) => engine.setConcurrency(n));
   // Name of the film / series on the site page, offered in an empty search box so the same
   // title can be looked up on the other sites. A site's home page offers nothing.
   ipcMain.handle('now-playing-query', async () => {

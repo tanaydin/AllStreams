@@ -87,6 +87,21 @@ Continue watching (with the resume position), Watch later, History, Series, Disc
 
 ![Library](screenshots/library.png)
 
+### Series
+Every series you watch, with the last episode, a "Next episode" button and a "New" tag when a newer episode has aired (TMDB).
+
+![Series](screenshots/series.png)
+
+### Release calendar
+Episodes of your series that aired in the last week and those due in the next two months, day by day.
+
+![Release calendar](screenshots/calendar.png)
+
+### Discover
+"For you" recommendations built from your watch history, plus trending, popular, new and top rated lists from TMDB.
+
+![Discover](screenshots/discover.png)
+
 ### Watch statistics (light theme)
 Watch time this week and in total, finished videos, day streak, the last 7 days and the most watched sites.
 
@@ -196,7 +211,7 @@ The keyboard's and headset's media keys work too, also while AllStreams is in th
 
 ### Multi-site search
 - Favorites are searched first, then every other enabled site, the ones that work best on this computer first: how often a site answered, had results and how fast, learned from earlier searches (recent ones count most). Hover a site's name to see its numbers.
-- Number of sites searched at the same time is adjustable (1–24, default 6).
+- Number of sites searched at the same time is adjustable (1–24 or all sites at once, default 6; a change applies to the running search too).
 - Groups to search can be chosen on the search screen.
 - Results can be shown **by site** or **merged by title**.
 - Searches are kept in memory for the session; repeating one shows results instantly. The last 30 searches are listed (never written to disk).

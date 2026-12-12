@@ -87,6 +87,21 @@ Fortsätt titta (med återupptagningspositionen), Titta senare, Historik, Serier
 
 ![Bibliotek](screenshots/library.png)
 
+### Serier
+Varje serie du tittar på, med senaste avsnittet, knappen ”Nästa avsnitt” och etiketten ”Ny” när ett nyare avsnitt har kommit (TMDB).
+
+![Serier](screenshots/series.png)
+
+### Premiärkalender
+Avsnitt av dina serier som kom senaste veckan och de som kommer de närmaste två månaderna, dag för dag.
+
+![Premiärkalender](screenshots/calendar.png)
+
+### Upptäck
+Rekommendationer ”För dig” utifrån din tittarhistorik, plus listor med trendande, populära, nya och högst betygsatta från TMDB.
+
+![Upptäck](screenshots/discover.png)
+
 ### Tittarstatistik (ljust tema)
 Tittartid den här veckan och totalt, färdiga videor, dagar i rad, de senaste 7 dagarna och de mest besökta sajterna.
 
@@ -196,7 +211,7 @@ Dessa fungerar när sajten har fokus, på sidans huvudvideo (även inuti en ifra
 
 ### Sökning på flera sajter
 - Favoriter söks först, sedan alla andra aktiverade sajter, de som fungerar bäst på den här datorn först: hur ofta en sajt svarade, hade resultat och hur snabbt, inlärt från tidigare sökningar (de senaste väger tyngst). Håll muspekaren över en sajts namn för att se dess siffror.
-- Antalet sajter som söks samtidigt är justerbart (1–24, standard 6).
+- Antalet sajter som söks samtidigt är justerbart (1–24 eller alla sajter på en gång, standard 6; en ändring gäller även den pågående sökningen).
 - Vilka grupper som ska sökas kan väljas på sökskärmen.
 - Resultaten kan visas **per sajt** eller **sammanslagna per titel**.
 - Sökningar hålls i minnet under sessionen; en upprepad sökning visar resultaten direkt. De senaste 30 sökningarna listas (skrivs aldrig till disk).

@@ -87,6 +87,21 @@ Verder kijken (met de hervatpositie), Later kijken, Geschiedenis, Series, Ontdek
 
 ![Bibliotheek](screenshots/library.png)
 
+### Series
+Elke serie die je kijkt, met de laatste aflevering, een knop ‘Volgende aflevering’ en het label ‘Nieuw’ als er een nieuwere aflevering is verschenen (TMDB).
+
+![Series](screenshots/series.png)
+
+### Releasekalender
+Afleveringen van je series die de afgelopen week verschenen en die in de komende twee maanden komen, per dag.
+
+![Releasekalender](screenshots/calendar.png)
+
+### Ontdekken
+Aanbevelingen ‘Voor jou’ op basis van je kijkgeschiedenis, plus trending, populaire, nieuwe en best beoordeelde lijsten van TMDB.
+
+![Ontdekken](screenshots/discover.png)
+
 ### Kijkstatistieken (licht thema)
 Kijktijd deze week en in totaal, voltooide video's, reeks dagen, de laatste 7 dagen en de meest bekeken sites.
 
@@ -196,7 +211,7 @@ Ook de mediatoetsen van toetsenbord en headset werken, zelfs als AllStreams op d
 
 ### Zoeken op meerdere sites
 - Favorieten worden eerst doorzocht, daarna alle andere ingeschakelde sites, met de sites die op deze computer het best werken voorop: hoe vaak een site antwoordde, resultaten had en hoe snel, geleerd uit eerdere zoekopdrachten (recente tellen het zwaarst). Beweeg over de naam van een site om de cijfers te zien.
-- Het aantal sites dat tegelijk wordt doorzocht is instelbaar (1–24, standaard 6).
+- Het aantal sites dat tegelijk wordt doorzocht is instelbaar (1–24 of alle sites tegelijk, standaard 6; een wijziging geldt ook voor de lopende zoekopdracht).
 - Op het zoekscherm kun je kiezen welke groepen worden doorzocht.
 - Resultaten kunnen **per site** of **per titel samengevoegd** worden getoond.
 - Zoekopdrachten blijven tijdens de sessie in het geheugen; bij herhaling verschijnen de resultaten direct. De laatste 30 zoekopdrachten worden getoond (nooit naar schijf geschreven).

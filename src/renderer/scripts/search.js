@@ -136,10 +136,12 @@ function renderTitles() {
       for (const e of g.entries) {
         const c = document.createElement('button');
         c.className = 'site-chip' + (run.favs.has(e.site) ? ' fav' : '');
-        const q = qualityOf(e.it.title), ms = run.ms[e.site];
+        const q = qualityOf(e.it.title);
         c.textContent = (run.favs.has(e.site) ? '★ ' : '') + sites[e.site].name + (q ? ' · ' + q.label : '');
-        if (ms) c.title = '⏱ ' + fmtMs(ms) + '\n';
-        c.title = (c.title || '') + e.it.title + '\n' + e.it.url;
+        // How fast the site answered, next to its name (as in the site cards)
+        const sp = speedTag(e.site);
+        if (sp) c.append(' ', sp);
+        c.title = e.it.title + '\n' + e.it.url;
         c.addEventListener('click', () => api.openResult(e.site, e.it.url));
         chips.appendChild(c);
       }

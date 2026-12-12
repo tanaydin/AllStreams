@@ -5,9 +5,10 @@
 
 const fs = require('fs');
 const { BrowserWindow } = require('electron');
+const { createPool } = require('./worker-pool');
 
-const DEFAULT_CONCURRENCY = 6; // sites searched in parallel (overridable per search)
-const MAX_CONCURRENCY = 24;   // each one is a hidden browser window
+const DEFAULT_CONCURRENCY = 6; // sites searched in parallel (per search, changeable while it runs)
+const MAX_CONCURRENCY = 24;   // each one is a hidden browser window; 0 means every site at once
 const SITE_TIMEOUT = 25000;   // hard limit per site (ms)
 const LOAD_TIMEOUT = 12000;   // page load limit (ms)
 const MAX_RESULTS = 12;       // results kept per site
@@ -145,6 +146,9 @@ function createSearchEngine({ sites, ownWindows, siteAllows, antiPopupScript, ca
     return best.filter((it) => siteAllows(site, it.url));
   }
 
+  const clampConcurrency = (n) => (n === 0 ? Infinity : Math.max(1, Math.min(MAX_CONCURRENCY, Math.round(n) || DEFAULT_CONCURRENCY)));
+  let pool = null;
+
   function destroyWorkers() {
     for (const w of workers) if (!w.isDestroyed()) w.destroy();
     workers = [];
@@ -162,35 +166,36 @@ function createSearchEngine({ sites, ownWindows, siteAllows, antiPopupScript, ca
     stop();
     const id = ++currentId;
     const alive = () => id === currentId;
-    const queue = [...order];
-    const n = Math.max(1, Math.min(MAX_CONCURRENCY, Math.round(concurrency) || DEFAULT_CONCURRENCY));
-    workers = Array.from({ length: Math.min(n, queue.length) }, makeWorker);
-
-    const loop = async (w) => {
-      while (alive() && queue.length) {
-        const idx = queue.shift();
+    pool = createPool({
+      items: order,
+      size: clampConcurrency(concurrency),
+      make: () => { const w = makeWorker(); workers.push(w); return w; },
+      drop: (w) => { workers = workers.filter((x) => x !== w); if (!w.isDestroyed()) w.destroy(); },
+      isAlive: alive,
+      task: async (w, idx) => {
         let items = [], status = 'ok';
         const t0 = Date.now();
         try { items = await withTimeout(searchSite(w, sites[idx], q, alive), SITE_TIMEOUT); }
         catch { status = 'error'; }
-        if (!alive()) return;
-        onResult({ id, site: idx, items, status, ms: Date.now() - t0 });
-      }
-    };
-    Promise.all(workers.map(loop)).then(() => {
-      if (!alive()) return;
-      destroyWorkers();
-      onDone({ id });
+        if (alive()) onResult({ id, site: idx, items, status, ms: Date.now() - t0 });
+      },
+      onDone: () => { pool = null; onDone({ id }); },
     });
     return id;
   }
 
+  // The "sites searched at the same time" setting changed: the running search follows it
+  function setConcurrency(n) {
+    if (pool) pool.setSize(clampConcurrency(n));
+  }
+
   function stop() {
     currentId++;
+    pool = null;
     destroyWorkers();
   }
 
-  return { start, stop };
+  return { start, stop, setConcurrency };
 }
 
 module.exports = { createSearchEngine };

@@ -35,8 +35,10 @@ function setSetting(key, value) {
       return;
     }
     case 'searchConcurrency':
-      if (!Number.isInteger(value) || value < 1 || value > 24) return;
+      // 1–64, or 0: every site at once
+      if (!Number.isInteger(value) || value < 0 || value > 64) return;
       settings.searchConcurrency = value;
+      bus.emit('search-concurrency', value);
       break;
     case 'searchGroups':
       if (!Array.isArray(value)) return;

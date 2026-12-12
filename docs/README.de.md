@@ -87,6 +87,21 @@ Weiterschauen (mit der Fortsetzungsposition), Später ansehen, Verlauf, Serien, 
 
 ![Bibliothek](screenshots/library.png)
 
+### Serien
+Jede Serie, die du schaust, mit der letzten Folge, einer Schaltfläche „Nächste Folge“ und dem Hinweis „Neu“, wenn eine neuere Folge erschienen ist (TMDB).
+
+![Serien](screenshots/series.png)
+
+### Veröffentlichungskalender
+Folgen deiner Serien aus der letzten Woche und die der nächsten zwei Monate, Tag für Tag.
+
+![Veröffentlichungskalender](screenshots/calendar.png)
+
+### Entdecken
+Empfehlungen „Für dich“ aus deinem Wiedergabeverlauf sowie Listen mit Trends, Beliebtem, Neuem und Bestbewertetem von TMDB.
+
+![Entdecken](screenshots/discover.png)
+
 ### Wiedergabestatistiken (helles Design)
 Wiedergabezeit dieser Woche und insgesamt, beendete Videos, Tage in Folge, die letzten 7 Tage und die meistgesehenen Websites.
 
@@ -196,7 +211,7 @@ Auch die Medientasten von Tastatur und Headset funktionieren, selbst wenn AllStr
 
 ### Suche über mehrere Websites
 - Zuerst werden die Favoriten durchsucht, danach alle anderen aktivierten Websites, die auf diesem Computer am besten funktionierenden zuerst: wie oft eine Website geantwortet hat, Ergebnisse hatte und wie schnell, gelernt aus früheren Suchen (neuere zählen am meisten). Fahre mit der Maus über den Namen einer Website, um ihre Werte zu sehen.
-- Die Anzahl gleichzeitig durchsuchter Websites ist einstellbar (1–24, Standard 6).
+- Die Anzahl gleichzeitig durchsuchter Websites ist einstellbar (1–24 oder alle Websites auf einmal, Standard 6; eine Änderung gilt auch für die laufende Suche).
 - Die zu durchsuchenden Gruppen können im Suchbildschirm gewählt werden.
 - Ergebnisse können **nach Website** oder **nach Titel zusammengefasst** angezeigt werden.
 - Suchen werden für die Sitzung im Speicher gehalten; eine wiederholte Suche zeigt die Ergebnisse sofort. Die letzten 30 Suchen werden aufgelistet (nie auf die Festplatte geschrieben).

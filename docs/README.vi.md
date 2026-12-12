@@ -87,6 +87,21 @@ Xem tiếp (kèm vị trí xem dở), Xem sau, Lịch sử, Phim bộ, Khám ph�
 
 ![Thư viện](screenshots/library.png)
 
+### Phim bộ
+Mọi phim bộ bạn đang xem, kèm tập cuối, nút "Tập tiếp theo" và nhãn "Mới" khi có tập mới hơn (TMDB).
+
+![Phim bộ](screenshots/series.png)
+
+### Lịch phát hành
+Các tập của phim bộ bạn đã ra trong tuần qua và sẽ ra trong hai tháng tới, theo từng ngày.
+
+![Lịch phát hành](screenshots/calendar.png)
+
+### Khám phá
+Gợi ý "Dành cho bạn" từ lịch sử xem, cùng các danh sách thịnh hành, phổ biến, mới và đánh giá cao nhất từ TMDB.
+
+![Khám phá](screenshots/discover.png)
+
 ### Thống kê xem (giao diện sáng)
 Thời gian xem trong tuần này và tổng cộng, số video đã xem xong, chuỗi ngày liên tiếp, 7 ngày gần nhất và các trang được xem nhiều nhất.
 
@@ -196,7 +211,7 @@ Các phím đa phương tiện của bàn phím và tai nghe cũng hoạt độn
 
 ### Tìm kiếm trên nhiều trang
 - Tìm trong các trang yêu thích trước, sau đó đến mọi trang đang bật khác, ưu tiên những trang hoạt động tốt nhất trên máy tính này: mức độ thường xuyên trang phản hồi, có kết quả và nhanh đến đâu, học được từ các lần tìm trước (lần gần đây có trọng số lớn nhất). Di chuột lên tên trang để xem các con số của nó.
-- Có thể điều chỉnh số trang được tìm cùng lúc (1–24, mặc định 6).
+- Có thể điều chỉnh số trang được tìm cùng lúc (1–24 hoặc tất cả các trang cùng lúc, mặc định 6; thay đổi cũng áp dụng cho lượt tìm đang chạy).
 - Có thể chọn nhóm cần tìm trên màn hình tìm kiếm.
 - Kết quả có thể hiển thị **theo trang** hoặc **gộp theo tên phim**.
 - Các lượt tìm được giữ trong bộ nhớ trong suốt phiên; tìm lại sẽ hiện kết quả ngay lập tức. 30 lượt tìm gần nhất được liệt kê (không bao giờ ghi ra đĩa).

@@ -87,6 +87,21 @@ Pokračovat ve sledování (s pozicí pro obnovení), Přehrát později, Histor
 
 ![Knihovna](screenshots/library.png)
 
+### Seriály
+Každý sledovaný seriál s posledním dílem, tlačítkem „Další díl“ a štítkem „Nový“, když vyjde novější díl (TMDB).
+
+![Seriály](screenshots/series.png)
+
+### Kalendář premiér
+Díly vašich seriálů vydané za poslední týden a ty plánované na příští dva měsíce, den po dni.
+
+![Kalendář premiér](screenshots/calendar.png)
+
+### Objevovat
+Doporučení „Pro vás“ podle historie sledování a seznamy trendů, populárních, nových a nejlépe hodnocených z TMDB.
+
+![Objevovat](screenshots/discover.png)
+
 ### Statistiky sledování (světlý motiv)
 Doba sledování tento týden a celkem, dokončená videa, série dní, posledních 7 dní a nejsledovanější weby.
 
@@ -196,7 +211,7 @@ Fungují i multimediální klávesy klávesnice a sluchátek, a to i když je Al
 
 ### Hledání na více webech
 - Nejprve se prohledají oblíbené, poté všechny ostatní povolené weby, přičemž ty, které na tomto počítači fungují nejlépe, jdou první: jak často web odpověděl, měl výsledky a jak rychle, naučeno z dřívějších hledání (nejvíce se počítají ta nedávná). Po najetí myší na název webu uvidíte jeho čísla.
-- Počet současně prohledávaných webů lze nastavit (1–24, výchozí 6).
+- Počet současně prohledávaných webů lze nastavit (1–24 nebo všechny weby najednou, výchozí 6; změna platí i pro probíhající hledání).
 - Prohledávané skupiny lze vybrat na obrazovce hledání.
 - Výsledky lze zobrazit **podle webu** nebo **sloučené podle názvu**.
 - Hledání se po dobu relace uchovávají v paměti; opakované hledání zobrazí výsledky okamžitě. Zobrazuje se posledních 30 hledání (nikdy se neukládají na disk).

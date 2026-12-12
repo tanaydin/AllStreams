@@ -87,6 +87,21 @@ Oglądaj dalej (z pozycją wznowienia), Do obejrzenia później, Historia, Seria
 
 ![Biblioteka](screenshots/library.png)
 
+### Seriale
+Każdy oglądany serial z ostatnim odcinkiem, przyciskiem „Następny odcinek” i etykietą „Nowy”, gdy ukaże się nowszy odcinek (TMDB).
+
+![Seriale](screenshots/series.png)
+
+### Kalendarz premier
+Odcinki twoich seriali z ostatniego tygodnia i te zaplanowane na najbliższe dwa miesiące, dzień po dniu.
+
+![Kalendarz premier](screenshots/calendar.png)
+
+### Odkrywaj
+Rekomendacje „Dla ciebie” na podstawie historii oglądania oraz listy popularnych, nowych, najwyżej ocenianych i zyskujących popularność z TMDB.
+
+![Odkrywaj](screenshots/discover.png)
+
 ### Statystyki oglądania (jasny motyw)
 Czas oglądania w tym tygodniu i łącznie, ukończone filmy, seria dni, ostatnie 7 dni i najczęściej oglądane witryny.
 
@@ -196,7 +211,7 @@ Działają też klawisze multimedialne klawiatury i słuchawek, nawet gdy AllStr
 
 ### Wyszukiwanie w wielu witrynach
 - Najpierw przeszukiwane są ulubione, a potem wszystkie inne włączone witryny, zaczynając od tych, które na tym komputerze działają najlepiej: jak często witryna odpowiadała, czy miała wyniki i jak szybko, na podstawie wcześniejszych wyszukiwań (najnowsze liczą się najbardziej). Najedź na nazwę witryny, aby zobaczyć jej liczby.
-- Liczbę witryn przeszukiwanych jednocześnie można ustawić (1–24, domyślnie 6).
+- Liczbę witryn przeszukiwanych jednocześnie można ustawić (1–24 lub wszystkie witryny naraz, domyślnie 6; zmiana dotyczy też trwającego wyszukiwania).
 - Na ekranie wyszukiwania można wybrać grupy do przeszukania.
 - Wyniki mogą być pokazywane **według witryny** lub **łączone według tytułu**.
 - Wyszukiwania są przechowywane w pamięci przez czas sesji; powtórzenie wyszukiwania od razu pokazuje wyniki. Wyświetlanych jest ostatnich 30 wyszukiwań (nigdy nie są zapisywane na dysku).

@@ -252,6 +252,17 @@ app.whenReady().then(async () => {
     check('where to watch lists exact match first, then other year and sequel', where.rows.join('|') === 'Dune (2021) 1080p|Dune (1984)|Dune: Part Two' && where.tags === 2, JSON.stringify(where));
     check('site comparison: quality badge and response times', where.quality === 1 && where.speeds === 2, JSON.stringify(where));
     check('year filter hides TMDB matches', where.before === 1 && where.after === 0, JSON.stringify(where));
+    // "By title" view: each site chip shows how fast that site answered
+    const chips = await page('search').executeJavaScript(`(async () => {
+      const y = document.getElementById('yearFrom'); y.value = ''; y.dispatchEvent(new Event('input'));
+      run.found = 4;
+      setView('titles');
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const out = [...document.querySelectorAll('#titleGrid .site-chip')].map((c) => c.textContent).sort();
+      setView('sites');
+      return out;
+    })()`);
+    check('by-title view: response time next to the site', chips.some((c) => /1\.5 s/.test(c)) && chips.some((c) => /12 s/.test(c)), JSON.stringify(chips));
 
     // Official services: one line per kind, and a click on a service opens the TMDB page
     {

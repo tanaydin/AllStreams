@@ -80,7 +80,7 @@
   h3 { margin: 0 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted); }
 }
 .calendar-item {
-  display: flex; gap: 12px; align-items: center; width: 100%; padding: 8px; margin-bottom: 6px;
+  display: flex; gap: 12px; align-items: center; width: 100%; height: auto; padding: 8px; margin-bottom: 6px;
   border: 0; border-radius: 10px; background: var(--surface); color: inherit; font: inherit; text-align: start; cursor: pointer;
   &:disabled { cursor: default; opacity: 1; }
   &.aired:not(:disabled):hover { outline: 1px solid var(--accent); }
