@@ -2,22 +2,28 @@
 // latest release. Also checked on demand from About, Settings and the menu.
 //
 // Where the package can update itself (Windows installer, Linux AppImage) the update is
-// downloaded in the background and installed on restart (electron-updater). Elsewhere (macOS,
-// which needs a signed app for that; the portable .exe; .deb) the release page is opened instead.
+// downloaded in the background and installed on restart (electron-updater); on macOS only when
+// the app is signed and notarized. Elsewhere (unsigned macOS, the portable .exe, .deb) the release
+// page is opened instead.
 const { app, dialog, ipcMain, shell } = require('electron');
 const { settings, save } = require('../settings');
 const { t } = require('../i18n');
-const { checkForUpdate, RELEASES_PAGE } = require('../services/update-check');
+const { checkForUpdate, notesText, RELEASES_PAGE } = require('../services/update-check');
 
 const FIRST_CHECK_MS = 10 * 1000;
 const RECHECK_MS = 24 * 60 * 60 * 1000;
 
 const fill = (s, vars) => s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
 
-// Package types electron-updater can replace in place
+// Set in package.json by the CI build when the macOS app is signed and notarized
+const signedMac = () => { try { return require('../../../package.json').allstreamsSigned === true; } catch { return false; } };
+
+// Package types electron-updater can replace in place (macOS only when signed: Squirrel.Mac
+// refuses unsigned updates)
 const canSelfUpdate = () => app.isPackaged && (
   (process.platform === 'win32' && !process.env.PORTABLE_EXECUTABLE_DIR) ||
-  (process.platform === 'linux' && !!process.env.APPIMAGE));
+  (process.platform === 'linux' && !!process.env.APPIMAGE) ||
+  (process.platform === 'darwin' && signedMac()));
 
 function registerUpdates({ ui }) {
   let last = null;        // last check result
@@ -79,7 +85,7 @@ function registerUpdates({ ui }) {
         type: 'info',
         title: 'AllStreams',
         message: fill(t('updateAvailable'), { version: latest.version }),
-        detail: fill(t('updateDetail'), { current: app.getVersion() }),
+        detail: [fill(t('updateDetail'), { current: app.getVersion() }), notesText(latest.notes)].filter(Boolean).join('\n\n'),
         buttons: [t('updateDownload'), t('updateLater'), t('updateSkip')],
         defaultId: 0,
         cancelId: 1,
@@ -118,7 +124,12 @@ function registerUpdates({ ui }) {
   // About and Settings: manual check, ignores "skip this version"
   ipcMain.handle('check-updates', async () => {
     const r = await check();
-    return { status: r.status, current: app.getVersion(), latest: r.latest ? r.latest.version : null };
+    return {
+      status: r.status,
+      current: app.getVersion(),
+      latest: r.latest ? r.latest.version : null,
+      notes: r.status === 'available' ? notesText(r.latest.notes, 1500) : '',
+    };
   });
   ipcMain.on('open-update', getUpdate);
   return { checkNow };

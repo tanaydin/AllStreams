@@ -52,4 +52,22 @@ async function checkForUpdate(currentVersion, fetchFn, { timeoutMs = 15000 } = {
   }
 }
 
-module.exports = { parseVersion, compareVersions, readRelease, checkForUpdate, RELEASES_PAGE };
+// Release notes (Markdown) -> short plain text for dialogs: no links, headings or emphasis,
+// no "Full changelog" line, at most `max` characters (cut at a line end when possible)
+function notesText(md, max = 900) {
+  let s = String(md || '').replace(/\r/g, '')
+    .split('\n').filter((l) => !/full changelog/i.test(l)).join('\n')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')    // [text](url) -> text
+    .replace(/^#{1,6}\s*/gm, '')               // headings
+    .replace(/(\*\*|__|`)/g, '')                // emphasis, code
+    .replace(/^[ \t]*[-*][ \t]+/gm, '• ')            // list items
+    .replace(/https?:\/\/\S+/g, '')             // bare URLs
+    .replace(/\n{3,}/g, '\n\n').trim();
+  if (s.length > max) {
+    const cut = s.lastIndexOf('\n', max);
+    s = s.slice(0, cut > max / 2 ? cut : max).trimEnd() + '\n…';
+  }
+  return s;
+}
+
+module.exports = { parseVersion, compareVersions, readRelease, checkForUpdate, notesText, RELEASES_PAGE };

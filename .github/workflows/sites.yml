@@ -1,0 +1,44 @@
+# Weekly site list check: compares src/data/sites.js with FMHY's video page and probes every
+# site (scripts/site-report.js). When it finds sites to add, move or remove it opens (or
+# updates) a pull request with the edited list and a report; merging it sends the new list to
+# installed apps without a release. Sites that need a person's look are listed in the report.
+name: Site list check
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'   # Mondays 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: site-list-check
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: report
+        run: node scripts/site-report.js --apply --out "$RUNNER_TEMP/report.md"
+      - name: Job summary
+        run: cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+      - if: steps.report.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: site-list-update
+          delete-branch: true
+          commit-message: |
+            Site list: ${{ steps.report.outputs.summary }}
+
+            Weekly check against fmhy.net/video (scripts/site-report.js).
+          title: 'Site list: ${{ steps.report.outputs.summary }}'
+          body-path: ${{ runner.temp }}/report.md
+          add-paths: src/data/sites.js
+          labels: site-list

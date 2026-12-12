@@ -16,6 +16,8 @@ app.setPath('userData', process.env.ALLSTREAMS_USER_DATA || path.join(app.getPat
 if (!app.requestSingleInstanceLock()) app.exit(0);
 // Windows shows notifications (sleep timer, intro skip) only for an app with this id
 if (process.platform === 'win32') app.setAppUserModelId('app.allstreams.browser');
+// Anonymous error reports (only with the user's consent to usage statistics)
+require('./error-report').installErrorReporting();
 const bus = require('./bus');
 const settingsStore = require('./settings');
 const i18n = require('./i18n');
@@ -39,6 +41,7 @@ const { registerPlayer } = require('./features/player');
 const { registerSubtitles } = require('./features/subtitles');
 const { registerProfiles } = require('./features/profiles');
 const { registerBackup } = require('./features/backup');
+const { registerSync } = require('./features/sync');
 const { registerNextEpisode } = require('./features/next-episode');
 const { registerPalette } = require('./features/palette');
 const { registerSleepTimer } = require('./features/sleep-timer');
@@ -113,6 +116,7 @@ async function start() {
   const player = registerPlayer(ctx);
   const profiles = registerProfiles();
   registerBackup(ctx);
+  registerSync(ctx);
   const sleep = registerSleepTimer(ctx);
   registerIntroSkip(ctx);
   registerSubtitles(ctx);

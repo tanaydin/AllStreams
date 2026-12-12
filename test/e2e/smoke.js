@@ -9,6 +9,9 @@ const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'allstreams-e2e-'));
 process.env.ALLSTREAMS_USER_DATA = dataDir;
 process.env.ALLSTREAMS_GA_ID = '';     // never send statistics from tests
 process.env.ALLSTREAMS_GA_SECRET = '';
+// Sync folder (Settings → Sync): "Sync now" must write the profile's file there
+const syncDir = fs.mkdtempSync(path.join(os.tmpdir(), 'allstreams-e2e-sync-'));
+fs.writeFileSync(path.join(dataDir, 'sync.json'), JSON.stringify({ folder: syncDir }));
 fs.writeFileSync(path.join(dataDir, 'settings.json'), JSON.stringify({ language: 'en', startup: 'first', adblock: false }));
 // One series being watched
 fs.writeFileSync(path.join(dataDir, 'series.json'), JSON.stringify([{ key: 'dark|Catflix', name: 'Dark', site: 'Catflix', img: '',
@@ -62,6 +65,12 @@ app.whenReady().then(async () => {
       await wait(3000);
       const status = await settings.executeJavaScript("document.getElementById('updateStatus').textContent");
       check('settings: manual update check answers', status === 'Could not check for updates.', JSON.stringify(status));
+      await settings.executeJavaScript("document.getElementById('syncNow').click()");
+      await wait(1500);
+      let synced = null;
+      try { synced = JSON.parse(fs.readFileSync(path.join(syncDir, 'AllStreams-sync.json'), 'utf8')); } catch { /* missing */ }
+      check('settings: sync writes the sync file', synced && synced.format === 'allstreams-sync' && synced.files['series.json'].length === 1);
+      check('settings: sync status shown', await settings.executeJavaScript("document.getElementById('syncStatus').textContent.includes('last synced')"));
     }
     // Player keys and next episode on a local page with a fake video
     const settingsWin = BrowserWindow.getAllWindows().find((w) => w.webContents === settings);

@@ -3,6 +3,7 @@
 //   s: 'ok' | 'down' (no answer / error page) | 'moved' (redirects to a foreign domain)
 // electron is loaded only when a check runs, so unit tests can run without the Electron binary
 const { readGlobal: readJson, writeGlobal: writeJson } = require('../store');
+const { probeSite } = require('./site-probe');
 
 const TIMEOUT_MS = 15000;
 const CONCURRENCY = 12;
@@ -22,32 +23,7 @@ const getSession = () => {
   return ses;
 };
 
-const MAX_REDIRECTS = 6;
-const onSite = (site, host) => site.domains.some((d) => host === d || host.endsWith('.' + d));
-
-// Follow redirects by hand (Electron's fetch does not report the final URL)
-async function probe(site) {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
-  try {
-    let url = site.url;
-    for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
-      const r = await getSession().fetch(url, { signal: ctrl.signal, redirect: 'manual' });
-      try { if (r.body) r.body.cancel(); } catch { /* ignore */ }
-      const host = new URL(url).hostname;
-      if (!onSite(site, host)) return { s: 'moved', host };
-      const loc = r.status >= 300 && r.status < 400 && r.headers.get('location');
-      if (loc) { url = new URL(loc, url).toString(); continue; }
-      // Cloudflare challenge pages (403/503 with cf-ray) mean the site is up
-      const behindCf = !!r.headers.get('cf-ray');
-      if (r.status === 404 || r.status === 410 || (r.status >= 500 && !behindCf)) return { s: 'down', code: r.status };
-      return { s: 'ok' };
-    }
-    return { s: 'down', code: 'redirects' };
-  } catch {
-    return { s: 'down' };
-  } finally { clearTimeout(timer); }
-}
+const probe = (site) => probeSite(site, (url, opts) => getSession().fetch(url, opts), { timeoutMs: TIMEOUT_MS });
 
 let running = null; // { done, total }
 

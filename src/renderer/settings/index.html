@@ -67,6 +67,7 @@
     <span id="updateStatus" role="status"></span>
     <button id="openUpdate" class="btn-primary" data-t="updateDownload" hidden></button>
   </div>
+  <div id="updateNotes" class="update-notes" hidden></div>
   <label class="check">
     <input type="checkbox" id="saveHistory">
     <span><span data-t="saveHistory"></span><div class="desc" data-t="saveHistoryDesc"></div></span>
@@ -125,6 +126,16 @@
       <span id="backupStatus" class="desc"></span>
     </div>
     <span class="desc" data-t="backupDesc"></span>
+  </section>
+  <section class="field">
+    <span class="field-name" data-t="sync"></span>
+    <div class="row-actions">
+      <button id="syncChoose" class="btn-secondary" data-t="syncChoose"></button>
+      <button id="syncNow" class="btn-secondary" data-t="syncNow" hidden></button>
+      <button id="syncOff" class="btn-secondary" data-t="syncOff" hidden></button>
+    </div>
+    <span id="syncStatus" class="desc sync-status"></span>
+    <span class="desc" data-t="syncDesc"></span>
   </section>
   <footer class="dialog-footer"><button id="about" class="btn-secondary" data-t="about"></button><span class="spacer"></span><button id="close" class="btn-primary" data-t="close"></button></footer>
 </main>

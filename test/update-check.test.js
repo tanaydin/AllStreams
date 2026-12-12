@@ -44,3 +44,13 @@ test('checkForUpdate fails quietly on errors, bad answers and timeouts', async (
   const hang = (_url, { signal }) => new Promise((_res, rej) => signal.addEventListener('abort', () => rej(new Error('aborted'))));
   assert.equal((await checkForUpdate('1.0.0', hang, { timeoutMs: 20 })).status, 'failed');
 });
+
+test('notesText turns release Markdown into short plain text', () => {
+  const { notesText } = require('../src/main/services/update-check');
+  const md = 'Adds **bold** things.\n\n### Changes\n\n- Fix [the bug](https://x.y/1)\n* Two\n\n**Full changelog**: https://github.com/a/b/compare/v1...v2\n';
+  assert.strictEqual(notesText(md), 'Adds bold things.\n\nChanges\n\n• Fix the bug\n• Two');
+  assert.strictEqual(notesText(''), '');
+  const long = Array.from({ length: 100 }, (_, i) => '- line ' + i).join('\n');
+  const out = notesText(long, 100);
+  assert.ok(out.length <= 102 && out.endsWith('\n…'), out);
+});

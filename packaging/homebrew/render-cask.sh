@@ -1,11 +1,17 @@
 #!/usr/bin/env bash
 # Writes the Homebrew cask for one release to stdout.
-#   packaging/homebrew/render-cask.sh <version> <arm64 dmg> <x64 dmg>
-# The checksums are taken from the two DMG files.
+#   packaging/homebrew/render-cask.sh <version> <arm64 dmg> <x64 dmg> [notarized]
+# The checksums are taken from the two DMG files. Pass "notarized" when the app is signed and
+# notarized: the cask then leaves out the "not notarized" note.
 set -euo pipefail
 version="$1"
 sha_arm=$(shasum -a 256 "$2" | cut -d' ' -f1)
 sha_intel=$(shasum -a 256 "$3" | cut -d' ' -f1)
+notarized="${4:-}"
+caveats=""
+if [[ "$notarized" != "notarized" ]]; then
+  caveats=$'\n  caveats <<~EOS\n    AllStreams is not notarized by Apple. If macOS says the app is damaged or\n    cannot be opened, run once:\n      xattr -dr com.apple.quarantine /Applications/AllStreams.app\n  EOS'
+fi
 
 cat <<CASK
 cask "allstreams" do
@@ -34,11 +40,6 @@ cask "allstreams" do
     "~/Library/Preferences/app.allstreams.browser.plist",
     "~/Library/Saved Application State/app.allstreams.browser.savedState",
   ]
-
-  caveats <<~EOS
-    AllStreams is not notarized by Apple. If macOS says the app is damaged or
-    cannot be opened, run once:
-      xattr -dr com.apple.quarantine /Applications/AllStreams.app
-  EOS
+${caveats}
 end
 CASK

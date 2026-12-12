@@ -26,12 +26,15 @@ $('checkUpdate').addEventListener('click', async () => {
   const btn = $('checkUpdate');
   btn.disabled = true;
   $('openUpdate').hidden = true;
+  $('updateNotes').hidden = true;
   $('updateStatus').textContent = strings.updateChecking;
   const r = await api.checkUpdates();
   btn.disabled = false;
   if (r.status === 'available') {
     $('updateStatus').textContent = fill(strings.updateFound, { version: r.latest });
     $('openUpdate').hidden = false;
+    $('updateNotes').textContent = r.notes || '';
+    $('updateNotes').hidden = !r.notes;
   } else {
     $('updateStatus').textContent = r.status === 'latest' ? strings.updateLatest : strings.updateFailed;
   }

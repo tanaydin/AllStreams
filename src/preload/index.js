@@ -63,6 +63,10 @@ contextBridge.exposeInMainWorld('api', {
   // Backup
   backupExport: () => ipcRenderer.invoke('backup-export'),
   backupImport: () => ipcRenderer.invoke('backup-import'),
+  syncInfo: () => ipcRenderer.invoke('sync-info'),
+  syncChoose: () => ipcRenderer.invoke('sync-choose'),
+  syncOff: () => ipcRenderer.invoke('sync-off'),
+  syncNow: () => ipcRenderer.invoke('sync-now'),
   // Site fixes
   siteFixDomain: (name) => ipcRenderer.send('site-fix-domain', name),
   // Parental lock

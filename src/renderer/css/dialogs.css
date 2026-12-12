@@ -61,8 +61,14 @@
 .info dd { margin: 0; font-variant-numeric: tabular-nums; }
 .info .update-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .info .update-row #updateStatus { color: var(--text-faint); }
+.update-notes { white-space: pre-wrap; max-height: 180px; overflow-y: auto; font-size: 12px; line-height: 1.45;
+  color: var(--text-muted); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 10px; }
+main > .update-notes { margin: 0 0 12px 28px; }
 main > .update-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px 28px; }
 .update-row #updateStatus { color: var(--text-faint); }
+.update-notes { white-space: pre-wrap; max-height: 180px; overflow-y: auto; font-size: 12px; line-height: 1.45;
+  color: var(--text-muted); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 10px; }
+main > .update-notes { margin: 0 0 12px 28px; }
 
 /* ==================== About: keyboard shortcuts ==================== */
 
@@ -79,3 +85,5 @@ kbd {
   color: var(--text);
   background: var(--surface);
 }
+
+.sync-status { overflow-wrap: anywhere; }

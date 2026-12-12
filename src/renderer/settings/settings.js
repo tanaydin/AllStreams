@@ -1,6 +1,8 @@
 // Settings window.
 // Talks to the main process only through window.api (see src/preload/index.js).
 
+const fill = (s, vars) => (s || '').replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
+
 function applyI18n(p) {
   setDocumentLanguage(p);
   document.title = p.strings.settings;
@@ -11,6 +13,7 @@ function applyI18n(p) {
   renderHealth();
   loadProfiles();
   loadLock();
+  api.syncInfo().then(renderSync);
 }
 
 // ---------- Backup ----------
@@ -19,6 +22,24 @@ $('backupExport').addEventListener('click', () => api.backupExport().then((r) =>
   if (r.ok) $('backupStatus').title = r.file;
 }));
 $('backupImport').addEventListener('click', () => api.backupImport());
+
+// ---------- Sync folder ----------
+let syncState = { folder: '', lastSyncedAt: 0, error: '' };
+function renderSync(st = syncState) {
+  syncState = st;
+  const on = !!st.folder;
+  $('syncNow').hidden = !on;
+  $('syncOff').hidden = !on;
+  $('syncChoose').textContent = on ? T.syncChange : T.syncChoose;
+  let text = on ? fill(T.syncFolder, { folder: st.folder }) : T.syncNone;
+  if (on && st.lastSyncedAt) text += ' · ' + fill(T.syncLast, { time: new Date(st.lastSyncedAt).toLocaleString() });
+  if (on && st.error) text += ' · ' + T.syncFailed;
+  $('syncStatus').textContent = text || '';
+  $('syncStatus').title = st.error || '';
+}
+$('syncChoose').addEventListener('click', () => api.syncChoose().then(renderSync));
+$('syncNow').addEventListener('click', () => api.syncNow().then(renderSync));
+$('syncOff').addEventListener('click', () => api.syncOff().then(renderSync));
 
 Promise.all([api.getSettings(), api.i18n(), api.sites()]).then(([{ settings, languages, analyticsAvailable }, p, list]) => {
   $('analyticsRow').hidden = !analyticsAvailable;
@@ -57,17 +78,19 @@ $('autoNext').addEventListener('change', (e) => api.setSetting('autoNext', e.tar
 $('checkUpdates').addEventListener('change', (e) => api.setSetting('checkUpdates', e.target.checked));
 
 // Manual new version check (same as About)
-const fill = (s, vars) => (s || '').replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
 $('checkUpdate').addEventListener('click', async () => {
   const btn = $('checkUpdate');
   btn.disabled = true;
   $('openUpdate').hidden = true;
+  $('updateNotes').hidden = true;
   $('updateStatus').textContent = T.updateChecking;
   const r = await api.checkUpdates();
   btn.disabled = false;
   if (r.status === 'available') {
     $('updateStatus').textContent = fill(T.updateFound, { version: r.latest });
     $('openUpdate').hidden = false;
+    $('updateNotes').textContent = r.notes || '';
+    $('updateNotes').hidden = !r.notes;
   } else {
     $('updateStatus').textContent = r.status === 'latest' ? T.updateLatest : T.updateFailed;
   }
