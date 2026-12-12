@@ -213,6 +213,7 @@ Les touches multimédia du clavier et du casque fonctionnent aussi, même quand 
 ### Séries
 - Les pages d'épisodes sont reconnues (S02E05, « saison 2 épisode 5 »…) et la série apparaît dans Bibliothèque → Séries avec le dernier épisode vu et un lien vers le suivant.
 - **Nouveaux épisodes :** avec une clé TMDB, les séries que vous suivez sont vérifiées plusieurs fois par jour. Quand un épisode plus récent que celui où vous en êtes a été diffusé, il est marqué « Nouveau » dans Bibliothèque → Séries et une notification s'affiche une fois. Désactivable dans les paramètres.
+- **Calendrier des sorties :** Bibliothèque → Calendrier affiche, jour par jour, les épisodes de vos séries sortis la semaine dernière et ceux prévus dans les deux prochains mois (données TMDB, utilise la vérification des nouveaux épisodes). Un épisode sorti s’ouvre là où vous vous êtes arrêté.
 
 ### Sous-titres
 - `Ctrl+Shift+U` ou 💬 : chargez un fichier `.srt` / `.vtt` local, ou cherchez sur [OpenSubtitles](https://www.opensubtitles.com/consumers) avec votre propre clé d'API, et affichez-le sur la vidéo de la page, même dans un iframe. Le décalage peut être ajusté.

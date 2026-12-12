@@ -213,6 +213,7 @@ Funzionano anche i tasti multimediali della tastiera e delle cuffie, anche quand
 ### Serie
 - Le pagine degli episodi vengono riconosciute (S02E05, «stagione 2 episodio 5»…) e la serie compare in Libreria → Serie con l'ultimo episodio visto e un link al successivo.
 - **Nuovi episodi:** con una chiave TMDB, le serie che segui vengono controllate alcune volte al giorno. Quando è uscito un episodio più recente di quello a cui sei arrivato, viene etichettato «Nuovo» in Libreria → Serie e viene mostrata una notifica una sola volta. Si può disattivare nelle impostazioni.
+- **Calendario delle uscite:** Libreria → Calendario elenca, giorno per giorno, gli episodi delle serie che segui usciti nell’ultima settimana e quelli previsti nei prossimi due mesi (dati TMDB, usa il controllo dei nuovi episodi). Un episodio uscito si apre da dove eri rimasto.
 
 ### Sottotitoli
 - `Ctrl+Shift+U` o 💬: carica un file `.srt` / `.vtt` locale, oppure cerca su [OpenSubtitles](https://www.opensubtitles.com/consumers) con la tua chiave API, e mostralo sopra il video della pagina, anche dentro un iframe. La sincronizzazione può essere spostata.

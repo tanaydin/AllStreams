@@ -213,6 +213,7 @@ Funcționează și tastele media ale tastaturii și căștilor, chiar și când 
 ### Seriale
 - Paginile de episoade sunt recunoscute (S02E05, „sezonul 2 episodul 5”...), iar serialul apare în Bibliotecă → Seriale cu ultimul episod vizionat și un link către următorul.
 - **Episoade noi:** cu o cheie TMDB, serialele pe care le urmărești sunt verificate de câteva ori pe zi. Când a fost difuzat un episod mai nou decât cel la care ai ajuns, este etichetat „Nou” în Bibliotecă → Seriale și se afișează o singură dată o notificare. Se poate dezactiva din setări.
+- **Calendarul lansărilor:** Bibliotecă → Calendar arată, zi de zi, episoadele serialelor urmărite apărute în ultima săptămână și cele programate în următoarele două luni (date TMDB, folosește verificarea episoadelor noi). Un episod apărut se deschide de unde ai rămas.
 
 ### Subtitrări
 - `Ctrl+Shift+U` sau 💬: încarcă un fișier local `.srt` / `.vtt` sau caută pe [OpenSubtitles](https://www.opensubtitles.com/consumers) cu propria cheie API și afișează subtitrarea peste videoclipul paginii, chiar și într-un iframe. Sincronizarea în timp poate fi decalată.

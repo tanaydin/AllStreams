@@ -213,6 +213,7 @@ As teclas de mídia do teclado e do fone de ouvido também funcionam, inclusive 
 ### Séries
 - Páginas de episódios são reconhecidas (S02E05, "temporada 2 episódio 5"...) e a série aparece em Biblioteca → Séries com o último episódio assistido e um link para o próximo.
 - **Novos episódios:** com uma chave do TMDB, as séries que você acompanha são verificadas algumas vezes por dia. Quando um episódio mais novo do que aquele em que você parou já foi ao ar, ele é marcado como "Novo" em Biblioteca → Séries e uma notificação é exibida uma vez. Pode ser desativado nas configurações.
+- **Calendário de estreias:** Biblioteca → Calendário mostra, dia a dia, os episódios das séries que você acompanha lançados na última semana e os previstos para os próximos dois meses (dados do TMDB, usa a verificação de novos episódios). Um episódio lançado abre de onde você parou.
 
 ### Legendas
 - `Ctrl+Shift+U` ou 💬: carregue um arquivo `.srt` / `.vtt` local, ou pesquise no [OpenSubtitles](https://www.opensubtitles.com/consumers) com sua própria chave de API, e exiba-o sobre o vídeo da página, mesmo dentro de um iframe. A sincronia pode ser ajustada.

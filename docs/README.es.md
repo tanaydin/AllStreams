@@ -213,6 +213,7 @@ También funcionan las teclas multimedia del teclado y los auriculares, incluso 
 ### Series
 - Se reconocen las páginas de episodios (S02E05, «temporada 2 episodio 5»…) y la serie aparece en Biblioteca → Series con el último episodio visto y un enlace al siguiente.
 - **Nuevos episodios:** con una clave de TMDB, las series que sigues se comprueban varias veces al día. Cuando se emite un episodio más reciente que el último al que llegaste, se marca como «Nuevo» en Biblioteca → Series y se muestra una notificación una sola vez. Se puede desactivar en los ajustes.
+- **Calendario de estrenos:** Biblioteca → Calendario muestra, día a día, los episodios de las series que sigues emitidos la última semana y los previstos para los próximos dos meses (datos de TMDB, usa la comprobación de nuevos episodios). Un episodio emitido se abre donde lo dejaste.
 
 ### Subtítulos
 - `Ctrl+Shift+U` o 💬: carga un archivo `.srt` / `.vtt` local o busca en [OpenSubtitles](https://www.opensubtitles.com/consumers) con tu propia clave de API, y muéstralo sobre el vídeo de la página, incluso dentro de un iframe. La sincronización se puede desplazar.

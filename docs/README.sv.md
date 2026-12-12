@@ -213,6 +213,7 @@ Dessa fungerar när sajten har fokus, på sidans huvudvideo (även inuti en ifra
 ### Serier
 - Avsnittssidor känns igen (S02E05, "säsong 2 avsnitt 5"...) och serien listas under Bibliotek → Serier med det senast sedda avsnittet och en länk till nästa.
 - **Nya avsnitt:** med en TMDB-nyckel kontrolleras serierna du följer några gånger om dagen. När ett nyare avsnitt än det du har kommit till har sänts märks det "Nytt" under Bibliotek → Serier och en avisering visas en gång. Kan stängas av i inställningarna.
+- **Premiärkalender:** Bibliotek → Kalender visar dag för dag avsnitten av serierna du följer som kommit senaste veckan och de som kommer de närmaste två månaderna (data från TMDB, använder kontrollen av nya avsnitt). Ett utkommet avsnitt öppnas där du slutade.
 
 ### Undertexter
 - `Ctrl+Shift+U` eller 💬: läs in en lokal `.srt`- / `.vtt`-fil, eller sök på [OpenSubtitles](https://www.opensubtitles.com/consumers) med din egen API-nyckel, och visa den över sidans video, även inuti en iframe. Tidsinställningen kan förskjutas.

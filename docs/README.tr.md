@@ -213,6 +213,7 @@ Klavyenin ve kulaklığın medya tuşları da çalışır, AllStreams arka pland
 ### Diziler
 - Bölüm sayfaları tanınır (S02E05, “2. sezon 5. bölüm”...) ve dizi, izlenen son bölüm ve sonraki bölümün bağlantısıyla birlikte Kütüphane → Diziler altında listelenir.
 - **Yeni bölümler:** TMDB anahtarı varsa takip ettiğin diziler günde birkaç kez kontrol edilir. Kaldığın bölümden daha yeni bir bölüm yayınlandığında Kütüphane → Diziler altında “Yeni” olarak etiketlenir ve bir kez bildirim gösterilir. Ayarlardan kapatılabilir.
+- **Yayın takvimi:** Kütüphane → Takvim, takip ettiğin dizilerin son bir haftada çıkan ve önümüzdeki iki ayda çıkacak bölümlerini gün gün listeler (TMDB verisi, yeni bölüm kontrolünü kullanır). Çıkmış bir bölüm kaldığın yerden açılır.
 
 ### Alt yazı
 - `Ctrl+Shift+U` veya 💬: yerel bir `.srt` / `.vtt` dosyası yükle ya da kendi API anahtarınla [OpenSubtitles](https://www.opensubtitles.com/consumers)'ta ara ve alt yazıyı, iframe içinde olsa bile sayfadaki videonun üzerinde göster. Zamanlama kaydırılabilir.

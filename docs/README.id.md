@@ -213,6 +213,7 @@ Tombol media keyboard dan headset juga berfungsi, bahkan saat AllStreams berada 
 ### Serial
 - Halaman episode dikenali (S02E05, "season 2 episode 5"...) dan serialnya dicantumkan di Pustaka → Serial beserta episode terakhir yang ditonton dan tautan ke episode berikutnya.
 - **Episode baru:** dengan kunci TMDB, serial yang Anda ikuti diperiksa beberapa kali sehari. Jika episode yang lebih baru dari yang sudah Anda capai telah tayang, episode itu ditandai "Baru" di Pustaka → Serial dan notifikasi ditampilkan sekali. Dapat dimatikan di pengaturan.
+- **Kalender rilis:** Pustaka → Kalender menampilkan per hari episode serial yang Anda ikuti yang tayang minggu lalu dan yang dijadwalkan dalam dua bulan ke depan (data TMDB, memakai pemeriksaan episode baru). Episode yang sudah tayang dibuka dari tempat terakhir Anda.
 
 ### Subtitle
 - `Ctrl+Shift+U` atau 💬: muat file `.srt` / `.vtt` lokal, atau cari di [OpenSubtitles](https://www.opensubtitles.com/consumers) dengan kunci API Anda sendiri, lalu tampilkan di atas video halaman, bahkan di dalam iframe. Waktunya dapat digeser.

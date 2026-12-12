@@ -213,6 +213,7 @@ Ook de mediatoetsen van toetsenbord en headset werken, zelfs als AllStreams op d
 ### Series
 - Afleveringspagina's worden herkend (S02E05, "seizoen 2 aflevering 5"...) en de serie verschijnt onder Bibliotheek → Series met de laatst bekeken aflevering en een link naar de volgende.
 - **Nieuwe afleveringen:** met een TMDB-sleutel worden de series die je volgt een paar keer per dag gecontroleerd. Is er een nieuwere aflevering uitgezonden dan die waar je bent, dan krijgt die het label "Nieuw" in Bibliotheek → Series en verschijnt er eenmalig een melding. Uit te zetten in de instellingen.
+- **Releasekalender:** Bibliotheek → Kalender toont per dag de afleveringen van je series die de afgelopen week verschenen en die in de komende twee maanden verschijnen (TMDB-gegevens, gebruikt de controle op nieuwe afleveringen). Een verschenen aflevering opent waar je gebleven was.
 
 ### Ondertitels
 - `Ctrl+Shift+U` of 💬: laad een lokaal `.srt`- / `.vtt`-bestand, of zoek op [OpenSubtitles](https://www.opensubtitles.com/consumers) met je eigen API-sleutel, en toon het over de video van de pagina, ook binnen een iframe. De timing kan worden verschoven.

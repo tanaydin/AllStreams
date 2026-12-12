@@ -213,6 +213,7 @@ The keyboard's and headset's media keys work too, also while AllStreams is in th
 ### Series
 - Episode pages are recognised (S02E05, "season 2 episode 5"...) and the series is listed under Library → Series with the last episode watched and a link to the next one.
 - **New episodes:** with a TMDB key, the series you follow are checked a few times a day. When an episode newer than the one you reached has aired, it is tagged "New" in Library → Series and a notification is shown once. Can be turned off in settings.
+- **Release calendar:** Library → Calendar lists, day by day, the episodes of the series you follow that aired in the last week and those due in the next two months (TMDB data, uses the new-episode check). An aired episode opens where you left off.
 
 ### Subtitles
 - `Ctrl+Shift+U` or 💬: load a local `.srt` / `.vtt` file, or search [OpenSubtitles](https://www.opensubtitles.com/consumers) with your own API key, and show it over the page's video, even inside an iframe. Timing can be shifted.

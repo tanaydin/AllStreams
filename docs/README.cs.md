@@ -213,6 +213,7 @@ Fungují i multimediální klávesy klávesnice a sluchátek, a to i když je Al
 ### Seriály
 - Stránky dílů se rozpoznají (S02E05, „řada 2 díl 5“...) a seriál se objeví v Knihovna → Seriály s posledním zhlédnutým dílem a odkazem na další.
 - **Nové díly:** s klíčem TMDB se seriály, které sledujete, kontrolují několikrát denně. Když vyjde díl novější než ten, ke kterému jste došli, označí se v Knihovna → Seriály jako „Nový“ a jednou se zobrazí oznámení. Lze vypnout v nastavení.
+- **Kalendář premiér:** Knihovna → Kalendář ukazuje den po dni díly sledovaných seriálů vydané za poslední týden a ty plánované na příští dva měsíce (data TMDB, využívá kontrolu nových dílů). Vydaný díl se otevře tam, kde jste skončili.
 
 ### Titulky
 - `Ctrl+Shift+U` nebo 💬: načtěte místní soubor `.srt` / `.vtt`, nebo vyhledejte na [OpenSubtitles](https://www.opensubtitles.com/consumers) s vlastním klíčem API, a zobrazte titulky přes video stránky, i uvnitř iframe. Časování lze posunout.

@@ -213,6 +213,7 @@ Działają też klawisze multimedialne klawiatury i słuchawek, nawet gdy AllStr
 ### Seriale
 - Strony odcinków są rozpoznawane (S02E05, „sezon 2 odcinek 5”...), a serial pojawia się w Biblioteka → Seriale z ostatnio obejrzanym odcinkiem i linkiem do następnego.
 - **Nowe odcinki:** z kluczem TMDB obserwowane seriale są sprawdzane kilka razy dziennie. Gdy wyemitowano odcinek nowszy niż ten, do którego doszedłeś, zostaje oznaczony jako „Nowy” w Biblioteka → Seriale, a powiadomienie pojawia się jeden raz. Można wyłączyć w ustawieniach.
+- **Kalendarz premier:** Biblioteka → Kalendarz pokazuje dzień po dniu odcinki obserwowanych seriali wydane w ostatnim tygodniu i te zaplanowane na najbliższe dwa miesiące (dane TMDB, korzysta ze sprawdzania nowych odcinków). Wydany odcinek otwiera się tam, gdzie skończyłeś.
 
 ### Napisy
 - `Ctrl+Shift+U` lub 💬: wczytaj lokalny plik `.srt` / `.vtt` albo wyszukaj w [OpenSubtitles](https://www.opensubtitles.com/consumers) z własnym kluczem API i wyświetl napisy na wideo strony, nawet w iframe. Synchronizację czasu można przesunąć.

@@ -213,6 +213,7 @@ Các phím đa phương tiện của bàn phím và tai nghe cũng hoạt độn
 ### Phim bộ
 - Các trang tập phim được nhận diện (S02E05, "season 2 episode 5"...) và phim bộ được liệt kê trong Thư viện → Phim bộ kèm tập đã xem gần nhất và liên kết đến tập tiếp theo.
 - **Tập mới:** khi có khóa TMDB, các phim bộ bạn theo dõi được kiểm tra vài lần mỗi ngày. Khi một tập mới hơn tập bạn đã xem tới được phát sóng, tập đó được gắn nhãn "Mới" trong Thư viện → Phim bộ và một thông báo được hiển thị một lần. Có thể tắt trong cài đặt.
+- **Lịch phát hành:** Thư viện → Lịch hiển thị theo từng ngày các tập của phim bộ bạn theo dõi đã ra trong tuần qua và sẽ ra trong hai tháng tới (dữ liệu TMDB, dùng việc kiểm tra tập mới). Tập đã ra sẽ mở từ chỗ bạn dừng lại.
 
 ### Phụ đề
 - `Ctrl+Shift+U` hoặc 💬: tải tệp `.srt` / `.vtt` trên máy, hoặc tìm trên [OpenSubtitles](https://www.opensubtitles.com/consumers) bằng khóa API của riêng bạn, rồi hiển thị lên video của trang, kể cả bên trong iframe. Có thể dịch chuyển thời gian.

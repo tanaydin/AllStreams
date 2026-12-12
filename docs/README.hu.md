@@ -213,6 +213,7 @@ A billentyűzet és a headset médiabillentyűi is működnek, akkor is, ha az A
 ### Sorozatok
 - Az epizódoldalakat felismeri (S02E05, „2. évad 5. rész”...), és a sorozat megjelenik a Könyvtár → Sorozatok alatt az utoljára megnézett epizóddal és a következőre mutató hivatkozással.
 - **Új epizódok:** TMDB-kulccsal a követett sorozatokat naponta néhányszor ellenőrzi. Ha az Ön által elértnél újabb epizód került adásba, a Könyvtár → Sorozatok alatt „Új” címkét kap, és egyszer értesítés jelenik meg. A beállításokban kikapcsolható.
+- **Megjelenési naptár:** Könyvtár → Naptár napról napra mutatja a követett sorozatok elmúlt héten megjelent és a következő két hónapban érkező epizódjait (TMDB-adatok, az új epizód ellenőrzést használja). Egy megjelent epizód ott nyílik meg, ahol abbahagytad.
 
 ### Feliratok
 - `Ctrl+Shift+U` vagy 💬: töltsön be egy helyi `.srt` / `.vtt` fájlt, vagy keressen az [OpenSubtitles](https://www.opensubtitles.com/consumers) oldalon saját API-kulccsal, és jelenítse meg az oldal videóján, akár iframe-en belül is. Az időzítés eltolható.

@@ -213,6 +213,7 @@ Auch die Medientasten von Tastatur und Headset funktionieren, selbst wenn AllStr
 ### Serien
 - Folgenseiten werden erkannt (S02E05, „Staffel 2 Folge 5“…) und die Serie erscheint unter Bibliothek → Serien mit der zuletzt gesehenen Folge und einem Link zur nächsten.
 - **Neue Folgen:** Mit einem TMDB-Schlüssel werden die Serien, denen du folgst, einige Male am Tag geprüft. Wurde eine neuere Folge als die, bei der du bist, ausgestrahlt, wird sie unter Bibliothek → Serien mit „Neu“ markiert und einmalig eine Benachrichtigung angezeigt. In den Einstellungen abschaltbar.
+- **Veröffentlichungskalender:** Bibliothek → Kalender zeigt Tag für Tag die Folgen deiner Serien, die in der letzten Woche erschienen sind oder in den nächsten zwei Monaten erscheinen (TMDB-Daten, nutzt die Prüfung auf neue Folgen). Eine erschienene Folge öffnet dort, wo du aufgehört hast.
 
 ### Untertitel
 - `Ctrl+Shift+U` oder 💬: eine lokale `.srt`- / `.vtt`-Datei laden oder [OpenSubtitles](https://www.opensubtitles.com/consumers) mit deinem eigenen API-Schlüssel durchsuchen und die Untertitel über dem Video der Seite anzeigen, auch in einem iframe. Das Timing lässt sich verschieben.
