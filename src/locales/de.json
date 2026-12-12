@@ -377,5 +377,7 @@
   "mcpNewToken": "Neues Token",
   "mcpRunning": "Lauscht auf {address}",
   "mcpPortBusy": "Port {port} ist belegt: Wähle einen anderen.",
-  "mcpNotice": "Fernsteuerung: {action}"
+  "mcpNotice": "Fernsteuerung: {action}",
+  "mcpCert": "Zertifikat",
+  "mcpCertDesc": "Die Verbindung ist mit einem auf diesem Computer erstellten Zertifikat verschlüsselt (HTTPS). Claude Code muss ihm vertrauen: Dafür beginnt der kopierte Befehl mit einer NODE_EXTRA_CA_CERTS-Zeile. Füge diese Zeile in dein Shell-Profil ein (unter Windows einmal ausführen), öffne dann ein neues Terminal und führe die zweite Zeile aus."
 }

@@ -313,8 +313,11 @@ Klavyenin ve kulaklığın medya tuşları da çalışır, AllStreams arka pland
 
 ### Uzaktan kumanda (MCP)
 - Ayarlar → Ağ → **Uzaktan kumanda (MCP)** yerleşik bir [MCP](https://modelcontextprotocol.io) sunucusu başlatır; böylece Claude (Claude Code, Claude Desktop) ya da başka bir MCP istemcisi uygulamayı yönetebilir: “Dune'u bul ve oynat”, “duraklat”, “bu bölümün ne kadarı kaldı?”.
-- **Claude Code komutunu kopyala** onu ekleyen satırı kopyalar, örneğin:
-  `claude mcp add --transport http allstreams http://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+- Bağlantı **HTTPS**'tir ve bu bilgisayarda oluşturulan bir sertifika kullanır (veri klasöründe `mcp-cert.pem`; SHA-256 parmak izi ayarlarda “Sertifika” altında gösterilir). Claude Code'un ona `NODE_EXTRA_CA_CERTS` ile güvenmesi gerekir.
+- **Claude Code komutunu kopyala** iki satır kopyalar, örneğin Linux / macOS'ta:
+  `export NODE_EXTRA_CA_CERTS="$HOME/.config/allstreams/mcp-cert.pem"`
+  `claude mcp add --transport http allstreams https://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+  İlk satırı kabuk profiline koy (`~/.bashrc`, `~/.zshrc`; Windows'ta bu bir kez çalıştırılan bir `setx` satırıdır), yeni bir terminal aç ve ikinci satırı çalıştır. `NODE_EXTRA_CA_CERTS`'i zaten başka bir sertifika için kullanıyorsan iki sertifikayı tek bir dosyada birleştir.
 - Araçlar:
 
   | Araç | Ne yapar |
@@ -327,7 +330,7 @@ Klavyenin ve kulaklığın medya tuşları da çalışır, AllStreams arka pland
   | `library` | İzlemeye devam, sonra izle, diziler (sonraki bölümün adresiyle), geçmiş, oynatma listeleri |
   | `subtitles` | OpenSubtitles'ta arar (kendi anahtarınla), birini videonun üzerinde gösterir, alt yazıyı kapatır |
   | `sleep_timer` | Uyku zamanlayıcıyı başlatır, “bu video bitince” olarak ayarlar, iptal eder ya da durumunu okur |
-- **Güvenlik:** varsayılan olarak kapalıdır. Yalnızca `127.0.0.1` üzerinde dinler; her istek token gerektirir (**Yeni token** onu yeniler), ana bilgisayar (host) olarak bu bilgisayarı belirtmelidir ve bir web sayfasından gelemez (tarayıcı istekleri reddedilir). Yalnızca listedeki siteler açılır, rastgele bir adres asla açılmaz; çocuk kilidiyle gizlenen gruplar hiçbir yanıtta yer almaz ve açılamaz; ayarlar, profiller ve PIN bu yolla değiştirilemez. Her komut uygulamada bir bildirim gösterir.
+- **Güvenlik:** varsayılan olarak kapalıdır. Yalnızca `127.0.0.1` üzerinde, TLS ile dinler; her istek token gerektirir (**Yeni token** onu yeniler), ana bilgisayar (host) olarak bu bilgisayarı belirtmelidir ve bir web sayfasından gelemez (tarayıcı istekleri reddedilir). Yalnızca listedeki siteler açılır, rastgele bir adres asla açılmaz; çocuk kilidiyle gizlenen gruplar hiçbir yanıtta yer almaz ve açılamaz; ayarlar, profiller ve PIN bu yolla değiştirilemez. Her komut uygulamada bir bildirim gösterir.
 - Başka bir bilgisayardan: portu SSH ile yönlendir (`ssh -L 7884:127.0.0.1:7884 <this computer>`) ve aynı komutu orada kullan.
 
 ### Anime listesi eşitleme
@@ -456,7 +459,7 @@ Tüm veriler kullanıcı veri klasöründe saklanır (geliştirme ve paketlenmi�
 | macOS | `~/Library/Application Support/allstreams/` |
 
 Profil başına dosyalar: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (hatırlanan aramalar), `accounts.json` (AniList / MyAnimeList girişi; asla eşitlenmez ve yedeklenmez).
-Genel dosyalar: `profiles.json` (profiller ve çocuk kilidi PIN özetleri), `site-list.json` (GitHub'dan indirilen site listesi), `site-health.json`, `site-overrides.json` (taşınan site alan adları), `search-templates.json` (arama şablonu önbelleği), `sync.json` (bu bilgisayarın eşitleme klasörü), `analytics-id.json`, `mcp.json` (bu bilgisayarın uzaktan kumanda token'ı).
+Genel dosyalar: `profiles.json` (profiller ve çocuk kilidi PIN özetleri), `site-list.json` (GitHub'dan indirilen site listesi), `site-health.json`, `site-overrides.json` (taşınan site alan adları), `search-templates.json` (arama şablonu önbelleği), `sync.json` (bu bilgisayarın eşitleme klasörü), `analytics-id.json`, `mcp.json` (bu bilgisayarın uzaktan kumanda token'ı), `mcp-cert.pem` / `mcp-key.pem` (HTTPS sertifikası ve özel anahtarı, bu bilgisayarda oluşturulur).
 Varsayılan profil klasörün kendisini kullanır; diğer profiller `profiles/<id>/` içinde bulunur.
 
 **Eşitleme:** Ayarlar → Veri ve eşitleme → Klasör seç…: her bilgisayarda Dropbox, iCloud Drive, OneDrive, Syncthing veya benzeri bir servisin eşitlediği bir klasör seç. Etkin profilin favorileri, kütüphanesi, geçmişi, dizileri, istatistikleri ve ayarları değiştikçe oraya `AllStreams-sync.json` olarak yazılır (diğer profiller: `AllStreams-sync-<ad>.json`). Bir bilgisayar, başka bir bilgisayarın yazdığı daha yeni veriler bulduğunda bunları yüklemeyi (uygulama yeniden başlar) ya da kendi verilerini korumayı sorar. Son site ve sayfa her bilgisayarda ayrı tutulur.

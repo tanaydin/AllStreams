@@ -377,5 +377,7 @@
   "mcpNewToken": "새 토큰",
   "mcpRunning": "{address}에서 수신 대기 중",
   "mcpPortBusy": "포트 {port}이(가) 사용 중입니다. 다른 포트를 선택하세요.",
-  "mcpNotice": "원격 제어: {action}"
+  "mcpNotice": "원격 제어: {action}",
+  "mcpCert": "인증서",
+  "mcpCertDesc": "연결은 이 컴퓨터에서 만든 인증서로 암호화(HTTPS)됩니다. Claude Code가 이 인증서를 신뢰해야 하므로 복사된 명령은 NODE_EXTRA_CA_CERTS 줄로 시작합니다. 이 줄을 셸 프로필에 넣고(Windows에서는 한 번 실행), 새 터미널을 연 뒤 두 번째 줄을 실행하세요."
 }

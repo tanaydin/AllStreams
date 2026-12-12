@@ -377,5 +377,7 @@
   "mcpNewToken": "New token",
   "mcpRunning": "Listening on {address}",
   "mcpPortBusy": "Port {port} is in use: choose another one.",
-  "mcpNotice": "Remote control: {action}"
+  "mcpNotice": "Remote control: {action}",
+  "mcpCert": "Certificate",
+  "mcpCertDesc": "The connection is encrypted (HTTPS) with a certificate made on this computer. Claude Code has to trust it: the copied command starts with a NODE_EXTRA_CA_CERTS line for that. Put the line in your shell profile (on Windows run it once), then open a new terminal and run the second line."
 }

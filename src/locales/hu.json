@@ -377,5 +377,7 @@
   "mcpNewToken": "Új token",
   "mcpRunning": "Figyel: {address}",
   "mcpPortBusy": "A(z) {port} port foglalt: válassz másikat.",
-  "mcpNotice": "Távvezérlés: {action}"
+  "mcpNotice": "Távvezérlés: {action}",
+  "mcpCert": "Tanúsítvány",
+  "mcpCertDesc": "A kapcsolat ezen a számítógépen készült tanúsítvánnyal titkosított (HTTPS). A Claude Code-nak meg kell bíznia benne: ezért a másolt parancs egy NODE_EXTRA_CA_CERTS sorral kezdődik. Tedd ezt a sort a shellprofilodba (Windowson egyszer futtasd le), majd nyiss új terminált, és futtasd a második sort."
 }

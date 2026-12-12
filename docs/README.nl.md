@@ -313,8 +313,11 @@ Ook de mediatoetsen van toetsenbord en headset werken, zelfs als AllStreams op d
 
 ### Afstandsbediening (MCP)
 - Instellingen → Netwerk → **Afstandsbediening (MCP)** start een ingebouwde [MCP](https://modelcontextprotocol.io)-server, zodat Claude (Claude Code, Claude Desktop) of elke andere MCP-client de app kan bedienen: "zoek Dune en speel hem af", "pauze", "hoeveel duurt deze aflevering nog?".
-- **Claude Code-opdracht kopiëren** kopieert de regel die hem toevoegt, bijvoorbeeld:
-  `claude mcp add --transport http allstreams http://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+- De verbinding is **HTTPS**, met een certificaat dat op deze computer is gemaakt (`mcp-cert.pem` in de gegevensmap; de SHA-256-vingerafdruk staat in de instellingen onder "Certificaat"). Claude Code moet het vertrouwen via `NODE_EXTRA_CA_CERTS`.
+- **Claude Code-opdracht kopiëren** kopieert twee regels, bijvoorbeeld op Linux / macOS:
+  `export NODE_EXTRA_CA_CERTS="$HOME/.config/allstreams/mcp-cert.pem"`
+  `claude mcp add --transport http allstreams https://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+  Zet de eerste regel in je shellprofiel (`~/.bashrc`, `~/.zshrc`; op Windows is het een `setx`-regel die je één keer uitvoert), open een nieuwe terminal en voer de tweede regel uit. Gebruik je `NODE_EXTRA_CA_CERTS` al voor een ander certificaat, zet dan beide certificaten in één bestand.
 - Tools:
 
   | Tool | Wat het doet |
@@ -327,7 +330,7 @@ Ook de mediatoetsen van toetsenbord en headset werken, zelfs als AllStreams op d
   | `library` | Verder kijken, later kijken, series (met het adres van de volgende aflevering), geschiedenis, afspeellijsten |
   | `subtitles` | Doorzoekt OpenSubtitles (jouw sleutel), toont er een over de video, zet ze uit |
   | `sleep_timer` | Start de slaaptimer, zet hem op "einde van deze video", annuleert of leest hem uit |
-- **Veiligheid:** standaard uit. Luistert alleen op `127.0.0.1`; elk verzoek heeft het token nodig (**Nieuw token** vervangt het), moet deze computer als host noemen en mag niet van een webpagina komen (browserverzoeken worden geweigerd). Alleen sites uit de lijst gaan open, nooit een willekeurig adres; groepen die door ouderlijk toezicht zijn verborgen ontbreken in elk antwoord en kunnen niet worden geopend; instellingen, profielen en de pincode kunnen zo niet worden gewijzigd. Elke opdracht toont een melding in de app.
+- **Veiligheid:** standaard uit. Luistert alleen op `127.0.0.1`, via TLS; elk verzoek heeft het token nodig (**Nieuw token** vervangt het), moet deze computer als host noemen en mag niet van een webpagina komen (browserverzoeken worden geweigerd). Alleen sites uit de lijst gaan open, nooit een willekeurig adres; groepen die door ouderlijk toezicht zijn verborgen ontbreken in elk antwoord en kunnen niet worden geopend; instellingen, profielen en de pincode kunnen zo niet worden gewijzigd. Elke opdracht toont een melding in de app.
 - Vanaf een andere computer: stuur de poort door via SSH (`ssh -L 7884:127.0.0.1:7884 <this computer>`) en gebruik daar dezelfde opdracht.
 
 ### Animelijst synchroniseren
@@ -456,7 +459,7 @@ Alle gegevens staan in de map met gebruikersgegevens (ontwikkel- en verpakte bui
 | macOS | `~/Library/Application Support/allstreams/` |
 
 Bestanden per profiel: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (onthouden zoekopdrachten), `accounts.json` (aanmelding bij AniList / MyAnimeList, nooit gesynchroniseerd of geback-upt).
-Globale bestanden: `profiles.json` (profielen en hun pincode-hashes voor ouderlijk toezicht), `site-list.json` (sitelijst gedownload van GitHub), `site-health.json`, `site-overrides.json` (verhuisde sitedomeinen), `search-templates.json` (cache van zoeksjablonen), `sync.json` (synchronisatiemap van deze computer), `analytics-id.json`, `mcp.json` (afstandsbedieningstoken van deze computer).
+Globale bestanden: `profiles.json` (profielen en hun pincode-hashes voor ouderlijk toezicht), `site-list.json` (sitelijst gedownload van GitHub), `site-health.json`, `site-overrides.json` (verhuisde sitedomeinen), `search-templates.json` (cache van zoeksjablonen), `sync.json` (synchronisatiemap van deze computer), `analytics-id.json`, `mcp.json` (afstandsbedieningstoken van deze computer), `mcp-cert.pem` / `mcp-key.pem` (het HTTPS-certificaat en de privésleutel ervan, op deze computer gemaakt).
 Het standaardprofiel gebruikt de map zelf; andere profielen staan in `profiles/<id>/`.
 
 **Synchronisatie:** Instellingen → Gegevens & synchronisatie → Map kiezen…: kies op elke computer een map die Dropbox, iCloud Drive, OneDrive, Syncthing of iets vergelijkbaars synchroon houdt. De favorieten, bibliotheek, geschiedenis, series, statistieken en instellingen van het actieve profiel worden daar bij elke wijziging opgeslagen als `AllStreams-sync.json` (andere profielen: `AllStreams-sync-<name>.json`). Als een computer nieuwere gegevens vindt die door een andere zijn geschreven, vraagt hij of hij die moet laden (de app herstart) of zijn eigen gegevens moet houden. De laatste site en pagina blijven per computer.

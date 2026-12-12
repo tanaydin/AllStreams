@@ -377,5 +377,7 @@
   "mcpNewToken": "Novo token",
   "mcpRunning": "Escutando em {address}",
   "mcpPortBusy": "A porta {port} está em uso: escolha outra.",
-  "mcpNotice": "Controle remoto: {action}"
+  "mcpNotice": "Controle remoto: {action}",
+  "mcpCert": "Certificado",
+  "mcpCertDesc": "A conexão é criptografada (HTTPS) com um certificado criado neste computador. O Claude Code precisa confiar nele: para isso, o comando copiado começa com uma linha NODE_EXTRA_CA_CERTS. Coloque essa linha no perfil do seu shell (no Windows, execute-a uma vez), depois abra um novo terminal e execute a segunda linha."
 }

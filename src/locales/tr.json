@@ -377,5 +377,7 @@
   "mcpNewToken": "Yeni token",
   "mcpRunning": "{address} adresinde dinleniyor",
   "mcpPortBusy": "{port} portu kullanımda: başka bir port seçin.",
-  "mcpNotice": "Uzaktan kumanda: {action}"
+  "mcpNotice": "Uzaktan kumanda: {action}",
+  "mcpCert": "Sertifika",
+  "mcpCertDesc": "Bağlantı, bu bilgisayarda oluşturulan bir sertifikayla şifrelenir (HTTPS). Claude Code'un ona güvenmesi gerekir: kopyalanan komut bunun için bir NODE_EXTRA_CA_CERTS satırıyla başlar. Bu satırı kabuk profilinize ekleyin (Windows'ta bir kez çalıştırın), ardından yeni bir terminal açıp ikinci satırı çalıştırın."
 }

@@ -1,14 +1,16 @@
 // Built-in MCP server (Settings → Network → Remote control): lets Claude and other MCP clients on
 // this computer search, open pages, switch tabs and control the player.
 //
-// Streamable HTTP, stateless (a fresh server per request), on 127.0.0.1 only, behind the checks
-// in services/mcp-guard.js (token, Host, no browser Origin). The token lives in mcp.json in the
-// data folder root: per computer, never in settings, backups or the sync file.
+// Streamable HTTP over HTTPS, stateless (a fresh server per request), on 127.0.0.1 only, behind
+// the checks in services/mcp-guard.js (token, Host, no browser Origin). The certificate is made
+// on this computer (services/mcp-cert.js); clients trust it through NODE_EXTRA_CA_CERTS. The
+// token lives in mcp.json in the data folder root: per computer, never in settings, backups or
+// the sync file.
 //
 // Safety: only sites in the list open (never an arbitrary address); groups hidden by the
 // parental lock are left out of every answer and cannot be opened; settings, profiles and the
 // PIN cannot be changed from here; every command shows a notice in the app.
-const http = require('http');
+const https = require('https');
 const { clipboard, ipcMain } = require('electron');
 const z = require('zod');
 const { McpServer } = require('@modelcontextprotocol/sdk/server/mcp.js');
@@ -22,7 +24,8 @@ const lock = require('../lock');
 const { sites, siteOfItem, byName } = require('../catalog');
 const { findVideo, controlVideo, togglePip } = require('../services/video');
 const { parseEpisode } = require('../services/episodes');
-const { DEFAULT_PORT, newToken, checkRequest, claudeCommand } = require('../services/mcp-guard');
+const { DEFAULT_PORT, newToken, checkRequest, setupText } = require('../services/mcp-guard');
+const { ensureCert } = require('../services/mcp-cert');
 
 const MAX_BODY = 1024 * 1024;
 const FILE = 'mcp.json';
@@ -40,8 +43,10 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 function registerMcp({ ui, nav, search, library, historyStore, seriesStore, subtitles, sleep, nextEpisode }) {
   const state = store.readGlobal(FILE, {}) || {};
   if (!state.token) { state.token = newToken(); store.writeGlobal(FILE, state); }
-  let server = null;          // http.Server while listening
+  let server = null;          // https.Server while listening
   let status = { running: false, error: '' };
+  let tls = null;             // { cert, key, file, fingerprint, notAfter } once made
+  let generation = 0;         // start() calls: a slow certificate must not start an old setting
 
   const notice = (action) => ui.toToolbar('toast', { text: '🤖 ' + t('mcpNotice').replace('{action}', action), ms: 3000 });
   // Not hidden by the parental lock (and still in the list)
@@ -246,11 +251,21 @@ function registerMcp({ ui, nav, search, library, historyStore, seriesStore, subt
     if (server) { server.close(); server.closeAllConnections?.(); server = null; }
     status = { running: false, error: '' };
   }
-  function start() {
+  async function start() {
     stop();
+    const mine = ++generation;
     if (!settings.mcpEnabled) { broadcast(); return; }
+    try {
+      tls = await ensureCert(require('path').dirname(store.globalFile(FILE)));
+    } catch (e) {
+      console.error('MCP certificate could not be made:', e.message);
+      status = { running: false, error: 'error' };
+      broadcast();
+      return;
+    }
+    if (mine !== generation || !settings.mcpEnabled) return;
     const port = settings.mcpPort;
-    const srv = http.createServer((req, res) => {
+    const srv = https.createServer({ key: tls.key, cert: tls.cert, minVersion: 'TLSv1.2' }, (req, res) => {
       handle(req, res).catch((e) => {
         console.error('MCP request failed:', e.message);
         if (!res.headersSent) res.writeHead(500).end();
@@ -265,7 +280,11 @@ function registerMcp({ ui, nav, search, library, historyStore, seriesStore, subt
     server = srv;
   }
 
-  const info = () => ({ enabled: !!settings.mcpEnabled, port: settings.mcpPort, ...status, command: claudeCommand(settings.mcpPort, state.token) });
+  const info = () => ({
+    enabled: !!settings.mcpEnabled, port: settings.mcpPort, ...status,
+    certFile: tls ? tls.file : '', fingerprint: tls ? tls.fingerprint : '',
+    command: tls ? setupText(settings.mcpPort, state.token, tls.file) : '',
+  });
   const broadcast = () => bus.emit('mcp-state', info());
 
   bus.on('setting', (key) => { if (key === 'mcpEnabled' || key === 'mcpPort') start(); });

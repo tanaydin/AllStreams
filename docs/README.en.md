@@ -313,8 +313,11 @@ The keyboard's and headset's media keys work too, also while AllStreams is in th
 
 ### Remote control (MCP)
 - Settings → Network → **Remote control (MCP)** starts a built-in [MCP](https://modelcontextprotocol.io) server, so Claude (Claude Code, Claude Desktop) or any other MCP client can drive the app: "find Dune and play it", "pause", "what's left of this episode?".
-- **Copy Claude Code command** copies the line that adds it, for example:
-  `claude mcp add --transport http allstreams http://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+- The connection is **HTTPS**, with a certificate made on this computer (`mcp-cert.pem` in the data folder; its SHA-256 fingerprint is shown in settings). Claude Code has to trust it through `NODE_EXTRA_CA_CERTS`.
+- **Copy Claude Code command** copies two lines, for example on Linux / macOS:
+  `export NODE_EXTRA_CA_CERTS="$HOME/.config/allstreams/mcp-cert.pem"`
+  `claude mcp add --transport http allstreams https://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+  Put the first line in your shell profile (`~/.bashrc`, `~/.zshrc`; on Windows it is a `setx` line, run once), open a new terminal and run the second line. If you already use `NODE_EXTRA_CA_CERTS` for another certificate, put both certificates in one file.
 - Tools:
 
   | Tool | What it does |
@@ -327,7 +330,7 @@ The keyboard's and headset's media keys work too, also while AllStreams is in th
   | `library` | Continue watching, watch later, series (with the next episode's address), history, playlists |
   | `subtitles` | Searches OpenSubtitles (your key), shows one on the video, turns them off |
   | `sleep_timer` | Starts, sets "end of this video", cancels or reads the sleep timer |
-- **Safety:** off by default. It listens on `127.0.0.1` only; every request needs the token (**New token** replaces it), must name this computer as its host and may not come from a web page (browser requests are refused). Only sites in the list open, never an arbitrary address; groups hidden by the parental lock are left out of every answer and cannot be opened; settings, profiles and the PIN cannot be changed this way. Every command shows a notice in the app.
+- **Safety:** off by default. It listens on `127.0.0.1` only, over TLS; every request needs the token (**New token** replaces it), must name this computer as its host and may not come from a web page (browser requests are refused). Only sites in the list open, never an arbitrary address; groups hidden by the parental lock are left out of every answer and cannot be opened; settings, profiles and the PIN cannot be changed this way. Every command shows a notice in the app.
 - From another computer: forward the port over SSH (`ssh -L 7884:127.0.0.1:7884 <this computer>`) and use the same command there.
 
 ### Anime list sync
@@ -456,7 +459,7 @@ All data lives in the user data folder (development and packaged builds share it
 | macOS | `~/Library/Application Support/allstreams/` |
 
 Per-profile files: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (remembered searches), `accounts.json` (AniList / MyAnimeList sign-in, never synced or backed up).
-Global files: `profiles.json` (profiles and their parental-lock PIN hashes), `site-list.json` (site list downloaded from GitHub), `site-health.json`, `site-overrides.json` (moved site domains), `search-templates.json` (search template cache), `sync.json` (sync folder of this computer), `analytics-id.json`, `mcp.json` (remote control token of this computer).
+Global files: `profiles.json` (profiles and their parental-lock PIN hashes), `site-list.json` (site list downloaded from GitHub), `site-health.json`, `site-overrides.json` (moved site domains), `search-templates.json` (search template cache), `sync.json` (sync folder of this computer), `analytics-id.json`, `mcp.json` (remote control token of this computer), `mcp-cert.pem` / `mcp-key.pem` (its HTTPS certificate and private key, made on this computer).
 The default profile uses the folder itself; other profiles live in `profiles/<id>/`.
 
 **Sync:** Settings → Data & sync → Choose folder…: pick a folder that Dropbox, iCloud Drive, OneDrive, Syncthing or similar keeps in sync, on each computer. The active profile's favorites, library, history, series, statistics and settings are written there as `AllStreams-sync.json` (other profiles: `AllStreams-sync-<name>.json`) when they change. When a computer finds newer data written by another one, it asks whether to load it (the app restarts) or keep its own. The last site and page stay per computer.

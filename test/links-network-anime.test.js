@@ -146,7 +146,8 @@ test('concurrent searches: "every site at once" and values over 32 become 32', (
 });
 
 // ---------- Built-in MCP server: who may connect ----------
-const { checkRequest, newToken, validPort, claudeCommand } = require('../src/main/services/mcp-guard');
+const { checkRequest, newToken, validPort, claudeCommand, certEnvLine, setupText } = require('../src/main/services/mcp-guard');
+const { ensureCert, needsNew, generate } = require('../src/main/services/mcp-cert');
 
 test('MCP: only this computer, only with the token, never from a browser', () => {
   const token = newToken();
@@ -170,5 +171,31 @@ test('MCP: only this computer, only with the token, never from a browser', () =>
 test('MCP: ports and the Claude Code command', () => {
   assert.ok(validPort(7884) && validPort(65535));
   assert.ok(!validPort(80) && !validPort(70000) && !validPort(7884.5));
-  assert.equal(claudeCommand(7884, 'abc'), 'claude mcp add --transport http allstreams http://127.0.0.1:7884/mcp --header "Authorization: Bearer abc"');
+  assert.equal(claudeCommand(7884, 'abc'), 'claude mcp add --transport http allstreams https://127.0.0.1:7884/mcp --header "Authorization: Bearer abc"');
+  assert.equal(certEnvLine('/home/u/.config/allstreams/mcp-cert.pem', 'linux'), 'export NODE_EXTRA_CA_CERTS="/home/u/.config/allstreams/mcp-cert.pem"');
+  assert.equal(certEnvLine('C:\\Users\\u\\mcp-cert.pem', 'win32'), 'setx NODE_EXTRA_CA_CERTS "C:\\Users\\u\\mcp-cert.pem"');
+  const lines = setupText(7884, 'abc', '/x/mcp-cert.pem', 'darwin').split('\n');
+  assert.deepEqual(lines, ['export NODE_EXTRA_CA_CERTS="/x/mcp-cert.pem"', claudeCommand(7884, 'abc')]);
+});
+
+test('MCP certificate: made once, kept, renewed before it expires or when the key does not match', async (t) => {
+  const dir = tempDir(t);
+  const first = await ensureCert(dir);
+  assert.ok(first.renewed && /BEGIN CERTIFICATE/.test(first.cert) && /PRIVATE KEY/.test(first.key));
+  assert.match(first.fingerprint, /^([0-9A-F]{2}:){31}[0-9A-F]{2}$/);
+  assert.ok(first.notAfter > Date.now() + 800 * 86400000);
+  const x = new (require('crypto').X509Certificate)(first.cert);
+  assert.match(x.subjectAltName, /DNS:localhost/);
+  assert.match(x.subjectAltName, /IP Address:127\.0\.0\.1/);
+  if (process.platform !== 'win32') assert.equal(fs.statSync(path.join(dir, 'mcp-key.pem')).mode & 0o777, 0o600);
+  const again = await ensureCert(dir);
+  assert.ok(!again.renewed && again.fingerprint === first.fingerprint);
+  // Close to expiry, or another certificate's key: a new one
+  assert.ok(needsNew(first.cert, first.key, Date.now() + 820 * 86400000));
+  const other = await generate();
+  assert.ok(needsNew(first.cert, other.key));
+  assert.ok(needsNew('', ''));
+  fs.writeFileSync(path.join(dir, 'mcp-key.pem'), other.key);
+  const fixed = await ensureCert(dir);
+  assert.ok(fixed.renewed && fixed.fingerprint !== first.fingerprint);
 });

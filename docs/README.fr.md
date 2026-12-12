@@ -313,8 +313,11 @@ Les touches multimédia du clavier et du casque fonctionnent aussi, même quand 
 
 ### Contrôle à distance (MCP)
 - Paramètres → Réseau → **Contrôle à distance (MCP)** démarre un serveur [MCP](https://modelcontextprotocol.io) intégré, pour que Claude (Claude Code, Claude Desktop) ou tout autre client MCP puisse piloter l'application : « trouve Dune et lance-le », « pause », « combien reste-t-il de cet épisode ? ».
-- **Copier la commande Claude Code** copie la ligne qui l'ajoute, par exemple :
-  `claude mcp add --transport http allstreams http://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+- La connexion est en **HTTPS**, avec un certificat créé sur cet ordinateur (`mcp-cert.pem` dans le dossier de données ; son empreinte SHA-256 est affichée dans les paramètres, sous « Certificat »). Claude Code doit lui faire confiance via `NODE_EXTRA_CA_CERTS`.
+- **Copier la commande Claude Code** copie deux lignes, par exemple sous Linux / macOS :
+  `export NODE_EXTRA_CA_CERTS="$HOME/.config/allstreams/mcp-cert.pem"`
+  `claude mcp add --transport http allstreams https://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+  Mettez la première ligne dans le profil de votre shell (`~/.bashrc`, `~/.zshrc` ; sous Windows c'est une ligne `setx`, à exécuter une fois), ouvrez un nouveau terminal et exécutez la seconde ligne. Si vous utilisez déjà `NODE_EXTRA_CA_CERTS` pour un autre certificat, réunissez les deux certificats dans un seul fichier.
 - Outils :
 
   | Outil | Ce qu'il fait |
@@ -327,7 +330,7 @@ Les touches multimédia du clavier et du casque fonctionnent aussi, même quand 
   | `library` | Reprendre la lecture, à regarder plus tard, séries (avec l'adresse de l'épisode suivant), historique, playlists |
   | `subtitles` | Recherche sur OpenSubtitles (votre clé), en affiche un sur la vidéo, les désactive |
   | `sleep_timer` | Démarre la minuterie de mise en veille, la règle sur « fin de cette vidéo », l'annule ou la lit |
-- **Sécurité :** désactivé par défaut. Il n'écoute que sur `127.0.0.1` ; chaque requête doit fournir le jeton (**Nouveau jeton** le remplace), désigner cet ordinateur comme hôte et ne pas venir d'une page web (les requêtes de navigateur sont refusées). Seuls les sites de la liste s'ouvrent, jamais une adresse arbitraire ; les groupes masqués par le contrôle parental sont exclus de toutes les réponses et ne peuvent pas être ouverts ; les paramètres, les profils et le code PIN ne peuvent pas être modifiés par ce biais. Chaque commande affiche une notification dans l'application.
+- **Sécurité :** désactivé par défaut. Il n'écoute que sur `127.0.0.1`, via TLS ; chaque requête doit fournir le jeton (**Nouveau jeton** le remplace), désigner cet ordinateur comme hôte et ne pas venir d'une page web (les requêtes de navigateur sont refusées). Seuls les sites de la liste s'ouvrent, jamais une adresse arbitraire ; les groupes masqués par le contrôle parental sont exclus de toutes les réponses et ne peuvent pas être ouverts ; les paramètres, les profils et le code PIN ne peuvent pas être modifiés par ce biais. Chaque commande affiche une notification dans l'application.
 - Depuis un autre ordinateur : redirigez le port via SSH (`ssh -L 7884:127.0.0.1:7884 <this computer>`) et utilisez la même commande là-bas.
 
 ### Synchronisation de liste d'anime
@@ -456,7 +459,7 @@ Toutes les données se trouvent dans le dossier de données utilisateur (partag�
 | macOS | `~/Library/Application Support/allstreams/` |
 
 Fichiers par profil : `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (recherches mémorisées), `accounts.json` (connexion AniList / MyAnimeList, jamais synchronisé ni sauvegardé).
-Fichiers globaux : `profiles.json` (profils et hachages de leur code PIN de contrôle parental), `site-list.json` (liste des sites téléchargée depuis GitHub), `site-health.json`, `site-overrides.json` (domaines des sites déplacés), `search-templates.json` (cache des modèles de recherche), `sync.json` (dossier de synchronisation de cet ordinateur), `analytics-id.json`, `mcp.json` (jeton de contrôle à distance de cet ordinateur).
+Fichiers globaux : `profiles.json` (profils et hachages de leur code PIN de contrôle parental), `site-list.json` (liste des sites téléchargée depuis GitHub), `site-health.json`, `site-overrides.json` (domaines des sites déplacés), `search-templates.json` (cache des modèles de recherche), `sync.json` (dossier de synchronisation de cet ordinateur), `analytics-id.json`, `mcp.json` (jeton de contrôle à distance de cet ordinateur), `mcp-cert.pem` / `mcp-key.pem` (son certificat HTTPS et sa clé privée, créés sur cet ordinateur).
 Le profil par défaut utilise le dossier lui-même ; les autres profils se trouvent dans `profiles/<id>/`.
 
 **Synchronisation :** Paramètres → Données et synchronisation → Choisir un dossier… : sur chaque ordinateur, choisissez un dossier que Dropbox, iCloud Drive, OneDrive, Syncthing ou un service similaire garde synchronisé. Les favoris, la bibliothèque, l'historique, les séries, les statistiques et les paramètres du profil actif y sont écrits dans `AllStreams-sync.json` (autres profils : `AllStreams-sync-<nom>.json`) lorsqu'ils changent. Quand un ordinateur trouve des données plus récentes écrites par un autre, il demande s'il faut les charger (l'application redémarre) ou garder les siennes. Le dernier site et la dernière page restent propres à chaque ordinateur.

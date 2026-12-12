@@ -377,5 +377,7 @@
   "mcpNewToken": "Nový token",
   "mcpRunning": "Naslouchá na {address}",
   "mcpPortBusy": "Port {port} je obsazený: zvolte jiný.",
-  "mcpNotice": "Dálkové ovládání: {action}"
+  "mcpNotice": "Dálkové ovládání: {action}",
+  "mcpCert": "Certifikát",
+  "mcpCertDesc": "Připojení je šifrované (HTTPS) certifikátem vytvořeným na tomto počítači. Claude Code mu musí důvěřovat: proto zkopírovaný příkaz začíná řádkem NODE_EXTRA_CA_CERTS. Vložte tento řádek do profilu svého shellu (ve Windows ho jednou spusťte), pak otevřete nový terminál a spusťte druhý řádek."
 }

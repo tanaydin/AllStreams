@@ -313,8 +313,11 @@
 
 ### 远程控制（MCP）
 - 设置 → 网络 → **远程控制（MCP）** 会启动内置的 [MCP](https://modelcontextprotocol.io) 服务器，让 Claude（Claude Code、Claude Desktop）或任何其他 MCP 客户端操控应用：“找到《沙丘》并播放”、“暂停”、“这一集还剩多少？”。
-- **复制 Claude Code 命令** 会复制添加它的那一行，例如：
-  `claude mcp add --transport http allstreams http://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+- 连接使用 **HTTPS**，证书在本机生成（数据文件夹中的 `mcp-cert.pem`；其 SHA-256 指纹显示在设置的“证书”中）。Claude Code 需要通过 `NODE_EXTRA_CA_CERTS` 信任它。
+- **复制 Claude Code 命令** 会复制两行，例如在 Linux / macOS 上：
+  `export NODE_EXTRA_CA_CERTS="$HOME/.config/allstreams/mcp-cert.pem"`
+  `claude mcp add --transport http allstreams https://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+  把第一行放进 shell 配置文件（`~/.bashrc`、`~/.zshrc`；在 Windows 上是一条只需运行一次的 `setx` 命令），打开新终端并运行第二行。如果你已经为其他证书使用了 `NODE_EXTRA_CA_CERTS`，请把两个证书放在同一个文件中。
 - 工具：
 
   | 工具 | 作用 |
@@ -327,7 +330,7 @@
   | `library` | 继续观看、稍后观看、剧集（附下一集的地址）、历史、播放列表 |
   | `subtitles` | 搜索 OpenSubtitles（使用你的密钥），在视频上显示一个字幕，关闭字幕 |
   | `sleep_timer` | 启动睡眠定时器、设为“本视频结束时”、取消或读取其状态 |
-- **安全：** 默认关闭。只在 `127.0.0.1` 上监听；每个请求都需要令牌（**新令牌** 会替换它），必须把本机指定为主机，且不能来自网页（浏览器请求会被拒绝）。只会打开列表中的站点，绝不会打开任意地址；被家长锁隐藏的分组不会出现在任何响应中，也无法打开；无法通过这种方式更改设置、个人资料和 PIN。每条命令都会在应用中显示通知。
+- **安全：** 默认关闭。只在 `127.0.0.1` 上通过 TLS 监听；每个请求都需要令牌（**新令牌** 会替换它），必须把本机指定为主机，且不能来自网页（浏览器请求会被拒绝）。只会打开列表中的站点，绝不会打开任意地址；被家长锁隐藏的分组不会出现在任何响应中，也无法打开；无法通过这种方式更改设置、个人资料和 PIN。每条命令都会在应用中显示通知。
 - 从另一台电脑使用：通过 SSH 转发端口（`ssh -L 7884:127.0.0.1:7884 <this computer>`），然后在那里使用同一条命令。
 
 ### 动画列表同步
@@ -456,7 +459,7 @@ GitHub Actions（`.github/workflows/build.yml`）会运行两套测试，然后�
 | macOS | `~/Library/Application Support/allstreams/` |
 
 每个个人资料的文件：`settings.json`、`favorites.json`、`library.json`、`history.json`、`stats.json`、`series.json`、`searches.json`（记住的搜索）、`accounts.json`（AniList / MyAnimeList 登录信息，从不同步或备份）。
-全局文件：`profiles.json`（个人资料及其家长锁 PIN 哈希）、`site-list.json`（从 GitHub 下载的站点列表）、`site-health.json`、`site-overrides.json`（已迁移站点的域名）、`search-templates.json`（搜索模板缓存）、`sync.json`（本机的同步文件夹）、`analytics-id.json`、`mcp.json`（本机的远程控制令牌）。
+全局文件：`profiles.json`（个人资料及其家长锁 PIN 哈希）、`site-list.json`（从 GitHub 下载的站点列表）、`site-health.json`、`site-overrides.json`（已迁移站点的域名）、`search-templates.json`（搜索模板缓存）、`sync.json`（本机的同步文件夹）、`analytics-id.json`、`mcp.json`（本机的远程控制令牌）、`mcp-cert.pem` / `mcp-key.pem`（其 HTTPS 证书和私钥，在本机生成）。
 默认个人资料直接使用该文件夹；其他个人资料位于 `profiles/<id>/`。
 
 **同步：** 设置 → 数据与同步 → 选择文件夹…：在每台电脑上选择一个由 Dropbox、iCloud Drive、OneDrive、Syncthing 或类似工具保持同步的文件夹。当前个人资料的收藏、媒体库、历史记录、剧集、统计和设置在发生变化时会以 `AllStreams-sync.json`（其他个人资料：`AllStreams-sync-<name>.json`）写入其中。当一台电脑发现另一台电脑写入的较新数据时，会询问是加载它（应用将重启）还是保留自己的数据。上次的站点和页面按电脑分别保存。

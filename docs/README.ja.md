@@ -313,8 +313,11 @@ TMDB の候補をクリックすると、検索の進行に合わせて、それ
 
 ### リモート操作（MCP）
 - 設定 → ネットワーク → **リモート操作（MCP）** で内蔵の [MCP](https://modelcontextprotocol.io) サーバーが起動し、Claude（Claude Code、Claude Desktop）やほかの MCP クライアントからアプリを操作できます。例:「デューンを探して再生して」「一時停止」「このエピソードはあとどれくらい？」。
-- **Claude Code コマンドをコピー** で、サーバーを追加する次のような行がコピーされます:
-  `claude mcp add --transport http allstreams http://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+- 接続は **HTTPS** で、このパソコンで作成した証明書を使います（データフォルダーの `mcp-cert.pem`。SHA-256 フィンガープリントは設定の「証明書」に表示されます）。Claude Code には `NODE_EXTRA_CA_CERTS` でこの証明書を信頼させる必要があります。
+- **Claude Code コマンドをコピー** で 2 行がコピーされます。たとえば Linux / macOS では:
+  `export NODE_EXTRA_CA_CERTS="$HOME/.config/allstreams/mcp-cert.pem"`
+  `claude mcp add --transport http allstreams https://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+  1 行目をシェルのプロファイル（`~/.bashrc`、`~/.zshrc`。Windows では一度だけ実行する `setx` の行）に追加し、新しいターミナルを開いて 2 行目を実行します。すでに別の証明書に `NODE_EXTRA_CA_CERTS` を使っている場合は、両方の証明書を 1 つのファイルにまとめてください。
 - ツール:
 
   | ツール | 内容 |
@@ -327,7 +330,7 @@ TMDB の候補をクリックすると、検索の進行に合わせて、それ
   | `library` | 続きから視聴、後で見る、シリーズ（次のエピソードのアドレス付き）、履歴、プレイリスト |
   | `subtitles` | OpenSubtitles を検索（自分のキー）、字幕を動画に表示、字幕をオフにする |
   | `sleep_timer` | スリープタイマーの開始、「この動画が終わったら」の設定、キャンセル、状態の取得 |
-- **安全性:** 既定ではオフです。`127.0.0.1` でのみ待ち受け、すべてのリクエストにはトークンが必要です（**新しいトークン** で置き換え）。ホストとしてこのパソコンを指定する必要があり、ウェブページからのリクエストは受け付けません（ブラウザーからのリクエストは拒否）。開けるのはリストにあるサイトだけで、任意のアドレスは開きません。ペアレンタルロックで非表示のグループはどの応答にも含まれず、開くこともできません。設定、プロフィール、PIN はこの方法では変更できません。どのコマンドでもアプリに通知が表示されます。
+- **安全性:** 既定ではオフです。`127.0.0.1` でのみ TLS で待ち受け、すべてのリクエストにはトークンが必要です（**新しいトークン** で置き換え）。ホストとしてこのパソコンを指定する必要があり、ウェブページからのリクエストは受け付けません（ブラウザーからのリクエストは拒否）。開けるのはリストにあるサイトだけで、任意のアドレスは開きません。ペアレンタルロックで非表示のグループはどの応答にも含まれず、開くこともできません。設定、プロフィール、PIN はこの方法では変更できません。どのコマンドでもアプリに通知が表示されます。
 - 別のパソコンから使う場合: SSH でポートを転送し（`ssh -L 7884:127.0.0.1:7884 <this computer>`）、そこで同じコマンドを使います。
 
 ### アニメリストの同期
@@ -456,7 +459,7 @@ GitHub Actions（`.github/workflows/build.yml`）は両方のテストスイー�
 | macOS | `~/Library/Application Support/allstreams/` |
 
 プロフィールごとのファイル: `settings.json`、`favorites.json`、`library.json`、`history.json`、`stats.json`、`series.json`、`searches.json`（記憶した検索）、`accounts.json`（AniList / MyAnimeList のログイン。同期やバックアップには含まれません）。
-共通ファイル: `profiles.json`（プロフィールとそのペアレンタルロック PIN のハッシュ）、`site-list.json`（GitHub からダウンロードしたサイト一覧）、`site-health.json`、`site-overrides.json`（移転したサイトのドメイン）、`search-templates.json`（検索テンプレートのキャッシュ）、`sync.json`（このコンピューターの同期フォルダ）、`analytics-id.json`、`mcp.json`（このパソコンのリモート操作用トークン）。
+共通ファイル: `profiles.json`（プロフィールとそのペアレンタルロック PIN のハッシュ）、`site-list.json`（GitHub からダウンロードしたサイト一覧）、`site-health.json`、`site-overrides.json`（移転したサイトのドメイン）、`search-templates.json`（検索テンプレートのキャッシュ）、`sync.json`（このコンピューターの同期フォルダ）、`analytics-id.json`、`mcp.json`（このパソコンのリモート操作用トークン）、`mcp-cert.pem` / `mcp-key.pem`（その HTTPS 証明書と秘密鍵。このパソコンで作成）。
 既定のプロフィールはフォルダ自体を使用し、その他のプロフィールは `profiles/<id>/` に保存されます。
 
 **同期:** 設定 → データと同期 → フォルダーを選択…: 各コンピューターで、Dropbox、iCloud Drive、OneDrive、Syncthing などが同期しているフォルダを選びます。アクティブなプロフィールのお気に入り、ライブラリ、履歴、シリーズ、統計、設定は、変更されるたびにそこへ `AllStreams-sync.json`（その他のプロフィール: `AllStreams-sync-<name>.json`）として書き出されます。別のコンピューターが書き込んだ新しいデータが見つかると、それを読み込む（アプリが再起動します）か、手元のデータを保持するかを尋ねます。最後のサイトとページはコンピューターごとに保持されます。

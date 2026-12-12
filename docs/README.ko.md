@@ -313,8 +313,11 @@ TMDB 결과를 클릭하면 검색이 진행되는 동안 어느 사이트에 �
 
 ### 원격 제어(MCP)
 - 설정 → 네트워크 → **원격 제어(MCP)** 를 켜면 내장 [MCP](https://modelcontextprotocol.io) 서버가 시작되어 Claude(Claude Code, Claude Desktop)나 다른 MCP 클라이언트가 앱을 조작할 수 있습니다: "듄 찾아서 재생해 줘", "일시 정지", "이 에피소드 얼마나 남았어?".
-- **Claude Code 명령 복사** 는 서버를 추가하는 줄을 복사합니다. 예:
-  `claude mcp add --transport http allstreams http://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+- 연결은 이 컴퓨터에서 만든 인증서를 사용하는 **HTTPS**입니다(데이터 폴더의 `mcp-cert.pem`, SHA-256 지문은 설정의 "인증서"에 표시됨). Claude Code가 `NODE_EXTRA_CA_CERTS`로 이 인증서를 신뢰하도록 해야 합니다.
+- **Claude Code 명령 복사** 는 두 줄을 복사합니다. 예를 들어 Linux / macOS에서는:
+  `export NODE_EXTRA_CA_CERTS="$HOME/.config/allstreams/mcp-cert.pem"`
+  `claude mcp add --transport http allstreams https://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+  첫 번째 줄을 셸 프로필(`~/.bashrc`, `~/.zshrc`, Windows에서는 한 번만 실행하는 `setx` 줄)에 넣고, 새 터미널을 열어 두 번째 줄을 실행합니다. 이미 다른 인증서에 `NODE_EXTRA_CA_CERTS`를 쓰고 있다면 두 인증서를 하나의 파일에 넣으세요.
 - 도구:
 
   | 도구 | 하는 일 |
@@ -327,7 +330,7 @@ TMDB 결과를 클릭하면 검색이 진행되는 동안 어느 사이트에 �
   | `library` | 이어 보기, 나중에 보기, 시리즈(다음 에피소드 주소 포함), 기록, 재생목록 |
   | `subtitles` | OpenSubtitles 검색(본인 키), 동영상 위에 자막 표시, 자막 끄기 |
   | `sleep_timer` | 취침 타이머 시작, "이 동영상이 끝나면" 설정, 취소 또는 상태 확인 |
-- **안전:** 기본값은 꺼짐입니다. `127.0.0.1`에서만 대기하며, 모든 요청에는 토큰이 필요하고(**새 토큰** 으로 교체), 호스트로 이 컴퓨터를 지정해야 하며, 웹 페이지에서 온 요청은 받지 않습니다(브라우저 요청은 거부). 목록에 있는 사이트만 열리고 임의의 주소는 절대 열리지 않습니다. 자녀 보호 잠금으로 숨겨진 그룹은 모든 응답에서 빠지며 열 수도 없습니다. 설정, 프로필, PIN은 이 방법으로 바꿀 수 없습니다. 모든 명령은 앱에 알림을 표시합니다.
+- **안전:** 기본값은 꺼짐입니다. `127.0.0.1`에서만 TLS로 대기하며, 모든 요청에는 토큰이 필요하고(**새 토큰** 으로 교체), 호스트로 이 컴퓨터를 지정해야 하며, 웹 페이지에서 온 요청은 받지 않습니다(브라우저 요청은 거부). 목록에 있는 사이트만 열리고 임의의 주소는 절대 열리지 않습니다. 자녀 보호 잠금으로 숨겨진 그룹은 모든 응답에서 빠지며 열 수도 없습니다. 설정, 프로필, PIN은 이 방법으로 바꿀 수 없습니다. 모든 명령은 앱에 알림을 표시합니다.
 - 다른 컴퓨터에서: SSH로 포트를 전달하고(`ssh -L 7884:127.0.0.1:7884 <this computer>`) 그곳에서 같은 명령을 사용합니다.
 
 ### 애니메이션 목록 동기화
@@ -456,7 +459,7 @@ GitHub Actions(`.github/workflows/build.yml`)는 두 테스트 모음을 실행�
 | macOS | `~/Library/Application Support/allstreams/` |
 
 프로필별 파일: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json`(저장된 검색), `accounts.json`(AniList / MyAnimeList 로그인, 동기화나 백업에 절대 포함되지 않음).
-전역 파일: `profiles.json`(프로필 및 자녀 보호 잠금 PIN 해시), `site-list.json`(GitHub에서 내려받은 사이트 목록), `site-health.json`, `site-overrides.json`(이전한 사이트 도메인), `search-templates.json`(검색 템플릿 캐시), `sync.json`(이 컴퓨터의 동기화 폴더), `analytics-id.json`, `mcp.json`(이 컴퓨터의 원격 제어 토큰).
+전역 파일: `profiles.json`(프로필 및 자녀 보호 잠금 PIN 해시), `site-list.json`(GitHub에서 내려받은 사이트 목록), `site-health.json`, `site-overrides.json`(이전한 사이트 도메인), `search-templates.json`(검색 템플릿 캐시), `sync.json`(이 컴퓨터의 동기화 폴더), `analytics-id.json`, `mcp.json`(이 컴퓨터의 원격 제어 토큰), `mcp-cert.pem` / `mcp-key.pem`(HTTPS 인증서와 개인 키, 이 컴퓨터에서 생성).
 기본 프로필은 폴더 자체를 사용하고, 다른 프로필은 `profiles/<id>/`에 저장됩니다.
 
 **동기화:** 설정 → 데이터 및 동기화 → 폴더 선택…: 각 컴퓨터에서 Dropbox, iCloud Drive, OneDrive, Syncthing 등이 동기화하는 폴더를 고릅니다. 활성 프로필의 즐겨찾기, 라이브러리, 기록, 시리즈, 통계, 설정이 변경될 때마다 그곳에 `AllStreams-sync.json`(다른 프로필: `AllStreams-sync-<name>.json`)으로 저장됩니다. 다른 컴퓨터가 저장한 더 새로운 데이터를 발견하면 그것을 불러올지(앱이 다시 시작됨) 자신의 데이터를 유지할지 묻습니다. 마지막 사이트와 페이지는 컴퓨터별로 유지됩니다.

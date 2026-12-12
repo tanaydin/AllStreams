@@ -377,5 +377,7 @@
   "mcpNewToken": "رمز جديد",
   "mcpRunning": "يستمع على {address}",
   "mcpPortBusy": "المنفذ {port} مستخدم: اختر منفذًا آخر.",
-  "mcpNotice": "التحكم عن بُعد: {action}"
+  "mcpNotice": "التحكم عن بُعد: {action}",
+  "mcpCert": "الشهادة",
+  "mcpCertDesc": "الاتصال مشفّر (HTTPS) بشهادة أُنشئت على هذا الكمبيوتر. يجب أن يثق Claude Code بها: لذلك يبدأ الأمر المنسوخ بسطر NODE_EXTRA_CA_CERTS. ضع هذا السطر في ملف تعريف الصدفة (shell) لديك (وعلى Windows شغّله مرة واحدة)، ثم افتح طرفية جديدة وشغّل السطر الثاني."
 }

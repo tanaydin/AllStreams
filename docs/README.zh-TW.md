@@ -313,8 +313,11 @@
 
 ### 遠端控制（MCP）
 - 設定 → 網路 → **遠端控制（MCP）** 會啟動內建的 [MCP](https://modelcontextprotocol.io) 伺服器，讓 Claude（Claude Code、Claude Desktop）或任何其他 MCP 用戶端操控應用程式：「找到《沙丘》並播放」、「暫停」、「這一集還剩多久？」。
-- **複製 Claude Code 指令** 會複製加入它的那一行，例如：
-  `claude mcp add --transport http allstreams http://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+- 連線使用 **HTTPS**，憑證在這台電腦上產生（資料資料夾中的 `mcp-cert.pem`；其 SHA-256 指紋顯示在設定的「憑證」中）。Claude Code 需要透過 `NODE_EXTRA_CA_CERTS` 信任它。
+- **複製 Claude Code 指令** 會複製兩行，例如在 Linux / macOS 上：
+  `export NODE_EXTRA_CA_CERTS="$HOME/.config/allstreams/mcp-cert.pem"`
+  `claude mcp add --transport http allstreams https://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+  將第一行放進 shell 設定檔（`~/.bashrc`、`~/.zshrc`；在 Windows 上是一行只需執行一次的 `setx`），開啟新的終端機並執行第二行。如果你已經為其他憑證使用 `NODE_EXTRA_CA_CERTS`，請將兩個憑證放在同一個檔案中。
 - 工具：
 
   | 工具 | 功能 |
@@ -327,7 +330,7 @@
   | `library` | 繼續觀看、稍後觀看、影集（附下一集的網址）、觀看紀錄、播放清單 |
   | `subtitles` | 搜尋 OpenSubtitles（使用你的金鑰），在影片上顯示一個字幕，關閉字幕 |
   | `sleep_timer` | 啟動睡眠計時器、設為「本影片結束時」、取消或讀取其狀態 |
-- **安全：** 預設關閉。只在 `127.0.0.1` 上監聽；每個請求都需要權杖（**新權杖** 會取代它），必須將這台電腦指定為主機，且不能來自網頁（瀏覽器請求會被拒絕）。只會開啟清單中的網站，絕不會開啟任意網址；被家長鎖隱藏的群組不會出現在任何回應中，也無法開啟；無法透過這種方式變更設定、設定檔和 PIN。每個指令都會在應用程式中顯示通知。
+- **安全：** 預設關閉。只在 `127.0.0.1` 上透過 TLS 監聽；每個請求都需要權杖（**新權杖** 會取代它），必須將這台電腦指定為主機，且不能來自網頁（瀏覽器請求會被拒絕）。只會開啟清單中的網站，絕不會開啟任意網址；被家長鎖隱藏的群組不會出現在任何回應中，也無法開啟；無法透過這種方式變更設定、設定檔和 PIN。每個指令都會在應用程式中顯示通知。
 - 從另一台電腦使用：透過 SSH 轉送連接埠（`ssh -L 7884:127.0.0.1:7884 <this computer>`），然後在那裡使用同一個指令。
 
 ### 動畫清單同步
@@ -456,7 +459,7 @@ GitHub Actions（`.github/workflows/build.yml`）會執行兩套測試，接著�
 | macOS | `~/Library/Application Support/allstreams/` |
 
 各設定檔的檔案：`settings.json`、`favorites.json`、`library.json`、`history.json`、`stats.json`、`series.json`、`searches.json`（記住的搜尋）、`accounts.json`（AniList / MyAnimeList 登入資訊，絕不同步或備份）。
-全域檔案：`profiles.json`（設定檔及其家長鎖 PIN 雜湊值）、`site-list.json`（從 GitHub 下載的網站清單）、`site-health.json`、`site-overrides.json`（已遷移網站的網域）、`search-templates.json`（搜尋範本快取）、`sync.json`（這台電腦的同步資料夾）、`analytics-id.json`、`mcp.json`（這台電腦的遠端控制權杖）。
+全域檔案：`profiles.json`（設定檔及其家長鎖 PIN 雜湊值）、`site-list.json`（從 GitHub 下載的網站清單）、`site-health.json`、`site-overrides.json`（已遷移網站的網域）、`search-templates.json`（搜尋範本快取）、`sync.json`（這台電腦的同步資料夾）、`analytics-id.json`、`mcp.json`（這台電腦的遠端控制權杖）、`mcp-cert.pem` / `mcp-key.pem`（其 HTTPS 憑證和私密金鑰，在這台電腦上產生）。
 預設設定檔直接使用該資料夾；其他設定檔位於 `profiles/<id>/`。
 
 **同步：** 設定 → 資料與同步 → 選擇資料夾…：在每台電腦上選擇一個由 Dropbox、iCloud Drive、OneDrive、Syncthing 或類似工具保持同步的資料夾。使用中設定檔的我的最愛、媒體庫、觀看紀錄、影集、統計和設定在有變更時會以 `AllStreams-sync.json`（其他設定檔：`AllStreams-sync-<name>.json`）寫入其中。當一台電腦發現另一台電腦寫入的較新資料時，會詢問要載入它（應用程式將重新啟動）還是保留自己的資料。上次的網站和頁面依電腦分別保存。

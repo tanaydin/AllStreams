@@ -377,5 +377,7 @@
   "mcpNewToken": "Nowy token",
   "mcpRunning": "Nasłuchuje na {address}",
   "mcpPortBusy": "Port {port} jest zajęty: wybierz inny.",
-  "mcpNotice": "Zdalne sterowanie: {action}"
+  "mcpNotice": "Zdalne sterowanie: {action}",
+  "mcpCert": "Certyfikat",
+  "mcpCertDesc": "Połączenie jest szyfrowane (HTTPS) certyfikatem utworzonym na tym komputerze. Claude Code musi mu ufać: dlatego skopiowane polecenie zaczyna się od wiersza NODE_EXTRA_CA_CERTS. Dodaj ten wiersz do profilu powłoki (w systemie Windows uruchom go raz), a następnie otwórz nowy terminal i uruchom drugi wiersz."
 }

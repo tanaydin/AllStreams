@@ -377,5 +377,7 @@
   "mcpNewToken": "新しいトークン",
   "mcpRunning": "{address} で待機中",
   "mcpPortBusy": "ポート {port} は使用中です。別のポートを選んでください。",
-  "mcpNotice": "リモート操作: {action}"
+  "mcpNotice": "リモート操作: {action}",
+  "mcpCert": "証明書",
+  "mcpCertDesc": "接続は、このコンピューターで作成した証明書で暗号化（HTTPS）されています。Claude Code がこの証明書を信頼する必要があるため、コピーされるコマンドは NODE_EXTRA_CA_CERTS の行で始まります。この行をシェルのプロファイルに追加し（Windows では一度実行）、新しいターミナルを開いて 2 行目を実行してください。"
 }

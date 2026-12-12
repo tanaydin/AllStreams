@@ -38,6 +38,15 @@ function checkRequest(req, { port, token }) {
 }
 
 // The command that adds this server to Claude Code
-const claudeCommand = (port, token) => `claude mcp add --transport http allstreams http://127.0.0.1:${port}/mcp --header "Authorization: Bearer ${token}"`;
+const claudeCommand = (port, token) => `claude mcp add --transport http allstreams https://127.0.0.1:${port}/mcp --header "Authorization: Bearer ${token}"`;
 
-module.exports = { DEFAULT_PORT, newToken, validPort, checkRequest, claudeCommand };
+// Makes Claude Code trust this computer's certificate (services/mcp-cert.js): Windows keeps it
+// with setx; elsewhere the line goes into the shell profile (~/.bashrc, ~/.zshrc)
+const certEnvLine = (file, platform = process.platform) => (platform === 'win32'
+  ? `setx NODE_EXTRA_CA_CERTS "${file}"`
+  : `export NODE_EXTRA_CA_CERTS="${file}"`);
+
+// What "Copy Claude Code command" copies: trust the certificate, then add the server
+const setupText = (port, token, file, platform = process.platform) => certEnvLine(file, platform) + '\n' + claudeCommand(port, token);
+
+module.exports = { DEFAULT_PORT, newToken, validPort, checkRequest, claudeCommand, certEnvLine, setupText };

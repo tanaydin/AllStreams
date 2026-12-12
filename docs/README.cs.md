@@ -313,8 +313,11 @@ Fungují i multimediální klávesy klávesnice a sluchátek, a to i když je Al
 
 ### Dálkové ovládání (MCP)
 - Nastavení → Síť → **Dálkové ovládání (MCP)** spustí vestavěný server [MCP](https://modelcontextprotocol.io), takže Claude (Claude Code, Claude Desktop) nebo jakýkoli jiný klient MCP může aplikaci ovládat: „najdi Dunu a pusť ji“, „pauza“, „kolik zbývá z tohoto dílu?“.
-- **Kopírovat příkaz pro Claude Code** zkopíruje řádek, který jej přidá, například:
-  `claude mcp add --transport http allstreams http://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+- Spojení probíhá přes **HTTPS**, s certifikátem vytvořeným na tomto počítači (`mcp-cert.pem` ve složce s daty; jeho otisk SHA-256 je v nastavení pod „Certifikát“). Claude Code mu musí důvěřovat přes `NODE_EXTRA_CA_CERTS`.
+- **Kopírovat příkaz pro Claude Code** zkopíruje dva řádky, například v Linuxu / macOS:
+  `export NODE_EXTRA_CA_CERTS="$HOME/.config/allstreams/mcp-cert.pem"`
+  `claude mcp add --transport http allstreams https://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+  První řádek vložte do profilu shellu (`~/.bashrc`, `~/.zshrc`; ve Windows je to řádek `setx`, který se spustí jednou), otevřete nový terminál a spusťte druhý řádek. Pokud už `NODE_EXTRA_CA_CERTS` používáte pro jiný certifikát, dejte oba certifikáty do jednoho souboru.
 - Nástroje:
 
   | Nástroj | Co dělá |
@@ -327,7 +330,7 @@ Fungují i multimediální klávesy klávesnice a sluchátek, a to i když je Al
   | `library` | Pokračovat ve sledování, podívat se později, seriály (s adresou dalšího dílu), historie, playlisty |
   | `subtitles` | Hledá na OpenSubtitles (váš klíč), zobrazí jedny titulky přes video, vypne je |
   | `sleep_timer` | Spustí časovač vypnutí, nastaví „konec tohoto videa“, zruší ho nebo zjistí jeho stav |
-- **Zabezpečení:** ve výchozím stavu vypnuto. Naslouchá jen na `127.0.0.1`; každý požadavek potřebuje token (**Nový token** jej nahradí), musí jako hostitele uvádět tento počítač a nesmí přijít z webové stránky (požadavky prohlížeče se odmítají). Otevřou se jen weby ze seznamu, nikdy libovolná adresa; skupiny skryté rodičovským zámkem chybí ve všech odpovědích a nelze je otevřít; nastavení, profily a PIN tímto způsobem změnit nelze. Každý příkaz zobrazí v aplikaci oznámení.
+- **Zabezpečení:** ve výchozím stavu vypnuto. Naslouchá jen na `127.0.0.1`, přes TLS; každý požadavek potřebuje token (**Nový token** jej nahradí), musí jako hostitele uvádět tento počítač a nesmí přijít z webové stránky (požadavky prohlížeče se odmítají). Otevřou se jen weby ze seznamu, nikdy libovolná adresa; skupiny skryté rodičovským zámkem chybí ve všech odpovědích a nelze je otevřít; nastavení, profily a PIN tímto způsobem změnit nelze. Každý příkaz zobrazí v aplikaci oznámení.
 - Z jiného počítače: přesměrujte port přes SSH (`ssh -L 7884:127.0.0.1:7884 <this computer>`) a použijte tam stejný příkaz.
 
 ### Synchronizace seznamu anime
@@ -456,7 +459,7 @@ Všechna data jsou ve složce uživatelských dat (sdílí ji vývojová i zabal
 | macOS | `~/Library/Application Support/allstreams/` |
 
 Soubory pro každý profil: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (zapamatovaná hledání), `accounts.json` (přihlášení k AniList / MyAnimeList, nikdy se nesynchronizuje ani nezálohuje).
-Globální soubory: `profiles.json` (profily a hashe PIN jejich rodičovského zámku), `site-list.json` (seznam webů stažený z GitHubu), `site-health.json`, `site-overrides.json` (domény přesunutých webů), `search-templates.json` (mezipaměť šablon hledání), `sync.json` (složka synchronizace tohoto počítače), `analytics-id.json`, `mcp.json` (token dálkového ovládání tohoto počítače).
+Globální soubory: `profiles.json` (profily a hashe PIN jejich rodičovského zámku), `site-list.json` (seznam webů stažený z GitHubu), `site-health.json`, `site-overrides.json` (domény přesunutých webů), `search-templates.json` (mezipaměť šablon hledání), `sync.json` (složka synchronizace tohoto počítače), `analytics-id.json`, `mcp.json` (token dálkového ovládání tohoto počítače), `mcp-cert.pem` / `mcp-key.pem` (jeho certifikát HTTPS a soukromý klíč, vytvořené na tomto počítači).
 Výchozí profil používá samotnou složku; ostatní profily jsou v `profiles/<id>/`.
 
 **Synchronizace:** Nastavení → Data a synchronizace → Vybrat složku…: na každém počítači vyberte složku, kterou synchronizuje Dropbox, iCloud Drive, OneDrive, Syncthing nebo podobná služba. Oblíbené, knihovna, historie, seriály, statistiky a nastavení aktivního profilu se tam při každé změně zapisují jako `AllStreams-sync.json` (ostatní profily: `AllStreams-sync-<name>.json`). Když počítač najde novější data zapsaná jiným počítačem, zeptá se, zda je načíst (aplikace se restartuje), nebo ponechat vlastní. Poslední web a stránka zůstávají pro každý počítač zvlášť.

@@ -377,5 +377,7 @@
   "mcpNewToken": "Token baru",
   "mcpRunning": "Mendengarkan di {address}",
   "mcpPortBusy": "Port {port} sedang dipakai: pilih port lain.",
-  "mcpNotice": "Kendali jarak jauh: {action}"
+  "mcpNotice": "Kendali jarak jauh: {action}",
+  "mcpCert": "Sertifikat",
+  "mcpCertDesc": "Koneksi dienkripsi (HTTPS) dengan sertifikat yang dibuat di komputer ini. Claude Code harus memercayainya: karena itu perintah yang disalin diawali baris NODE_EXTRA_CA_CERTS. Masukkan baris itu ke profil shell Anda (di Windows jalankan sekali), lalu buka terminal baru dan jalankan baris kedua."
 }

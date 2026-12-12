@@ -377,5 +377,7 @@
   "mcpNewToken": "新權杖",
   "mcpRunning": "正在監聽 {address}",
   "mcpPortBusy": "連接埠 {port} 已被占用：請選擇其他連接埠。",
-  "mcpNotice": "遠端控制：{action}"
+  "mcpNotice": "遠端控制：{action}",
+  "mcpCert": "憑證",
+  "mcpCertDesc": "連線使用在這台電腦上產生的憑證加密（HTTPS）。Claude Code 必須信任此憑證：因此複製的指令以一行 NODE_EXTRA_CA_CERTS 開頭。請將這一行加入你的 shell 設定檔（在 Windows 上執行一次即可），然後開啟新的終端機並執行第二行。"
 }

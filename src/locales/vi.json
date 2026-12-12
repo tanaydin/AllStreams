@@ -377,5 +377,7 @@
   "mcpNewToken": "Token mới",
   "mcpRunning": "Đang lắng nghe tại {address}",
   "mcpPortBusy": "Cổng {port} đang được dùng: hãy chọn cổng khác.",
-  "mcpNotice": "Điều khiển từ xa: {action}"
+  "mcpNotice": "Điều khiển từ xa: {action}",
+  "mcpCert": "Chứng chỉ",
+  "mcpCertDesc": "Kết nối được mã hóa (HTTPS) bằng một chứng chỉ tạo trên máy tính này. Claude Code phải tin cậy chứng chỉ đó: vì vậy lệnh đã sao chép bắt đầu bằng một dòng NODE_EXTRA_CA_CERTS. Hãy đặt dòng này vào hồ sơ shell của bạn (trên Windows chạy nó một lần), sau đó mở terminal mới và chạy dòng thứ hai."
 }

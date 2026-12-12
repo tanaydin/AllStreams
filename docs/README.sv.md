@@ -313,8 +313,11 @@ Dessa fungerar när sajten har fokus, på sidans huvudvideo (även inuti en ifra
 
 ### Fjärrstyrning (MCP)
 - Inställningar → Nätverk → **Fjärrstyrning (MCP)** startar en inbyggd [MCP](https://modelcontextprotocol.io)-server, så att Claude (Claude Code, Claude Desktop) eller någon annan MCP-klient kan styra appen: "hitta Dune och spela den", "pausa", "hur mycket är kvar av det här avsnittet?".
-- **Kopiera Claude Code-kommando** kopierar raden som lägger till den, till exempel:
-  `claude mcp add --transport http allstreams http://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+- Anslutningen är **HTTPS**, med ett certifikat som skapats på den här datorn (`mcp-cert.pem` i datamappen; dess SHA-256-fingeravtryck visas i inställningarna under "Certifikat"). Claude Code måste lita på det via `NODE_EXTRA_CA_CERTS`.
+- **Kopiera Claude Code-kommando** kopierar två rader, till exempel på Linux / macOS:
+  `export NODE_EXTRA_CA_CERTS="$HOME/.config/allstreams/mcp-cert.pem"`
+  `claude mcp add --transport http allstreams https://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+  Lägg den första raden i din skalprofil (`~/.bashrc`, `~/.zshrc`; på Windows är det en `setx`-rad som körs en gång), öppna en ny terminal och kör den andra raden. Om du redan använder `NODE_EXTRA_CA_CERTS` för ett annat certifikat, lägg båda certifikaten i en fil.
 - Verktyg:
 
   | Verktyg | Vad det gör |
@@ -327,7 +330,7 @@ Dessa fungerar när sajten har fokus, på sidans huvudvideo (även inuti en ifra
   | `library` | Fortsätt titta, titta senare, serier (med nästa avsnitts adress), historik, spellistor |
   | `subtitles` | Söker på OpenSubtitles (din nyckel), visar en undertext över videon, stänger av dem |
   | `sleep_timer` | Startar sovtimern, ställer in "när den här videon slutar", avbryter eller läser av den |
-- **Säkerhet:** av som standard. Den lyssnar bara på `127.0.0.1`; varje begäran behöver token (**Ny token** ersätter den), måste ange den här datorn som värd och får inte komma från en webbsida (begäranden från webbläsare avvisas). Bara sajter i listan öppnas, aldrig en godtycklig adress; grupper som döljs av föräldralåset utelämnas ur alla svar och kan inte öppnas; inställningar, profiler och PIN-koden kan inte ändras på det här sättet. Varje kommando visar ett meddelande i appen.
+- **Säkerhet:** av som standard. Den lyssnar bara på `127.0.0.1`, över TLS; varje begäran behöver token (**Ny token** ersätter den), måste ange den här datorn som värd och får inte komma från en webbsida (begäranden från webbläsare avvisas). Bara sajter i listan öppnas, aldrig en godtycklig adress; grupper som döljs av föräldralåset utelämnas ur alla svar och kan inte öppnas; inställningar, profiler och PIN-koden kan inte ändras på det här sättet. Varje kommando visar ett meddelande i appen.
 - Från en annan dator: vidarebefordra porten över SSH (`ssh -L 7884:127.0.0.1:7884 <this computer>`) och använd samma kommando där.
 
 ### Synkning av animelista
@@ -456,7 +459,7 @@ All data finns i användardatamappen (utvecklings- och paketerade byggen delar d
 | macOS | `~/Library/Application Support/allstreams/` |
 
 Filer per profil: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (sparade sökningar), `accounts.json` (inloggning på AniList / MyAnimeList, synkas eller säkerhetskopieras aldrig).
-Globala filer: `profiles.json` (profiler och deras PIN-hashar för föräldralåset), `site-list.json` (sajtlistan nedladdad från GitHub), `site-health.json`, `site-overrides.json` (flyttade sajtdomäner), `search-templates.json` (cache för sökmallar), `sync.json` (den här datorns synkroniseringsmapp), `analytics-id.json`, `mcp.json` (den här datorns token för fjärrstyrning).
+Globala filer: `profiles.json` (profiler och deras PIN-hashar för föräldralåset), `site-list.json` (sajtlistan nedladdad från GitHub), `site-health.json`, `site-overrides.json` (flyttade sajtdomäner), `search-templates.json` (cache för sökmallar), `sync.json` (den här datorns synkroniseringsmapp), `analytics-id.json`, `mcp.json` (den här datorns token för fjärrstyrning), `mcp-cert.pem` / `mcp-key.pem` (dess HTTPS-certifikat och privata nyckel, skapade på den här datorn).
 Standardprofilen använder själva mappen; andra profiler finns i `profiles/<id>/`.
 
 **Synkronisering:** Inställningar → Data och synkronisering → Välj mapp…: välj på varje dator en mapp som Dropbox, iCloud Drive, OneDrive, Syncthing eller liknande håller synkroniserad. Den aktiva profilens favoriter, bibliotek, historik, serier, statistik och inställningar skrivs dit som `AllStreams-sync.json` (andra profiler: `AllStreams-sync-<name>.json`) när de ändras. När en dator hittar nyare data som en annan har skrivit frågar den om den ska läsa in den (appen startas om) eller behålla sin egen. Senaste sajt och sida förblir per dator.

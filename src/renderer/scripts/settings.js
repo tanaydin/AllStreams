@@ -389,6 +389,11 @@ function renderMcp(info = mcp) {
   mcp = info;
   $('mcpEnabled').checked = mcp.enabled;
   $('mcpOptions').hidden = !mcp.enabled;
+  // HTTPS: the certificate Claude Code has to trust (NODE_EXTRA_CA_CERTS)
+  $('mcpCertBox').hidden = !mcp.enabled || !mcp.certFile;
+  $('mcpCertFile').textContent = mcp.certFile || '';
+  $('mcpCertPrint').textContent = mcp.fingerprint || '';
+  $('mcpCopy').disabled = !mcp.command;
   if (document.activeElement !== $('mcpPort')) $('mcpPort').value = mcp.port;
   const st = $('mcpStatus');
   st.classList.toggle('error', !!mcp.error);
@@ -410,6 +415,9 @@ $('mcpCopy').addEventListener('click', async () => {
 });
 $('mcpToken').addEventListener('click', async () => renderMcp(await api.mcpTokenNew()));
 api.mcpInfo().then(renderMcp);
+// The server may have been turned on or off while this window stayed open (e.g. by a test or
+// another window): refresh when it comes back to the front
+window.addEventListener('focus', () => api.mcpInfo().then(renderMcp));
 
 // ---------- Side navigation: jump to a card, highlight the card in view ----------
 const navLinks = [...document.querySelectorAll('.settings-link')];

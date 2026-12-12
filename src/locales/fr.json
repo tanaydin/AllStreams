@@ -377,5 +377,7 @@
   "mcpNewToken": "Nouveau jeton",
   "mcpRunning": "À l'écoute sur {address}",
   "mcpPortBusy": "Le port {port} est déjà utilisé : choisissez-en un autre.",
-  "mcpNotice": "Contrôle à distance : {action}"
+  "mcpNotice": "Contrôle à distance : {action}",
+  "mcpCert": "Certificat",
+  "mcpCertDesc": "La connexion est chiffrée (HTTPS) avec un certificat créé sur cet ordinateur. Claude Code doit lui faire confiance : pour cela, la commande copiée commence par une ligne NODE_EXTRA_CA_CERTS. Ajoutez cette ligne à votre profil de shell (sous Windows, exécutez-la une fois), puis ouvrez un nouveau terminal et exécutez la deuxième ligne."
 }

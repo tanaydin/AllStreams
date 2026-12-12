@@ -313,8 +313,11 @@ Funcționează și tastele media ale tastaturii și căștilor, chiar și când 
 
 ### Control de la distanță (MCP)
 - Setări → Rețea → **Control de la distanță (MCP)** pornește un server [MCP](https://modelcontextprotocol.io) integrat, astfel încât Claude (Claude Code, Claude Desktop) sau orice alt client MCP să poată conduce aplicația: „găsește Dune și redă-l”, „pauză”, „cât a mai rămas din episodul ăsta?”.
-- **Copiază comanda Claude Code** copiază linia care îl adaugă, de exemplu:
-  `claude mcp add --transport http allstreams http://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+- Conexiunea este **HTTPS**, cu un certificat creat pe acest computer (`mcp-cert.pem` în folderul de date; amprenta sa SHA-256 apare în setări, la „Certificat”). Claude Code trebuie să aibă încredere în el prin `NODE_EXTRA_CA_CERTS`.
+- **Copiază comanda Claude Code** copiază două linii, de exemplu pe Linux / macOS:
+  `export NODE_EXTRA_CA_CERTS="$HOME/.config/allstreams/mcp-cert.pem"`
+  `claude mcp add --transport http allstreams https://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+  Pune prima linie în profilul shellului (`~/.bashrc`, `~/.zshrc`; pe Windows este o linie `setx`, rulată o singură dată), deschide un terminal nou și rulează a doua linie. Dacă folosești deja `NODE_EXTRA_CA_CERTS` pentru alt certificat, pune ambele certificate într-un singur fișier.
 - Instrumente:
 
   | Instrument | Ce face |
@@ -327,7 +330,7 @@ Funcționează și tastele media ale tastaturii și căștilor, chiar și când 
   | `library` | Continuă vizionarea, de văzut mai târziu, seriale (cu adresa episodului următor), istoric, playlisturi |
   | `subtitles` | Caută pe OpenSubtitles (cheia ta), afișează o subtitrare peste videoclip, le dezactivează |
   | `sleep_timer` | Pornește temporizatorul de somn, îl setează pe „la finalul acestui videoclip”, îl anulează sau îi citește starea |
-- **Siguranță:** dezactivat implicit. Ascultă doar pe `127.0.0.1`; fiecare cerere are nevoie de token (**Token nou** îl înlocuiește), trebuie să indice acest computer drept host și nu poate veni de la o pagină web (cererile din browser sunt refuzate). Se deschid doar site-urile din listă, niciodată o adresă oarecare; grupurile ascunse de controlul parental lipsesc din orice răspuns și nu pot fi deschise; setările, profilurile și PIN-ul nu pot fi schimbate pe această cale. Fiecare comandă afișează o notificare în aplicație.
+- **Siguranță:** dezactivat implicit. Ascultă doar pe `127.0.0.1`, prin TLS; fiecare cerere are nevoie de token (**Token nou** îl înlocuiește), trebuie să indice acest computer drept host și nu poate veni de la o pagină web (cererile din browser sunt refuzate). Se deschid doar site-urile din listă, niciodată o adresă oarecare; grupurile ascunse de controlul parental lipsesc din orice răspuns și nu pot fi deschise; setările, profilurile și PIN-ul nu pot fi schimbate pe această cale. Fiecare comandă afișează o notificare în aplicație.
 - De pe alt computer: redirecționează portul prin SSH (`ssh -L 7884:127.0.0.1:7884 <this computer>`) și folosește aceeași comandă acolo.
 
 ### Sincronizarea listei de anime
@@ -456,7 +459,7 @@ Toate datele se află în folderul de date al utilizatorului (comun pentru versi
 | macOS | `~/Library/Application Support/allstreams/` |
 
 Fișiere per profil: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (căutări ținute minte), `accounts.json` (autentificarea AniList / MyAnimeList, niciodată sincronizat sau salvat în copii de rezervă).
-Fișiere globale: `profiles.json` (profilurile și hash-urile PIN-urilor de control parental), `site-list.json` (lista de site-uri descărcată de pe GitHub), `site-health.json`, `site-overrides.json` (domeniile site-urilor mutate), `search-templates.json` (cache pentru șabloanele de căutare), `sync.json` (folderul de sincronizare al acestui computer), `analytics-id.json`, `mcp.json` (tokenul de control de la distanță al acestui computer).
+Fișiere globale: `profiles.json` (profilurile și hash-urile PIN-urilor de control parental), `site-list.json` (lista de site-uri descărcată de pe GitHub), `site-health.json`, `site-overrides.json` (domeniile site-urilor mutate), `search-templates.json` (cache pentru șabloanele de căutare), `sync.json` (folderul de sincronizare al acestui computer), `analytics-id.json`, `mcp.json` (tokenul de control de la distanță al acestui computer), `mcp-cert.pem` / `mcp-key.pem` (certificatul său HTTPS și cheia privată, create pe acest computer).
 Profilul implicit folosește folderul însuși; celelalte profiluri se află în `profiles/<id>/`.
 
 **Sincronizare:** Setări → Date și sincronizare → Alege dosarul…: alege pe fiecare computer un folder pe care Dropbox, iCloud Drive, OneDrive, Syncthing sau un serviciu similar îl ține sincronizat. Favoritele, biblioteca, istoricul, serialele, statisticile și setările profilului activ sunt scrise acolo ca `AllStreams-sync.json` (celelalte profiluri: `AllStreams-sync-<name>.json`) atunci când se schimbă. Când un computer găsește date mai noi scrise de altul, întreabă dacă să le încarce (aplicația repornește) sau să le păstreze pe ale sale. Ultimul site și ultima pagină rămân specifice fiecărui computer.

@@ -377,5 +377,7 @@
   "mcpNewToken": "Nieuw token",
   "mcpRunning": "Luistert op {address}",
   "mcpPortBusy": "Poort {port} is in gebruik: kies een andere.",
-  "mcpNotice": "Afstandsbediening: {action}"
+  "mcpNotice": "Afstandsbediening: {action}",
+  "mcpCert": "Certificaat",
+  "mcpCertDesc": "De verbinding is versleuteld (HTTPS) met een certificaat dat op deze computer is gemaakt. Claude Code moet het vertrouwen: daarom begint de gekopieerde opdracht met een NODE_EXTRA_CA_CERTS-regel. Zet die regel in je shellprofiel (voer hem op Windows één keer uit), open dan een nieuwe terminal en voer de tweede regel uit."
 }

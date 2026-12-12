@@ -313,8 +313,11 @@ Tombol media keyboard dan headset juga berfungsi, bahkan saat AllStreams berada 
 
 ### Kendali jarak jauh (MCP)
 - Pengaturan → Jaringan → **Kendali jarak jauh (MCP)** menjalankan server [MCP](https://modelcontextprotocol.io) bawaan, sehingga Claude (Claude Code, Claude Desktop) atau klien MCP lain dapat mengendalikan aplikasi: "cari Dune dan putar", "jeda", "berapa sisa episode ini?".
-- **Salin perintah Claude Code** menyalin baris yang menambahkannya, misalnya:
-  `claude mcp add --transport http allstreams http://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+- Koneksinya **HTTPS**, dengan sertifikat yang dibuat di komputer ini (`mcp-cert.pem` di folder data; sidik jari SHA-256-nya ditampilkan di pengaturan, pada "Sertifikat"). Claude Code harus memercayainya melalui `NODE_EXTRA_CA_CERTS`.
+- **Salin perintah Claude Code** menyalin dua baris, misalnya di Linux / macOS:
+  `export NODE_EXTRA_CA_CERTS="$HOME/.config/allstreams/mcp-cert.pem"`
+  `claude mcp add --transport http allstreams https://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+  Taruh baris pertama di profil shell Anda (`~/.bashrc`, `~/.zshrc`; di Windows berupa baris `setx` yang dijalankan sekali), buka terminal baru, lalu jalankan baris kedua. Jika Anda sudah memakai `NODE_EXTRA_CA_CERTS` untuk sertifikat lain, gabungkan kedua sertifikat dalam satu file.
 - Alat:
 
   | Alat | Fungsinya |
@@ -327,7 +330,7 @@ Tombol media keyboard dan headset juga berfungsi, bahkan saat AllStreams berada 
   | `library` | Lanjutkan menonton, tonton nanti, serial (dengan alamat episode berikutnya), riwayat, daftar putar |
   | `subtitles` | Mencari di OpenSubtitles (kunci Anda), menampilkan satu subtitle di atas video, mematikannya |
   | `sleep_timer` | Memulai pengatur waktu tidur, mengaturnya ke "akhir video ini", membatalkan, atau membaca statusnya |
-- **Keamanan:** nonaktif secara bawaan. Hanya mendengarkan di `127.0.0.1`; setiap permintaan memerlukan token (**Token baru** menggantinya), harus menyebut komputer ini sebagai host, dan tidak boleh berasal dari halaman web (permintaan peramban ditolak). Hanya situs dalam daftar yang terbuka, tidak pernah alamat sembarang; grup yang disembunyikan kunci orang tua tidak muncul di jawaban mana pun dan tidak bisa dibuka; pengaturan, profil, dan PIN tidak dapat diubah dengan cara ini. Setiap perintah menampilkan pemberitahuan di aplikasi.
+- **Keamanan:** nonaktif secara bawaan. Hanya mendengarkan di `127.0.0.1`, melalui TLS; setiap permintaan memerlukan token (**Token baru** menggantinya), harus menyebut komputer ini sebagai host, dan tidak boleh berasal dari halaman web (permintaan peramban ditolak). Hanya situs dalam daftar yang terbuka, tidak pernah alamat sembarang; grup yang disembunyikan kunci orang tua tidak muncul di jawaban mana pun dan tidak bisa dibuka; pengaturan, profil, dan PIN tidak dapat diubah dengan cara ini. Setiap perintah menampilkan pemberitahuan di aplikasi.
 - Dari komputer lain: teruskan port melalui SSH (`ssh -L 7884:127.0.0.1:7884 <this computer>`) dan gunakan perintah yang sama di sana.
 
 ### Sinkronisasi daftar anime
@@ -456,7 +459,7 @@ Semua data berada di folder data pengguna (digunakan bersama oleh build pengemba
 | macOS | `~/Library/Application Support/allstreams/` |
 
 File per profil: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (pencarian yang diingat), `accounts.json` (login AniList / MyAnimeList, tidak pernah disinkronkan atau dicadangkan).
-File global: `profiles.json` (profil dan hash PIN kunci orang tuanya), `site-list.json` (daftar situs yang diunduh dari GitHub), `site-health.json`, `site-overrides.json` (domain situs yang pindah), `search-templates.json` (cache templat pencarian), `sync.json` (folder sinkronisasi komputer ini), `analytics-id.json`, `mcp.json` (token kendali jarak jauh komputer ini).
+File global: `profiles.json` (profil dan hash PIN kunci orang tuanya), `site-list.json` (daftar situs yang diunduh dari GitHub), `site-health.json`, `site-overrides.json` (domain situs yang pindah), `search-templates.json` (cache templat pencarian), `sync.json` (folder sinkronisasi komputer ini), `analytics-id.json`, `mcp.json` (token kendali jarak jauh komputer ini), `mcp-cert.pem` / `mcp-key.pem` (sertifikat HTTPS dan kunci privatnya, dibuat di komputer ini).
 Profil bawaan menggunakan folder itu sendiri; profil lain berada di `profiles/<id>/`.
 
 **Sinkronisasi:** Pengaturan → Data & sinkronisasi → Pilih folder…: di setiap komputer, pilih folder yang disinkronkan oleh Dropbox, iCloud Drive, OneDrive, Syncthing, atau layanan serupa. Favorit, pustaka, riwayat, serial, statistik, dan pengaturan profil aktif ditulis ke sana sebagai `AllStreams-sync.json` (profil lain: `AllStreams-sync-<name>.json`) setiap kali berubah. Saat sebuah komputer menemukan data lebih baru yang ditulis komputer lain, ia bertanya apakah akan memuatnya (aplikasi dimulai ulang) atau mempertahankan datanya sendiri. Situs dan halaman terakhir tetap per komputer.

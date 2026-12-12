@@ -313,8 +313,11 @@ También funcionan las teclas multimedia del teclado y los auriculares, incluso 
 
 ### Control remoto (MCP)
 - Ajustes → Red → **Control remoto (MCP)** inicia un servidor [MCP](https://modelcontextprotocol.io) integrado, para que Claude (Claude Code, Claude Desktop) o cualquier otro cliente MCP pueda manejar la aplicación: «busca Dune y ponla», «pausa», «¿cuánto le queda a este episodio?».
-- **Copiar comando de Claude Code** copia la línea que lo añade, por ejemplo:
-  `claude mcp add --transport http allstreams http://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+- La conexión es **HTTPS**, con un certificado creado en este ordenador (`mcp-cert.pem` en la carpeta de datos; su huella SHA-256 se muestra en los ajustes, en «Certificado»). Claude Code tiene que confiar en él mediante `NODE_EXTRA_CA_CERTS`.
+- **Copiar comando de Claude Code** copia dos líneas, por ejemplo en Linux / macOS:
+  `export NODE_EXTRA_CA_CERTS="$HOME/.config/allstreams/mcp-cert.pem"`
+  `claude mcp add --transport http allstreams https://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+  Pon la primera línea en el perfil de tu shell (`~/.bashrc`, `~/.zshrc`; en Windows es una línea `setx` que se ejecuta una vez), abre una terminal nueva y ejecuta la segunda línea. Si ya usas `NODE_EXTRA_CA_CERTS` para otro certificado, junta ambos certificados en un solo archivo.
 - Herramientas:
 
   | Herramienta | Qué hace |
@@ -327,7 +330,7 @@ También funcionan las teclas multimedia del teclado y los auriculares, incluso 
   | `library` | Seguir viendo, ver más tarde, series (con la dirección del siguiente episodio), historial, listas |
   | `subtitles` | Busca en OpenSubtitles (tu clave), muestra uno sobre el vídeo, los desactiva |
   | `sleep_timer` | Inicia el temporizador de apagado, lo pone en «al terminar este vídeo», lo cancela o lo consulta |
-- **Seguridad:** desactivado por defecto. Solo escucha en `127.0.0.1`; cada petición necesita el token (**Nuevo token** lo sustituye), debe indicar este ordenador como host y no puede venir de una página web (las peticiones del navegador se rechazan). Solo se abren sitios de la lista, nunca una dirección cualquiera; los grupos ocultos por el control parental quedan fuera de todas las respuestas y no se pueden abrir; los ajustes, los perfiles y el PIN no se pueden cambiar por esta vía. Cada comando muestra un aviso en la aplicación.
+- **Seguridad:** desactivado por defecto. Solo escucha en `127.0.0.1`, mediante TLS; cada petición necesita el token (**Nuevo token** lo sustituye), debe indicar este ordenador como host y no puede venir de una página web (las peticiones del navegador se rechazan). Solo se abren sitios de la lista, nunca una dirección cualquiera; los grupos ocultos por el control parental quedan fuera de todas las respuestas y no se pueden abrir; los ajustes, los perfiles y el PIN no se pueden cambiar por esta vía. Cada comando muestra un aviso en la aplicación.
 - Desde otro ordenador: redirige el puerto por SSH (`ssh -L 7884:127.0.0.1:7884 <this computer>`) y usa allí el mismo comando.
 
 ### Sincronización de lista de anime
@@ -456,7 +459,7 @@ Todos los datos se guardan en la carpeta de datos del usuario (compartida por la
 | macOS | `~/Library/Application Support/allstreams/` |
 
 Archivos por perfil: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (búsquedas recordadas), `accounts.json` (inicio de sesión de AniList / MyAnimeList, nunca se sincroniza ni se copia).
-Archivos globales: `profiles.json` (perfiles y los hashes de PIN de su control parental), `site-list.json` (lista de sitios descargada de GitHub), `site-health.json`, `site-overrides.json` (dominios de sitios trasladados), `search-templates.json` (caché de plantillas de búsqueda), `sync.json` (carpeta de sincronización de este ordenador), `analytics-id.json`, `mcp.json` (token de control remoto de este ordenador).
+Archivos globales: `profiles.json` (perfiles y los hashes de PIN de su control parental), `site-list.json` (lista de sitios descargada de GitHub), `site-health.json`, `site-overrides.json` (dominios de sitios trasladados), `search-templates.json` (caché de plantillas de búsqueda), `sync.json` (carpeta de sincronización de este ordenador), `analytics-id.json`, `mcp.json` (token de control remoto de este ordenador), `mcp-cert.pem` / `mcp-key.pem` (su certificado HTTPS y su clave privada, creados en este ordenador).
 El perfil predeterminado usa la propia carpeta; los demás perfiles se guardan en `profiles/<id>/`.
 
 **Sincronización:** Ajustes → Datos y sincronización → Elegir carpeta…: en cada ordenador, elige una carpeta que Dropbox, iCloud Drive, OneDrive, Syncthing o similar mantenga sincronizada. Los favoritos, la biblioteca, el historial, las series, las estadísticas y los ajustes del perfil activo se escriben allí como `AllStreams-sync.json` (otros perfiles: `AllStreams-sync-<nombre>.json`) cuando cambian. Cuando un ordenador encuentra datos más recientes escritos por otro, pregunta si cargarlos (la aplicación se reinicia) o conservar los suyos. El último sitio y la última página son propios de cada ordenador.

@@ -481,47 +481,82 @@ app.whenReady().then(async () => {
       setSetting('proxy', '');
       check('proxy setting checked and normalized', bad !== true && good === true && value === 'socks5://127.0.0.1:9050' && st.proxy === '', value);
     }
-    // Built-in MCP server: a real MCP client lists the tools, opens a page, controls the video;
-    // requests without the token or from a browser are refused
+    // Built-in MCP server over HTTPS: a real MCP client, in its own Node process trusting the
+    // app's certificate through NODE_EXTRA_CA_CERTS (as Claude Code does), lists the tools, opens a
+    // page, controls the video; a client that does not trust the certificate, requests without
+    // the token and requests from a browser are refused
     {
+      const https = require('https');
+      const { execFile } = require('child_process');
       const { setSetting } = require('../../src/main/features/settings');
-      const { Client } = require('@modelcontextprotocol/sdk/client/index.js');
-      const { StreamableHTTPClientTransport } = require('@modelcontextprotocol/sdk/client/streamableHttp.js');
       setSetting('mcpPort', 7399);
       setSetting('mcpEnabled', true);
+      const certFile = path.join(dataDir, 'mcp-cert.pem');
+      await until(() => fs.existsSync(certFile), 20000);
       await wait(800);
       const token = JSON.parse(fs.readFileSync(path.join(dataDir, 'mcp.json'), 'utf8')).token;
-      const endpoint = 'http://127.0.0.1:7399/mcp';
-      const client = new Client({ name: 'e2e', version: '1.0.0' });
-      await client.connect(new StreamableHTTPClientTransport(new URL(endpoint), { requestInit: { headers: { Authorization: 'Bearer ' + token } } }));
-      const names = (await client.listTools()).tools.map((x) => x.name).sort().join(',');
-      check('MCP: tools listed', names === 'library,now_playing,open,player,search,sleep_timer,subtitles,tabs', names);
-      const json = (r) => JSON.parse(r.content[0].text);
-      const opened = await client.callTool({ name: 'open', arguments: { url: 'https://catflix.mov/movie/dune', new_tab: true } });
-      await wait(800);
-      const tabsNow = json(await client.callTool({ name: 'tabs', arguments: { action: 'list' } }));
+      const endpoint = 'https://127.0.0.1:7399/mcp';
+      // System Node: Electron's own Node mode ignores NODE_EXTRA_CA_CERTS
+      const mcpClient = (calls, trust = true) => new Promise((resolve) => {
+        const env = { ...process.env, ...(trust ? { NODE_EXTRA_CA_CERTS: certFile } : {}) };
+        delete env.ELECTRON_RUN_AS_NODE;
+        if (!trust) delete env.NODE_EXTRA_CA_CERTS;
+        execFile(process.platform === 'win32' ? 'node.exe' : 'node', [path.join(__dirname, 'mcp-client.js'), endpoint, token, JSON.stringify(calls)],
+          { env, cwd: path.join(__dirname, '..', '..'), timeout: 60000 }, (err, stdout) => {
+            try { resolve(JSON.parse(stdout.trim().split('\n').pop())); } catch { resolve({ error: err ? err.message : 'no output' }); }
+          });
+      });
+      const a = await mcpClient([
+        { name: 'open', arguments: { url: 'https://catflix.mov/movie/dune', new_tab: true }, pauseMs: 800 },
+        { name: 'tabs', arguments: { action: 'list' } },
+        { name: 'open', arguments: { url: 'https://unknown.example/x' } },
+      ]);
+      const names = (a.tools || []).join(',');
+      check('MCP over HTTPS: tools listed by a client trusting the certificate', names === 'library,now_playing,open,player,search,sleep_timer,subtitles,tabs', names || JSON.stringify(a));
       const toast = await tb.executeJavaScript("document.getElementById('toast').textContent");
-      check('MCP: open puts the page in a new tab, with a notice in the app', !opened.isError && tabsNow.length === 2 && tabsNow.some((x) => x.active && x.url.startsWith('https://catflix.mov/')) && /Remote control/.test(toast),
-        JSON.stringify(tabsNow.map((x) => x.url)) + ' | ' + toast);
-      const foreign = await client.callTool({ name: 'open', arguments: { url: 'https://unknown.example/x' } });
-      check('MCP: an address outside the site list is refused', foreign.isError === true);
-      await client.callTool({ name: 'tabs', arguments: { action: 'close' } });
+      const tabsNow = a.results ? a.results[1].data : [];
+      check('MCP: open puts the page in a new tab, with a notice in the app', a.results && !a.results[0].isError && tabsNow.length === 2 && tabsNow.some((x) => x.active && x.url.startsWith('https://catflix.mov/')) && /Remote control/.test(toast),
+        JSON.stringify(tabsNow.map && tabsNow.map((x) => x.url)) + ' | ' + toast);
+      check('MCP: an address outside the site list is refused', a.results && a.results[2].isError === true);
+      findItem(Menu.getApplicationMenu().items, 'CmdOrCtrl+W').click();
       await wait(500);
       await site.loadFile(path.join(__dirname, 'fixtures', 'episode.html'));
       await wait(500);
-      const seek = await client.callTool({ name: 'player', arguments: { action: 'seek', value: 10 } });
-      const np = json(await client.callTool({ name: 'now_playing', arguments: {} }));
-      check('MCP: player seeks the video, now_playing reports it', !seek.isError && json(seek).position_s === 60 && np.video && np.video.position_s === 60 && np.episode === 4,
-        seek.content[0].text.replace(/\s+/g, ' ') + ' | ' + JSON.stringify(np.video));
-      await client.close();
-      const raw = (headers) => fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream', ...headers },
-        body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' }) }).then((r) => r.status);
+      const b = await mcpClient([{ name: 'player', arguments: { action: 'seek', value: 10 } }, { name: 'now_playing', arguments: {} }]);
+      const seek = b.results && b.results[0], np = b.results && b.results[1].data;
+      check('MCP: player seeks the video, now_playing reports it', seek && !seek.isError && seek.data.position_s === 60 && np.video && np.video.position_s === 60 && np.episode === 4,
+        JSON.stringify(b).slice(0, 300));
+      const untrusted = await mcpClient([], false);
+      check('MCP: a client that does not trust the certificate cannot connect', !!untrusted.error && !untrusted.tools, JSON.stringify(untrusted));
+      // Electron's own TLS does not take a self-signed certificate as a trust anchor: check the
+      // server's certificate by its fingerprint instead
+      const fingerprint = new (require('crypto').X509Certificate)(fs.readFileSync(certFile)).fingerprint256;
+      const raw = (headers) => new Promise((resolve) => {
+        const req = https.request(endpoint, { method: 'POST', rejectUnauthorized: false, headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream', ...headers } },
+          (res) => { const fp = res.socket.getPeerCertificate().fingerprint256; res.resume(); resolve(fp === fingerprint ? res.statusCode : 'wrong certificate ' + fp); });
+        req.on('error', () => resolve('closed'));
+        req.end(JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' }));
+      });
       const noToken = await raw({});
       const fromPage = await raw({ Authorization: 'Bearer ' + token, Origin: 'https://evil.example' });
       check('MCP: no token → 401, a web page → 403', noToken === 401 && fromPage === 403, `${noToken} ${fromPage}`);
+      const shown = await (async () => {
+        // A settings window left open by an earlier step was drawn before the server started
+        for (const w of BrowserWindow.getAllWindows()) if (w.webContents.getURL().includes('/renderer/settings.html')) w.close();
+        await until(() => !page('settings'), 5000);
+        ipcMain.emit('open-settings');
+        await until(() => page('settings') && !page('settings').isLoading(), 20000);
+        await wait(800);
+        const st = page('settings');
+        const out = st ? await st.executeJavaScript("[!document.getElementById('mcpCertBox').hidden, document.getElementById('mcpCertPrint').textContent.length, document.getElementById('mcpStatus').textContent].join('|')") : 'no settings';
+        const w = BrowserWindow.getAllWindows().find((x) => x.webContents === st);
+        if (w) w.close();
+        return out;
+      })();
+      check('MCP: settings show the certificate and the running server', /^true\|95\|✓/.test(shown), shown);
       setSetting('mcpEnabled', false);
       await wait(300);
-      const closed = await raw({ Authorization: 'Bearer ' + token }).catch(() => 'closed');
+      const closed = await raw({ Authorization: 'Bearer ' + token });
       check('MCP: turned off, the port is closed', closed === 'closed', String(closed));
     }
     check('no script errors on local pages', errors.length === 0, errors.join(' | '));

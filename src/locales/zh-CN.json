@@ -377,5 +377,7 @@
   "mcpNewToken": "新令牌",
   "mcpRunning": "正在监听 {address}",
   "mcpPortBusy": "端口 {port} 已被占用：请选择其他端口。",
-  "mcpNotice": "远程控制：{action}"
+  "mcpNotice": "远程控制：{action}",
+  "mcpCert": "证书",
+  "mcpCertDesc": "连接使用在此电脑上生成的证书加密（HTTPS）。Claude Code 需要信任该证书：为此，复制的命令以一行 NODE_EXTRA_CA_CERTS 开头。请将这一行加入你的 shell 配置文件（在 Windows 上运行一次即可），然后打开新的终端并运行第二行。"
 }

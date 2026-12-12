@@ -313,8 +313,11 @@ Các phím đa phương tiện của bàn phím và tai nghe cũng hoạt độn
 
 ### Điều khiển từ xa (MCP)
 - Cài đặt → Mạng → **Điều khiển từ xa (MCP)** khởi động một máy chủ [MCP](https://modelcontextprotocol.io) tích hợp, để Claude (Claude Code, Claude Desktop) hoặc bất kỳ ứng dụng khách MCP nào khác điều khiển ứng dụng: "tìm Dune và phát", "tạm dừng", "tập này còn bao lâu?".
-- **Sao chép lệnh Claude Code** sao chép dòng lệnh thêm máy chủ này, ví dụ:
-  `claude mcp add --transport http allstreams http://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+- Kết nối dùng **HTTPS**, với chứng chỉ được tạo trên máy tính này (`mcp-cert.pem` trong thư mục dữ liệu; dấu vân tay SHA-256 của nó hiện trong cài đặt, mục "Chứng chỉ"). Claude Code phải tin cậy chứng chỉ này qua `NODE_EXTRA_CA_CERTS`.
+- **Sao chép lệnh Claude Code** sao chép hai dòng, ví dụ trên Linux / macOS:
+  `export NODE_EXTRA_CA_CERTS="$HOME/.config/allstreams/mcp-cert.pem"`
+  `claude mcp add --transport http allstreams https://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+  Đặt dòng đầu vào hồ sơ shell của bạn (`~/.bashrc`, `~/.zshrc`; trên Windows đó là một dòng `setx`, chạy một lần), mở terminal mới rồi chạy dòng thứ hai. Nếu bạn đã dùng `NODE_EXTRA_CA_CERTS` cho một chứng chỉ khác, hãy gộp cả hai chứng chỉ vào một tệp.
 - Công cụ:
 
   | Công cụ | Chức năng |
@@ -327,7 +330,7 @@ Các phím đa phương tiện của bàn phím và tai nghe cũng hoạt độn
   | `library` | Xem tiếp, xem sau, phim bộ (kèm địa chỉ tập tiếp theo), lịch sử, danh sách phát |
   | `subtitles` | Tìm trên OpenSubtitles (khóa của bạn), hiển thị một phụ đề trên video, tắt phụ đề |
   | `sleep_timer` | Bắt đầu hẹn giờ ngủ, đặt "khi video này kết thúc", hủy hoặc đọc trạng thái |
-- **An toàn:** tắt theo mặc định. Chỉ lắng nghe trên `127.0.0.1`; mọi yêu cầu đều cần token (**Token mới** thay thế nó), phải ghi máy tính này là host và không được đến từ một trang web (yêu cầu từ trình duyệt bị từ chối). Chỉ các trang trong danh sách mới mở được, không bao giờ mở một địa chỉ tùy ý; các nhóm bị khóa trẻ em ẩn bị loại khỏi mọi câu trả lời và không thể mở; không thể thay đổi cài đặt, hồ sơ và mã PIN bằng cách này. Mỗi lệnh đều hiện một thông báo trong ứng dụng.
+- **An toàn:** tắt theo mặc định. Chỉ lắng nghe trên `127.0.0.1`, qua TLS; mọi yêu cầu đều cần token (**Token mới** thay thế nó), phải ghi máy tính này là host và không được đến từ một trang web (yêu cầu từ trình duyệt bị từ chối). Chỉ các trang trong danh sách mới mở được, không bao giờ mở một địa chỉ tùy ý; các nhóm bị khóa trẻ em ẩn bị loại khỏi mọi câu trả lời và không thể mở; không thể thay đổi cài đặt, hồ sơ và mã PIN bằng cách này. Mỗi lệnh đều hiện một thông báo trong ứng dụng.
 - Từ máy tính khác: chuyển tiếp cổng qua SSH (`ssh -L 7884:127.0.0.1:7884 <this computer>`) và dùng cùng lệnh đó ở đó.
 
 ### Đồng bộ danh sách anime
@@ -456,7 +459,7 @@ Mọi dữ liệu nằm trong thư mục dữ liệu người dùng (bản phát
 | macOS | `~/Library/Application Support/allstreams/` |
 
 Tệp theo từng hồ sơ: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (tìm kiếm được ghi nhớ), `accounts.json` (đăng nhập AniList / MyAnimeList, không bao giờ được đồng bộ hay sao lưu).
-Tệp dùng chung: `profiles.json` (các hồ sơ và mã băm PIN khóa trẻ em của chúng), `site-list.json` (danh sách trang tải từ GitHub), `site-health.json`, `site-overrides.json` (tên miền của các trang đã chuyển), `search-templates.json` (bộ nhớ đệm mẫu tìm kiếm), `sync.json` (thư mục đồng bộ của máy tính này), `analytics-id.json`, `mcp.json` (token điều khiển từ xa của máy tính này).
+Tệp dùng chung: `profiles.json` (các hồ sơ và mã băm PIN khóa trẻ em của chúng), `site-list.json` (danh sách trang tải từ GitHub), `site-health.json`, `site-overrides.json` (tên miền của các trang đã chuyển), `search-templates.json` (bộ nhớ đệm mẫu tìm kiếm), `sync.json` (thư mục đồng bộ của máy tính này), `analytics-id.json`, `mcp.json` (token điều khiển từ xa của máy tính này), `mcp-cert.pem` / `mcp-key.pem` (chứng chỉ HTTPS và khóa riêng của nó, được tạo trên máy tính này).
 Hồ sơ mặc định dùng chính thư mục này; các hồ sơ khác nằm trong `profiles/<id>/`.
 
 **Đồng bộ:** Cài đặt → Dữ liệu & đồng bộ → Chọn thư mục…: trên mỗi máy tính, chọn một thư mục được Dropbox, iCloud Drive, OneDrive, Syncthing hoặc dịch vụ tương tự giữ đồng bộ. Mục yêu thích, thư viện, lịch sử, phim bộ, thống kê và cài đặt của hồ sơ đang dùng được ghi vào đó dưới dạng `AllStreams-sync.json` (các hồ sơ khác: `AllStreams-sync-<name>.json`) mỗi khi chúng thay đổi. Khi một máy tìm thấy dữ liệu mới hơn do máy khác ghi, nó sẽ hỏi bạn muốn tải dữ liệu đó (ứng dụng khởi động lại) hay giữ dữ liệu của mình. Trang và trang web gần nhất vẫn riêng cho từng máy.
