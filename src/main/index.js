@@ -60,6 +60,7 @@ const { registerNetwork } = require('./features/network');
 const { registerDeepLinks } = require('./features/deep-link');
 const { registerAudio } = require('./features/audio');
 const { registerAnimeSync } = require('./features/anime-sync');
+const { registerMcp } = require('./features/mcp');
 const deepLinks = require('./features/deep-link');
 const lock = require('./lock');
 const { requestPin } = require('./pin-prompt');
@@ -139,7 +140,7 @@ async function start() {
   const sleep = registerSleepTimer(ctx);
   registerIntroSkip(ctx);
   const popups = registerPopupClose(ctx);
-  registerSubtitles(ctx);
+  const subtitles = registerSubtitles(ctx);
   registerDiscover({ ...ctx, search });
   registerNewEpisodes(ctx);
   const updates = registerUpdates(ctx);
@@ -150,6 +151,7 @@ async function start() {
   registerMediaKeys({ ...ctx, library, nextEpisode });
   const palette = registerPalette({ ...ctx, library, profiles, dialogs, sitesFeature, player, search, sleep, popups });
   registerDeepLinks({ ...ctx, search });
+  registerMcp({ ...ctx, search, library, subtitles, sleep, nextEpisode });
   const setTitle = () => ui.win.setTitle(store.getProfiles().list.length > 1 ? 'AllStreams · ' + profiles.activeName() : 'AllStreams');
   ui.win.on('page-title-updated', (e) => e.preventDefault());
   setTitle();

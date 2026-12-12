@@ -49,6 +49,7 @@ Dibangun di atas Electron; berjalan di Linux, Windows, dan macOS. Daftar situs d
 | 🔊 **Penguat dan perata volume** | `Ctrl+↑` melewati 100% menguatkan video yang pelan hingga 300%; perata membuat dialog pelan lebih keras dan adegan bising lebih lembut. |
 | 🎌 **Sinkronisasi daftar anime** | Episode yang selesai ditonton di situs anime ditandai sudah ditonton di AniList atau MyAnimeList. |
 | 🌐 **DNS aman dan proxy** | DNS melalui HTTPS (Cloudflare, Google, Quad9, AdGuard, atau server Anda sendiri) menembus pemblokiran tingkat DNS; proxy HTTP / SOCKS dapat membawa lalu lintas situs. |
+| 🤖 **Kendali jarak jauh (MCP)** | Claude dan klien MCP lain di komputer ini dapat mencari, membuka halaman, berpindah tab, dan mengendalikan pemutar. |
 | 🔗 **Tautan allstreams://** | Salin tautan ke halaman mana pun; saat dibuka di tempat lain, halaman itu muncul di AllStreams dalam tab baru. |
 | 🌙 **Pengatur waktu tidur** | Jeda video (atau tutup aplikasi) setelah 15–120 menit atau saat video yang diputar selesai. |
 | ⭐ **Favorit** | Buka situs favorit dengan satu tombol: `Ctrl+1…9`. |
@@ -310,6 +311,25 @@ Tombol media keyboard dan headset juga berfungsi, bahkan saat AllStreams berada 
 - **DNS aman:** Pengaturan → Jaringan → DNS aman (DNS melalui HTTPS): Cloudflare, Google, Quad9, AdGuard (juga memblokir domain iklan), atau alamat DNS-over-HTTPS Anda sendiri. Alamat situs kemudian dicari secara terenkripsi, sehingga menembus pemblokiran DNS penyedia internet. Berlaku langsung untuk seluruh aplikasi.
 - **Proxy:** `scheme://host:port` dengan http, https, socks4, atau socks5 (misalnya Tor di `socks5://127.0.0.1:9050`). Membawa lalu lintas situs, pencarian, pemeriksaan situs, TMDB, dan pembaruan. Kosong = koneksi langsung.
 
+### Kendali jarak jauh (MCP)
+- Pengaturan → Jaringan → **Kendali jarak jauh (MCP)** menjalankan server [MCP](https://modelcontextprotocol.io) bawaan, sehingga Claude (Claude Code, Claude Desktop) atau klien MCP lain dapat mengendalikan aplikasi: "cari Dune dan putar", "jeda", "berapa sisa episode ini?".
+- **Salin perintah Claude Code** menyalin baris yang menambahkannya, misalnya:
+  `claude mcp add --transport http allstreams http://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+- Alat:
+
+  | Alat | Fungsinya |
+  |---|---|
+  | `search` | Mencari di semua situs dan mengembalikan halaman yang ditemukan (judul, situs, URL) |
+  | `open` | Membuka halaman dari hasil / pustaka, atau situs berdasarkan nama; bisa juga di tab baru |
+  | `tabs` | Menampilkan, berpindah, membuka, dan menutup tab |
+  | `player` | Putar, jeda, lompat, volume (termasuk penguat), kecepatan, episode berikutnya, gambar-dalam-gambar, pemutar mini |
+  | `now_playing` | Tab aktif: situs, judul, alamat, musim / episode, posisi, dan durasi |
+  | `library` | Lanjutkan menonton, tonton nanti, serial (dengan alamat episode berikutnya), riwayat, daftar putar |
+  | `subtitles` | Mencari di OpenSubtitles (kunci Anda), menampilkan satu subtitle di atas video, mematikannya |
+  | `sleep_timer` | Memulai pengatur waktu tidur, mengaturnya ke "akhir video ini", membatalkan, atau membaca statusnya |
+- **Keamanan:** nonaktif secara bawaan. Hanya mendengarkan di `127.0.0.1`; setiap permintaan memerlukan token (**Token baru** menggantinya), harus menyebut komputer ini sebagai host, dan tidak boleh berasal dari halaman web (permintaan peramban ditolak). Hanya situs dalam daftar yang terbuka, tidak pernah alamat sembarang; grup yang disembunyikan kunci orang tua tidak muncul di jawaban mana pun dan tidak bisa dibuka; pengaturan, profil, dan PIN tidak dapat diubah dengan cara ini. Setiap perintah menampilkan pemberitahuan di aplikasi.
+- Dari komputer lain: teruskan port melalui SSH (`ssh -L 7884:127.0.0.1:7884 <this computer>`) dan gunakan perintah yang sama di sana.
+
 ### Sinkronisasi daftar anime
 - Pengaturan → Pencarian & layanan → Sinkronisasi daftar anime: hubungkan AniList dan / atau MyAnimeList. Saat episode di situs grup **Anime** ditonton sampai akhir (atau ditinggalkan saat kredit untuk lanjut ke berikutnya), episode itu ditandai sudah ditonton di daftar Anda: progres hanya maju, serial yang sudah selesai dibiarkan, dan episode terakhir menandainya selesai.
 - Serial dicocokkan secara ketat berdasarkan judul dan musim; jika kecocokan tidak pasti, tidak ada yang diubah.
@@ -436,7 +456,7 @@ Semua data berada di folder data pengguna (digunakan bersama oleh build pengemba
 | macOS | `~/Library/Application Support/allstreams/` |
 
 File per profil: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (pencarian yang diingat), `accounts.json` (login AniList / MyAnimeList, tidak pernah disinkronkan atau dicadangkan).
-File global: `profiles.json` (profil dan hash PIN kunci orang tuanya), `site-list.json` (daftar situs yang diunduh dari GitHub), `site-health.json`, `site-overrides.json` (domain situs yang pindah), `search-templates.json` (cache templat pencarian), `sync.json` (folder sinkronisasi komputer ini), `analytics-id.json`.
+File global: `profiles.json` (profil dan hash PIN kunci orang tuanya), `site-list.json` (daftar situs yang diunduh dari GitHub), `site-health.json`, `site-overrides.json` (domain situs yang pindah), `search-templates.json` (cache templat pencarian), `sync.json` (folder sinkronisasi komputer ini), `analytics-id.json`, `mcp.json` (token kendali jarak jauh komputer ini).
 Profil bawaan menggunakan folder itu sendiri; profil lain berada di `profiles/<id>/`.
 
 **Sinkronisasi:** Pengaturan → Data & sinkronisasi → Pilih folder…: di setiap komputer, pilih folder yang disinkronkan oleh Dropbox, iCloud Drive, OneDrive, Syncthing, atau layanan serupa. Favorit, pustaka, riwayat, serial, statistik, dan pengaturan profil aktif ditulis ke sana sebagai `AllStreams-sync.json` (profil lain: `AllStreams-sync-<name>.json`) setiap kali berubah. Saat sebuah komputer menemukan data lebih baru yang ditulis komputer lain, ia bertanya apakah akan memuatnya (aplikasi dimulai ulang) atau mempertahankan datanya sendiri. Situs dan halaman terakhir tetap per komputer.

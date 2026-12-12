@@ -49,6 +49,7 @@ Basé sur Electron ; fonctionne sous Linux, Windows et macOS. La liste des sites
 | 🔊 **Amplification et égalisation du volume** | `Ctrl+↑` au-delà de 100 % amplifie les vidéos trop faibles jusqu'à 300 % ; l'égalisation rend les dialogues faibles plus forts et les scènes bruyantes plus douces. |
 | 🎌 **Synchronisation de liste d'anime** | Les épisodes terminés sur les sites d'anime sont marqués comme vus sur AniList ou MyAnimeList. |
 | 🌐 **DNS sécurisé et proxy** | Le DNS over HTTPS (Cloudflare, Google, Quad9, AdGuard ou votre propre serveur) contourne les blocages au niveau DNS ; un proxy HTTP / SOCKS peut acheminer le trafic des sites. |
+| 🤖 **Contrôle à distance (MCP)** | Claude et les autres clients MCP de cet ordinateur peuvent rechercher, ouvrir des pages, changer d'onglet et piloter le lecteur. |
 | 🔗 **Liens allstreams://** | Copiez un lien vers n'importe quelle page ; ouvert ailleurs, il l'affiche dans AllStreams dans un nouvel onglet. |
 | 🌙 **Minuteur de veille** | Met la vidéo en pause (ou quitte l'application) après 15 à 120 minutes ou à la fin de la vidéo en cours. |
 | ⭐ **Favoris** | Ouvrez vos sites favoris d'une seule touche : `Ctrl+1…9`. |
@@ -310,6 +311,25 @@ Les touches multimédia du clavier et du casque fonctionnent aussi, même quand 
 - **DNS sécurisé :** Paramètres → Réseau → DNS sécurisé (DNS over HTTPS) : Cloudflare, Google, Quad9, AdGuard (bloque aussi les domaines publicitaires) ou votre propre adresse DNS-over-HTTPS. Les adresses des sites sont alors résolues de façon chiffrée, ce qui contourne le blocage DNS du fournisseur d'accès. S'applique à toute l'application d'un coup.
 - **Proxy :** `scheme://host:port` avec http, https, socks4 ou socks5 (par exemple Tor sur `socks5://127.0.0.1:9050`). Achemine le trafic des sites, de la recherche, de la vérification des sites, de TMDB et des mises à jour. Vide = connexion directe.
 
+### Contrôle à distance (MCP)
+- Paramètres → Réseau → **Contrôle à distance (MCP)** démarre un serveur [MCP](https://modelcontextprotocol.io) intégré, pour que Claude (Claude Code, Claude Desktop) ou tout autre client MCP puisse piloter l'application : « trouve Dune et lance-le », « pause », « combien reste-t-il de cet épisode ? ».
+- **Copier la commande Claude Code** copie la ligne qui l'ajoute, par exemple :
+  `claude mcp add --transport http allstreams http://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+- Outils :
+
+  | Outil | Ce qu'il fait |
+  |---|---|
+  | `search` | Recherche sur tous les sites et renvoie les pages trouvées (titre, site, URL) |
+  | `open` | Ouvre une page des résultats / de la bibliothèque, ou un site par son nom ; éventuellement dans un nouvel onglet |
+  | `tabs` | Liste, change, ouvre et ferme les onglets |
+  | `player` | Lecture, pause, avance/recul, volume (amplification comprise), vitesse, épisode suivant, image dans l'image, mini-lecteur |
+  | `now_playing` | L'onglet actif : site, titre, adresse, saison / épisode, position et durée |
+  | `library` | Reprendre la lecture, à regarder plus tard, séries (avec l'adresse de l'épisode suivant), historique, playlists |
+  | `subtitles` | Recherche sur OpenSubtitles (votre clé), en affiche un sur la vidéo, les désactive |
+  | `sleep_timer` | Démarre la minuterie de mise en veille, la règle sur « fin de cette vidéo », l'annule ou la lit |
+- **Sécurité :** désactivé par défaut. Il n'écoute que sur `127.0.0.1` ; chaque requête doit fournir le jeton (**Nouveau jeton** le remplace), désigner cet ordinateur comme hôte et ne pas venir d'une page web (les requêtes de navigateur sont refusées). Seuls les sites de la liste s'ouvrent, jamais une adresse arbitraire ; les groupes masqués par le contrôle parental sont exclus de toutes les réponses et ne peuvent pas être ouverts ; les paramètres, les profils et le code PIN ne peuvent pas être modifiés par ce biais. Chaque commande affiche une notification dans l'application.
+- Depuis un autre ordinateur : redirigez le port via SSH (`ssh -L 7884:127.0.0.1:7884 <this computer>`) et utilisez la même commande là-bas.
+
 ### Synchronisation de liste d'anime
 - Paramètres → Recherche et services → Synchronisation de liste d'anime : connectez AniList et / ou MyAnimeList. Quand un épisode sur un site du groupe **Anime** est regardé jusqu'au bout (ou quitté pendant le générique pour le suivant), il est marqué comme vu sur votre liste : la progression ne fait qu'avancer, une série terminée n'est pas touchée et le dernier épisode la marque comme terminée.
 - La série est associée strictement par titre et saison ; si l'association n'est pas certaine, rien n'est modifié.
@@ -436,7 +456,7 @@ Toutes les données se trouvent dans le dossier de données utilisateur (partag�
 | macOS | `~/Library/Application Support/allstreams/` |
 
 Fichiers par profil : `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (recherches mémorisées), `accounts.json` (connexion AniList / MyAnimeList, jamais synchronisé ni sauvegardé).
-Fichiers globaux : `profiles.json` (profils et hachages de leur code PIN de contrôle parental), `site-list.json` (liste des sites téléchargée depuis GitHub), `site-health.json`, `site-overrides.json` (domaines des sites déplacés), `search-templates.json` (cache des modèles de recherche), `sync.json` (dossier de synchronisation de cet ordinateur), `analytics-id.json`.
+Fichiers globaux : `profiles.json` (profils et hachages de leur code PIN de contrôle parental), `site-list.json` (liste des sites téléchargée depuis GitHub), `site-health.json`, `site-overrides.json` (domaines des sites déplacés), `search-templates.json` (cache des modèles de recherche), `sync.json` (dossier de synchronisation de cet ordinateur), `analytics-id.json`, `mcp.json` (jeton de contrôle à distance de cet ordinateur).
 Le profil par défaut utilise le dossier lui-même ; les autres profils se trouvent dans `profiles/<id>/`.
 
 **Synchronisation :** Paramètres → Données et synchronisation → Choisir un dossier… : sur chaque ordinateur, choisissez un dossier que Dropbox, iCloud Drive, OneDrive, Syncthing ou un service similaire garde synchronisé. Les favoris, la bibliothèque, l'historique, les séries, les statistiques et les paramètres du profil actif y sont écrits dans `AllStreams-sync.json` (autres profils : `AllStreams-sync-<nom>.json`) lorsqu'ils changent. Quand un ordinateur trouve des données plus récentes écrites par un autre, il demande s'il faut les charger (l'application redémarre) ou garder les siennes. Le dernier site et la dernière page restent propres à chaque ordinateur.

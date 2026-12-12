@@ -49,6 +49,7 @@ Xây dựng trên Electron; chạy trên Linux, Windows và macOS. Danh sách tr
 | 🔊 **Tăng và cân bằng âm lượng** | `Ctrl+↑` vượt quá 100% tăng âm lượng video nhỏ tiếng lên đến 300%; cân bằng giúp lời thoại nhỏ to hơn và cảnh ồn ào nhẹ hơn. |
 | 🎌 **Đồng bộ danh sách anime** | Các tập xem xong trên trang anime được đánh dấu đã xem trên AniList hoặc MyAnimeList. |
 | 🌐 **DNS an toàn và proxy** | DNS qua HTTPS (Cloudflare, Google, Quad9, AdGuard hoặc máy chủ của riêng bạn) vượt qua chặn ở mức DNS; proxy HTTP / SOCKS có thể chuyển lưu lượng của các trang. |
+| 🤖 **Điều khiển từ xa (MCP)** | Claude và các ứng dụng khách MCP khác trên máy tính này có thể tìm kiếm, mở trang, chuyển thẻ và điều khiển trình phát. |
 | 🔗 **Liên kết allstreams://** | Sao chép liên kết tới bất kỳ trang nào; khi mở ở nơi khác, trang đó hiện ra trong AllStreams ở một thẻ mới. |
 | 🌙 **Hẹn giờ ngủ** | Tạm dừng video (hoặc thoát) sau 15–120 phút hoặc khi video hiện tại kết thúc. |
 | ⭐ **Yêu thích** | Mở trang yêu thích chỉ bằng một phím: `Ctrl+1…9`. |
@@ -310,6 +311,25 @@ Các phím đa phương tiện của bàn phím và tai nghe cũng hoạt độn
 - **DNS an toàn:** Cài đặt → Mạng → DNS an toàn (DNS qua HTTPS): Cloudflare, Google, Quad9, AdGuard (cũng chặn tên miền quảng cáo) hoặc địa chỉ DNS-over-HTTPS của riêng bạn. Khi đó địa chỉ các trang được tra cứu ở dạng mã hóa, giúp vượt qua chặn DNS của nhà mạng. Áp dụng cho toàn bộ ứng dụng cùng lúc.
 - **Proxy:** `scheme://host:port` với http, https, socks4 hoặc socks5 (ví dụ Tor tại `socks5://127.0.0.1:9050`). Chuyển lưu lượng của các trang, tìm kiếm, kiểm tra trang, TMDB và cập nhật. Để trống = kết nối trực tiếp.
 
+### Điều khiển từ xa (MCP)
+- Cài đặt → Mạng → **Điều khiển từ xa (MCP)** khởi động một máy chủ [MCP](https://modelcontextprotocol.io) tích hợp, để Claude (Claude Code, Claude Desktop) hoặc bất kỳ ứng dụng khách MCP nào khác điều khiển ứng dụng: "tìm Dune và phát", "tạm dừng", "tập này còn bao lâu?".
+- **Sao chép lệnh Claude Code** sao chép dòng lệnh thêm máy chủ này, ví dụ:
+  `claude mcp add --transport http allstreams http://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+- Công cụ:
+
+  | Công cụ | Chức năng |
+  |---|---|
+  | `search` | Tìm trên mọi trang và trả về các trang tìm thấy (tiêu đề, trang, URL) |
+  | `open` | Mở một trang từ kết quả / thư viện, hoặc một trang web theo tên; có thể mở trong thẻ mới |
+  | `tabs` | Liệt kê, chuyển, mở và đóng thẻ |
+  | `player` | Phát, tạm dừng, tua, âm lượng (kể cả tăng cường), tốc độ, tập tiếp theo, hình trong hình, trình phát mini |
+  | `now_playing` | Thẻ đang hoạt động: trang, tiêu đề, địa chỉ, mùa / tập, vị trí và thời lượng |
+  | `library` | Xem tiếp, xem sau, phim bộ (kèm địa chỉ tập tiếp theo), lịch sử, danh sách phát |
+  | `subtitles` | Tìm trên OpenSubtitles (khóa của bạn), hiển thị một phụ đề trên video, tắt phụ đề |
+  | `sleep_timer` | Bắt đầu hẹn giờ ngủ, đặt "khi video này kết thúc", hủy hoặc đọc trạng thái |
+- **An toàn:** tắt theo mặc định. Chỉ lắng nghe trên `127.0.0.1`; mọi yêu cầu đều cần token (**Token mới** thay thế nó), phải ghi máy tính này là host và không được đến từ một trang web (yêu cầu từ trình duyệt bị từ chối). Chỉ các trang trong danh sách mới mở được, không bao giờ mở một địa chỉ tùy ý; các nhóm bị khóa trẻ em ẩn bị loại khỏi mọi câu trả lời và không thể mở; không thể thay đổi cài đặt, hồ sơ và mã PIN bằng cách này. Mỗi lệnh đều hiện một thông báo trong ứng dụng.
+- Từ máy tính khác: chuyển tiếp cổng qua SSH (`ssh -L 7884:127.0.0.1:7884 <this computer>`) và dùng cùng lệnh đó ở đó.
+
 ### Đồng bộ danh sách anime
 - Cài đặt → Tìm kiếm & dịch vụ → Đồng bộ danh sách anime: kết nối AniList và / hoặc MyAnimeList. Khi một tập trên trang thuộc nhóm **Anime** được xem đến hết (hoặc rời đi trong lúc chạy danh đề để sang tập tiếp theo), tập đó được đánh dấu đã xem trong danh sách của bạn: tiến độ chỉ tiến lên, bộ phim đã xem xong không bị đụng tới, và tập cuối đánh dấu nó là hoàn thành.
 - Bộ phim được khớp chặt chẽ theo tiêu đề và mùa; khi việc khớp không chắc chắn, không có gì bị thay đổi.
@@ -436,7 +456,7 @@ Mọi dữ liệu nằm trong thư mục dữ liệu người dùng (bản phát
 | macOS | `~/Library/Application Support/allstreams/` |
 
 Tệp theo từng hồ sơ: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (tìm kiếm được ghi nhớ), `accounts.json` (đăng nhập AniList / MyAnimeList, không bao giờ được đồng bộ hay sao lưu).
-Tệp dùng chung: `profiles.json` (các hồ sơ và mã băm PIN khóa trẻ em của chúng), `site-list.json` (danh sách trang tải từ GitHub), `site-health.json`, `site-overrides.json` (tên miền của các trang đã chuyển), `search-templates.json` (bộ nhớ đệm mẫu tìm kiếm), `sync.json` (thư mục đồng bộ của máy tính này), `analytics-id.json`.
+Tệp dùng chung: `profiles.json` (các hồ sơ và mã băm PIN khóa trẻ em của chúng), `site-list.json` (danh sách trang tải từ GitHub), `site-health.json`, `site-overrides.json` (tên miền của các trang đã chuyển), `search-templates.json` (bộ nhớ đệm mẫu tìm kiếm), `sync.json` (thư mục đồng bộ của máy tính này), `analytics-id.json`, `mcp.json` (token điều khiển từ xa của máy tính này).
 Hồ sơ mặc định dùng chính thư mục này; các hồ sơ khác nằm trong `profiles/<id>/`.
 
 **Đồng bộ:** Cài đặt → Dữ liệu & đồng bộ → Chọn thư mục…: trên mỗi máy tính, chọn một thư mục được Dropbox, iCloud Drive, OneDrive, Syncthing hoặc dịch vụ tương tự giữ đồng bộ. Mục yêu thích, thư viện, lịch sử, phim bộ, thống kê và cài đặt của hồ sơ đang dùng được ghi vào đó dưới dạng `AllStreams-sync.json` (các hồ sơ khác: `AllStreams-sync-<name>.json`) mỗi khi chúng thay đổi. Khi một máy tìm thấy dữ liệu mới hơn do máy khác ghi, nó sẽ hỏi bạn muốn tải dữ liệu đó (ứng dụng khởi động lại) hay giữ dữ liệu của mình. Trang và trang web gần nhất vẫn riêng cho từng máy.

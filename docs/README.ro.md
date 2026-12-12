@@ -49,6 +49,7 @@ Construit pe Electron; rulează pe Linux, Windows și macOS. Lista de site-uri e
 | 🔊 **Amplificarea și egalizarea volumului** | `Ctrl+↑` peste 100% amplifică videoclipurile încete până la 300%; egalizarea face dialogurile încete mai tari și scenele zgomotoase mai blânde. |
 | 🎌 **Sincronizarea listei de anime** | Episoadele terminate pe site-urile de anime sunt marcate ca vizionate pe AniList sau MyAnimeList. |
 | 🌐 **DNS securizat și proxy** | DNS prin HTTPS (Cloudflare, Google, Quad9, AdGuard sau propriul tău server) ocolește blocările la nivel de DNS; un proxy HTTP / SOCKS poate transporta traficul site-urilor. |
+| 🤖 **Control de la distanță (MCP)** | Claude și alți clienți MCP de pe acest computer pot căuta, deschide pagini, schimba filele și controla playerul. |
 | 🔗 **Linkuri allstreams://** | Copiază un link către orice pagină; deschis în altă parte, o afișează în AllStreams într-o filă nouă. |
 | 🌙 **Temporizator de oprire** | Pune videoclipul pe pauză (sau închide aplicația) după 15–120 de minute sau când se termină videoclipul curent. |
 | ⭐ **Favorite** | Deschide site-urile favorite cu o singură tastă: `Ctrl+1…9`. |
@@ -310,6 +311,25 @@ Funcționează și tastele media ale tastaturii și căștilor, chiar și când 
 - **DNS securizat:** Setări → Rețea → DNS securizat (DNS prin HTTPS): Cloudflare, Google, Quad9, AdGuard (blochează și domeniile de reclame) sau propria ta adresă DNS-over-HTTPS. Adresele site-urilor sunt atunci căutate criptat, ceea ce ocolește blocarea DNS a furnizorului de internet. Se aplică întregii aplicații deodată.
 - **Proxy:** `scheme://host:port` cu http, https, socks4 sau socks5 (de exemplu Tor la `socks5://127.0.0.1:9050`). Transportă traficul site-urilor, al căutării, al verificării site-urilor, al TMDB și al actualizărilor. Gol = conexiune directă.
 
+### Control de la distanță (MCP)
+- Setări → Rețea → **Control de la distanță (MCP)** pornește un server [MCP](https://modelcontextprotocol.io) integrat, astfel încât Claude (Claude Code, Claude Desktop) sau orice alt client MCP să poată conduce aplicația: „găsește Dune și redă-l”, „pauză”, „cât a mai rămas din episodul ăsta?”.
+- **Copiază comanda Claude Code** copiază linia care îl adaugă, de exemplu:
+  `claude mcp add --transport http allstreams http://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+- Instrumente:
+
+  | Instrument | Ce face |
+  |---|---|
+  | `search` | Caută pe toate site-urile și returnează paginile găsite (titlu, site, URL) |
+  | `open` | Deschide o pagină din rezultate / bibliotecă sau un site după nume; opțional într-o filă nouă |
+  | `tabs` | Listează, comută, deschide și închide file |
+  | `player` | Redare, pauză, derulare, volum (inclusiv amplificare), viteză, episodul următor, picture-in-picture, mini player |
+  | `now_playing` | Fila activă: site, titlu, adresă, sezon / episod, poziție și durată |
+  | `library` | Continuă vizionarea, de văzut mai târziu, seriale (cu adresa episodului următor), istoric, playlisturi |
+  | `subtitles` | Caută pe OpenSubtitles (cheia ta), afișează o subtitrare peste videoclip, le dezactivează |
+  | `sleep_timer` | Pornește temporizatorul de somn, îl setează pe „la finalul acestui videoclip”, îl anulează sau îi citește starea |
+- **Siguranță:** dezactivat implicit. Ascultă doar pe `127.0.0.1`; fiecare cerere are nevoie de token (**Token nou** îl înlocuiește), trebuie să indice acest computer drept host și nu poate veni de la o pagină web (cererile din browser sunt refuzate). Se deschid doar site-urile din listă, niciodată o adresă oarecare; grupurile ascunse de controlul parental lipsesc din orice răspuns și nu pot fi deschise; setările, profilurile și PIN-ul nu pot fi schimbate pe această cale. Fiecare comandă afișează o notificare în aplicație.
+- De pe alt computer: redirecționează portul prin SSH (`ssh -L 7884:127.0.0.1:7884 <this computer>`) și folosește aceeași comandă acolo.
+
 ### Sincronizarea listei de anime
 - Setări → Căutare și servicii → Sincronizarea listei de anime: conectează AniList și / sau MyAnimeList. Când un episod de pe un site din grupul **Anime** este vizionat până la capăt (sau părăsit în timpul genericului pentru următorul), este marcat ca vizionat în lista ta: progresul merge doar înainte, un serial terminat este lăsat în pace, iar ultimul episod îl marchează ca finalizat.
 - Serialul este potrivit strict după titlu și sezon; când potrivirea nu este sigură, nu se schimbă nimic.
@@ -436,7 +456,7 @@ Toate datele se află în folderul de date al utilizatorului (comun pentru versi
 | macOS | `~/Library/Application Support/allstreams/` |
 
 Fișiere per profil: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (căutări ținute minte), `accounts.json` (autentificarea AniList / MyAnimeList, niciodată sincronizat sau salvat în copii de rezervă).
-Fișiere globale: `profiles.json` (profilurile și hash-urile PIN-urilor de control parental), `site-list.json` (lista de site-uri descărcată de pe GitHub), `site-health.json`, `site-overrides.json` (domeniile site-urilor mutate), `search-templates.json` (cache pentru șabloanele de căutare), `sync.json` (folderul de sincronizare al acestui computer), `analytics-id.json`.
+Fișiere globale: `profiles.json` (profilurile și hash-urile PIN-urilor de control parental), `site-list.json` (lista de site-uri descărcată de pe GitHub), `site-health.json`, `site-overrides.json` (domeniile site-urilor mutate), `search-templates.json` (cache pentru șabloanele de căutare), `sync.json` (folderul de sincronizare al acestui computer), `analytics-id.json`, `mcp.json` (tokenul de control de la distanță al acestui computer).
 Profilul implicit folosește folderul însuși; celelalte profiluri se află în `profiles/<id>/`.
 
 **Sincronizare:** Setări → Date și sincronizare → Alege dosarul…: alege pe fiecare computer un folder pe care Dropbox, iCloud Drive, OneDrive, Syncthing sau un serviciu similar îl ține sincronizat. Favoritele, biblioteca, istoricul, serialele, statisticile și setările profilului activ sunt scrise acolo ca `AllStreams-sync.json` (celelalte profiluri: `AllStreams-sync-<name>.json`) atunci când se schimbă. Când un computer găsește date mai noi scrise de altul, întreabă dacă să le încarce (aplicația repornește) sau să le păstreze pe ale sale. Ultimul site și ultima pagină rămân specifice fiecărui computer.

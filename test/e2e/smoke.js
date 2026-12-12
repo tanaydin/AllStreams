@@ -178,8 +178,10 @@ app.whenReady().then(async () => {
 
     // Intro skip: the site's "Skip Intro" button is clicked, "Skip Ad" is not; Ctrl+. skips 85 s
     await site.loadFile(path.join(__dirname, 'fixtures', 'intro.html'));
-    await wait(3500);
-    check('"Skip intro" button clicked automatically', (await site.executeJavaScript('document.title')) === 'intro-skipped');
+    // Checked every 2 s: on a busy machine the first check can come late
+    let introTitle = '';
+    for (const end = Date.now() + 8000; Date.now() < end && introTitle !== 'intro-skipped'; await wait(250)) introTitle = await site.executeJavaScript('document.title');
+    check('"Skip intro" button clicked automatically', introTitle === 'intro-skipped', introTitle);
     site.focus();
     site.sendInputEvent({ type: 'keyDown', keyCode: '.', modifiers: ['control'] });
     await wait(800);
@@ -478,6 +480,49 @@ app.whenReady().then(async () => {
       const value = st.proxy;
       setSetting('proxy', '');
       check('proxy setting checked and normalized', bad !== true && good === true && value === 'socks5://127.0.0.1:9050' && st.proxy === '', value);
+    }
+    // Built-in MCP server: a real MCP client lists the tools, opens a page, controls the video;
+    // requests without the token or from a browser are refused
+    {
+      const { setSetting } = require('../../src/main/features/settings');
+      const { Client } = require('@modelcontextprotocol/sdk/client/index.js');
+      const { StreamableHTTPClientTransport } = require('@modelcontextprotocol/sdk/client/streamableHttp.js');
+      setSetting('mcpPort', 7399);
+      setSetting('mcpEnabled', true);
+      await wait(800);
+      const token = JSON.parse(fs.readFileSync(path.join(dataDir, 'mcp.json'), 'utf8')).token;
+      const endpoint = 'http://127.0.0.1:7399/mcp';
+      const client = new Client({ name: 'e2e', version: '1.0.0' });
+      await client.connect(new StreamableHTTPClientTransport(new URL(endpoint), { requestInit: { headers: { Authorization: 'Bearer ' + token } } }));
+      const names = (await client.listTools()).tools.map((x) => x.name).sort().join(',');
+      check('MCP: tools listed', names === 'library,now_playing,open,player,search,sleep_timer,subtitles,tabs', names);
+      const json = (r) => JSON.parse(r.content[0].text);
+      const opened = await client.callTool({ name: 'open', arguments: { url: 'https://catflix.mov/movie/dune', new_tab: true } });
+      await wait(800);
+      const tabsNow = json(await client.callTool({ name: 'tabs', arguments: { action: 'list' } }));
+      const toast = await tb.executeJavaScript("document.getElementById('toast').textContent");
+      check('MCP: open puts the page in a new tab, with a notice in the app', !opened.isError && tabsNow.length === 2 && tabsNow.some((x) => x.active && x.url.startsWith('https://catflix.mov/')) && /Remote control/.test(toast),
+        JSON.stringify(tabsNow.map((x) => x.url)) + ' | ' + toast);
+      const foreign = await client.callTool({ name: 'open', arguments: { url: 'https://unknown.example/x' } });
+      check('MCP: an address outside the site list is refused', foreign.isError === true);
+      await client.callTool({ name: 'tabs', arguments: { action: 'close' } });
+      await wait(500);
+      await site.loadFile(path.join(__dirname, 'fixtures', 'episode.html'));
+      await wait(500);
+      const seek = await client.callTool({ name: 'player', arguments: { action: 'seek', value: 10 } });
+      const np = json(await client.callTool({ name: 'now_playing', arguments: {} }));
+      check('MCP: player seeks the video, now_playing reports it', !seek.isError && json(seek).position_s === 60 && np.video && np.video.position_s === 60 && np.episode === 4,
+        seek.content[0].text.replace(/\s+/g, ' ') + ' | ' + JSON.stringify(np.video));
+      await client.close();
+      const raw = (headers) => fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream', ...headers },
+        body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' }) }).then((r) => r.status);
+      const noToken = await raw({});
+      const fromPage = await raw({ Authorization: 'Bearer ' + token, Origin: 'https://evil.example' });
+      check('MCP: no token → 401, a web page → 403', noToken === 401 && fromPage === 403, `${noToken} ${fromPage}`);
+      setSetting('mcpEnabled', false);
+      await wait(300);
+      const closed = await raw({ Authorization: 'Bearer ' + token }).catch(() => 'closed');
+      check('MCP: turned off, the port is closed', closed === 'closed', String(closed));
     }
     check('no script errors on local pages', errors.length === 0, errors.join(' | '));
     code = checks.every((c) => c.ok) ? 0 : 1;

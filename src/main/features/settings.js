@@ -7,6 +7,7 @@ const { sites } = require('../catalog');
 const { setAdblock } = require('../security');
 const { DNS_MODES, cleanDohUrl, cleanProxy } = require('../services/network');
 const { CREDITS_LEADS } = require('../services/next-episode');
+const { validPort } = require('../services/mcp-guard');
 
 const { settings, STARTUP_MODES, MAX_SEARCH_CONCURRENCY } = settingsStore;
 
@@ -111,6 +112,13 @@ function setSetting(key, value) {
       settings.proxy = proxy;
       break;
     }
+    case 'mcpEnabled':
+      settings.mcpEnabled = !!value;
+      break;
+    case 'mcpPort':
+      if (!validPort(value)) return;
+      settings.mcpPort = value;
+      break;
     case 'anilistClientId':
     case 'malClientId':
       if (typeof value !== 'string' || !/^[\w-]{0,100}$/.test(value.trim())) return;

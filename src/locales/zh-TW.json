@@ -368,5 +368,14 @@
   "malClientDesc": "在 myanimelist.net/apiconfig 建立一個類型為「other」的應用程式，重新導向網址設為 http://localhost/allstreams，然後將其用戶端 ID 貼到這裡。",
   "animeSynced": "{service}：{title} · 第 {n} 集",
   "saveSearches": "記住搜尋",
-  "saveSearchesDesc": "最近的搜尋及其結果會在關閉應用程式後保留，方便你從搜尋畫面返回查看。關閉此選項會刪除它們。"
+  "saveSearchesDesc": "最近的搜尋及其結果會在關閉應用程式後保留，方便你從搜尋畫面返回查看。關閉此選項會刪除它們。",
+  "mcp": "遠端控制（MCP）",
+  "mcpDesc": "允許 Claude 和這台電腦上的其他 MCP 用戶端搜尋、開啟頁面、切換分頁和控制播放器。只能從這台電腦存取，且必須使用下方指令中的權杖；每個指令都會在應用程式中顯示通知。設定、個人檔案和家長鎖無法透過這種方式變更。",
+  "mcpPort": "連接埠",
+  "mcpCopy": "複製 Claude Code 指令",
+  "mcpCopied": "已複製",
+  "mcpNewToken": "新權杖",
+  "mcpRunning": "正在監聽 {address}",
+  "mcpPortBusy": "連接埠 {port} 已被占用：請選擇其他連接埠。",
+  "mcpNotice": "遠端控制：{action}"
 }

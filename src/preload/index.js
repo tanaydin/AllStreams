@@ -129,4 +129,8 @@ contextBridge.exposeInMainWorld('api', {
   animeAccounts: () => ipcRenderer.invoke('anime-accounts'),
   animeConnect: (service) => ipcRenderer.invoke('anime-connect', service),
   animeDisconnect: (service) => ipcRenderer.invoke('anime-disconnect', service),
+  // Remote control (built-in MCP server)
+  mcpInfo: () => ipcRenderer.invoke('mcp-info'),
+  mcpCopy: () => ipcRenderer.invoke('mcp-copy'),
+  mcpTokenNew: () => ipcRenderer.invoke('mcp-token-new'),
 });

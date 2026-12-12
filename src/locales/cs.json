@@ -368,5 +368,14 @@
   "malClientDesc": "Na myanimelist.net/apiconfig vytvořte aplikaci typu „other“ s adresou přesměrování http://localhost/allstreams a její ID klienta vložte sem.",
   "animeSynced": "{service}: {title} · díl {n}",
   "saveSearches": "Pamatovat si hledání",
-  "saveSearchesDesc": "Nedávná hledání a jejich výsledky zůstanou uložené i po zavření aplikace, takže se k nim můžete vrátit z obrazovky hledání. Vypnutím se smažou."
+  "saveSearchesDesc": "Nedávná hledání a jejich výsledky zůstanou uložené i po zavření aplikace, takže se k nim můžete vrátit z obrazovky hledání. Vypnutím se smažou.",
+  "mcp": "Dálkové ovládání (MCP)",
+  "mcpDesc": "Umožní Claudovi a dalším klientům MCP na tomto počítači vyhledávat, otevírat stránky, přepínat karty a ovládat přehrávač. Dostupné jen z tohoto počítače a jen s tokenem z příkazu níže; každý příkaz zobrazí v aplikaci upozornění. Nastavení, profily a rodičovský zámek tímto způsobem změnit nelze.",
+  "mcpPort": "Port",
+  "mcpCopy": "Kopírovat příkaz pro Claude Code",
+  "mcpCopied": "Zkopírováno",
+  "mcpNewToken": "Nový token",
+  "mcpRunning": "Naslouchá na {address}",
+  "mcpPortBusy": "Port {port} je obsazený: zvolte jiný.",
+  "mcpNotice": "Dálkové ovládání: {action}"
 }

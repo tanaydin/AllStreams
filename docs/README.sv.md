@@ -49,6 +49,7 @@ Byggd på Electron; körs på Linux, Windows och macOS. Sajtlistan är sammanst�
 | 🔊 **Volymförstärkning och utjämning** | `Ctrl+↑` förbi 100 % förstärker tysta videor upp till 300 %; utjämning gör tyst dialog högre och högljudda scener mjukare. |
 | 🎌 **Synkning av animelista** | Avsnitt som du tittat klart på på animesajter markeras som sedda på AniList eller MyAnimeList. |
 | 🌐 **Säker DNS och proxy** | DNS över HTTPS (Cloudflare, Google, Quad9, AdGuard eller din egen) tar sig förbi blockering på DNS-nivå; en HTTP- / SOCKS-proxy kan bära sajternas trafik. |
+| 🤖 **Fjärrstyrning (MCP)** | Claude och andra MCP-klienter på den här datorn kan söka, öppna sidor, byta flik och styra spelaren. |
 | 🔗 **allstreams://-länkar** | Kopiera en länk till valfri sida; öppnad någon annanstans visas den i AllStreams i en ny flik. |
 | 🌙 **Insomningstimer** | Pausa videon (eller avsluta) efter 15–120 minuter eller när den aktuella videon slutar. |
 | ⭐ **Favoriter** | Öppna favoritsajter med en enda tangent: `Ctrl+1…9`. |
@@ -310,6 +311,25 @@ Dessa fungerar när sajten har fokus, på sidans huvudvideo (även inuti en ifra
 - **Säker DNS:** Inställningar → Nätverk → Säker DNS (DNS över HTTPS): Cloudflare, Google, Quad9, AdGuard (blockerar även annonsdomäner) eller din egen DNS-over-HTTPS-adress. Sajtadresser slås då upp krypterat, vilket tar sig förbi internetleverantörens DNS-blockering. Gäller hela appen på en gång.
 - **Proxy:** `scheme://host:port` med http, https, socks4 eller socks5 (till exempel Tor på `socks5://127.0.0.1:9050`). Bär trafiken för sajterna, sökningen, sajtkontrollen, TMDB och uppdateringarna. Tomt = direkt anslutning.
 
+### Fjärrstyrning (MCP)
+- Inställningar → Nätverk → **Fjärrstyrning (MCP)** startar en inbyggd [MCP](https://modelcontextprotocol.io)-server, så att Claude (Claude Code, Claude Desktop) eller någon annan MCP-klient kan styra appen: "hitta Dune och spela den", "pausa", "hur mycket är kvar av det här avsnittet?".
+- **Kopiera Claude Code-kommando** kopierar raden som lägger till den, till exempel:
+  `claude mcp add --transport http allstreams http://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+- Verktyg:
+
+  | Verktyg | Vad det gör |
+  |---|---|
+  | `search` | Söker på alla sajter och returnerar de hittade sidorna (titel, sajt, URL) |
+  | `open` | Öppnar en sida från resultaten / biblioteket, eller en sajt efter namn; vid behov i en ny flik |
+  | `tabs` | Listar, byter, öppnar och stänger flikar |
+  | `player` | Spela, pausa, spola, volym (förstärkning inräknad), hastighet, nästa avsnitt, bild-i-bild, minispelare |
+  | `now_playing` | Den aktiva fliken: sajt, titel, adress, säsong / avsnitt, position och längd |
+  | `library` | Fortsätt titta, titta senare, serier (med nästa avsnitts adress), historik, spellistor |
+  | `subtitles` | Söker på OpenSubtitles (din nyckel), visar en undertext över videon, stänger av dem |
+  | `sleep_timer` | Startar sovtimern, ställer in "när den här videon slutar", avbryter eller läser av den |
+- **Säkerhet:** av som standard. Den lyssnar bara på `127.0.0.1`; varje begäran behöver token (**Ny token** ersätter den), måste ange den här datorn som värd och får inte komma från en webbsida (begäranden från webbläsare avvisas). Bara sajter i listan öppnas, aldrig en godtycklig adress; grupper som döljs av föräldralåset utelämnas ur alla svar och kan inte öppnas; inställningar, profiler och PIN-koden kan inte ändras på det här sättet. Varje kommando visar ett meddelande i appen.
+- Från en annan dator: vidarebefordra porten över SSH (`ssh -L 7884:127.0.0.1:7884 <this computer>`) och använd samma kommando där.
+
 ### Synkning av animelista
 - Inställningar → Sök och tjänster → Synkning av animelista: anslut AniList och / eller MyAnimeList. När ett avsnitt på en sajt i gruppen **Anime** ses till slutet (eller lämnas under eftertexterna för nästa) markeras det som sett på din lista: framstegen går bara framåt, en avslutad serie lämnas orörd och det sista avsnittet markerar den som klar.
 - Serien matchas strikt på titel och säsong; är matchningen inte säker ändras ingenting.
@@ -436,7 +456,7 @@ All data finns i användardatamappen (utvecklings- och paketerade byggen delar d
 | macOS | `~/Library/Application Support/allstreams/` |
 
 Filer per profil: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (sparade sökningar), `accounts.json` (inloggning på AniList / MyAnimeList, synkas eller säkerhetskopieras aldrig).
-Globala filer: `profiles.json` (profiler och deras PIN-hashar för föräldralåset), `site-list.json` (sajtlistan nedladdad från GitHub), `site-health.json`, `site-overrides.json` (flyttade sajtdomäner), `search-templates.json` (cache för sökmallar), `sync.json` (den här datorns synkroniseringsmapp), `analytics-id.json`.
+Globala filer: `profiles.json` (profiler och deras PIN-hashar för föräldralåset), `site-list.json` (sajtlistan nedladdad från GitHub), `site-health.json`, `site-overrides.json` (flyttade sajtdomäner), `search-templates.json` (cache för sökmallar), `sync.json` (den här datorns synkroniseringsmapp), `analytics-id.json`, `mcp.json` (den här datorns token för fjärrstyrning).
 Standardprofilen använder själva mappen; andra profiler finns i `profiles/<id>/`.
 
 **Synkronisering:** Inställningar → Data och synkronisering → Välj mapp…: välj på varje dator en mapp som Dropbox, iCloud Drive, OneDrive, Syncthing eller liknande håller synkroniserad. Den aktiva profilens favoriter, bibliotek, historik, serier, statistik och inställningar skrivs dit som `AllStreams-sync.json` (andra profiler: `AllStreams-sync-<name>.json`) när de ändras. När en dator hittar nyare data som en annan har skrivit frågar den om den ska läsa in den (appen startas om) eller behålla sin egen. Senaste sajt och sida förblir per dator.

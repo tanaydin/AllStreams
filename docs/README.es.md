@@ -49,6 +49,7 @@ Construido sobre Electron; funciona en Linux, Windows y macOS. La lista de sitio
 | 🔊 **Amplificación e igualación del volumen** | `Ctrl+↑` por encima del 100 % amplifica los vídeos con poco volumen hasta el 300 %; la igualación sube los diálogos bajos y suaviza las escenas ruidosas. |
 | 🎌 **Sincronización de lista de anime** | Los episodios terminados en sitios de anime se marcan como vistos en AniList o MyAnimeList. |
 | 🌐 **DNS seguro y proxy** | DNS sobre HTTPS (Cloudflare, Google, Quad9, AdGuard o tu propio servidor) evita los bloqueos a nivel de DNS; un proxy HTTP / SOCKS puede llevar el tráfico de los sitios. |
+| 🤖 **Control remoto (MCP)** | Claude y otros clientes MCP de este ordenador pueden buscar, abrir páginas, cambiar de pestaña y controlar el reproductor. |
 | 🔗 **Enlaces allstreams://** | Copia un enlace a cualquier página; al abrirlo en otro lugar, aparece en AllStreams en una pestaña nueva. |
 | 🌙 **Temporizador de apagado** | Pausa el vídeo (o sal de la aplicación) tras 15–120 minutos o cuando termine el vídeo actual. |
 | ⭐ **Favoritos** | Abre tus sitios favoritos con una sola tecla: `Ctrl+1…9`. |
@@ -310,6 +311,25 @@ También funcionan las teclas multimedia del teclado y los auriculares, incluso 
 - **DNS seguro:** Ajustes → Red → DNS seguro (DNS sobre HTTPS): Cloudflare, Google, Quad9, AdGuard (también bloquea dominios de anuncios) o tu propia dirección DNS-over-HTTPS. Las direcciones de los sitios se consultan entonces cifradas, lo que evita el bloqueo DNS del proveedor de internet. Se aplica a toda la aplicación a la vez.
 - **Proxy:** `scheme://host:port` con http, https, socks4 o socks5 (por ejemplo Tor en `socks5://127.0.0.1:9050`). Lleva el tráfico de los sitios, la búsqueda, la comprobación de sitios, TMDB y las actualizaciones. Vacío = conexión directa.
 
+### Control remoto (MCP)
+- Ajustes → Red → **Control remoto (MCP)** inicia un servidor [MCP](https://modelcontextprotocol.io) integrado, para que Claude (Claude Code, Claude Desktop) o cualquier otro cliente MCP pueda manejar la aplicación: «busca Dune y ponla», «pausa», «¿cuánto le queda a este episodio?».
+- **Copiar comando de Claude Code** copia la línea que lo añade, por ejemplo:
+  `claude mcp add --transport http allstreams http://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+- Herramientas:
+
+  | Herramienta | Qué hace |
+  |---|---|
+  | `search` | Busca en todos los sitios y devuelve las páginas encontradas (título, sitio, URL) |
+  | `open` | Abre una página de los resultados / la biblioteca, o un sitio por su nombre; opcionalmente en una pestaña nueva |
+  | `tabs` | Lista, cambia, abre y cierra pestañas |
+  | `player` | Reproducir, pausar, avanzar/retroceder, volumen (con amplificación), velocidad, siguiente episodio, imagen en imagen, minirreproductor |
+  | `now_playing` | La pestaña activa: sitio, título, dirección, temporada / episodio, posición y duración |
+  | `library` | Seguir viendo, ver más tarde, series (con la dirección del siguiente episodio), historial, listas |
+  | `subtitles` | Busca en OpenSubtitles (tu clave), muestra uno sobre el vídeo, los desactiva |
+  | `sleep_timer` | Inicia el temporizador de apagado, lo pone en «al terminar este vídeo», lo cancela o lo consulta |
+- **Seguridad:** desactivado por defecto. Solo escucha en `127.0.0.1`; cada petición necesita el token (**Nuevo token** lo sustituye), debe indicar este ordenador como host y no puede venir de una página web (las peticiones del navegador se rechazan). Solo se abren sitios de la lista, nunca una dirección cualquiera; los grupos ocultos por el control parental quedan fuera de todas las respuestas y no se pueden abrir; los ajustes, los perfiles y el PIN no se pueden cambiar por esta vía. Cada comando muestra un aviso en la aplicación.
+- Desde otro ordenador: redirige el puerto por SSH (`ssh -L 7884:127.0.0.1:7884 <this computer>`) y usa allí el mismo comando.
+
 ### Sincronización de lista de anime
 - Ajustes → Búsqueda y servicios → Sincronización de lista de anime: conecta AniList y / o MyAnimeList. Cuando un episodio en un sitio del grupo **Anime** se ve hasta el final (o se abandona durante los créditos para pasar al siguiente), se marca como visto en tu lista: el progreso solo avanza, una serie terminada no se toca y el último episodio la marca como completada.
 - La serie se empareja estrictamente por título y temporada; si la coincidencia no es segura, no se cambia nada.
@@ -436,7 +456,7 @@ Todos los datos se guardan en la carpeta de datos del usuario (compartida por la
 | macOS | `~/Library/Application Support/allstreams/` |
 
 Archivos por perfil: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (búsquedas recordadas), `accounts.json` (inicio de sesión de AniList / MyAnimeList, nunca se sincroniza ni se copia).
-Archivos globales: `profiles.json` (perfiles y los hashes de PIN de su control parental), `site-list.json` (lista de sitios descargada de GitHub), `site-health.json`, `site-overrides.json` (dominios de sitios trasladados), `search-templates.json` (caché de plantillas de búsqueda), `sync.json` (carpeta de sincronización de este ordenador), `analytics-id.json`.
+Archivos globales: `profiles.json` (perfiles y los hashes de PIN de su control parental), `site-list.json` (lista de sitios descargada de GitHub), `site-health.json`, `site-overrides.json` (dominios de sitios trasladados), `search-templates.json` (caché de plantillas de búsqueda), `sync.json` (carpeta de sincronización de este ordenador), `analytics-id.json`, `mcp.json` (token de control remoto de este ordenador).
 El perfil predeterminado usa la propia carpeta; los demás perfiles se guardan en `profiles/<id>/`.
 
 **Sincronización:** Ajustes → Datos y sincronización → Elegir carpeta…: en cada ordenador, elige una carpeta que Dropbox, iCloud Drive, OneDrive, Syncthing o similar mantenga sincronizada. Los favoritos, la biblioteca, el historial, las series, las estadísticas y los ajustes del perfil activo se escriben allí como `AllStreams-sync.json` (otros perfiles: `AllStreams-sync-<nombre>.json`) cuando cambian. Cuando un ordenador encuentra datos más recientes escritos por otro, pregunta si cargarlos (la aplicación se reinicia) o conservar los suyos. El último sitio y la última página son propios de cada ordenador.

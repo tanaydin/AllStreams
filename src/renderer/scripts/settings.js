@@ -249,6 +249,7 @@ function applyI18n(p) {
   api.syncInfo().then(renderSync);
   renderCreditsLead();
   renderAccounts();
+  renderMcp();
 }
 
 // ---------- Backup ----------
@@ -381,6 +382,34 @@ for (const row of document.querySelectorAll('.account-row')) {
   });
 }
 api.animeAccounts().then((info) => { animeInfo = info; renderAccounts(); });
+
+// ---------- Remote control (MCP) ----------
+let mcp = { enabled: false, port: 7884, running: false, error: '' };
+function renderMcp(info = mcp) {
+  mcp = info;
+  $('mcpEnabled').checked = mcp.enabled;
+  $('mcpOptions').hidden = !mcp.enabled;
+  if (document.activeElement !== $('mcpPort')) $('mcpPort').value = mcp.port;
+  const st = $('mcpStatus');
+  st.classList.toggle('error', !!mcp.error);
+  st.textContent = !mcp.enabled ? '' : mcp.running ? '✓ ' + fill(T.mcpRunning, { address: '127.0.0.1:' + mcp.port })
+    : mcp.error === 'busy' ? '⚠ ' + fill(T.mcpPortBusy, { port: mcp.port }) : mcp.error ? '⚠ ' + T.accountFailed : '';
+}
+// The server starts or stops a moment after the setting changes
+const refreshMcp = () => setTimeout(() => api.mcpInfo().then(renderMcp), 400);
+$('mcpEnabled').addEventListener('change', (e) => { api.setSetting('mcpEnabled', e.target.checked); refreshMcp(); });
+$('mcpPort').addEventListener('change', async () => {
+  const r = await api.setSettingChecked('mcpPort', Number($('mcpPort').value));
+  if (!r.ok) $('mcpPort').value = mcp.port;
+  refreshMcp();
+});
+$('mcpCopy').addEventListener('click', async () => {
+  await api.mcpCopy();
+  $('mcpStatus').textContent = '✓ ' + T.mcpCopied;
+  setTimeout(() => renderMcp(), 2000);
+});
+$('mcpToken').addEventListener('click', async () => renderMcp(await api.mcpTokenNew()));
+api.mcpInfo().then(renderMcp);
 
 // ---------- Side navigation: jump to a card, highlight the card in view ----------
 const navLinks = [...document.querySelectorAll('.settings-link')];

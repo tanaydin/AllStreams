@@ -49,6 +49,7 @@ Zbudowana na Electron; działa w systemach Linux, Windows i macOS. Lista witryn 
 | 🔊 **Wzmocnienie i wyrównywanie głośności** | `Ctrl+↑` powyżej 100% wzmacnia ciche filmy do 300%; wyrównywanie podgłaśnia ciche dialogi i ścisza głośne sceny. |
 | 🎌 **Synchronizacja listy anime** | Odcinki obejrzane do końca na witrynach z anime są oznaczane jako obejrzane na AniList lub MyAnimeList. |
 | 🌐 **Bezpieczny DNS i proxy** | DNS przez HTTPS (Cloudflare, Google, Quad9, AdGuard lub własny serwer) omija blokady na poziomie DNS; ruch witryn może iść przez proxy HTTP / SOCKS. |
+| 🤖 **Zdalne sterowanie (MCP)** | Claude i inni klienci MCP na tym komputerze mogą wyszukiwać, otwierać strony, przełączać karty i sterować odtwarzaczem. |
 | 🔗 **Linki allstreams://** | Skopiuj link do dowolnej strony; otwarty gdzie indziej, otwiera ją w AllStreams w nowej karcie. |
 | 🌙 **Wyłącznik czasowy** | Wstrzymuje wideo (lub zamyka aplikację) po 15–120 minutach lub po zakończeniu bieżącego filmu. |
 | ⭐ **Ulubione** | Otwieraj ulubione witryny jednym klawiszem: `Ctrl+1…9`. |
@@ -310,6 +311,25 @@ Działają też klawisze multimedialne klawiatury i słuchawek, nawet gdy AllStr
 - **Bezpieczny DNS:** Ustawienia → Sieć → Bezpieczny DNS (DNS przez HTTPS): Cloudflare, Google, Quad9, AdGuard (blokuje też domeny reklamowe) lub własny adres DNS-over-HTTPS. Adresy witryn są wtedy sprawdzane w sposób szyfrowany, co omija blokady DNS dostawcy internetu. Dotyczy od razu całej aplikacji.
 - **Proxy:** `scheme://host:port` z http, https, socks4 lub socks5 (na przykład Tor pod `socks5://127.0.0.1:9050`). Przenosi ruch witryn, wyszukiwania, sprawdzania witryn, TMDB i aktualizacji. Puste = połączenie bezpośrednie.
 
+### Zdalne sterowanie (MCP)
+- Ustawienia → Sieć → **Zdalne sterowanie (MCP)** uruchamia wbudowany serwer [MCP](https://modelcontextprotocol.io), dzięki czemu Claude (Claude Code, Claude Desktop) lub dowolny inny klient MCP może sterować aplikacją: „znajdź Diunę i ją odtwórz”, „pauza”, „ile zostało z tego odcinka?”.
+- **Kopiuj polecenie Claude Code** kopiuje wiersz, który go dodaje, na przykład:
+  `claude mcp add --transport http allstreams http://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+- Narzędzia:
+
+  | Narzędzie | Co robi |
+  |---|---|
+  | `search` | Przeszukuje wszystkie witryny i zwraca znalezione strony (tytuł, witryna, URL) |
+  | `open` | Otwiera stronę z wyników / biblioteki lub witrynę po nazwie; opcjonalnie w nowej karcie |
+  | `tabs` | Wyświetla, przełącza, otwiera i zamyka karty |
+  | `player` | Odtwarzanie, pauza, przewijanie, głośność (ze wzmocnieniem), prędkość, następny odcinek, obraz w obrazie, miniodtwarzacz |
+  | `now_playing` | Aktywna karta: witryna, tytuł, adres, sezon / odcinek, pozycja i czas trwania |
+  | `library` | Kontynuuj oglądanie, obejrzyj później, seriale (z adresem następnego odcinka), historia, playlisty |
+  | `subtitles` | Przeszukuje OpenSubtitles (Twój klucz), wyświetla napisy na wideo, wyłącza je |
+  | `sleep_timer` | Uruchamia wyłącznik czasowy, ustawia „koniec tego wideo”, anuluje go lub odczytuje |
+- **Bezpieczeństwo:** domyślnie wyłączone. Nasłuchuje tylko na `127.0.0.1`; każde żądanie wymaga tokenu (**Nowy token** go zastępuje), musi wskazywać ten komputer jako hosta i nie może pochodzić ze strony internetowej (żądania przeglądarki są odrzucane). Otwierają się tylko witryny z listy, nigdy dowolny adres; grupy ukryte przez kontrolę rodzicielską są pomijane w każdej odpowiedzi i nie da się ich otworzyć; ustawień, profili ani PIN-u nie można w ten sposób zmienić. Każde polecenie wyświetla powiadomienie w aplikacji.
+- Z innego komputera: przekieruj port przez SSH (`ssh -L 7884:127.0.0.1:7884 <this computer>`) i użyj tam tego samego polecenia.
+
 ### Synchronizacja listy anime
 - Ustawienia → Wyszukiwanie i usługi → Synchronizacja listy anime: połącz AniList i / lub MyAnimeList. Gdy odcinek na witrynie z grupy **Anime** zostanie obejrzany do końca (lub opuszczony podczas napisów, by przejść do następnego), zostaje oznaczony na Twojej liście jako obejrzany: postęp tylko rośnie, ukończony serial pozostaje nietknięty, a ostatni odcinek oznacza go jako ukończony.
 - Serial jest dopasowywany ściśle po tytule i sezonie; gdy dopasowanie nie jest pewne, nic się nie zmienia.
@@ -436,7 +456,7 @@ Wszystkie dane znajdują się w folderze danych użytkownika (wspólnym dla wers
 | macOS | `~/Library/Application Support/allstreams/` |
 
 Pliki profilu: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (zapamiętane wyszukiwania), `accounts.json` (logowanie do AniList / MyAnimeList, nigdy nie synchronizowane ani nie kopiowane).
-Pliki globalne: `profiles.json` (profile i skróty ich PIN-ów kontroli rodzicielskiej), `site-list.json` (lista witryn pobrana z GitHuba), `site-health.json`, `site-overrides.json` (domeny przeniesionych witryn), `search-templates.json` (pamięć podręczna szablonów wyszukiwania), `sync.json` (folder synchronizacji tego komputera), `analytics-id.json`.
+Pliki globalne: `profiles.json` (profile i skróty ich PIN-ów kontroli rodzicielskiej), `site-list.json` (lista witryn pobrana z GitHuba), `site-health.json`, `site-overrides.json` (domeny przeniesionych witryn), `search-templates.json` (pamięć podręczna szablonów wyszukiwania), `sync.json` (folder synchronizacji tego komputera), `analytics-id.json`, `mcp.json` (token zdalnego sterowania tego komputera).
 Profil domyślny używa samego folderu; pozostałe profile znajdują się w `profiles/<id>/`.
 
 **Synchronizacja:** Ustawienia → Dane i synchronizacja → Wybierz folder…: na każdym komputerze wybierz folder, który Dropbox, iCloud Drive, OneDrive, Syncthing lub podobna usługa utrzymuje w synchronizacji. Ulubione, biblioteka, historia, seriale, statystyki i ustawienia aktywnego profilu są tam zapisywane przy każdej zmianie jako `AllStreams-sync.json` (inne profile: `AllStreams-sync-<name>.json`). Gdy komputer znajdzie nowsze dane zapisane przez inny, pyta, czy je wczytać (aplikacja uruchomi się ponownie), czy zachować własne. Ostatnia witryna i strona pozostają osobne dla każdego komputera.

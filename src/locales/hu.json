@@ -368,5 +368,14 @@
   "malClientDesc": "Hozz létre egy „other” típusú alkalmazást a myanimelist.net/apiconfig oldalon a http://localhost/allstreams átirányítási URL-lel, és illeszd be ide a kliensazonosítóját.",
   "animeSynced": "{service}: {title} · {n}. rész",
   "saveSearches": "Keresések megjegyzése",
-  "saveSearchesDesc": "A legutóbbi keresések és találataik az alkalmazás bezárása után is megmaradnak, így a keresőképernyőről visszatérhetsz hozzájuk. Kikapcsoláskor törlődnek."
+  "saveSearchesDesc": "A legutóbbi keresések és találataik az alkalmazás bezárása után is megmaradnak, így a keresőképernyőről visszatérhetsz hozzájuk. Kikapcsoláskor törlődnek.",
+  "mcp": "Távvezérlés (MCP)",
+  "mcpDesc": "Lehetővé teszi, hogy Claude és a számítógépen futó más MCP-kliensek keressenek, oldalakat nyissanak meg, lapot váltsanak és vezéreljék a lejátszót. Csak erről a számítógépről és csak az alábbi parancsban lévő tokennel érhető el; minden parancs értesítést jelenít meg az alkalmazásban. A beállítások, a profilok és a szülői felügyelet így nem módosíthatók.",
+  "mcpPort": "Port",
+  "mcpCopy": "Claude Code-parancs másolása",
+  "mcpCopied": "Másolva",
+  "mcpNewToken": "Új token",
+  "mcpRunning": "Figyel: {address}",
+  "mcpPortBusy": "A(z) {port} port foglalt: válassz másikat.",
+  "mcpNotice": "Távvezérlés: {action}"
 }

@@ -29,6 +29,8 @@ const DEFAULTS = {
   proxy: '',                // proxy for site traffic (scheme://host:port); empty = direct
   anilistClientId: '',      // the user's own AniList API client (when the app has none built in)
   malClientId: '',          // the user's own MyAnimeList API client
+  mcpEnabled: false,        // built-in MCP server for remote control (features/mcp.js)
+  mcpPort: 7884,            // its port on 127.0.0.1
   legalProviders: true,     // "where to watch": official services in the user's country (TMDB)
   newEpisodeAlerts: true,   // notify when a followed series has a new episode (TMDB)
   checkUpdates: true,       // look for a new version on GitHub at startup and once a day

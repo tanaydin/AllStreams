@@ -368,5 +368,14 @@
   "malClientDesc": "Buat aplikasi bertipe \"other\" di myanimelist.net/apiconfig dengan URL pengalihan http://localhost/allstreams lalu tempel client ID-nya di sini.",
   "animeSynced": "{service}: {title} · episode {n}",
   "saveSearches": "Ingat pencarian",
-  "saveSearchesDesc": "Pencarian terbaru dan hasilnya tetap disimpan setelah aplikasi ditutup, sehingga Anda bisa kembali ke sana dari layar pencarian. Mematikan opsi ini akan menghapusnya."
+  "saveSearchesDesc": "Pencarian terbaru dan hasilnya tetap disimpan setelah aplikasi ditutup, sehingga Anda bisa kembali ke sana dari layar pencarian. Mematikan opsi ini akan menghapusnya.",
+  "mcp": "Kendali jarak jauh (MCP)",
+  "mcpDesc": "Memungkinkan Claude dan klien MCP lain di komputer ini mencari, membuka halaman, berganti tab, dan mengendalikan pemutar. Hanya dapat diakses dari komputer ini dan hanya dengan token di perintah di bawah; setiap perintah menampilkan pemberitahuan di aplikasi. Pengaturan, profil, dan kunci orang tua tidak dapat diubah dengan cara ini.",
+  "mcpPort": "Port",
+  "mcpCopy": "Salin perintah Claude Code",
+  "mcpCopied": "Disalin",
+  "mcpNewToken": "Token baru",
+  "mcpRunning": "Mendengarkan di {address}",
+  "mcpPortBusy": "Port {port} sedang dipakai: pilih port lain.",
+  "mcpNotice": "Kendali jarak jauh: {action}"
 }

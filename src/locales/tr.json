@@ -368,5 +368,14 @@
   "malClientDesc": "myanimelist.net/apiconfig adresinde yönlendirme URL'si http://localhost/allstreams olan \"other\" türünde bir uygulama oluşturun ve Client ID'sini buraya yapıştırın.",
   "animeSynced": "{service}: {title} · {n}. bölüm",
   "saveSearches": "Aramaları hatırla",
-  "saveSearchesDesc": "Son aramalar ve sonuçları uygulama kapandıktan sonra da saklanır, böylece arama ekranından onlara geri dönebilirsiniz. Bunu kapatmak onları siler."
+  "saveSearchesDesc": "Son aramalar ve sonuçları uygulama kapandıktan sonra da saklanır, böylece arama ekranından onlara geri dönebilirsiniz. Bunu kapatmak onları siler.",
+  "mcp": "Uzaktan kumanda (MCP)",
+  "mcpDesc": "Claude'un ve bu bilgisayardaki diğer MCP istemcilerinin arama yapmasına, sayfa açmasına, sekme değiştirmesine ve oynatıcıyı kontrol etmesine izin verir. Yalnızca bu bilgisayardan ve yalnızca aşağıdaki komuttaki token ile erişilebilir; her komut uygulamada bir bildirim gösterir. Ayarlar, profiller ve çocuk kilidi bu yolla değiştirilemez.",
+  "mcpPort": "Port",
+  "mcpCopy": "Claude Code komutunu kopyala",
+  "mcpCopied": "Kopyalandı",
+  "mcpNewToken": "Yeni token",
+  "mcpRunning": "{address} adresinde dinleniyor",
+  "mcpPortBusy": "{port} portu kullanımda: başka bir port seçin.",
+  "mcpNotice": "Uzaktan kumanda: {action}"
 }

@@ -49,6 +49,7 @@
 | 🔊 **音量增強與平衡** | 超過 100% 繼續按 `Ctrl+↑` 可將音量太小的影片增強到最高 300%；平衡讓小聲的對白更大聲、吵雜的場景更柔和。 |
 | 🎌 **動畫清單同步** | 在動漫網站看完的集數會在 AniList 或 MyAnimeList 上標記為已看。 |
 | 🌐 **安全 DNS 與 Proxy** | DNS over HTTPS（Cloudflare、Google、Quad9、AdGuard 或自訂伺服器）可繞過 DNS 層級的封鎖；網站流量也可以經由 HTTP / SOCKS Proxy。 |
+| 🤖 **遠端控制（MCP）** | 這台電腦上的 Claude 和其他 MCP 用戶端可以搜尋、開啟頁面、切換分頁並控制播放器。 |
 | 🔗 **allstreams:// 連結** | 複製任何頁面的連結；在其他地方開啟時，會在 AllStreams 的新分頁中開啟該頁面。 |
 | 🌙 **睡眠定時** | 在 15–120 分鐘後或目前影片結束時暫停影片（或結束應用程式）。 |
 | ⭐ **我的最愛** | 一鍵開啟最愛的網站：`Ctrl+1…9`。 |
@@ -310,6 +311,25 @@
 - **安全 DNS：** 設定 → 網路 → 安全 DNS（DNS over HTTPS）：Cloudflare、Google、Quad9、AdGuard（也會封鎖廣告網域）或自訂的 DNS-over-HTTPS 網址。網站網址會以加密方式查詢，藉此繞過網路業者的 DNS 封鎖。立即套用到整個應用程式。
 - **Proxy：** 使用 http、https、socks4 或 socks5 的 `scheme://host:port`（例如 Tor 為 `socks5://127.0.0.1:9050`）。承載網站、搜尋、網站檢查、TMDB 和更新的流量。留空 = 直接連線。
 
+### 遠端控制（MCP）
+- 設定 → 網路 → **遠端控制（MCP）** 會啟動內建的 [MCP](https://modelcontextprotocol.io) 伺服器，讓 Claude（Claude Code、Claude Desktop）或任何其他 MCP 用戶端操控應用程式：「找到《沙丘》並播放」、「暫停」、「這一集還剩多久？」。
+- **複製 Claude Code 指令** 會複製加入它的那一行，例如：
+  `claude mcp add --transport http allstreams http://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+- 工具：
+
+  | 工具 | 功能 |
+  |---|---|
+  | `search` | 搜尋所有網站並傳回找到的頁面（標題、網站、URL） |
+  | `open` | 開啟搜尋結果 / 媒體庫中的頁面，或依名稱開啟網站；可選擇在新分頁中開啟 |
+  | `tabs` | 列出、切換、開啟和關閉分頁 |
+  | `player` | 播放、暫停、跳轉、音量（包含增強）、速度、下一集、子母畫面、迷你播放器 |
+  | `now_playing` | 目前的分頁：網站、標題、網址、季 / 集、播放位置和長度 |
+  | `library` | 繼續觀看、稍後觀看、影集（附下一集的網址）、觀看紀錄、播放清單 |
+  | `subtitles` | 搜尋 OpenSubtitles（使用你的金鑰），在影片上顯示一個字幕，關閉字幕 |
+  | `sleep_timer` | 啟動睡眠計時器、設為「本影片結束時」、取消或讀取其狀態 |
+- **安全：** 預設關閉。只在 `127.0.0.1` 上監聽；每個請求都需要權杖（**新權杖** 會取代它），必須將這台電腦指定為主機，且不能來自網頁（瀏覽器請求會被拒絕）。只會開啟清單中的網站，絕不會開啟任意網址；被家長鎖隱藏的群組不會出現在任何回應中，也無法開啟；無法透過這種方式變更設定、設定檔和 PIN。每個指令都會在應用程式中顯示通知。
+- 從另一台電腦使用：透過 SSH 轉送連接埠（`ssh -L 7884:127.0.0.1:7884 <this computer>`），然後在那裡使用同一個指令。
+
 ### 動畫清單同步
 - 設定 → 搜尋與服務 → 動畫清單同步：連結 AniList 和 / 或 MyAnimeList。當 **動漫** 群組中某個網站上的一集被看完（或在片尾字幕期間離開去看下一集）時，它會在你的清單中標記為已看：進度只會前進，已看完的作品不會更動，最後一集會將其標記為已完成。
 - 影集依標題和季數嚴格比對；比對不確定時不做任何變更。
@@ -436,7 +456,7 @@ GitHub Actions（`.github/workflows/build.yml`）會執行兩套測試，接著�
 | macOS | `~/Library/Application Support/allstreams/` |
 
 各設定檔的檔案：`settings.json`、`favorites.json`、`library.json`、`history.json`、`stats.json`、`series.json`、`searches.json`（記住的搜尋）、`accounts.json`（AniList / MyAnimeList 登入資訊，絕不同步或備份）。
-全域檔案：`profiles.json`（設定檔及其家長鎖 PIN 雜湊值）、`site-list.json`（從 GitHub 下載的網站清單）、`site-health.json`、`site-overrides.json`（已遷移網站的網域）、`search-templates.json`（搜尋範本快取）、`sync.json`（這台電腦的同步資料夾）、`analytics-id.json`。
+全域檔案：`profiles.json`（設定檔及其家長鎖 PIN 雜湊值）、`site-list.json`（從 GitHub 下載的網站清單）、`site-health.json`、`site-overrides.json`（已遷移網站的網域）、`search-templates.json`（搜尋範本快取）、`sync.json`（這台電腦的同步資料夾）、`analytics-id.json`、`mcp.json`（這台電腦的遠端控制權杖）。
 預設設定檔直接使用該資料夾；其他設定檔位於 `profiles/<id>/`。
 
 **同步：** 設定 → 資料與同步 → 選擇資料夾…：在每台電腦上選擇一個由 Dropbox、iCloud Drive、OneDrive、Syncthing 或類似工具保持同步的資料夾。使用中設定檔的我的最愛、媒體庫、觀看紀錄、影集、統計和設定在有變更時會以 `AllStreams-sync.json`（其他設定檔：`AllStreams-sync-<name>.json`）寫入其中。當一台電腦發現另一台電腦寫入的較新資料時，會詢問要載入它（應用程式將重新啟動）還是保留自己的資料。上次的網站和頁面依電腦分別保存。

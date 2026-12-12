@@ -368,5 +368,14 @@
   "malClientDesc": "在 myanimelist.net/apiconfig 创建一个类型为“other”的应用，重定向 URL 设为 http://localhost/allstreams，然后将其客户端 ID 粘贴到这里。",
   "animeSynced": "{service}：{title} · 第 {n} 集",
   "saveSearches": "记住搜索",
-  "saveSearchesDesc": "最近的搜索及其结果会在关闭应用后保留，方便你从搜索界面返回查看。关闭此选项会删除它们。"
+  "saveSearchesDesc": "最近的搜索及其结果会在关闭应用后保留，方便你从搜索界面返回查看。关闭此选项会删除它们。",
+  "mcp": "远程控制（MCP）",
+  "mcpDesc": "允许 Claude 和此电脑上的其他 MCP 客户端搜索、打开页面、切换标签页和控制播放器。只能从此电脑访问，且必须使用下方命令中的令牌；每条命令都会在应用中显示提示。设置、个人资料和家长锁无法通过这种方式更改。",
+  "mcpPort": "端口",
+  "mcpCopy": "复制 Claude Code 命令",
+  "mcpCopied": "已复制",
+  "mcpNewToken": "新令牌",
+  "mcpRunning": "正在监听 {address}",
+  "mcpPortBusy": "端口 {port} 已被占用：请选择其他端口。",
+  "mcpNotice": "远程控制：{action}"
 }

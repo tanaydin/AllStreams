@@ -48,7 +48,7 @@ function registerSubtitles({ ui, nav }) {
 
   // What is playing: film name, year and episode, to fill in the search
   // (page metadata, the TMDB id in the address and the user's TMDB key: services/now-playing.js)
-  ipcMain.handle('subtitle-info', async () => {
+  const info = async () => {
     const site = sites.find((s) => s === nav.current);
     const key = settings.tmdbKey;
     const info = await ui.wc.executeJavaScript(filmTitle.pageInfoScript, true).catch(() => null);
@@ -67,9 +67,10 @@ function registerSubtitles({ ui, nav }) {
       hasKey: !!settings.opensubtitlesKey,
       state: state(),
     };
-  });
+  };
+  ipcMain.handle('subtitle-info', info);
 
-  ipcMain.handle('subtitle-search', async (_e, q) => {
+  const search = async (q) => {
     const key = settings.opensubtitlesKey;
     if (!key) return { ok: false, error: 'key' };
     if (!q || typeof q.query !== 'string' || !q.query.trim()) return { ok: false, error: 'empty' };
@@ -85,9 +86,10 @@ function registerSubtitles({ ui, nav }) {
     } catch (e) {
       return { ok: false, error: e.message === 'key' ? 'key' : 'network' };
     }
-  });
+  };
+  ipcMain.handle('subtitle-search', (_e, q) => search(q));
 
-  ipcMain.handle('subtitle-download', async (_e, r) => {
+  const download = async (r) => {
     const key = settings.opensubtitlesKey;
     if (!key || !r || !Number(r.fileId)) return { ok: false, error: 'key' };
     try {
@@ -96,7 +98,8 @@ function registerSubtitles({ ui, nav }) {
     } catch (e) {
       return { ok: false, error: ['key', 'quota'].includes(e.message) ? e.message : 'network' };
     }
-  });
+  };
+  ipcMain.handle('subtitle-download', (_e, r) => download(r));
 
   // filePath: tests only; normally a dialog asks
   ipcMain.handle('subtitle-file', async (e, filePath) => {
@@ -127,12 +130,13 @@ function registerSubtitles({ ui, nav }) {
     sendState();
     return state();
   });
-  ipcMain.handle('subtitle-off', async () => {
+  const off = async () => {
     if (current) { current = null; await show(); sendState(); }
     return state();
-  });
+  };
+  ipcMain.handle('subtitle-off', off);
 
-  return { active: () => !!current };
+  return { active: () => !!current, info, search, download, off, state };
 }
 
 module.exports = { registerSubtitles };

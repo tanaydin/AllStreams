@@ -49,6 +49,7 @@ Electron tabanlıdır; Linux, Windows ve macOS'ta çalışır. Site listesi [fmh
 | 🔊 **Ses yükseltme ve dengeleme** | `Ctrl+↑` %100'ü geçince sessiz videoları %300'e kadar yükseltir; dengeleme sessiz diyalogları yükseltir, gürültülü sahneleri kısar. |
 | 🎌 **Anime listesi eşitleme** | Anime sitelerinde bitirilen bölümler AniList veya MyAnimeList'te izlendi olarak işaretlenir. |
 | 🌐 **Güvenli DNS ve proxy** | HTTPS üzerinden DNS (Cloudflare, Google, Quad9, AdGuard ya da kendi sunucun) DNS düzeyindeki engelleri aşar; site trafiği bir HTTP / SOCKS proxy üzerinden geçebilir. |
+| 🤖 **Uzaktan kumanda (MCP)** | Bu bilgisayardaki Claude ve diğer MCP istemcileri arama yapabilir, sayfa açabilir, sekme değiştirebilir ve oynatıcıyı kontrol edebilir. |
 | 🔗 **allstreams:// bağlantıları** | Herhangi bir sayfanın bağlantısını kopyala; başka bir yerde açınca AllStreams'te yeni bir sekmede açılır. |
 | 🌙 **Uyku zamanlayıcı** | 15–120 dakika sonra ya da geçerli video bitince videoyu duraklat (veya uygulamayı kapat). |
 | ⭐ **Favoriler** | Favori siteler `Ctrl+1…9` ile tek tuşla açılır. |
@@ -310,6 +311,25 @@ Klavyenin ve kulaklığın medya tuşları da çalışır, AllStreams arka pland
 - **Güvenli DNS:** Ayarlar → Ağ → Güvenli DNS (HTTPS üzerinden DNS): Cloudflare, Google, Quad9, AdGuard (reklam alan adlarını da engeller) ya da kendi DNS-over-HTTPS adresin. Site adresleri böylece şifreli olarak sorgulanır; bu da internet sağlayıcısının DNS engellerini aşar. Tüm uygulamaya bir anda uygulanır.
 - **Proxy:** http, https, socks4 veya socks5 ile `scheme://host:port` (örneğin Tor için `socks5://127.0.0.1:9050`). Sitelerin, aramanın, site kontrolünün, TMDB'nin ve güncellemelerin trafiğini taşır. Boş = doğrudan bağlantı.
 
+### Uzaktan kumanda (MCP)
+- Ayarlar → Ağ → **Uzaktan kumanda (MCP)** yerleşik bir [MCP](https://modelcontextprotocol.io) sunucusu başlatır; böylece Claude (Claude Code, Claude Desktop) ya da başka bir MCP istemcisi uygulamayı yönetebilir: “Dune'u bul ve oynat”, “duraklat”, “bu bölümün ne kadarı kaldı?”.
+- **Claude Code komutunu kopyala** onu ekleyen satırı kopyalar, örneğin:
+  `claude mcp add --transport http allstreams http://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+- Araçlar:
+
+  | Araç | Ne yapar |
+  |---|---|
+  | `search` | Tüm sitelerde arar ve bulunan sayfaları döndürür (başlık, site, URL) |
+  | `open` | Sonuçlardan / kütüphaneden bir sayfayı ya da adıyla bir siteyi açar; istenirse yeni sekmede |
+  | `tabs` | Sekmeleri listeler, aralarında geçer, açar ve kapatır |
+  | `player` | Oynat, duraklat, sar, ses (yükseltme dahil), hız, sonraki bölüm, resim içinde resim, mini oynatıcı |
+  | `now_playing` | Etkin sekme: site, başlık, adres, sezon / bölüm, konum ve süre |
+  | `library` | İzlemeye devam, sonra izle, diziler (sonraki bölümün adresiyle), geçmiş, oynatma listeleri |
+  | `subtitles` | OpenSubtitles'ta arar (kendi anahtarınla), birini videonun üzerinde gösterir, alt yazıyı kapatır |
+  | `sleep_timer` | Uyku zamanlayıcıyı başlatır, “bu video bitince” olarak ayarlar, iptal eder ya da durumunu okur |
+- **Güvenlik:** varsayılan olarak kapalıdır. Yalnızca `127.0.0.1` üzerinde dinler; her istek token gerektirir (**Yeni token** onu yeniler), ana bilgisayar (host) olarak bu bilgisayarı belirtmelidir ve bir web sayfasından gelemez (tarayıcı istekleri reddedilir). Yalnızca listedeki siteler açılır, rastgele bir adres asla açılmaz; çocuk kilidiyle gizlenen gruplar hiçbir yanıtta yer almaz ve açılamaz; ayarlar, profiller ve PIN bu yolla değiştirilemez. Her komut uygulamada bir bildirim gösterir.
+- Başka bir bilgisayardan: portu SSH ile yönlendir (`ssh -L 7884:127.0.0.1:7884 <this computer>`) ve aynı komutu orada kullan.
+
 ### Anime listesi eşitleme
 - Ayarlar → Arama ve servisler → Anime listesi eşitleme: AniList ve / veya MyAnimeList'i bağla. **Anime** grubundaki bir sitede bir bölüm sonuna kadar izlenince (ya da sonrakine geçmek için jenerik sırasında ayrılınca) listende izlendi olarak işaretlenir: ilerleme yalnızca ileri gider, bitmiş bir diziye dokunulmaz ve son bölüm diziyi tamamlandı olarak işaretler.
 - Dizi, başlık ve sezona göre sıkı biçimde eşleştirilir; eşleşme kesin değilse hiçbir şey değiştirilmez.
@@ -436,7 +456,7 @@ Tüm veriler kullanıcı veri klasöründe saklanır (geliştirme ve paketlenmi�
 | macOS | `~/Library/Application Support/allstreams/` |
 
 Profil başına dosyalar: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (hatırlanan aramalar), `accounts.json` (AniList / MyAnimeList girişi; asla eşitlenmez ve yedeklenmez).
-Genel dosyalar: `profiles.json` (profiller ve çocuk kilidi PIN özetleri), `site-list.json` (GitHub'dan indirilen site listesi), `site-health.json`, `site-overrides.json` (taşınan site alan adları), `search-templates.json` (arama şablonu önbelleği), `sync.json` (bu bilgisayarın eşitleme klasörü), `analytics-id.json`.
+Genel dosyalar: `profiles.json` (profiller ve çocuk kilidi PIN özetleri), `site-list.json` (GitHub'dan indirilen site listesi), `site-health.json`, `site-overrides.json` (taşınan site alan adları), `search-templates.json` (arama şablonu önbelleği), `sync.json` (bu bilgisayarın eşitleme klasörü), `analytics-id.json`, `mcp.json` (bu bilgisayarın uzaktan kumanda token'ı).
 Varsayılan profil klasörün kendisini kullanır; diğer profiller `profiles/<id>/` içinde bulunur.
 
 **Eşitleme:** Ayarlar → Veri ve eşitleme → Klasör seç…: her bilgisayarda Dropbox, iCloud Drive, OneDrive, Syncthing veya benzeri bir servisin eşitlediği bir klasör seç. Etkin profilin favorileri, kütüphanesi, geçmişi, dizileri, istatistikleri ve ayarları değiştikçe oraya `AllStreams-sync.json` olarak yazılır (diğer profiller: `AllStreams-sync-<ad>.json`). Bir bilgisayar, başka bir bilgisayarın yazdığı daha yeni veriler bulduğunda bunları yüklemeyi (uygulama yeniden başlar) ya da kendi verilerini korumayı sorar. Son site ve sayfa her bilgisayarda ayrı tutulur.

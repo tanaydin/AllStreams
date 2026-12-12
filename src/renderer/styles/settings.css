@@ -199,3 +199,4 @@ label.setting-row { cursor: pointer; }
 .account-help { margin-top: -4px; }
 .desc.error { color: #e5534b; }
 #dnsStatus, #proxyStatus { white-space: nowrap; }
+.mcp-port { display: inline-flex; align-items: center; gap: 6px; .text-input { width: 90px; flex: none; min-width: 0; } }

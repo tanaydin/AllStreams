@@ -147,6 +147,18 @@
           <span id="proxyStatus" class="desc" role="status"></span>
         </span>
       </label>
+      <div class="setting-row setting-stack">
+        <label class="setting-row setting-inner">
+          <span class="setting-text"><span class="setting-name" data-t="mcp"></span><span class="desc" data-t="mcpDesc"></span></span>
+          <input type="checkbox" id="mcpEnabled" class="switch">
+        </label>
+        <div id="mcpOptions" class="row-actions" hidden>
+          <label class="mcp-port"><span data-t="mcpPort"></span> <input id="mcpPort" class="text-input" type="number" min="1024" max="65535"></label>
+          <button id="mcpCopy" class="btn-secondary" data-t="mcpCopy"></button>
+          <button id="mcpToken" class="btn-secondary" data-t="mcpNewToken"></button>
+          <span id="mcpStatus" class="desc" role="status"></span>
+        </div>
+      </div>
     </div>
   </section>
 

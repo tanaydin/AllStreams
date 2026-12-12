@@ -49,6 +49,7 @@ Basato su Electron; funziona su Linux, Windows e macOS. L'elenco dei siti è com
 | 🔊 **Amplificazione e livellamento del volume** | `Ctrl+↑` oltre il 100% amplifica i video troppo bassi fino al 300%; il livellamento alza i dialoghi bassi e abbassa le scene rumorose. |
 | 🎌 **Sincronizzazione lista anime** | Gli episodi finiti sui siti di anime vengono segnati come visti su AniList o MyAnimeList. |
 | 🌐 **DNS sicuro e proxy** | Il DNS over HTTPS (Cloudflare, Google, Quad9, AdGuard o un tuo server) aggira i blocchi a livello DNS; un proxy HTTP / SOCKS può trasportare il traffico dei siti. |
+| 🤖 **Controllo remoto (MCP)** | Claude e gli altri client MCP su questo computer possono cercare, aprire pagine, cambiare scheda e controllare il lettore. |
 | 🔗 **Link allstreams://** | Copia un link a qualsiasi pagina; aperto altrove, la apre in AllStreams in una nuova scheda. |
 | 🌙 **Timer di spegnimento** | Mette in pausa il video (o chiude l'app) dopo 15–120 minuti o alla fine del video corrente. |
 | ⭐ **Preferiti** | Apri i siti preferiti con un solo tasto: `Ctrl+1…9`. |
@@ -310,6 +311,25 @@ Funzionano anche i tasti multimediali della tastiera e delle cuffie, anche quand
 - **DNS sicuro:** Impostazioni → Rete → DNS sicuro (DNS over HTTPS): Cloudflare, Google, Quad9, AdGuard (blocca anche i domini pubblicitari) o un tuo indirizzo DNS-over-HTTPS. Gli indirizzi dei siti vengono così risolti in modo cifrato, aggirando il blocco DNS del fornitore di internet. Si applica subito a tutta l'app.
 - **Proxy:** `scheme://host:port` con http, https, socks4 o socks5 (ad esempio Tor su `socks5://127.0.0.1:9050`). Trasporta il traffico dei siti, della ricerca, del controllo dei siti, di TMDB e degli aggiornamenti. Vuoto = connessione diretta.
 
+### Controllo remoto (MCP)
+- Impostazioni → Rete → **Controllo remoto (MCP)** avvia un server [MCP](https://modelcontextprotocol.io) integrato, così Claude (Claude Code, Claude Desktop) o qualsiasi altro client MCP può guidare l'app: "trova Dune e riproducilo", "pausa", "quanto manca alla fine di questo episodio?".
+- **Copia comando di Claude Code** copia la riga che lo aggiunge, ad esempio:
+  `claude mcp add --transport http allstreams http://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+- Strumenti:
+
+  | Strumento | Cosa fa |
+  |---|---|
+  | `search` | Cerca su tutti i siti e restituisce le pagine trovate (titolo, sito, URL) |
+  | `open` | Apre una pagina dai risultati / dalla libreria, o un sito per nome; facoltativamente in una nuova scheda |
+  | `tabs` | Elenca, cambia, apre e chiude le schede |
+  | `player` | Riproduci, pausa, avanzamento, volume (amplificazione inclusa), velocità, episodio successivo, picture-in-picture, mini lettore |
+  | `now_playing` | La scheda attiva: sito, titolo, indirizzo, stagione / episodio, posizione e durata |
+  | `library` | Continua a guardare, guarda più tardi, serie (con l'indirizzo dell'episodio successivo), cronologia, playlist |
+  | `subtitles` | Cerca su OpenSubtitles (la tua chiave), ne mostra uno sul video, li disattiva |
+  | `sleep_timer` | Avvia il timer di spegnimento, lo imposta su "fine di questo video", lo annulla o lo legge |
+- **Sicurezza:** disattivato per impostazione predefinita. Ascolta solo su `127.0.0.1`; ogni richiesta deve contenere il token (**Nuovo token** lo sostituisce), indicare questo computer come host e non può provenire da una pagina web (le richieste del browser vengono rifiutate). Si aprono solo i siti dell'elenco, mai un indirizzo arbitrario; i gruppi nascosti dal controllo parentale sono esclusi da ogni risposta e non si possono aprire; impostazioni, profili e PIN non si possono cambiare in questo modo. Ogni comando mostra un avviso nell'app.
+- Da un altro computer: inoltra la porta via SSH (`ssh -L 7884:127.0.0.1:7884 <this computer>`) e usa lì lo stesso comando.
+
 ### Sincronizzazione lista anime
 - Impostazioni → Ricerca e servizi → Sincronizzazione lista anime: collega AniList e / o MyAnimeList. Quando un episodio su un sito del gruppo **Anime** viene guardato fino alla fine (o lasciato durante i titoli di coda per il successivo), viene segnato come visto sulla tua lista: l'avanzamento va solo avanti, una serie finita non viene toccata e l'ultimo episodio la segna come completata.
 - La serie viene abbinata in modo rigoroso per titolo e stagione; se l'abbinamento non è certo, non viene cambiato nulla.
@@ -436,7 +456,7 @@ Tutti i dati si trovano nella cartella dei dati utente (condivisa dalle build di
 | macOS | `~/Library/Application Support/allstreams/` |
 
 File per profilo: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (ricerche ricordate), `accounts.json` (accesso ad AniList / MyAnimeList, mai sincronizzato né incluso nei backup).
-File globali: `profiles.json` (profili e hash dei PIN del controllo parentale), `site-list.json` (elenco dei siti scaricato da GitHub), `site-health.json`, `site-overrides.json` (domini dei siti spostati), `search-templates.json` (cache dei modelli di ricerca), `sync.json` (cartella di sincronizzazione di questo computer), `analytics-id.json`.
+File globali: `profiles.json` (profili e hash dei PIN del controllo parentale), `site-list.json` (elenco dei siti scaricato da GitHub), `site-health.json`, `site-overrides.json` (domini dei siti spostati), `search-templates.json` (cache dei modelli di ricerca), `sync.json` (cartella di sincronizzazione di questo computer), `analytics-id.json`, `mcp.json` (token del controllo remoto di questo computer).
 Il profilo predefinito usa la cartella stessa; gli altri profili si trovano in `profiles/<id>/`.
 
 **Sincronizzazione:** Impostazioni → Dati e sincronizzazione → Scegli cartella…: su ogni computer scegli una cartella che Dropbox, iCloud Drive, OneDrive, Syncthing o simili mantengono sincronizzata. Preferiti, libreria, cronologia, serie, statistiche e impostazioni del profilo attivo vengono scritti lì come `AllStreams-sync.json` (altri profili: `AllStreams-sync-<nome>.json`) quando cambiano. Quando un computer trova dati più recenti scritti da un altro, chiede se caricarli (l'app si riavvia) o mantenere i propri. L'ultimo sito e l'ultima pagina restano specifici di ogni computer.

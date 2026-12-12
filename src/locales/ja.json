@@ -368,5 +368,14 @@
   "malClientDesc": "myanimelist.net/apiconfig でリダイレクト URL を http://localhost/allstreams にした種類「other」のアプリを作成し、そのクライアント ID をここに貼り付けてください。",
   "animeSynced": "{service}: {title} · 第 {n} 話",
   "saveSearches": "検索を記憶する",
-  "saveSearchesDesc": "最近の検索とその結果をアプリを閉じた後も保持し、検索画面から戻れるようにします。オフにすると削除されます。"
+  "saveSearchesDesc": "最近の検索とその結果をアプリを閉じた後も保持し、検索画面から戻れるようにします。オフにすると削除されます。",
+  "mcp": "リモート操作（MCP）",
+  "mcpDesc": "このコンピューター上の Claude などの MCP クライアントが、検索、ページを開く、タブの切り替え、プレーヤーの操作を行えるようにします。このコンピューターからのみ、下のコマンドに含まれるトークンでのみ接続できます。コマンドごとにアプリに通知が表示されます。設定、プロフィール、ペアレンタルロックはこの方法では変更できません。",
+  "mcpPort": "ポート",
+  "mcpCopy": "Claude Code コマンドをコピー",
+  "mcpCopied": "コピーしました",
+  "mcpNewToken": "新しいトークン",
+  "mcpRunning": "{address} で待機中",
+  "mcpPortBusy": "ポート {port} は使用中です。別のポートを選んでください。",
+  "mcpNotice": "リモート操作: {action}"
 }

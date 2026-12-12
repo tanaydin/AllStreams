@@ -144,3 +144,31 @@ test('concurrent searches: "every site at once" and values over 32 become 32', (
   }
   assert.equal(settingsStore.MAX_SEARCH_CONCURRENCY, 32);
 });
+
+// ---------- Built-in MCP server: who may connect ----------
+const { checkRequest, newToken, validPort, claudeCommand } = require('../src/main/services/mcp-guard');
+
+test('MCP: only this computer, only with the token, never from a browser', () => {
+  const token = newToken();
+  const cfg = { port: 7884, token };
+  const ok = { method: 'POST', path: '/mcp', host: '127.0.0.1:7884', authorization: 'Bearer ' + token };
+  assert.equal(checkRequest(ok, cfg), null);
+  assert.equal(checkRequest({ ...ok, host: 'localhost:7884' }, cfg), null);
+  assert.equal(checkRequest({ ...ok, path: '/other' }, cfg).status, 404);
+  assert.equal(checkRequest({ ...ok, host: 'evil.example:7884' }, cfg).status, 403);     // DNS rebinding
+  assert.equal(checkRequest({ ...ok, host: '127.0.0.1:9999' }, cfg).status, 403);
+  assert.equal(checkRequest({ ...ok, origin: 'https://evil.example' }, cfg).status, 403); // a web page
+  assert.equal(checkRequest({ ...ok, origin: 'null' }, cfg).status, 403);
+  assert.equal(checkRequest({ ...ok, authorization: undefined }, cfg).status, 401);
+  assert.equal(checkRequest({ ...ok, authorization: 'Bearer wrong' }, cfg).status, 401);
+  assert.equal(checkRequest({ ...ok, authorization: 'Bearer ' + token + 'x' }, cfg).status, 401);
+  assert.equal(checkRequest(ok, { port: 7884, token: '' }).status, 401);
+  assert.equal(checkRequest({ ...ok, method: 'GET' }, cfg).status, 405);
+  assert.ok(token.length >= 32 && token !== newToken());
+});
+
+test('MCP: ports and the Claude Code command', () => {
+  assert.ok(validPort(7884) && validPort(65535));
+  assert.ok(!validPort(80) && !validPort(70000) && !validPort(7884.5));
+  assert.equal(claudeCommand(7884, 'abc'), 'claude mcp add --transport http allstreams http://127.0.0.1:7884/mcp --header "Authorization: Bearer abc"');
+});

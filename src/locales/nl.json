@@ -368,5 +368,14 @@
   "malClientDesc": "Maak een app van het type \"other\" aan op myanimelist.net/apiconfig met de redirect-URL http://localhost/allstreams en plak de client-ID hier.",
   "animeSynced": "{service}: {title} · aflevering {n}",
   "saveSearches": "Zoekopdrachten onthouden",
-  "saveSearchesDesc": "Recente zoekopdrachten en hun resultaten blijven bewaard nadat de app is gesloten, zodat je er vanuit het zoekscherm naar terug kunt. Uitzetten verwijdert ze."
+  "saveSearchesDesc": "Recente zoekopdrachten en hun resultaten blijven bewaard nadat de app is gesloten, zodat je er vanuit het zoekscherm naar terug kunt. Uitzetten verwijdert ze.",
+  "mcp": "Afstandsbediening (MCP)",
+  "mcpDesc": "Laat Claude en andere MCP-clients op deze computer zoeken, pagina's openen, van tabblad wisselen en de speler bedienen. Alleen bereikbaar vanaf deze computer en alleen met het token in de opdracht hieronder; elke opdracht toont een melding in de app. Instellingen, profielen en ouderlijk toezicht kunnen zo niet worden gewijzigd.",
+  "mcpPort": "Poort",
+  "mcpCopy": "Claude Code-opdracht kopiëren",
+  "mcpCopied": "Gekopieerd",
+  "mcpNewToken": "Nieuw token",
+  "mcpRunning": "Luistert op {address}",
+  "mcpPortBusy": "Poort {port} is in gebruik: kies een andere.",
+  "mcpNotice": "Afstandsbediening: {action}"
 }

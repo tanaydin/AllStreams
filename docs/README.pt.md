@@ -49,6 +49,7 @@ Construído com Electron; funciona em Linux, Windows e macOS. A lista de sites f
 | 🔊 **Reforço e equilíbrio do volume** | `Ctrl+↑` acima de 100% reforça vídeos baixos até 300%; o equilíbrio deixa diálogos baixos mais altos e cenas barulhentas mais suaves. |
 | 🎌 **Sincronização da lista de anime** | Episódios terminados em sites de anime são marcados como assistidos no AniList ou no MyAnimeList. |
 | 🌐 **DNS seguro e proxy** | DNS sobre HTTPS (Cloudflare, Google, Quad9, AdGuard ou o seu próprio) contorna bloqueios no nível do DNS; um proxy HTTP / SOCKS pode levar o tráfego dos sites. |
+| 🤖 **Controle remoto (MCP)** | O Claude e outros clientes MCP neste computador podem pesquisar, abrir páginas, trocar de aba e controlar o player. |
 | 🔗 **Links allstreams://** | Copie um link para qualquer página; aberto em outro lugar, ele a abre no AllStreams em uma nova aba. |
 | 🌙 **Temporizador de suspensão** | Pause o vídeo (ou saia do app) após 15–120 minutos ou quando o vídeo atual terminar. |
 | ⭐ **Favoritos** | Abra sites favoritos com uma única tecla: `Ctrl+1…9`. |
@@ -310,6 +311,25 @@ As teclas de mídia do teclado e do fone de ouvido também funcionam, inclusive 
 - **DNS seguro:** Configurações → Rede → DNS seguro (DNS sobre HTTPS): Cloudflare, Google, Quad9, AdGuard (também bloqueia domínios de anúncios) ou o seu próprio endereço DNS-over-HTTPS. Os endereços dos sites passam a ser consultados de forma criptografada, o que contorna o bloqueio de DNS do provedor de internet. Vale para o app inteiro de uma vez.
 - **Proxy:** `scheme://host:port` com http, https, socks4 ou socks5 (por exemplo, Tor em `socks5://127.0.0.1:9050`). Leva o tráfego dos sites, da pesquisa, da verificação de sites, do TMDB e das atualizações. Vazio = conexão direta.
 
+### Controle remoto (MCP)
+- Configurações → Rede → **Controle remoto (MCP)** inicia um servidor [MCP](https://modelcontextprotocol.io) embutido, para que o Claude (Claude Code, Claude Desktop) ou qualquer outro cliente MCP possa comandar o app: "encontre Duna e reproduza", "pausar", "quanto falta deste episódio?".
+- **Copiar comando do Claude Code** copia a linha que o adiciona, por exemplo:
+  `claude mcp add --transport http allstreams http://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+- Ferramentas:
+
+  | Ferramenta | O que faz |
+  |---|---|
+  | `search` | Pesquisa em todos os sites e retorna as páginas encontradas (título, site, URL) |
+  | `open` | Abre uma página dos resultados / da biblioteca, ou um site pelo nome; opcionalmente em uma nova aba |
+  | `tabs` | Lista, alterna, abre e fecha abas |
+  | `player` | Reproduzir, pausar, avançar/voltar, volume (com reforço), velocidade, próximo episódio, picture-in-picture, miniplayer |
+  | `now_playing` | A aba ativa: site, título, endereço, temporada / episódio, posição e duração |
+  | `library` | Continuar assistindo, assistir depois, séries (com o endereço do próximo episódio), histórico, playlists |
+  | `subtitles` | Pesquisa no OpenSubtitles (sua chave), mostra uma legenda sobre o vídeo, desativa as legendas |
+  | `sleep_timer` | Inicia o timer de desligamento, define "fim deste vídeo", cancela ou consulta o timer |
+- **Segurança:** desativado por padrão. Escuta apenas em `127.0.0.1`; toda requisição precisa do token (**Novo token** o substitui), deve indicar este computador como host e não pode vir de uma página web (requisições do navegador são recusadas). Só abrem sites da lista, nunca um endereço qualquer; grupos ocultos pelo controle parental ficam fora de todas as respostas e não podem ser abertos; configurações, perfis e o PIN não podem ser alterados por esse meio. Cada comando mostra um aviso no app.
+- De outro computador: encaminhe a porta via SSH (`ssh -L 7884:127.0.0.1:7884 <this computer>`) e use o mesmo comando lá.
+
 ### Sincronização da lista de anime
 - Configurações → Pesquisa e serviços → Sincronização da lista de anime: conecte o AniList e / ou o MyAnimeList. Quando um episódio em um site do grupo **Anime** é assistido até o fim (ou deixado durante os créditos para ir ao próximo), ele é marcado como assistido na sua lista: o progresso só avança, uma série terminada não é alterada e o último episódio a marca como concluída.
 - A série é associada de forma estrita por título e temporada; quando a correspondência não é certa, nada é alterado.
@@ -436,7 +456,7 @@ Todos os dados ficam na pasta de dados do usuário (compartilhada entre as vers�
 | macOS | `~/Library/Application Support/allstreams/` |
 
 Arquivos por perfil: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (pesquisas lembradas), `accounts.json` (login no AniList / MyAnimeList, nunca sincronizado nem incluído em backups).
-Arquivos globais: `profiles.json` (perfis e os hashes dos PINs do controle parental), `site-list.json` (lista de sites baixada do GitHub), `site-health.json`, `site-overrides.json` (domínios de sites que mudaram), `search-templates.json` (cache de modelos de pesquisa), `sync.json` (pasta de sincronização deste computador), `analytics-id.json`.
+Arquivos globais: `profiles.json` (perfis e os hashes dos PINs do controle parental), `site-list.json` (lista de sites baixada do GitHub), `site-health.json`, `site-overrides.json` (domínios de sites que mudaram), `search-templates.json` (cache de modelos de pesquisa), `sync.json` (pasta de sincronização deste computador), `analytics-id.json`, `mcp.json` (token de controle remoto deste computador).
 O perfil padrão usa a própria pasta; os outros perfis ficam em `profiles/<id>/`.
 
 **Sincronização:** Configurações → Dados e sincronização → Escolher pasta…: escolha, em cada computador, uma pasta que o Dropbox, iCloud Drive, OneDrive, Syncthing ou similar mantenha sincronizada. Os favoritos, biblioteca, histórico, séries, estatísticas e configurações do perfil ativo são gravados ali como `AllStreams-sync.json` (outros perfis: `AllStreams-sync-<name>.json`) sempre que mudam. Quando um computador encontra dados mais recentes gravados por outro, ele pergunta se deve carregá-los (o app reinicia) ou manter os seus. O último site e a última página continuam próprios de cada computador.

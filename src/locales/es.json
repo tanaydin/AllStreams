@@ -368,5 +368,14 @@
   "malClientDesc": "Crea una aplicación de tipo «other» en myanimelist.net/apiconfig con la URL de redirección http://localhost/allstreams y pega aquí su ID de cliente.",
   "animeSynced": "{service}: {title} · episodio {n}",
   "saveSearches": "Recordar búsquedas",
-  "saveSearchesDesc": "Las búsquedas recientes y sus resultados se conservan al cerrar la aplicación, para que puedas volver a ellas desde la pantalla de búsqueda. Desactivarlo las borra."
+  "saveSearchesDesc": "Las búsquedas recientes y sus resultados se conservan al cerrar la aplicación, para que puedas volver a ellas desde la pantalla de búsqueda. Desactivarlo las borra.",
+  "mcp": "Control remoto (MCP)",
+  "mcpDesc": "Permite que Claude y otros clientes MCP de este ordenador busquen, abran páginas, cambien de pestaña y controlen el reproductor. Solo es accesible desde este ordenador y solo con el token del comando de abajo; cada comando muestra un aviso en la aplicación. Los ajustes, los perfiles y el control parental no se pueden cambiar así.",
+  "mcpPort": "Puerto",
+  "mcpCopy": "Copiar comando de Claude Code",
+  "mcpCopied": "Copiado",
+  "mcpNewToken": "Nuevo token",
+  "mcpRunning": "Escuchando en {address}",
+  "mcpPortBusy": "El puerto {port} está en uso: elige otro.",
+  "mcpNotice": "Control remoto: {action}"
 }

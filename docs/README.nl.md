@@ -49,6 +49,7 @@ Gebouwd op Electron; draait op Linux, Windows en macOS. De sitelijst is samenges
 | 🔊 **Volumeversterking en -egalisatie** | `Ctrl+↑` voorbij 100% versterkt zachte video's tot 300%; egalisatie maakt zachte dialogen luider en luide scènes zachter. |
 | 🎌 **Animelijst synchroniseren** | Afleveringen die je op animesites uitkijkt, worden op AniList of MyAnimeList als bekeken gemarkeerd. |
 | 🌐 **Veilige DNS en proxy** | DNS via HTTPS (Cloudflare, Google, Quad9, AdGuard of je eigen server) omzeilt blokkades op DNS-niveau; een HTTP- / SOCKS-proxy kan het verkeer van de sites afhandelen. |
+| 🤖 **Afstandsbediening (MCP)** | Claude en andere MCP-clients op deze computer kunnen zoeken, pagina's openen, van tabblad wisselen en de speler bedienen. |
 | 🔗 **allstreams://-links** | Kopieer een link naar elke pagina; elders geopend, verschijnt die in AllStreams in een nieuw tabblad. |
 | 🌙 **Slaaptimer** | Pauzeer de video (of sluit af) na 15–120 minuten of wanneer de huidige video afloopt. |
 | ⭐ **Favorieten** | Open favoriete sites met één toets: `Ctrl+1…9`. |
@@ -310,6 +311,25 @@ Ook de mediatoetsen van toetsenbord en headset werken, zelfs als AllStreams op d
 - **Veilige DNS:** Instellingen → Netwerk → Veilige DNS (DNS via HTTPS): Cloudflare, Google, Quad9, AdGuard (blokkeert ook advertentiedomeinen) of je eigen DNS-over-HTTPS-adres. Siteadressen worden dan versleuteld opgezocht, wat DNS-blokkades van de internetprovider omzeilt. Geldt meteen voor de hele app.
 - **Proxy:** `scheme://host:port` met http, https, socks4 of socks5 (bijvoorbeeld Tor op `socks5://127.0.0.1:9050`). Handelt het verkeer af van de sites, de zoekfunctie, de sitecontrole, TMDB en updates. Leeg = directe verbinding.
 
+### Afstandsbediening (MCP)
+- Instellingen → Netwerk → **Afstandsbediening (MCP)** start een ingebouwde [MCP](https://modelcontextprotocol.io)-server, zodat Claude (Claude Code, Claude Desktop) of elke andere MCP-client de app kan bedienen: "zoek Dune en speel hem af", "pauze", "hoeveel duurt deze aflevering nog?".
+- **Claude Code-opdracht kopiëren** kopieert de regel die hem toevoegt, bijvoorbeeld:
+  `claude mcp add --transport http allstreams http://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+- Tools:
+
+  | Tool | Wat het doet |
+  |---|---|
+  | `search` | Doorzoekt alle sites en geeft de gevonden pagina's terug (titel, site, URL) |
+  | `open` | Opent een pagina uit de resultaten / bibliotheek, of een site op naam; desgewenst in een nieuw tabblad |
+  | `tabs` | Toont, wisselt, opent en sluit tabbladen |
+  | `player` | Afspelen, pauzeren, spoelen, volume (inclusief versterking), snelheid, volgende aflevering, beeld-in-beeld, minispeler |
+  | `now_playing` | Het actieve tabblad: site, titel, adres, seizoen / aflevering, positie en duur |
+  | `library` | Verder kijken, later kijken, series (met het adres van de volgende aflevering), geschiedenis, afspeellijsten |
+  | `subtitles` | Doorzoekt OpenSubtitles (jouw sleutel), toont er een over de video, zet ze uit |
+  | `sleep_timer` | Start de slaaptimer, zet hem op "einde van deze video", annuleert of leest hem uit |
+- **Veiligheid:** standaard uit. Luistert alleen op `127.0.0.1`; elk verzoek heeft het token nodig (**Nieuw token** vervangt het), moet deze computer als host noemen en mag niet van een webpagina komen (browserverzoeken worden geweigerd). Alleen sites uit de lijst gaan open, nooit een willekeurig adres; groepen die door ouderlijk toezicht zijn verborgen ontbreken in elk antwoord en kunnen niet worden geopend; instellingen, profielen en de pincode kunnen zo niet worden gewijzigd. Elke opdracht toont een melding in de app.
+- Vanaf een andere computer: stuur de poort door via SSH (`ssh -L 7884:127.0.0.1:7884 <this computer>`) en gebruik daar dezelfde opdracht.
+
 ### Animelijst synchroniseren
 - Instellingen → Zoeken & diensten → Animelijst synchroniseren: koppel AniList en / of MyAnimeList. Als een aflevering op een site uit de groep **Anime** tot het einde wordt bekeken (of tijdens de aftiteling wordt verlaten voor de volgende), wordt die op je lijst als bekeken gemarkeerd: de voortgang gaat alleen vooruit, een afgeronde serie blijft ongemoeid en de laatste aflevering markeert hem als voltooid.
 - De serie wordt strikt op titel en seizoen gekoppeld; is de koppeling niet zeker, dan wordt er niets veranderd.
@@ -436,7 +456,7 @@ Alle gegevens staan in de map met gebruikersgegevens (ontwikkel- en verpakte bui
 | macOS | `~/Library/Application Support/allstreams/` |
 
 Bestanden per profiel: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (onthouden zoekopdrachten), `accounts.json` (aanmelding bij AniList / MyAnimeList, nooit gesynchroniseerd of geback-upt).
-Globale bestanden: `profiles.json` (profielen en hun pincode-hashes voor ouderlijk toezicht), `site-list.json` (sitelijst gedownload van GitHub), `site-health.json`, `site-overrides.json` (verhuisde sitedomeinen), `search-templates.json` (cache van zoeksjablonen), `sync.json` (synchronisatiemap van deze computer), `analytics-id.json`.
+Globale bestanden: `profiles.json` (profielen en hun pincode-hashes voor ouderlijk toezicht), `site-list.json` (sitelijst gedownload van GitHub), `site-health.json`, `site-overrides.json` (verhuisde sitedomeinen), `search-templates.json` (cache van zoeksjablonen), `sync.json` (synchronisatiemap van deze computer), `analytics-id.json`, `mcp.json` (afstandsbedieningstoken van deze computer).
 Het standaardprofiel gebruikt de map zelf; andere profielen staan in `profiles/<id>/`.
 
 **Synchronisatie:** Instellingen → Gegevens & synchronisatie → Map kiezen…: kies op elke computer een map die Dropbox, iCloud Drive, OneDrive, Syncthing of iets vergelijkbaars synchroon houdt. De favorieten, bibliotheek, geschiedenis, series, statistieken en instellingen van het actieve profiel worden daar bij elke wijziging opgeslagen als `AllStreams-sync.json` (andere profielen: `AllStreams-sync-<name>.json`). Als een computer nieuwere gegevens vindt die door een andere zijn geschreven, vraagt hij of hij die moet laden (de app herstart) of zijn eigen gegevens moet houden. De laatste site en pagina blijven per computer.

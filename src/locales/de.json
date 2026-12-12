@@ -368,5 +368,14 @@
   "malClientDesc": "Erstelle unter myanimelist.net/apiconfig eine App vom Typ „other“ mit der Weiterleitungs-URL http://localhost/allstreams und füge hier ihre Client-ID ein.",
   "animeSynced": "{service}: {title} · Folge {n}",
   "saveSearches": "Suchen merken",
-  "saveSearchesDesc": "Letzte Suchen und ihre Ergebnisse bleiben nach dem Schließen der App erhalten, sodass du über den Suchbildschirm zu ihnen zurückkehren kannst. Beim Ausschalten werden sie gelöscht."
+  "saveSearchesDesc": "Letzte Suchen und ihre Ergebnisse bleiben nach dem Schließen der App erhalten, sodass du über den Suchbildschirm zu ihnen zurückkehren kannst. Beim Ausschalten werden sie gelöscht.",
+  "mcp": "Fernsteuerung (MCP)",
+  "mcpDesc": "Erlaubt Claude und anderen MCP-Clients auf diesem Computer, zu suchen, Seiten zu öffnen, Tabs zu wechseln und den Player zu steuern. Nur von diesem Computer aus und nur mit dem Token im Befehl unten erreichbar; jeder Befehl zeigt einen Hinweis in der App. Einstellungen, Profile und die Kindersicherung können so nicht geändert werden.",
+  "mcpPort": "Port",
+  "mcpCopy": "Claude-Code-Befehl kopieren",
+  "mcpCopied": "Kopiert",
+  "mcpNewToken": "Neues Token",
+  "mcpRunning": "Lauscht auf {address}",
+  "mcpPortBusy": "Port {port} ist belegt: Wähle einen anderen.",
+  "mcpNotice": "Fernsteuerung: {action}"
 }

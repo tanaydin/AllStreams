@@ -49,6 +49,7 @@ Postaveno na Electronu; běží na Linuxu, Windows a macOS. Seznam webů je sest
 | 🔊 **Zesílení a vyrovnání hlasitosti** | `Ctrl+↑` nad 100 % zesílí tichá videa až na 300 %; vyrovnání zesílí tiché dialogy a ztiší hlučné scény. |
 | 🎌 **Synchronizace seznamu anime** | Díly dokoukané na anime webech se na AniList nebo MyAnimeList označí jako zhlédnuté. |
 | 🌐 **Zabezpečené DNS a proxy** | DNS přes HTTPS (Cloudflare, Google, Quad9, AdGuard nebo vlastní server) obchází blokování na úrovni DNS; provoz webů může vést přes proxy HTTP / SOCKS. |
+| 🤖 **Dálkové ovládání (MCP)** | Claude a další klienti MCP na tomto počítači mohou vyhledávat, otevírat stránky, přepínat karty a ovládat přehrávač. |
 | 🔗 **Odkazy allstreams://** | Zkopírujte odkaz na libovolnou stránku; otevřený jinde ji zobrazí v AllStreams v nové kartě. |
 | 🌙 **Časovač vypnutí** | Pozastaví video (nebo ukončí aplikaci) po 15–120 minutách nebo po skončení aktuálního videa. |
 | ⭐ **Oblíbené** | Oblíbené weby otevřete jedinou klávesou: `Ctrl+1…9`. |
@@ -310,6 +311,25 @@ Fungují i multimediální klávesy klávesnice a sluchátek, a to i když je Al
 - **Zabezpečené DNS:** Nastavení → Síť → Zabezpečené DNS (DNS přes HTTPS): Cloudflare, Google, Quad9, AdGuard (blokuje i reklamní domény) nebo vlastní adresa DNS-over-HTTPS. Adresy webů se pak vyhledávají šifrovaně, což obchází blokování DNS u poskytovatele internetu. Platí naráz pro celou aplikaci.
 - **Proxy:** `scheme://host:port` s http, https, socks4 nebo socks5 (například Tor na `socks5://127.0.0.1:9050`). Nese provoz webů, hledání, kontroly webů, TMDB a aktualizací. Prázdné = přímé připojení.
 
+### Dálkové ovládání (MCP)
+- Nastavení → Síť → **Dálkové ovládání (MCP)** spustí vestavěný server [MCP](https://modelcontextprotocol.io), takže Claude (Claude Code, Claude Desktop) nebo jakýkoli jiný klient MCP může aplikaci ovládat: „najdi Dunu a pusť ji“, „pauza“, „kolik zbývá z tohoto dílu?“.
+- **Kopírovat příkaz pro Claude Code** zkopíruje řádek, který jej přidá, například:
+  `claude mcp add --transport http allstreams http://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+- Nástroje:
+
+  | Nástroj | Co dělá |
+  |---|---|
+  | `search` | Prohledá všechny weby a vrátí nalezené stránky (název, web, URL) |
+  | `open` | Otevře stránku z výsledků / knihovny nebo web podle názvu; volitelně v nové kartě |
+  | `tabs` | Vypíše, přepne, otevře a zavře karty |
+  | `player` | Přehrát, pozastavit, přetáčet, hlasitost (včetně zesílení), rychlost, další díl, obraz v obraze, minipřehrávač |
+  | `now_playing` | Aktivní karta: web, název, adresa, řada / díl, pozice a délka |
+  | `library` | Pokračovat ve sledování, podívat se později, seriály (s adresou dalšího dílu), historie, playlisty |
+  | `subtitles` | Hledá na OpenSubtitles (váš klíč), zobrazí jedny titulky přes video, vypne je |
+  | `sleep_timer` | Spustí časovač vypnutí, nastaví „konec tohoto videa“, zruší ho nebo zjistí jeho stav |
+- **Zabezpečení:** ve výchozím stavu vypnuto. Naslouchá jen na `127.0.0.1`; každý požadavek potřebuje token (**Nový token** jej nahradí), musí jako hostitele uvádět tento počítač a nesmí přijít z webové stránky (požadavky prohlížeče se odmítají). Otevřou se jen weby ze seznamu, nikdy libovolná adresa; skupiny skryté rodičovským zámkem chybí ve všech odpovědích a nelze je otevřít; nastavení, profily a PIN tímto způsobem změnit nelze. Každý příkaz zobrazí v aplikaci oznámení.
+- Z jiného počítače: přesměrujte port přes SSH (`ssh -L 7884:127.0.0.1:7884 <this computer>`) a použijte tam stejný příkaz.
+
 ### Synchronizace seznamu anime
 - Nastavení → Vyhledávání a služby → Synchronizace seznamu anime: připojte AniList a / nebo MyAnimeList. Když se díl na webu ze skupiny **Anime** dokouká do konce (nebo se během titulků opustí kvůli dalšímu), označí se ve vašem seznamu jako zhlédnutý: postup jde jen dopředu, dokončeného seriálu se nedotkne a poslední díl jej označí jako dokončený.
 - Seriál se páruje přísně podle názvu a řady; když shoda není jistá, nic se nezmění.
@@ -436,7 +456,7 @@ Všechna data jsou ve složce uživatelských dat (sdílí ji vývojová i zabal
 | macOS | `~/Library/Application Support/allstreams/` |
 
 Soubory pro každý profil: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (zapamatovaná hledání), `accounts.json` (přihlášení k AniList / MyAnimeList, nikdy se nesynchronizuje ani nezálohuje).
-Globální soubory: `profiles.json` (profily a hashe PIN jejich rodičovského zámku), `site-list.json` (seznam webů stažený z GitHubu), `site-health.json`, `site-overrides.json` (domény přesunutých webů), `search-templates.json` (mezipaměť šablon hledání), `sync.json` (složka synchronizace tohoto počítače), `analytics-id.json`.
+Globální soubory: `profiles.json` (profily a hashe PIN jejich rodičovského zámku), `site-list.json` (seznam webů stažený z GitHubu), `site-health.json`, `site-overrides.json` (domény přesunutých webů), `search-templates.json` (mezipaměť šablon hledání), `sync.json` (složka synchronizace tohoto počítače), `analytics-id.json`, `mcp.json` (token dálkového ovládání tohoto počítače).
 Výchozí profil používá samotnou složku; ostatní profily jsou v `profiles/<id>/`.
 
 **Synchronizace:** Nastavení → Data a synchronizace → Vybrat složku…: na každém počítači vyberte složku, kterou synchronizuje Dropbox, iCloud Drive, OneDrive, Syncthing nebo podobná služba. Oblíbené, knihovna, historie, seriály, statistiky a nastavení aktivního profilu se tam při každé změně zapisují jako `AllStreams-sync.json` (ostatní profily: `AllStreams-sync-<name>.json`). Když počítač najde novější data zapsaná jiným počítačem, zeptá se, zda je načíst (aplikace se restartuje), nebo ponechat vlastní. Poslední web a stránka zůstávají pro každý počítač zvlášť.

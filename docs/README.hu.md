@@ -49,6 +49,7 @@ Electron alapú; Linuxon, Windowson és macOS-en fut. A webhelylista a [fmhy.net
 | 🔊 **Hangerő-erősítés és -kiegyenlítés** | A `Ctrl+↑` 100% fölött akár 300%-ig felerősíti a halk videókat; a kiegyenlítés a halk párbeszédeket hangosabbá, a hangos jeleneteket halkabbá teszi. |
 | 🎌 **Animelista szinkronizálása** | Az anime webhelyeken végignézett részek megtekintettként jelölődnek az AniListen vagy a MyAnimeListen. |
 | 🌐 **Biztonságos DNS és proxy** | A HTTPS-en keresztüli DNS (Cloudflare, Google, Quad9, AdGuard vagy saját szerver) megkerüli a DNS-szintű tiltásokat; a webhelyek forgalma HTTP / SOCKS proxyn is mehet. |
+| 🤖 **Távvezérlés (MCP)** | A Claude és más MCP-kliensek ezen a számítógépen kereshetnek, oldalakat nyithatnak meg, lapot válthatnak és vezérelhetik a lejátszót. |
 | 🔗 **allstreams:// hivatkozások** | Másoljon hivatkozást bármely oldalra; máshol megnyitva az oldal az AllStreamsben, új lapon jelenik meg. |
 | 🌙 **Elalvási időzítő** | A videó szüneteltetése (vagy kilépés) 15–120 perc után, vagy amikor az aktuális videó véget ér. |
 | ⭐ **Kedvencek** | Kedvenc webhelyek megnyitása egyetlen billentyűvel: `Ctrl+1…9`. |
@@ -310,6 +311,25 @@ A billentyűzet és a headset médiabillentyűi is működnek, akkor is, ha az A
 - **Biztonságos DNS:** Beállítások → Hálózat → Biztonságos DNS (DNS HTTPS-en keresztül): Cloudflare, Google, Quad9, AdGuard (a reklámdomaineket is letiltja) vagy saját DNS-over-HTTPS cím. A webhelyek címeit így titkosítva kérdezi le, ami megkerüli az internetszolgáltató DNS-tiltását. Egyszerre az egész alkalmazásra érvényes.
 - **Proxy:** `scheme://host:port` http, https, socks4 vagy socks5 sémával (például Tor: `socks5://127.0.0.1:9050`). Ezen megy a webhelyek, a keresés, a webhely-ellenőrzés, a TMDB és a frissítések forgalma. Üres = közvetlen kapcsolat.
 
+### Távvezérlés (MCP)
+- Beállítások → Hálózat → **Távvezérlés (MCP)** elindít egy beépített [MCP](https://modelcontextprotocol.io)-szervert, így a Claude (Claude Code, Claude Desktop) vagy bármely más MCP-kliens irányíthatja az alkalmazást: „keresd meg a Dűnét és játszd le”, „szünet”, „mennyi van még hátra ebből a részből?”.
+- A **Claude Code-parancs másolása** a hozzáadó sort másolja, például:
+  `claude mcp add --transport http allstreams http://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+- Eszközök:
+
+  | Eszköz | Mit csinál |
+  |---|---|
+  | `search` | Minden webhelyen keres, és visszaadja a talált oldalakat (cím, webhely, URL) |
+  | `open` | Megnyit egy oldalt a találatokból / a könyvtárból, vagy egy webhelyet név szerint; kérésre új lapon |
+  | `tabs` | Listázza, váltja, megnyitja és bezárja a lapokat |
+  | `player` | Lejátszás, szünet, ugrás, hangerő (erősítéssel együtt), sebesség, következő rész, kép a képben, minilejátszó |
+  | `now_playing` | Az aktív lap: webhely, cím, címsor, évad / rész, pozíció és hossz |
+  | `library` | Folytatás, megnézem később, sorozatok (a következő rész címével), előzmények, lejátszási listák |
+  | `subtitles` | Keres az OpenSubtitlesben (az Ön kulcsával), megjelenít egy feliratot a videón, kikapcsolja őket |
+  | `sleep_timer` | Elindítja az elalváskapcsolót, „a videó végén” módra állítja, leállítja vagy lekérdezi |
+- **Biztonság:** alapértelmezésben ki van kapcsolva. Csak a `127.0.0.1` címen figyel; minden kéréshez kell a token (az **Új token** lecseréli), hosztként ezt a számítógépet kell megadnia, és nem érkezhet weboldalról (a böngészőből jövő kéréseket elutasítja). Csak a listában szereplő webhelyek nyílnak meg, tetszőleges cím soha; a szülői felügyelet által elrejtett csoportok kimaradnak minden válaszból, és nem nyithatók meg; a beállítások, a profilok és a PIN így nem módosíthatók. Minden parancs értesítést jelenít meg az alkalmazásban.
+- Másik számítógépről: továbbítsa a portot SSH-n (`ssh -L 7884:127.0.0.1:7884 <this computer>`), és ott ugyanazt a parancsot használja.
+
 ### Animelista szinkronizálása
 - Beállítások → Keresés és szolgáltatások → Animelista szinkronizálása: kapcsolja össze az AniListet és / vagy a MyAnimeListet. Ha egy, az **Anime** csoportba tartozó webhelyen egy részt végignéz (vagy a stáblista alatt továbblép a következőre), az a listáján megnézettként jelölődik: a haladás csak előre mozdul, a befejezett sorozathoz nem nyúl, az utolsó rész pedig befejezettnek jelöli.
 - A sorozatot szigorúan cím és évad alapján párosítja; ha a párosítás nem biztos, semmit nem változtat.
@@ -436,7 +456,7 @@ Minden adat a felhasználói adatmappában található (a fejlesztői és a csom
 | macOS | `~/Library/Application Support/allstreams/` |
 
 Profilonkénti fájlok: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (megjegyzett keresések), `accounts.json` (AniList / MyAnimeList bejelentkezés, soha nem szinkronizálódik és nem kerül biztonsági mentésbe).
-Globális fájlok: `profiles.json` (profilok és szülői felügyeleti PIN-hash-eik), `site-list.json` (a GitHubról letöltött webhelylista), `site-health.json`, `site-overrides.json` (költözött webhelyek domainjei), `search-templates.json` (keresési sablon gyorsítótár), `sync.json` (ennek a számítógépnek a szinkronizálási mappája), `analytics-id.json`.
+Globális fájlok: `profiles.json` (profilok és szülői felügyeleti PIN-hash-eik), `site-list.json` (a GitHubról letöltött webhelylista), `site-health.json`, `site-overrides.json` (költözött webhelyek domainjei), `search-templates.json` (keresési sablon gyorsítótár), `sync.json` (ennek a számítógépnek a szinkronizálási mappája), `analytics-id.json`, `mcp.json` (ennek a számítógépnek a távvezérlési tokenje).
 Az alapértelmezett profil magát a mappát használja; a többi profil a `profiles/<id>/` mappában található.
 
 **Szinkronizálás:** Beállítások → Adatok és szinkronizálás → Mappa választása…: minden számítógépen válasszon egy mappát, amelyet a Dropbox, az iCloud Drive, a OneDrive, a Syncthing vagy egy hasonló szolgáltatás szinkronban tart. Az aktív profil kedvencei, könyvtára, előzményei, sorozatai, statisztikái és beállításai változáskor `AllStreams-sync.json` néven íródnak oda (a többi profil: `AllStreams-sync-<name>.json`). Ha egy számítógép egy másik által írt újabb adatokat talál, megkérdezi, hogy betöltse-e őket (az alkalmazás újraindul), vagy megtartsa a sajátjait. Az utolsó webhely és oldal számítógépenként külön marad.

@@ -49,6 +49,7 @@ Built on Electron; runs on Linux, Windows and macOS. The site list is compiled f
 | 🔊 **Volume boost and levelling** | `Ctrl+↑` past 100% boosts quiet videos up to 300%; levelling makes quiet dialogue louder and loud scenes softer. |
 | 🎌 **Anime list sync** | Episodes finished on anime sites are marked as watched on AniList or MyAnimeList. |
 | 🌐 **Secure DNS and proxy** | DNS over HTTPS (Cloudflare, Google, Quad9, AdGuard or your own) gets past DNS-level blocking; an HTTP / SOCKS proxy can carry site traffic. |
+| 🤖 **Remote control (MCP)** | Claude and other MCP clients on this computer can search, open pages, switch tabs and control the player. |
 | 🔗 **allstreams:// links** | Copy a link to any page; opening it elsewhere brings it up in AllStreams in a new tab. |
 | 🌙 **Sleep timer** | Pause the video (or quit) after 15–120 minutes or when the current video ends. |
 | ⭐ **Favorites** | Open favorite sites with a single key: `Ctrl+1…9`. |
@@ -310,6 +311,25 @@ The keyboard's and headset's media keys work too, also while AllStreams is in th
 - **Secure DNS:** Settings → Network → Secure DNS: Cloudflare, Google, Quad9, AdGuard (also blocks ad domains) or your own DNS-over-HTTPS address. Site addresses are then looked up encrypted, which gets past an internet provider's DNS blocking. Applies to the whole app at once.
 - **Proxy:** `scheme://host:port` with http, https, socks4 or socks5 (for example Tor at `socks5://127.0.0.1:9050`). Carries the sites, search, site check, TMDB and update traffic. Empty = direct connection.
 
+### Remote control (MCP)
+- Settings → Network → **Remote control (MCP)** starts a built-in [MCP](https://modelcontextprotocol.io) server, so Claude (Claude Code, Claude Desktop) or any other MCP client can drive the app: "find Dune and play it", "pause", "what's left of this episode?".
+- **Copy Claude Code command** copies the line that adds it, for example:
+  `claude mcp add --transport http allstreams http://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+- Tools:
+
+  | Tool | What it does |
+  |---|---|
+  | `search` | Searches every site and returns the pages found (title, site, URL) |
+  | `open` | Opens a page from the results / library, or a site by name; optionally in a new tab |
+  | `tabs` | Lists, switches, opens and closes tabs |
+  | `player` | Play, pause, seek, volume (boost included), speed, next episode, picture-in-picture, mini player |
+  | `now_playing` | The active tab: site, title, address, season / episode, position and duration |
+  | `library` | Continue watching, watch later, series (with the next episode's address), history, playlists |
+  | `subtitles` | Searches OpenSubtitles (your key), shows one on the video, turns them off |
+  | `sleep_timer` | Starts, sets "end of this video", cancels or reads the sleep timer |
+- **Safety:** off by default. It listens on `127.0.0.1` only; every request needs the token (**New token** replaces it), must name this computer as its host and may not come from a web page (browser requests are refused). Only sites in the list open, never an arbitrary address; groups hidden by the parental lock are left out of every answer and cannot be opened; settings, profiles and the PIN cannot be changed this way. Every command shows a notice in the app.
+- From another computer: forward the port over SSH (`ssh -L 7884:127.0.0.1:7884 <this computer>`) and use the same command there.
+
 ### Anime list sync
 - Settings → Search & services → Anime list sync: connect AniList and / or MyAnimeList. When an episode on a site in the **Anime** group is watched to the end (or left during the credits for the next one), it is marked as watched on your list: progress moves forward only, a finished show is left alone, and the last episode marks it completed.
 - The series is matched strictly by title and season; when the match is not certain nothing is changed.
@@ -436,7 +456,7 @@ All data lives in the user data folder (development and packaged builds share it
 | macOS | `~/Library/Application Support/allstreams/` |
 
 Per-profile files: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (remembered searches), `accounts.json` (AniList / MyAnimeList sign-in, never synced or backed up).
-Global files: `profiles.json` (profiles and their parental-lock PIN hashes), `site-list.json` (site list downloaded from GitHub), `site-health.json`, `site-overrides.json` (moved site domains), `search-templates.json` (search template cache), `sync.json` (sync folder of this computer), `analytics-id.json`.
+Global files: `profiles.json` (profiles and their parental-lock PIN hashes), `site-list.json` (site list downloaded from GitHub), `site-health.json`, `site-overrides.json` (moved site domains), `search-templates.json` (search template cache), `sync.json` (sync folder of this computer), `analytics-id.json`, `mcp.json` (remote control token of this computer).
 The default profile uses the folder itself; other profiles live in `profiles/<id>/`.
 
 **Sync:** Settings → Data & sync → Choose folder…: pick a folder that Dropbox, iCloud Drive, OneDrive, Syncthing or similar keeps in sync, on each computer. The active profile's favorites, library, history, series, statistics and settings are written there as `AllStreams-sync.json` (other profiles: `AllStreams-sync-<name>.json`) when they change. When a computer finds newer data written by another one, it asks whether to load it (the app restarts) or keep its own. The last site and page stay per computer.

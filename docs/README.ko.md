@@ -49,6 +49,7 @@ Electron 기반이며 Linux, Windows, macOS에서 실행됩니다. 사이트 목
 | 🔊 **볼륨 증폭 및 고르게 하기** | 100%를 넘겨 `Ctrl+↑`를 누르면 소리가 작은 동영상을 최대 300%까지 키웁니다. 고르게 하기는 작은 대사는 크게, 시끄러운 장면은 부드럽게 만듭니다. |
 | 🎌 **애니메이션 목록 동기화** | 애니메이션 사이트에서 다 본 에피소드를 AniList 또는 MyAnimeList에 시청 완료로 표시합니다. |
 | 🌐 **보안 DNS 및 프록시** | DNS over HTTPS(Cloudflare, Google, Quad9, AdGuard 또는 직접 지정한 서버)로 DNS 수준의 차단을 우회합니다. 사이트 트래픽을 HTTP / SOCKS 프록시로 보낼 수도 있습니다. |
+| 🤖 **원격 제어(MCP)** | 이 컴퓨터의 Claude 및 다른 MCP 클라이언트가 검색하고, 페이지를 열고, 탭을 전환하고, 플레이어를 제어할 수 있습니다. |
 | 🔗 **allstreams:// 링크** | 어떤 페이지든 링크를 복사할 수 있고, 다른 곳에서 열면 AllStreams의 새 탭에서 열립니다. |
 | 🌙 **취침 타이머** | 15~120분 후 또는 현재 동영상이 끝나면 동영상을 일시 정지(또는 앱 종료)합니다. |
 | ⭐ **즐겨찾기** | 즐겨찾는 사이트를 키 하나로 엽니다: `Ctrl+1…9`. |
@@ -310,6 +311,25 @@ TMDB 결과를 클릭하면 검색이 진행되는 동안 어느 사이트에 �
 - **보안 DNS:** 설정 → 네트워크 → 보안 DNS(DNS over HTTPS): Cloudflare, Google, Quad9, AdGuard(광고 도메인도 차단) 또는 직접 입력한 DNS-over-HTTPS 주소. 사이트 주소를 암호화해서 조회하므로 인터넷 서비스 제공업체의 DNS 차단을 우회합니다. 앱 전체에 한 번에 적용됩니다.
 - **프록시:** http, https, socks4 또는 socks5를 사용하는 `scheme://host:port`(예: Tor는 `socks5://127.0.0.1:9050`). 사이트, 검색, 사이트 점검, TMDB, 업데이트 트래픽을 전달합니다. 비워 두면 = 직접 연결.
 
+### 원격 제어(MCP)
+- 설정 → 네트워크 → **원격 제어(MCP)** 를 켜면 내장 [MCP](https://modelcontextprotocol.io) 서버가 시작되어 Claude(Claude Code, Claude Desktop)나 다른 MCP 클라이언트가 앱을 조작할 수 있습니다: "듄 찾아서 재생해 줘", "일시 정지", "이 에피소드 얼마나 남았어?".
+- **Claude Code 명령 복사** 는 서버를 추가하는 줄을 복사합니다. 예:
+  `claude mcp add --transport http allstreams http://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+- 도구:
+
+  | 도구 | 하는 일 |
+  |---|---|
+  | `search` | 모든 사이트를 검색하고 찾은 페이지(제목, 사이트, URL)를 반환 |
+  | `open` | 검색 결과 / 라이브러리의 페이지 또는 이름으로 지정한 사이트를 열기. 새 탭에서 열 수도 있음 |
+  | `tabs` | 탭 목록 보기, 전환, 열기, 닫기 |
+  | `player` | 재생, 일시 정지, 탐색, 볼륨(증폭 포함), 속도, 다음 에피소드, PIP, 미니 플레이어 |
+  | `now_playing` | 활성 탭: 사이트, 제목, 주소, 시즌 / 에피소드, 재생 위치와 길이 |
+  | `library` | 이어 보기, 나중에 보기, 시리즈(다음 에피소드 주소 포함), 기록, 재생목록 |
+  | `subtitles` | OpenSubtitles 검색(본인 키), 동영상 위에 자막 표시, 자막 끄기 |
+  | `sleep_timer` | 취침 타이머 시작, "이 동영상이 끝나면" 설정, 취소 또는 상태 확인 |
+- **안전:** 기본값은 꺼짐입니다. `127.0.0.1`에서만 대기하며, 모든 요청에는 토큰이 필요하고(**새 토큰** 으로 교체), 호스트로 이 컴퓨터를 지정해야 하며, 웹 페이지에서 온 요청은 받지 않습니다(브라우저 요청은 거부). 목록에 있는 사이트만 열리고 임의의 주소는 절대 열리지 않습니다. 자녀 보호 잠금으로 숨겨진 그룹은 모든 응답에서 빠지며 열 수도 없습니다. 설정, 프로필, PIN은 이 방법으로 바꿀 수 없습니다. 모든 명령은 앱에 알림을 표시합니다.
+- 다른 컴퓨터에서: SSH로 포트를 전달하고(`ssh -L 7884:127.0.0.1:7884 <this computer>`) 그곳에서 같은 명령을 사용합니다.
+
 ### 애니메이션 목록 동기화
 - 설정 → 검색 및 서비스 → 애니메이션 목록 동기화: AniList 및/또는 MyAnimeList를 연결합니다. **애니메이션** 그룹의 사이트에서 에피소드를 끝까지 보면(또는 다음 에피소드로 가려고 엔딩 크레딧 중에 나가면) 내 목록에 시청 완료로 표시됩니다. 진행도는 앞으로만 움직이고, 완결한 작품은 건드리지 않으며, 마지막 에피소드에서 완료로 표시됩니다.
 - 시리즈는 제목과 시즌으로 엄격하게 일치시키며, 일치가 확실하지 않으면 아무것도 바꾸지 않습니다.
@@ -436,7 +456,7 @@ GitHub Actions(`.github/workflows/build.yml`)는 두 테스트 모음을 실행�
 | macOS | `~/Library/Application Support/allstreams/` |
 
 프로필별 파일: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json`(저장된 검색), `accounts.json`(AniList / MyAnimeList 로그인, 동기화나 백업에 절대 포함되지 않음).
-전역 파일: `profiles.json`(프로필 및 자녀 보호 잠금 PIN 해시), `site-list.json`(GitHub에서 내려받은 사이트 목록), `site-health.json`, `site-overrides.json`(이전한 사이트 도메인), `search-templates.json`(검색 템플릿 캐시), `sync.json`(이 컴퓨터의 동기화 폴더), `analytics-id.json`.
+전역 파일: `profiles.json`(프로필 및 자녀 보호 잠금 PIN 해시), `site-list.json`(GitHub에서 내려받은 사이트 목록), `site-health.json`, `site-overrides.json`(이전한 사이트 도메인), `search-templates.json`(검색 템플릿 캐시), `sync.json`(이 컴퓨터의 동기화 폴더), `analytics-id.json`, `mcp.json`(이 컴퓨터의 원격 제어 토큰).
 기본 프로필은 폴더 자체를 사용하고, 다른 프로필은 `profiles/<id>/`에 저장됩니다.
 
 **동기화:** 설정 → 데이터 및 동기화 → 폴더 선택…: 각 컴퓨터에서 Dropbox, iCloud Drive, OneDrive, Syncthing 등이 동기화하는 폴더를 고릅니다. 활성 프로필의 즐겨찾기, 라이브러리, 기록, 시리즈, 통계, 설정이 변경될 때마다 그곳에 `AllStreams-sync.json`(다른 프로필: `AllStreams-sync-<name>.json`)으로 저장됩니다. 다른 컴퓨터가 저장한 더 새로운 데이터를 발견하면 그것을 불러올지(앱이 다시 시작됨) 자신의 데이터를 유지할지 묻습니다. 마지막 사이트와 페이지는 컴퓨터별로 유지됩니다.

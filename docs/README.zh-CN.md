@@ -49,6 +49,7 @@
 | 🔊 **音量增强与均衡** | 超过 100% 继续按 `Ctrl+↑` 可将声音太小的视频增强到最高 300%；均衡让小声的对白更响、吵闹的场景更柔和。 |
 | 🎌 **动画列表同步** | 在动漫站点看完的剧集会在 AniList 或 MyAnimeList 上标记为已看。 |
 | 🌐 **安全 DNS 与代理** | DNS over HTTPS（Cloudflare、Google、Quad9、AdGuard 或自定义服务器）可绕过 DNS 层面的屏蔽；站点流量也可以经由 HTTP / SOCKS 代理。 |
+| 🤖 **远程控制（MCP）** | 本机上的 Claude 和其他 MCP 客户端可以搜索、打开页面、切换标签页并控制播放器。 |
 | 🔗 **allstreams:// 链接** | 复制任意页面的链接；在别处打开时，会在 AllStreams 的新标签页中打开该页面。 |
 | 🌙 **睡眠定时** | 在 15–120 分钟后或当前视频结束时暂停视频（或退出应用）。 |
 | ⭐ **收藏** | 一键打开收藏的站点：`Ctrl+1…9`。 |
@@ -310,6 +311,25 @@
 - **安全 DNS：** 设置 → 网络 → 安全 DNS（DNS over HTTPS）：Cloudflare、Google、Quad9、AdGuard（还会屏蔽广告域名）或自定义的 DNS-over-HTTPS 地址。站点地址将以加密方式查询，从而绕过网络运营商的 DNS 屏蔽。立即应用于整个应用。
 - **代理：** 使用 http、https、socks4 或 socks5 的 `scheme://host:port`（例如 Tor 为 `socks5://127.0.0.1:9050`）。承载站点、搜索、站点检查、TMDB 和更新的流量。留空 = 直接连接。
 
+### 远程控制（MCP）
+- 设置 → 网络 → **远程控制（MCP）** 会启动内置的 [MCP](https://modelcontextprotocol.io) 服务器，让 Claude（Claude Code、Claude Desktop）或任何其他 MCP 客户端操控应用：“找到《沙丘》并播放”、“暂停”、“这一集还剩多少？”。
+- **复制 Claude Code 命令** 会复制添加它的那一行，例如：
+  `claude mcp add --transport http allstreams http://127.0.0.1:7884/mcp --header "Authorization: Bearer <token>"`
+- 工具：
+
+  | 工具 | 作用 |
+  |---|---|
+  | `search` | 搜索所有站点并返回找到的页面（标题、站点、URL） |
+  | `open` | 打开搜索结果 / 媒体库中的页面，或按名称打开站点；可选择在新标签页中打开 |
+  | `tabs` | 列出、切换、打开和关闭标签页 |
+  | `player` | 播放、暂停、跳转、音量（包括增强）、速度、下一集、画中画、迷你播放器 |
+  | `now_playing` | 当前标签页：站点、标题、地址、季 / 集、播放位置和时长 |
+  | `library` | 继续观看、稍后观看、剧集（附下一集的地址）、历史、播放列表 |
+  | `subtitles` | 搜索 OpenSubtitles（使用你的密钥），在视频上显示一个字幕，关闭字幕 |
+  | `sleep_timer` | 启动睡眠定时器、设为“本视频结束时”、取消或读取其状态 |
+- **安全：** 默认关闭。只在 `127.0.0.1` 上监听；每个请求都需要令牌（**新令牌** 会替换它），必须把本机指定为主机，且不能来自网页（浏览器请求会被拒绝）。只会打开列表中的站点，绝不会打开任意地址；被家长锁隐藏的分组不会出现在任何响应中，也无法打开；无法通过这种方式更改设置、个人资料和 PIN。每条命令都会在应用中显示通知。
+- 从另一台电脑使用：通过 SSH 转发端口（`ssh -L 7884:127.0.0.1:7884 <this computer>`），然后在那里使用同一条命令。
+
 ### 动画列表同步
 - 设置 → 搜索与服务 → 动画列表同步：连接 AniList 和 / 或 MyAnimeList。当 **动漫** 分组中某个站点上的一集被看完（或在片尾字幕期间离开去看下一集）时，它会在你的列表中标记为已看：进度只会前进，已看完的作品不会改动，最后一集会将其标记为已完成。
 - 剧集按标题和季严格匹配；匹配不确定时不做任何更改。
@@ -436,7 +456,7 @@ GitHub Actions（`.github/workflows/build.yml`）会运行两套测试，然后�
 | macOS | `~/Library/Application Support/allstreams/` |
 
 每个个人资料的文件：`settings.json`、`favorites.json`、`library.json`、`history.json`、`stats.json`、`series.json`、`searches.json`（记住的搜索）、`accounts.json`（AniList / MyAnimeList 登录信息，从不同步或备份）。
-全局文件：`profiles.json`（个人资料及其家长锁 PIN 哈希）、`site-list.json`（从 GitHub 下载的站点列表）、`site-health.json`、`site-overrides.json`（已迁移站点的域名）、`search-templates.json`（搜索模板缓存）、`sync.json`（本机的同步文件夹）、`analytics-id.json`。
+全局文件：`profiles.json`（个人资料及其家长锁 PIN 哈希）、`site-list.json`（从 GitHub 下载的站点列表）、`site-health.json`、`site-overrides.json`（已迁移站点的域名）、`search-templates.json`（搜索模板缓存）、`sync.json`（本机的同步文件夹）、`analytics-id.json`、`mcp.json`（本机的远程控制令牌）。
 默认个人资料直接使用该文件夹；其他个人资料位于 `profiles/<id>/`。
 
 **同步：** 设置 → 数据与同步 → 选择文件夹…：在每台电脑上选择一个由 Dropbox、iCloud Drive、OneDrive、Syncthing 或类似工具保持同步的文件夹。当前个人资料的收藏、媒体库、历史记录、剧集、统计和设置在发生变化时会以 `AllStreams-sync.json`（其他个人资料：`AllStreams-sync-<name>.json`）写入其中。当一台电脑发现另一台电脑写入的较新数据时，会询问是加载它（应用将重启）还是保留自己的数据。上次的站点和页面按电脑分别保存。

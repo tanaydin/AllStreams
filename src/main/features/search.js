@@ -189,7 +189,13 @@ function registerSearch({ ui, nav }) {
 
   bus.on('open-film', openFilm);
 
-  return { run: (q) => runSearch(q, false), openFilm };
+  // The running search, else the most recent one: { q, done, total, results: [{ site, items, status }] }
+  const latest = () => {
+    const e = live || recent[0];
+    return e && e.begin ? { q: e.begin.q, done: e.done, stopped: e.stopped, total: e.begin.total, results: e.results } : null;
+  };
+
+  return { run: (q) => runSearch(q, false), openFilm, latest };
 }
 
 module.exports = { registerSearch };
