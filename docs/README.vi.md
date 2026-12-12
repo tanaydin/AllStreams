@@ -196,7 +196,7 @@ Các phím đa phương tiện của bàn phím và tai nghe cũng hoạt độn
 
 ### Tìm kiếm trên nhiều trang
 - Tìm trong các trang yêu thích trước, sau đó đến mọi trang đang bật khác, ưu tiên những trang hoạt động tốt nhất trên máy tính này: mức độ thường xuyên trang phản hồi, có kết quả và nhanh đến đâu, học được từ các lần tìm trước (lần gần đây có trọng số lớn nhất). Di chuột lên tên trang để xem các con số của nó.
-- Có thể điều chỉnh số trang được tìm cùng lúc (1–12, mặc định 6).
+- Có thể điều chỉnh số trang được tìm cùng lúc (1–24, mặc định 6).
 - Có thể chọn nhóm cần tìm trên màn hình tìm kiếm.
 - Kết quả có thể hiển thị **theo trang** hoặc **gộp theo tên phim**.
 - Các lượt tìm được giữ trong bộ nhớ trong suốt phiên; tìm lại sẽ hiện kết quả ngay lập tức. 30 lượt tìm gần nhất được liệt kê (không bao giờ ghi ra đĩa).

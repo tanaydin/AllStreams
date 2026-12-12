@@ -196,7 +196,7 @@ También funcionan las teclas multimedia del teclado y los auriculares, incluso 
 
 ### Búsqueda en varios sitios
 - Primero se buscan los favoritos y luego todos los demás sitios activados, empezando por los que mejor funcionan en este ordenador: con qué frecuencia respondió un sitio, si tuvo resultados y con qué rapidez, aprendido de búsquedas anteriores (las recientes cuentan más). Pasa el ratón sobre el nombre de un sitio para ver sus cifras.
-- El número de sitios buscados a la vez es configurable (1–12, 6 por defecto).
+- El número de sitios buscados a la vez es configurable (1–24, 6 por defecto).
 - Los grupos en los que buscar se pueden elegir en la pantalla de búsqueda.
 - Los resultados pueden mostrarse **por sitio** o **agrupados por título**.
 - Las búsquedas se mantienen en memoria durante la sesión; repetir una muestra los resultados al instante. Se listan las 30 últimas búsquedas (nunca se escriben en disco).

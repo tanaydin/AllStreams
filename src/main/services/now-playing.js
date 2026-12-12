@@ -39,8 +39,10 @@ async function nowPlaying({ url, title, info, siteName, tmdbDetails, tmdbSearch 
   const raw = (info && info.og) || title;
   const { name, year: titleYear } = filmTitle.splitYear(filmTitle.cleanTitle(raw, siteName));
   let query = (ep && (seriesName(raw, siteName) || seriesName(title, siteName))) || name || '';
-  // A site's home page is not a film
+  // A site's home page is not a film; nor is a page title that is only an address
+  // ("vumeto.live" while the page loads or after it failed)
   if (siteName && query.toLowerCase() === String(siteName).toLowerCase()) query = '';
+  if (/^(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(query.trim())) query = '';
   let year = titleYear || filmTitle.yearFromMeta(info || {});
   let source = 'page';
   let tmdb = tmdbFromUrl(url);

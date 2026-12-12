@@ -35,7 +35,7 @@ function setSetting(key, value) {
       return;
     }
     case 'searchConcurrency':
-      if (!Number.isInteger(value) || value < 1 || value > 12) return;
+      if (!Number.isInteger(value) || value < 1 || value > 24) return;
       settings.searchConcurrency = value;
       break;
     case 'searchGroups':

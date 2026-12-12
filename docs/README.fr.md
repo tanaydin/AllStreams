@@ -196,7 +196,7 @@ Les touches multimédia du clavier et du casque fonctionnent aussi, même quand 
 
 ### Recherche multi-sites
 - Les favoris sont recherchés en premier, puis tous les autres sites activés, en commençant par ceux qui fonctionnent le mieux sur cet ordinateur : à quelle fréquence un site a répondu, a eu des résultats et à quelle vitesse, appris des recherches précédentes (les plus récentes comptent le plus). Survolez le nom d'un site pour voir ses chiffres.
-- Le nombre de sites recherchés simultanément est réglable (1–12, 6 par défaut).
+- Le nombre de sites recherchés simultanément est réglable (1–24, 6 par défaut).
 - Les groupes à rechercher peuvent être choisis sur l'écran de recherche.
 - Les résultats peuvent être affichés **par site** ou **regroupés par titre**.
 - Les recherches sont conservées en mémoire pendant la session ; en répéter une affiche les résultats instantanément. Les 30 dernières recherches sont listées (jamais écrites sur le disque).

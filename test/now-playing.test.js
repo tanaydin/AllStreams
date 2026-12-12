@@ -47,6 +47,7 @@ test('episode: series name, season and episode; year and TMDB id from a name sea
 
 test('a site home page is not a film; a failed TMDB lookup falls back to the page', async () => {
   assert.equal((await nowPlaying({ url: 'https://catflix.mov/', title: 'Catflix', siteName: 'Catflix' })).query, '');
+  assert.equal((await nowPlaying({ url: 'https://vumeto.live/', title: 'vumeto.live', siteName: 'Vumeto' })).query, '');
   const r = await nowPlaying({ url: 'https://x.example/movie/550', title: 'Fight Club (1999) - XSite', siteName: 'XSite', tmdbDetails: async () => { throw new Error('offline'); } });
   assert.deepEqual([r.query, r.year, r.tmdb], ['Fight Club', '1999', null]);
 });

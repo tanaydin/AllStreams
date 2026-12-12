@@ -196,7 +196,7 @@ As teclas de mídia do teclado e do fone de ouvido também funcionam, inclusive 
 
 ### Pesquisa em vários sites
 - Os favoritos são pesquisados primeiro, depois todos os outros sites ativados, começando pelos que funcionam melhor neste computador: com que frequência um site respondeu, teve resultados e com que rapidez, aprendido com pesquisas anteriores (as recentes contam mais). Passe o mouse sobre o nome de um site para ver seus números.
-- O número de sites pesquisados ao mesmo tempo é ajustável (1–12, padrão 6).
+- O número de sites pesquisados ao mesmo tempo é ajustável (1–24, padrão 6).
 - Os grupos a pesquisar podem ser escolhidos na tela de pesquisa.
 - Os resultados podem ser exibidos **por site** ou **agrupados por título**.
 - As pesquisas ficam na memória durante a sessão; repetir uma mostra os resultados instantaneamente. As últimas 30 pesquisas são listadas (nunca gravadas em disco).

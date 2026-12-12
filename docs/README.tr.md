@@ -196,7 +196,7 @@ Klavyenin ve kulaklığın medya tuşları da çalışır, AllStreams arka pland
 
 ### Çoklu site araması
 - Favoriler önce, ardından diğer etkin siteler aranır; bu bilgisayarda en iyi çalışanlar önce gelir: bir sitenin ne sıklıkla yanıt verdiği, sonuç bulup bulmadığı ve ne kadar hızlı olduğu önceki aramalardan öğrenilir (son aramalar daha ağır basar). Bir sitenin sayılarını görmek için fareyi adının üzerine getir.
-- Aynı anda aranan site sayısı ayarlanabilir (1–12, varsayılan 6).
+- Aynı anda aranan site sayısı ayarlanabilir (1–24, varsayılan 6).
 - Hangi grupların aranacağı arama ekranından seçilebilir.
 - Sonuçlar **siteye göre** veya **başlığa göre birleştirilmiş** gösterilebilir.
 - Aramalar oturum boyunca hafızada tutulur; aynı arama tekrarlanınca sonuçlar anında gösterilir. Son 30 arama listelenir (diske yazılmaz).

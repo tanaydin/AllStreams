@@ -196,7 +196,7 @@ Funzionano anche i tasti multimediali della tastiera e delle cuffie, anche quand
 
 ### Ricerca su più siti
 - Vengono cercati prima i preferiti, poi tutti gli altri siti abilitati, a partire da quelli che funzionano meglio su questo computer: quanto spesso un sito ha risposto, ha avuto risultati e quanto velocemente, appreso dalle ricerche precedenti (quelle recenti contano di più). Passa il mouse sul nome di un sito per vederne i numeri.
-- Il numero di siti cercati contemporaneamente è regolabile (1–12, predefinito 6).
+- Il numero di siti cercati contemporaneamente è regolabile (1–24, predefinito 6).
 - I gruppi in cui cercare possono essere scelti nella schermata di ricerca.
 - I risultati possono essere mostrati **per sito** o **uniti per titolo**.
 - Le ricerche restano in memoria per la sessione; ripeterne una mostra i risultati all'istante. Sono elencate le ultime 30 ricerche (mai scritte su disco).

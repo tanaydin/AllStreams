@@ -196,7 +196,7 @@ A billentyűzet és a headset médiabillentyűi is működnek, akkor is, ha az A
 
 ### Keresés több webhelyen
 - Először a kedvencekben keres, majd az összes többi engedélyezett webhelyen, elöl azokkal, amelyek ezen a számítógépen a legjobban működnek: milyen gyakran válaszolt egy webhely, volt-e találata és milyen gyorsan, a korábbi keresésekből tanulva (a legutóbbiak számítanak a legtöbbet). Vigye az egeret egy webhely neve fölé a számai megtekintéséhez.
-- Az egyszerre keresett webhelyek száma állítható (1–12, alapértelmezés: 6).
+- Az egyszerre keresett webhelyek száma állítható (1–24, alapértelmezés: 6).
 - A keresendő csoportok a keresési képernyőn választhatók ki.
 - Az eredmények megjeleníthetők **oldal szerint** vagy **cím szerint összevonva**.
 - A keresések a munkamenet alatt a memóriában maradnak; egy keresés megismétlésekor az eredmények azonnal megjelennek. Az utolsó 30 keresés listázva van (soha nem kerülnek lemezre).

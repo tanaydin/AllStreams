@@ -7,6 +7,7 @@ const fs = require('fs');
 const { BrowserWindow } = require('electron');
 
 const DEFAULT_CONCURRENCY = 6; // sites searched in parallel (overridable per search)
+const MAX_CONCURRENCY = 24;   // each one is a hidden browser window
 const SITE_TIMEOUT = 25000;   // hard limit per site (ms)
 const LOAD_TIMEOUT = 12000;   // page load limit (ms)
 const MAX_RESULTS = 12;       // results kept per site
@@ -162,7 +163,7 @@ function createSearchEngine({ sites, ownWindows, siteAllows, antiPopupScript, ca
     const id = ++currentId;
     const alive = () => id === currentId;
     const queue = [...order];
-    const n = Math.max(1, Math.min(12, Math.round(concurrency) || DEFAULT_CONCURRENCY));
+    const n = Math.max(1, Math.min(MAX_CONCURRENCY, Math.round(concurrency) || DEFAULT_CONCURRENCY));
     workers = Array.from({ length: Math.min(n, queue.length) }, makeWorker);
 
     const loop = async (w) => {

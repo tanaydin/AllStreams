@@ -196,7 +196,7 @@ Fungují i multimediální klávesy klávesnice a sluchátek, a to i když je Al
 
 ### Hledání na více webech
 - Nejprve se prohledají oblíbené, poté všechny ostatní povolené weby, přičemž ty, které na tomto počítači fungují nejlépe, jdou první: jak často web odpověděl, měl výsledky a jak rychle, naučeno z dřívějších hledání (nejvíce se počítají ta nedávná). Po najetí myší na název webu uvidíte jeho čísla.
-- Počet současně prohledávaných webů lze nastavit (1–12, výchozí 6).
+- Počet současně prohledávaných webů lze nastavit (1–24, výchozí 6).
 - Prohledávané skupiny lze vybrat na obrazovce hledání.
 - Výsledky lze zobrazit **podle webu** nebo **sloučené podle názvu**.
 - Hledání se po dobu relace uchovávají v paměti; opakované hledání zobrazí výsledky okamžitě. Zobrazuje se posledních 30 hledání (nikdy se neukládají na disk).

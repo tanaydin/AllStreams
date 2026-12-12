@@ -196,7 +196,7 @@ Funcționează și tastele media ale tastaturii și căștilor, chiar și când 
 
 ### Căutare pe mai multe site-uri
 - Favoritele sunt căutate primele, apoi toate celelalte site-uri activate, începând cu cele care funcționează cel mai bine pe acest computer: cât de des a răspuns un site, dacă a avut rezultate și cât de repede, învățat din căutările anterioare (cele recente contează cel mai mult). Ține cursorul pe numele unui site pentru a-i vedea cifrele.
-- Numărul de site-uri căutate simultan este reglabil (1–12, implicit 6).
+- Numărul de site-uri căutate simultan este reglabil (1–24, implicit 6).
 - Grupurile de căutat pot fi alese din ecranul de căutare.
 - Rezultatele pot fi afișate **după site** sau **grupate după titlu**.
 - Căutările sunt păstrate în memorie pe durata sesiunii; repetarea uneia afișează rezultatele instantaneu. Sunt listate ultimele 30 de căutări (niciodată scrise pe disc).

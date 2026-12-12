@@ -196,7 +196,7 @@ Ook de mediatoetsen van toetsenbord en headset werken, zelfs als AllStreams op d
 
 ### Zoeken op meerdere sites
 - Favorieten worden eerst doorzocht, daarna alle andere ingeschakelde sites, met de sites die op deze computer het best werken voorop: hoe vaak een site antwoordde, resultaten had en hoe snel, geleerd uit eerdere zoekopdrachten (recente tellen het zwaarst). Beweeg over de naam van een site om de cijfers te zien.
-- Het aantal sites dat tegelijk wordt doorzocht is instelbaar (1–12, standaard 6).
+- Het aantal sites dat tegelijk wordt doorzocht is instelbaar (1–24, standaard 6).
 - Op het zoekscherm kun je kiezen welke groepen worden doorzocht.
 - Resultaten kunnen **per site** of **per titel samengevoegd** worden getoond.
 - Zoekopdrachten blijven tijdens de sessie in het geheugen; bij herhaling verschijnen de resultaten direct. De laatste 30 zoekopdrachten worden getoond (nooit naar schijf geschreven).

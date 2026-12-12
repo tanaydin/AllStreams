@@ -196,7 +196,7 @@ Auch die Medientasten von Tastatur und Headset funktionieren, selbst wenn AllStr
 
 ### Suche über mehrere Websites
 - Zuerst werden die Favoriten durchsucht, danach alle anderen aktivierten Websites, die auf diesem Computer am besten funktionierenden zuerst: wie oft eine Website geantwortet hat, Ergebnisse hatte und wie schnell, gelernt aus früheren Suchen (neuere zählen am meisten). Fahre mit der Maus über den Namen einer Website, um ihre Werte zu sehen.
-- Die Anzahl gleichzeitig durchsuchter Websites ist einstellbar (1–12, Standard 6).
+- Die Anzahl gleichzeitig durchsuchter Websites ist einstellbar (1–24, Standard 6).
 - Die zu durchsuchenden Gruppen können im Suchbildschirm gewählt werden.
 - Ergebnisse können **nach Website** oder **nach Titel zusammengefasst** angezeigt werden.
 - Suchen werden für die Sitzung im Speicher gehalten; eine wiederholte Suche zeigt die Ergebnisse sofort. Die letzten 30 Suchen werden aufgelistet (nie auf die Festplatte geschrieben).

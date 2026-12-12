@@ -196,7 +196,7 @@ Tombol media keyboard dan headset juga berfungsi, bahkan saat AllStreams berada 
 
 ### Pencarian multi-situs
 - Favorit dicari lebih dulu, lalu setiap situs aktif lainnya, dimulai dari yang paling baik kinerjanya di komputer ini: seberapa sering situs merespons, memberikan hasil, dan seberapa cepat, dipelajari dari pencarian sebelumnya (yang terbaru paling diperhitungkan). Arahkan kursor ke nama situs untuk melihat angkanya.
-- Jumlah situs yang dicari bersamaan dapat diatur (1–12, bawaan 6).
+- Jumlah situs yang dicari bersamaan dapat diatur (1–24, bawaan 6).
 - Grup yang dicari dapat dipilih di layar pencarian.
 - Hasil dapat ditampilkan **per situs** atau **digabung per judul**.
 - Pencarian disimpan di memori selama sesi; mengulanginya menampilkan hasil secara instan. 30 pencarian terakhir ditampilkan (tidak pernah ditulis ke disk).

@@ -288,7 +288,7 @@ Promise.all([api.getSettings(), api.i18n(), api.sites()]).then(([{ settings, lan
   $('language').value = settings.language;
   $('startup').value = settings.startup;
   $('theme').value = settings.theme || 'system';
-  for (let n = 1; n <= 12; n++) $('searchConcurrency').add(new Option(String(n), String(n)));
+  for (let n = 1; n <= 24; n++) $('searchConcurrency').add(new Option(String(n), String(n)));
   $('searchConcurrency').value = String(settings.searchConcurrency);
   $('adblock').checked = settings.adblock;
   $('saveHistory').checked = settings.saveHistory;

@@ -196,7 +196,7 @@ The keyboard's and headset's media keys work too, also while AllStreams is in th
 
 ### Multi-site search
 - Favorites are searched first, then every other enabled site, the ones that work best on this computer first: how often a site answered, had results and how fast, learned from earlier searches (recent ones count most). Hover a site's name to see its numbers.
-- Number of sites searched at the same time is adjustable (1–12, default 6).
+- Number of sites searched at the same time is adjustable (1–24, default 6).
 - Groups to search can be chosen on the search screen.
 - Results can be shown **by site** or **merged by title**.
 - Searches are kept in memory for the session; repeating one shows results instantly. The last 30 searches are listed (never written to disk).

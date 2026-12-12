@@ -196,7 +196,7 @@ Dessa fungerar när sajten har fokus, på sidans huvudvideo (även inuti en ifra
 
 ### Sökning på flera sajter
 - Favoriter söks först, sedan alla andra aktiverade sajter, de som fungerar bäst på den här datorn först: hur ofta en sajt svarade, hade resultat och hur snabbt, inlärt från tidigare sökningar (de senaste väger tyngst). Håll muspekaren över en sajts namn för att se dess siffror.
-- Antalet sajter som söks samtidigt är justerbart (1–12, standard 6).
+- Antalet sajter som söks samtidigt är justerbart (1–24, standard 6).
 - Vilka grupper som ska sökas kan väljas på sökskärmen.
 - Resultaten kan visas **per sajt** eller **sammanslagna per titel**.
 - Sökningar hålls i minnet under sessionen; en upprepad sökning visar resultaten direkt. De senaste 30 sökningarna listas (skrivs aldrig till disk).
