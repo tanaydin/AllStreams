@@ -30,8 +30,11 @@ function createMainWindow({ partition } = {}) {
   ownWindows.add(win);
   win.loadFile(paths.page('toolbar'));
 
-  // Site content (no preload: streaming sites never get access to the app API)
-  const view = new WebContentsView({ webPreferences: { ...webPrefs(false), ...(partition ? { partition } : {}) } });
+  // Site content (no preload: streaming sites never get access to the app API). No alert /
+  // confirm / prompt boxes: ad scripts use them ("Verify you are not a bot" → OK opens an ad) and
+  // reach the native ones through a fresh about:blank frame, past any page-level override;
+  // confirm() answers Cancel.
+  const view = new WebContentsView({ webPreferences: { ...webPrefs(false), disableDialogs: true, ...(partition ? { partition } : {}) } });
   win.contentView.addChildView(view);
   const wc = view.webContents;
 

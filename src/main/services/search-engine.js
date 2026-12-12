@@ -88,7 +88,8 @@ function createSearchEngine({ sites, ownWindows, siteAllows, antiPopupScript, ca
   function makeWorker() {
     const w = new BrowserWindow({
       show: false, width: 1280, height: 800,
-      webPreferences: { contextIsolation: true, sandbox: true, nodeIntegration: false, backgroundThrottling: false },
+      // disableDialogs: a site's alert / confirm box would stall its search
+      webPreferences: { contextIsolation: true, sandbox: true, nodeIntegration: false, backgroundThrottling: false, disableDialogs: true },
     });
     ownWindows.add(w);
     const wc = w.webContents;

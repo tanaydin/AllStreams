@@ -188,6 +188,11 @@ app.whenReady().then(async () => {
     const pf = site.mainFrame.framesInSubtree.find((f) => f.url.endsWith('overlay-frame.html'));
     const frameAd = pf ? await pf.executeJavaScript("[!!document.getElementById('ad'), document.body.dataset.dl || ''].join()") : 'no frame';
     check('ad over the player frame closed with its ×, Download not clicked', frameAd === 'false,', frameAd);
+    // Native alert / confirm boxes ("Verify you are not a bot.") never open, even from a fresh frame
+    await site.loadFile(path.join(__dirname, 'fixtures', 'dialog.html'));
+    await wait(1500);
+    const dlg = await site.executeJavaScript('document.title');
+    check('site dialogs never open; confirm() answers Cancel', dlg === 'confirm:false', dlg);
 
     // Theme
     ipcMain.emit('set-setting', {}, 'theme', 'light');
