@@ -21,7 +21,6 @@ Basato su Electron; funziona su Linux, Windows e macOS. L'elenco dei siti è com
 - [Sviluppo e compilazione](#sviluppo-e-compilazione)
 - [Cartella dei dati, sincronizzazione e backup](#cartella-dei-dati-sincronizzazione-e-backup)
 - [Privacy](#privacy)
-- [Struttura del progetto](#struttura-del-progetto)
 - [Aggiungere un sito](#aggiungere-un-sito)
 - [Aggiungere una lingua](#aggiungere-una-lingua)
 - [Licenza](#licenza)
@@ -41,6 +40,7 @@ Basato su Electron; funziona su Linux, Windows e macOS. L'elenco dei siti è com
 | 📚 **Libreria** | Lista Guarda più tardi, playlist con elementi da siti diversi, le serie che segui, cronologia di visione e statistiche di visione. |
 | 💬 **Sottotitoli** | Carica un file di sottotitoli locale o cerca su OpenSubtitles (con la tua chiave) e mostrali sopra il video di qualsiasi sito. |
 | ⏩ **Salta le intro** | Clicca il pulsante «Salta intro» del sito stesso; `Ctrl+.` salta 85 secondi a mano. |
+| ✕ **Chiusura dei popup** | Chiude i popup del sito che si aprono da soli (benvenuto, Discord, nuovo dominio…). |
 | ⏭️ **Episodio successivo automatico** | Verso la fine di un episodio il successivo parte dopo un conto alla rovescia di 10 secondi. |
 | 🌙 **Timer di spegnimento** | Mette in pausa il video (o chiude l'app) dopo 15–120 minuti o alla fine del video corrente. |
 | ⭐ **Preferiti** | Apri i siti preferiti con un solo tasto: `Ctrl+1…9`. |
@@ -248,6 +248,7 @@ Funzionano quando il sito ha il focus, sul video principale della pagina (anche 
 - **Mini lettore:** la finestra si riduce in un angolo dello schermo e resta in primo piano; premi di nuovo per ripristinarla.
 - **Controlli da tastiera:** avanzamento, volume, velocità e riproduci/pausa per il video principale (vedi [Lettore video](#lettore-video)).
 - **Salta le intro:** il pulsante «Salta intro» (riassunto, titoli di coda) del sito stesso viene cliccato automaticamente; `Ctrl+.` salta 85 secondi a mano. Si può disattivare nelle impostazioni.
+- **Chiusura dei popup:** i popup che un sito apre da solo (benvenuto, Discord / Telegram, nuovo dominio, avvisi sul blocco degli annunci) vengono chiusi con il loro pulsante di chiusura; quelli aperti da te, il lettore e le caselle di ricerca non vengono toccati e i link verso l'esterno non vengono mai cliccati. Si può disattivare nelle impostazioni.
 - **Episodio successivo automatico:** 15 secondi prima della fine, la pagina e i frame del suo lettore vengono analizzati alla ricerca di un link "episodio successivo"; viene seguito dopo un conto alla rovescia di 10 secondi che può essere annullato o saltato ("Riproduci ora"). Può essere disattivato nelle impostazioni.
 - **Timer di spegnimento:** 15, 30, 45, 60, 90 o 120 minuti, oppure "Alla fine di questo video"; "+10 min" lo prolunga. Una notifica arriva un minuto prima. Allo scadere il video viene messo in pausa e si esce dallo schermo intero, oppure l'app si chiude (impostazione). L'episodio successivo automatico viene sospeso mentre il timer attende la fine del video e per 5 minuti dopo lo scadere.
 
@@ -375,46 +376,10 @@ Il profilo predefinito usa la cartella stessa; gli altri profili si trovano in `
 
 - Per le statistiche di utilizzo anonime viene usato **Google Analytics 4**. È **facoltativo**: è attivo per impostazione predefinita e può essere disattivato in qualsiasi momento nelle impostazioni. Le build senza credenziali GA4 non inviano mai nulla.
 - Vengono inviati: nomi degli eventi e valori generici (nome del sito, versione, lingua, piattaforma) con un ID client casuale (UUID). Dopo due minuti di riproduzione effettiva, il film viene inviato una volta come visualizzazione di pagina intitolata **"Titolo del film (anno)"** (l'anno proviene dalla pagina, o da TMDB se hai impostato una chiave), ogni volta con un nuovo ID casuale e un indirizzo fisso al posto di quello reale, così i titoli possono essere contati ma mai collegati a te o tra loro.
+- **Paese:** preso dall'impostazione della regione del sistema (per esempio `IT`), non dall'indirizzo IP; inviato con gli eventi di utilizzo e le segnalazioni di errore, mai con i titoli dei film.
 - I **rapporti sugli errori** vengono inviati con lo stesso consenso: gli errori non gestiti e i processi andati in crash vengono inviati come eventi `app_error` con il tipo di errore, la sua prima riga ripulita da percorsi di file, indirizzi, indirizzi e-mail e identificativi, il punto del codice dell'app in cui si è verificato, la versione e la piattaforma. Lo stesso errore viene inviato una volta per esecuzione, al massimo 10 per esecuzione.
 - Le richieste di statistiche usano una sessione propria, separata dal blocco pubblicità che protegge i siti.
 - URL e testi di ricerca non vengono **mai** inviati. La cronologia delle ricerche non viene mai scritta su disco; la cronologia di visione e le statistiche restano su questo computer e possono essere disattivate nelle impostazioni.
-
----
-
-## Struttura del progetto
-
-```
-src/
-├── main/                 Main process (Electron)
-│   ├── index.js          Entry point, wires the modules together
-│   ├── security.js       Popup / redirect / ad / window blocking
-│   ├── window.js         Main window, site view, panels, mini player
-│   ├── navigation.js     Opening sites, startup site, allowed-URL checks
-│   ├── menu.js           Hidden menu and keyboard shortcuts
-│   ├── catalog.js        Site list, favorites, groups
-│   ├── settings.js       User settings
-│   ├── store.js          JSON file store and profile folders
-│   ├── i18n.js           Translation loading and theme
-│   ├── lock.js           Parental lock (PIN hash, locked groups)
-│   ├── pin-prompt.js     PIN window
-│   ├── analytics.js      Optional anonymous statistics (GA4)
-│   ├── error-report.js   Anonymous error reports (with the statistics consent)
-│   ├── features/         IPC: search, library, history, player, palette, discover, subtitles, sleep timer, next episode,
-│   │                     intro skip, lock, profiles, backup, sync, updates, site list, health…
-│   └── services/         Search engine, TMDB, site health and probe, site list, sync file, update check, video detection,
-│                         next episode, sleep timer, subtitles, film titles, data stores
-├── preload/index.js      Safe API bridge for the UI pages
-├── renderer/             UI pages: toolbar, search, library, palette, settings, subtitles, PIN, about
-│   ├── styles/           Stylesheets by area (styles.css imports them in cascade order)
-│   └── scripts/          One script per page, plus shared.js (helpers also used by main and tests)
-├── data/sites.js         Site list
-├── data/analytics.js     GA4 configuration (credentials: env or analytics.local.json)
-└── locales/*.json        26 language files
-test/                     Unit tests (*.test.js) and the end-to-end test (e2e/smoke.js)
-scripts/                  Weekly site list check (site-report.js, fmhy.js) and release notes
-packaging/homebrew/       Homebrew cask template
-docs/                     READMEs in 26 languages, screenshots, macOS signing guide
-```
 
 ---
 

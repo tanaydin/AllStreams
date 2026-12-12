@@ -21,7 +21,6 @@ Gebouwd op Electron; draait op Linux, Windows en macOS. De sitelijst is samenges
 - [Ontwikkelen en bouwen](#ontwikkelen-en-bouwen)
 - [Gegevensmap, synchronisatie en back-up](#gegevensmap-synchronisatie-en-back-up)
 - [Privacy](#privacy)
-- [Projectstructuur](#projectstructuur)
 - [Een site toevoegen](#een-site-toevoegen)
 - [Een taal toevoegen](#een-taal-toevoegen)
 - [Licentie](#licentie)
@@ -41,6 +40,7 @@ Gebouwd op Electron; draait op Linux, Windows en macOS. De sitelijst is samenges
 | 📚 **Bibliotheek** | Later kijken-lijst, afspeellijsten met items van verschillende sites, de series die je volgt, kijkgeschiedenis en kijkstatistieken. |
 | 💬 **Ondertitels** | Laad een lokaal ondertitelbestand of zoek op OpenSubtitles (met je eigen sleutel) en toon het over de video van elke site. |
 | ⏩ **Intro's overslaan** | Klikt op de eigen knop "Intro overslaan" van de site; `Ctrl+.` slaat handmatig 85 seconden over. |
+| ✕ **Pop-ups sluiten** | Sluit pop-ups van de site die vanzelf openen (welkom, Discord, nieuw domein…). |
 | ⏭️ **Volgende aflevering automatisch** | Vlak voor het einde van een aflevering start de volgende na een aftelling van 10 seconden. |
 | 🌙 **Slaaptimer** | Pauzeer de video (of sluit af) na 15–120 minuten of wanneer de huidige video afloopt. |
 | ⭐ **Favorieten** | Open favoriete sites met één toets: `Ctrl+1…9`. |
@@ -248,6 +248,7 @@ Deze werken wanneer de site de focus heeft, op de hoofdvideo van de pagina (ook 
 - **Minispeler:** het venster krimpt naar een hoek van het scherm en blijft bovenaan; druk opnieuw om te herstellen.
 - **Toetsenbordbediening:** spoelen, volume, snelheid en afspelen/pauzeren voor de hoofdvideo (zie [Videospeler](#videospeler)).
 - **Intro's overslaan:** de eigen knop "Intro overslaan" (samenvatting, aftiteling) van de site wordt automatisch aangeklikt; `Ctrl+.` slaat handmatig 85 seconden over. Kan in de instellingen worden uitgeschakeld.
+- **Pop-ups sluiten:** pop-ups die een site vanzelf opent (welkom, Discord / Telegram, nieuw domein, meldingen over adblockers) worden met hun eigen sluitknop gesloten; pop-ups die je zelf opent, de speler en zoekvakken blijven ongemoeid, en links naar buiten worden nooit aangeklikt. Uit te zetten in de instellingen.
 - **Volgende aflevering automatisch:** 15 seconden voor het einde worden de pagina en de spelerframes doorzocht op een link naar de "volgende aflevering"; die wordt gevolgd na een aftelling van 10 seconden die je kunt annuleren of overslaan ("Nu afspelen"). Kan in de instellingen worden uitgeschakeld.
 - **Slaaptimer:** 15, 30, 45, 60, 90 of 120 minuten, of "Als deze video afloopt"; "+10 min" verlengt hem. Eén minuut van tevoren komt een melding. Als hij afloopt, pauzeert de video en wordt volledig scherm verlaten, of sluit de app af (instelling). Volgende aflevering automatisch wordt aangehouden zolang de timer op het einde van de video wacht en tot 5 minuten nadat hij is afgegaan.
 
@@ -375,46 +376,10 @@ Het standaardprofiel gebruikt de map zelf; andere profielen staan in `profiles/<
 
 - Voor anonieme gebruiksstatistieken wordt **Google Analytics 4** gebruikt. Dit is **optioneel**: het staat standaard aan en kan op elk moment in de instellingen worden uitgezet. Builds zonder GA4-gegevens versturen nooit iets.
 - Verstuurd worden: namen van gebeurtenissen en grove waarden (sitenaam, versie, taal, platform) met een willekeurige client-ID (UUID). Na twee minuten echt afspelen wordt de film één keer verstuurd als paginaweergave met de titel **"Filmtitel (jaar)"** (het jaar komt van de pagina, of van TMDB als je een sleutel hebt ingesteld), elke keer met een nieuwe willekeurige ID en een vast adres in plaats van het echte, zodat titels geteld kunnen worden maar nooit aan jou of aan elkaar gekoppeld.
+- **Land:** uit de regio-instelling van het systeem (bijvoorbeeld `NL`), niet uit het IP-adres; verstuurd met de gebruiksgebeurtenissen en foutrapporten, nooit met filmtitels.
 - **Foutrapporten** vallen onder dezelfde toestemming: niet-afgevangen fouten en gecrashte processen worden verstuurd als `app_error`-gebeurtenissen met het fouttype, de eerste regel ervan ontdaan van bestandspaden, adressen, e-mailadressen en ID's, de plek in de code van de app waar het gebeurde, de versie en het platform. Dezelfde fout wordt één keer per sessie verstuurd, maximaal 10 per sessie.
 - Analyticsverzoeken gebruiken een eigen sessie, los van de advertentieblokkering die de sites beschermt.
 - URL’s en zoekteksten worden **nooit** verstuurd. De zoekgeschiedenis wordt nooit naar schijf geschreven; kijkgeschiedenis en statistieken blijven op deze computer en kunnen in de instellingen worden uitgezet.
-
----
-
-## Projectstructuur
-
-```
-src/
-├── main/                 Main process (Electron)
-│   ├── index.js          Entry point, wires the modules together
-│   ├── security.js       Popup / redirect / ad / window blocking
-│   ├── window.js         Main window, site view, panels, mini player
-│   ├── navigation.js     Opening sites, startup site, allowed-URL checks
-│   ├── menu.js           Hidden menu and keyboard shortcuts
-│   ├── catalog.js        Site list, favorites, groups
-│   ├── settings.js       User settings
-│   ├── store.js          JSON file store and profile folders
-│   ├── i18n.js           Translation loading and theme
-│   ├── lock.js           Parental lock (PIN hash, locked groups)
-│   ├── pin-prompt.js     PIN window
-│   ├── analytics.js      Optional anonymous statistics (GA4)
-│   ├── error-report.js   Anonymous error reports (with the statistics consent)
-│   ├── features/         IPC: search, library, history, player, palette, discover, subtitles, sleep timer, next episode,
-│   │                     intro skip, lock, profiles, backup, sync, updates, site list, health…
-│   └── services/         Search engine, TMDB, site health and probe, site list, sync file, update check, video detection,
-│                         next episode, sleep timer, subtitles, film titles, data stores
-├── preload/index.js      Safe API bridge for the UI pages
-├── renderer/             UI pages: toolbar, search, library, palette, settings, subtitles, PIN, about
-│   ├── styles/           Stylesheets by area (styles.css imports them in cascade order)
-│   └── scripts/          One script per page, plus shared.js (helpers also used by main and tests)
-├── data/sites.js         Site list
-├── data/analytics.js     GA4 configuration (credentials: env or analytics.local.json)
-└── locales/*.json        26 language files
-test/                     Unit tests (*.test.js) and the end-to-end test (e2e/smoke.js)
-scripts/                  Weekly site list check (site-report.js, fmhy.js) and release notes
-packaging/homebrew/       Homebrew cask template
-docs/                     READMEs in 26 languages, screenshots, macOS signing guide
-```
 
 ---
 

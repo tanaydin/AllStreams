@@ -21,7 +21,6 @@
 - [التطوير والبناء](#التطوير-والبناء)
 - [مجلد البيانات والمزامنة والنسخ الاحتياطي](#مجلد-البيانات-والمزامنة-والنسخ-الاحتياطي)
 - [الخصوصية](#الخصوصية)
-- [بنية المشروع](#بنية-المشروع)
 - [إضافة موقع](#إضافة-موقع)
 - [إضافة لغة](#إضافة-لغة)
 - [الترخيص](#الترخيص)
@@ -41,6 +40,7 @@
 | 📚 **المكتبة** | قائمة المشاهدة لاحقًا، وقوائم تشغيل بعناصر من مواقع مختلفة، والمسلسلات التي تتابعها، وسجل المشاهدة، وإحصاءات المشاهدة. |
 | 💬 **الترجمة** | حمّل ملف ترجمة محليًا أو ابحث في OpenSubtitles (بمفتاحك الخاص) واعرضها فوق فيديو أي موقع. |
 | ⏩ **تخطي المقدمات** | يضغط زر «تخطي المقدمة» الخاص بالموقع؛ ويتخطى `Ctrl+.` مدة 85 ثانية يدويًا. |
+| ✕ **إغلاق النوافذ المنبثقة** | يغلق النوافذ المنبثقة للموقع التي تفتح من تلقاء نفسها (الترحيب، Discord، النطاق الجديد…). |
 | ⏭️ **تشغيل الحلقة التالية تلقائيًا** | قرب نهاية الحلقة تبدأ الحلقة التالية بعد عدّ تنازلي مدته 10 ثوانٍ. |
 | 🌙 **مؤقت النوم** | أوقف الفيديو مؤقتًا (أو أغلق التطبيق) بعد 15–120 دقيقة أو عند انتهاء الفيديو الحالي. |
 | ⭐ **المفضلة** | افتح مواقعك المفضلة بمفتاح واحد: `Ctrl+1…9`. |
@@ -248,6 +248,7 @@
 - **المشغل المصغر:** تتقلص النافذة إلى زاوية من الشاشة وتبقى في المقدمة؛ اضغط مرة أخرى لاستعادتها.
 - **التحكم بلوحة المفاتيح:** التقديم والإرجاع والصوت والسرعة والتشغيل/الإيقاف المؤقت للفيديو الرئيسي (انظر [مشغل الفيديو](#مشغل-الفيديو)).
 - **تخطي المقدمات:** يُضغط تلقائيًا زر «تخطي المقدمة» (والملخص والشارات) الخاص بالموقع؛ ويتخطى `Ctrl+.` مدة 85 ثانية يدويًا. يمكن إيقافه من الإعدادات.
+- **إغلاق النوافذ المنبثقة:** تُغلق النوافذ التي يفتحها الموقع من تلقاء نفسه (الترحيب، Discord / Telegram، النطاق الجديد، تنبيهات مانع الإعلانات) بزر الإغلاق الخاص بها؛ ولا تُمس النوافذ التي تفتحها أنت ولا المشغّل ولا مربعات البحث، ولا يُنقر أبدًا على الروابط التي تؤدي إلى الخارج. يمكن إيقافه من الإعدادات.
 - **تشغيل الحلقة التالية تلقائيًا:** قبل 15 ثانية من النهاية، يُبحث في الصفحة وإطارات مشغلها عن رابط «الحلقة التالية»؛ ويُتبع بعد عدّ تنازلي مدته 10 ثوانٍ يمكن إلغاؤه أو تخطيه («تشغيل الآن»). يمكن إيقافه من الإعدادات.
 - **مؤقت النوم:** 15 أو 30 أو 45 أو 60 أو 90 أو 120 دقيقة، أو «عند انتهاء هذا الفيديو»؛ ويمدّده «+10 د». يصل إشعار قبل دقيقة واحدة. عند انتهائه يتوقف الفيديو مؤقتًا ويُغادَر وضع ملء الشاشة، أو يُغلق التطبيق (حسب الإعداد). يُعلَّق تشغيل الحلقة التالية تلقائيًا أثناء انتظار المؤقت لنهاية الفيديو ولمدة 5 دقائق بعد انطلاقه.
 
@@ -375,46 +376,10 @@ npm run test:e2e     # end-to-end smoke test in Electron, network blocked, tempo
 
 - يُستخدم **Google Analytics 4** لإحصاءات الاستخدام المجهولة. وهو **اختياري**: مفعّل افتراضيًا ويمكن إيقافه في أي وقت من الإعدادات. الإصدارات المبنية دون بيانات اعتماد GA4 لا ترسل أي شيء أبدًا.
 - ما يُرسل: أسماء الأحداث وقيم عامة (اسم الموقع، الإصدار، اللغة، النظام) مع معرّف عميل عشوائي (UUID). بعد دقيقتين من التشغيل الفعلي، يُرسل الفيلم مرة واحدة كمشاهدة صفحة بعنوان **«عنوان الفيلم (السنة)»** (تؤخذ السنة من الصفحة، أو من TMDB إذا عيّنت مفتاحًا)، بمعرّف عشوائي جديد في كل مرة وعنوان ثابت بدلًا من العنوان الحقيقي، بحيث يمكن عدّ العناوين دون ربطها بك أو ببعضها أبدًا.
+- **البلد:** يُؤخذ من إعداد المنطقة في النظام (مثل `SA`)، لا من عنوان IP؛ ويُرسل مع أحداث الاستخدام وتقارير الأخطاء، ولا يُرسل أبدًا مع عناوين الأفلام.
 - **تقارير الأخطاء** تخضع للموافقة نفسها: تُرسل الأخطاء غير المعالجة والعمليات المنهارة كأحداث `app_error` مع نوع الخطأ، وسطره الأول بعد تنظيفه من مسارات الملفات والعناوين وعناوين البريد الإلكتروني والمعرّفات، وموضع حدوثه في شيفرة التطبيق، والإصدار، والنظام. يُرسل الخطأ نفسه مرة واحدة في كل تشغيل، و10 أخطاء على الأكثر في كل تشغيل.
 - تستخدم طلبات الإحصاءات جلستها الخاصة، بمعزل عن مانع الإعلانات الذي يحمي المواقع.
 - لا تُرسل عناوين URL ونصوص البحث **أبدًا**. لا يُكتب سجل البحث على القرص مطلقًا؛ ويبقى سجل المشاهدة والإحصاءات على هذا الحاسوب ويمكن إيقافهما من الإعدادات.
-
----
-
-## بنية المشروع
-
-```
-src/
-├── main/                 Main process (Electron)
-│   ├── index.js          Entry point, wires the modules together
-│   ├── security.js       Popup / redirect / ad / window blocking
-│   ├── window.js         Main window, site view, panels, mini player
-│   ├── navigation.js     Opening sites, startup site, allowed-URL checks
-│   ├── menu.js           Hidden menu and keyboard shortcuts
-│   ├── catalog.js        Site list, favorites, groups
-│   ├── settings.js       User settings
-│   ├── store.js          JSON file store and profile folders
-│   ├── i18n.js           Translation loading and theme
-│   ├── lock.js           Parental lock (PIN hash, locked groups)
-│   ├── pin-prompt.js     PIN window
-│   ├── analytics.js      Optional anonymous statistics (GA4)
-│   ├── error-report.js   Anonymous error reports (with the statistics consent)
-│   ├── features/         IPC: search, library, history, player, palette, discover, subtitles, sleep timer, next episode,
-│   │                     intro skip, lock, profiles, backup, sync, updates, site list, health…
-│   └── services/         Search engine, TMDB, site health and probe, site list, sync file, update check, video detection,
-│                         next episode, sleep timer, subtitles, film titles, data stores
-├── preload/index.js      Safe API bridge for the UI pages
-├── renderer/             UI pages: toolbar, search, library, palette, settings, subtitles, PIN, about
-│   ├── styles/           Stylesheets by area (styles.css imports them in cascade order)
-│   └── scripts/          One script per page, plus shared.js (helpers also used by main and tests)
-├── data/sites.js         Site list
-├── data/analytics.js     GA4 configuration (credentials: env or analytics.local.json)
-└── locales/*.json        26 language files
-test/                     Unit tests (*.test.js) and the end-to-end test (e2e/smoke.js)
-scripts/                  Weekly site list check (site-report.js, fmhy.js) and release notes
-packaging/homebrew/       Homebrew cask template
-docs/                     READMEs in 26 languages, screenshots, macOS signing guide
-```
 
 ---
 

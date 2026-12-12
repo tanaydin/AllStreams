@@ -21,7 +21,6 @@ Xây dựng trên Electron; chạy trên Linux, Windows và macOS. Danh sách tr
 - [Phát triển và đóng gói](#phát-triển-và-đóng-gói)
 - [Thư mục dữ liệu, đồng bộ và sao lưu](#thư-mục-dữ-liệu-đồng-bộ-và-sao-lưu)
 - [Quyền riêng tư](#quyền-riêng-tư)
-- [Cấu trúc dự án](#cấu-trúc-dự-án)
 - [Thêm trang](#thêm-trang)
 - [Thêm ngôn ngữ](#thêm-ngôn-ngữ)
 - [Giấy phép](#giấy-phép)
@@ -41,6 +40,7 @@ Xây dựng trên Electron; chạy trên Linux, Windows và macOS. Danh sách tr
 | 📚 **Thư viện** | Danh sách Xem sau, danh sách phát chứa mục từ nhiều trang khác nhau, các phim bộ bạn đang theo dõi, lịch sử xem và thống kê xem. |
 | 💬 **Phụ đề** | Tải tệp phụ đề trên máy hoặc tìm trên OpenSubtitles (bằng khóa của riêng bạn) và hiển thị lên video của bất kỳ trang nào. |
 | ⏩ **Bỏ qua đoạn mở đầu** | Bấm nút "Bỏ qua mở đầu" của chính trang; `Ctrl+.` tua thủ công 85 giây. |
+| ✕ **Đóng cửa sổ bật lên** | Đóng các cửa sổ bật lên tự mở của trang (chào mừng, Discord, tên miền mới…). |
 | ⏭️ **Tự động phát tập tiếp theo** | Gần cuối một tập, tập tiếp theo sẽ bắt đầu sau 10 giây đếm ngược. |
 | 🌙 **Hẹn giờ ngủ** | Tạm dừng video (hoặc thoát) sau 15–120 phút hoặc khi video hiện tại kết thúc. |
 | ⭐ **Yêu thích** | Mở trang yêu thích chỉ bằng một phím: `Ctrl+1…9`. |
@@ -248,6 +248,7 @@ Các phím này hoạt động khi trang đang được chọn, với video chí
 - **Trình phát mini:** cửa sổ thu nhỏ về một góc màn hình và luôn nằm trên cùng; nhấn lần nữa để khôi phục.
 - **Điều khiển bằng bàn phím:** tua, âm lượng, tốc độ và phát/tạm dừng cho video chính (xem [Trình phát video](#trình-phát-video)).
 - **Bỏ qua đoạn mở đầu:** nút "Bỏ qua mở đầu" (tóm tắt, đoạn kết) của chính trang được tự động bấm; `Ctrl+.` tua thủ công 85 giây. Có thể tắt trong cài đặt.
+- **Đóng cửa sổ bật lên:** các cửa sổ mà trang tự mở (chào mừng, Discord / Telegram, tên miền mới, thông báo về trình chặn quảng cáo) được đóng bằng chính nút đóng của chúng; cửa sổ do bạn mở, trình phát và ô tìm kiếm không bị động đến, và không bao giờ bấm vào liên kết dẫn ra ngoài. Có thể tắt trong cài đặt.
 - **Tự động phát tập tiếp theo:** 15 giây trước khi kết thúc, trang và các khung trình phát của nó được tìm liên kết "tập tiếp theo"; liên kết được mở sau 10 giây đếm ngược, có thể hủy hoặc bỏ qua ("Phát ngay"). Có thể tắt trong cài đặt.
 - **Hẹn giờ ngủ:** 15, 30, 45, 60, 90 hoặc 120 phút, hoặc "Khi video này kết thúc"; "+10 phút" để kéo dài. Thông báo xuất hiện một phút trước đó. Khi hết giờ, video tạm dừng và thoát toàn màn hình, hoặc ứng dụng thoát (tùy cài đặt). Tự động phát tập tiếp theo bị tạm giữ khi hẹn giờ đang chờ video kết thúc và trong 5 phút sau khi hẹn giờ kích hoạt.
 
@@ -375,46 +376,10 @@ Hồ sơ mặc định dùng chính thư mục này; các hồ sơ khác nằm t
 
 - **Google Analytics 4** được dùng cho thống kê sử dụng ẩn danh. Tính năng này là **tùy chọn**: được bật theo mặc định và có thể tắt bất cứ lúc nào trong phần cài đặt. Các bản dựng không có thông tin GA4 không bao giờ gửi bất cứ thứ gì.
 - Dữ liệu được gửi: tên sự kiện và các giá trị chung (tên trang, phiên bản, ngôn ngữ, nền tảng) kèm một mã khách ngẫu nhiên (UUID). Sau hai phút phát thực tế, phim được gửi một lần dưới dạng lượt xem trang có tiêu đề **"Tên phim (năm)"** (năm lấy từ trang, hoặc từ TMDB nếu bạn đã đặt khóa), mỗi lần với một mã ngẫu nhiên mới và một địa chỉ cố định thay cho địa chỉ thật, nên có thể đếm số lượt nhưng không bao giờ liên kết được với bạn hay với nhau.
+- **Quốc gia:** lấy từ cài đặt vùng của hệ thống (ví dụ `VN`), không lấy từ địa chỉ IP; được gửi cùng các sự kiện sử dụng và báo cáo lỗi, không bao giờ gửi cùng tên phim.
 - **Báo cáo lỗi** được gửi với cùng sự đồng ý đó: các lỗi không được xử lý và các tiến trình bị sập được gửi dưới dạng sự kiện `app_error` kèm loại lỗi, dòng đầu tiên của lỗi đã được xóa đường dẫn tệp, địa chỉ, địa chỉ e-mail và ID, vị trí xảy ra trong mã của ứng dụng, phiên bản và nền tảng. Cùng một lỗi chỉ được gửi một lần mỗi lần chạy, tối đa 10 lỗi mỗi lần chạy.
 - Các yêu cầu thống kê dùng phiên riêng, tách biệt với trình chặn quảng cáo bảo vệ các trang.
 - URL và nội dung tìm kiếm **không bao giờ** được gửi. Lịch sử tìm kiếm không bao giờ được ghi xuống đĩa; lịch sử xem và thống kê chỉ nằm trên máy tính này và có thể tắt trong phần cài đặt.
-
----
-
-## Cấu trúc dự án
-
-```
-src/
-├── main/                 Main process (Electron)
-│   ├── index.js          Entry point, wires the modules together
-│   ├── security.js       Popup / redirect / ad / window blocking
-│   ├── window.js         Main window, site view, panels, mini player
-│   ├── navigation.js     Opening sites, startup site, allowed-URL checks
-│   ├── menu.js           Hidden menu and keyboard shortcuts
-│   ├── catalog.js        Site list, favorites, groups
-│   ├── settings.js       User settings
-│   ├── store.js          JSON file store and profile folders
-│   ├── i18n.js           Translation loading and theme
-│   ├── lock.js           Parental lock (PIN hash, locked groups)
-│   ├── pin-prompt.js     PIN window
-│   ├── analytics.js      Optional anonymous statistics (GA4)
-│   ├── error-report.js   Anonymous error reports (with the statistics consent)
-│   ├── features/         IPC: search, library, history, player, palette, discover, subtitles, sleep timer, next episode,
-│   │                     intro skip, lock, profiles, backup, sync, updates, site list, health…
-│   └── services/         Search engine, TMDB, site health and probe, site list, sync file, update check, video detection,
-│                         next episode, sleep timer, subtitles, film titles, data stores
-├── preload/index.js      Safe API bridge for the UI pages
-├── renderer/             UI pages: toolbar, search, library, palette, settings, subtitles, PIN, about
-│   ├── styles/           Stylesheets by area (styles.css imports them in cascade order)
-│   └── scripts/          One script per page, plus shared.js (helpers also used by main and tests)
-├── data/sites.js         Site list
-├── data/analytics.js     GA4 configuration (credentials: env or analytics.local.json)
-└── locales/*.json        26 language files
-test/                     Unit tests (*.test.js) and the end-to-end test (e2e/smoke.js)
-scripts/                  Weekly site list check (site-report.js, fmhy.js) and release notes
-packaging/homebrew/       Homebrew cask template
-docs/                     READMEs in 26 languages, screenshots, macOS signing guide
-```
 
 ---
 

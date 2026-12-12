@@ -21,7 +21,6 @@ Electron alapú; Linuxon, Windowson és macOS-en fut. A webhelylista a [fmhy.net
 - [Fejlesztés és buildelés](#fejlesztés-és-buildelés)
 - [Adatmappa, szinkronizálás és biztonsági mentés](#adatmappa-szinkronizálás-és-biztonsági-mentés)
 - [Adatvédelem](#adatvédelem)
-- [Projektszerkezet](#projektszerkezet)
 - [Webhely hozzáadása](#webhely-hozzáadása)
 - [Nyelv hozzáadása](#nyelv-hozzáadása)
 - [Licenc](#licenc)
@@ -41,6 +40,7 @@ Electron alapú; Linuxon, Windowson és macOS-en fut. A webhelylista a [fmhy.net
 | 📚 **Könyvtár** | Megnézem később lista, különböző oldalakról származó elemeket tartalmazó lejátszási listák, a követett sorozatok, megtekintési előzmények és megtekintési statisztika. |
 | 💬 **Feliratok** | Töltsön be egy helyi feliratfájlt, vagy keressen az OpenSubtitles-ön (saját kulccsal), és jelenítse meg bármely webhely videóján. |
 | ⏩ **Intrók átugrása** | Rákattint a webhely saját „Intro átugrása” gombjára; a `Ctrl+.` kézzel 85 másodpercet ugrik előre. |
+| ✕ **Felugró ablakok bezárása** | Bezárja a webhely magától megnyíló felugró ablakait (üdvözlés, Discord, új domain…). |
 | ⏭️ **Következő rész automatikusan** | Egy epizód vége felé a következő egy 10 másodperces visszaszámlálás után elindul. |
 | 🌙 **Elalvási időzítő** | A videó szüneteltetése (vagy kilépés) 15–120 perc után, vagy amikor az aktuális videó véget ér. |
 | ⭐ **Kedvencek** | Kedvenc webhelyek megnyitása egyetlen billentyűvel: `Ctrl+1…9`. |
@@ -248,6 +248,7 @@ Ezek akkor működnek, amikor a webhely van fókuszban, az oldal fő videóján 
 - **Minilejátszó:** az ablak a képernyő egyik sarkába zsugorodik és felül marad; a visszaállításhoz nyomja meg újra.
 - **Billentyűzetes vezérlés:** ugrás, hangerő, sebesség és lejátszás/szünet a fő videóhoz (lásd [Videólejátszó](#videólejátszó)).
 - **Intrók átugrása:** a webhely saját „Intro átugrása” (összefoglaló, stáblista) gombjára automatikusan rákattint; a `Ctrl+.` kézzel 85 másodpercet ugrik előre. A beállításokban kikapcsolható.
+- **Felugró ablakok bezárása:** a webhely által magától megnyitott ablakokat (üdvözlés, Discord / Telegram, új domain, reklámblokkoló-figyelmeztetések) a saját bezáró gombjukkal zárja be; az Ön által megnyitott ablakokhoz, a lejátszóhoz és a keresőmezőkhöz nem nyúl, kifelé vezető linkre soha nem kattint. A beállításokban kikapcsolható.
 - **Következő rész automatikusan:** 15 másodperccel a vége előtt az oldalon és a lejátszó keretein belül „következő epizód” hivatkozást keres; ezt egy 10 másodperces visszaszámlálás után követi, amely megszakítható vagy átugorható („Lejátszás most”). A beállításokban kikapcsolható.
 - **Elalvási időzítő:** 15, 30, 45, 60, 90 vagy 120 perc, vagy „Amikor ez a videó véget ér”; a „+10 perc” meghosszabbítja. Egy perccel előtte értesítés érkezik. Lejártakor a videó szünetel és kilép a teljes képernyőből, vagy az alkalmazás bezárul (beállítás). A következő rész automatikus lejátszása szünetel, amíg az időzítő a videó végére vár, és a lejárta után 5 percig.
 
@@ -375,46 +376,10 @@ Az alapértelmezett profil magát a mappát használja; a többi profil a `profi
 
 - A névtelen használati statisztikákhoz a **Google Analytics 4** szolgáltatást használjuk. Ez **opcionális**: alapértelmezetten be van kapcsolva, és a beállításokban bármikor kikapcsolható. A GA4-azonosítók nélkül készült buildek soha nem küldenek semmit.
 - Elküldött adatok: eseménynevek és durva értékek (oldal neve, verzió, nyelv, platform) egy véletlen ügyfélazonosítóval (UUID). Két perc tényleges lejátszás után a film egyszer elküldésre kerül oldalmegtekintésként **„Film címe (év)”** címmel (az év az oldalról, vagy kulcs megadása esetén a TMDB-ből származik), minden alkalommal új véletlen azonosítóval és a valódi helyett rögzített címmel, így a címek megszámolhatók, de soha nem köthetők hozzád vagy egymáshoz.
+- **Ország:** a rendszer régióbeállításából (például `HU`), nem az IP-címből; a használati eseményekkel és hibajelentésekkel együtt küldjük, filmcímekkel soha.
 - A **hibajelentések** ugyanazzal a hozzájárulással kerülnek elküldésre: a nem kezelt hibák és az összeomlott folyamatok `app_error` eseményként mennek el a hiba típusával, a fájlútvonalaktól, címektől, e-mail-címektől és azonosítóktól megtisztított első sorával, azzal, hogy az alkalmazás kódjában hol történt, valamint a verzióval és a platformmal. Ugyanaz a hiba futásonként egyszer kerül elküldésre, futásonként legfeljebb 10.
 - Az analitikai kérések saját munkamenetet használnak, elkülönítve a webhelyeket védő hirdetésblokkolótól.
 - URL-eket és keresett szöveget **soha** nem küld. A keresési előzmények soha nem kerülnek lemezre; a megtekintési előzmények és a statisztika ezen a számítógépen maradnak, és a beállításokban kikapcsolhatók.
-
----
-
-## Projektszerkezet
-
-```
-src/
-├── main/                 Main process (Electron)
-│   ├── index.js          Entry point, wires the modules together
-│   ├── security.js       Popup / redirect / ad / window blocking
-│   ├── window.js         Main window, site view, panels, mini player
-│   ├── navigation.js     Opening sites, startup site, allowed-URL checks
-│   ├── menu.js           Hidden menu and keyboard shortcuts
-│   ├── catalog.js        Site list, favorites, groups
-│   ├── settings.js       User settings
-│   ├── store.js          JSON file store and profile folders
-│   ├── i18n.js           Translation loading and theme
-│   ├── lock.js           Parental lock (PIN hash, locked groups)
-│   ├── pin-prompt.js     PIN window
-│   ├── analytics.js      Optional anonymous statistics (GA4)
-│   ├── error-report.js   Anonymous error reports (with the statistics consent)
-│   ├── features/         IPC: search, library, history, player, palette, discover, subtitles, sleep timer, next episode,
-│   │                     intro skip, lock, profiles, backup, sync, updates, site list, health…
-│   └── services/         Search engine, TMDB, site health and probe, site list, sync file, update check, video detection,
-│                         next episode, sleep timer, subtitles, film titles, data stores
-├── preload/index.js      Safe API bridge for the UI pages
-├── renderer/             UI pages: toolbar, search, library, palette, settings, subtitles, PIN, about
-│   ├── styles/           Stylesheets by area (styles.css imports them in cascade order)
-│   └── scripts/          One script per page, plus shared.js (helpers also used by main and tests)
-├── data/sites.js         Site list
-├── data/analytics.js     GA4 configuration (credentials: env or analytics.local.json)
-└── locales/*.json        26 language files
-test/                     Unit tests (*.test.js) and the end-to-end test (e2e/smoke.js)
-scripts/                  Weekly site list check (site-report.js, fmhy.js) and release notes
-packaging/homebrew/       Homebrew cask template
-docs/                     READMEs in 26 languages, screenshots, macOS signing guide
-```
 
 ---
 

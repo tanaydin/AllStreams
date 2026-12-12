@@ -21,7 +21,6 @@ Electron tabanlıdır; Linux, Windows ve macOS'ta çalışır. Site listesi [fmh
 - [Geliştirme ve derleme](#geliştirme-ve-derleme)
 - [Veri klasörü, eşitleme ve yedekleme](#veri-klasörü-eşitleme-ve-yedekleme)
 - [Gizlilik](#gizlilik)
-- [Proje yapısı](#proje-yapısı)
 - [Site ekleme](#site-ekleme)
 - [Yeni dil ekleme](#yeni-dil-ekleme)
 - [Lisans](#lisans)
@@ -41,6 +40,7 @@ Electron tabanlıdır; Linux, Windows ve macOS'ta çalışır. Site listesi [fmh
 | 📚 **Kütüphane** | “Sonra izle” listesi, farklı sitelerden öğeler içeren oynatma listeleri, takip ettiğin diziler, izleme geçmişi ve izleme istatistikleri. |
 | 💬 **Alt yazı** | Yerel bir alt yazı dosyası yükle ya da OpenSubtitles'ta ara (kendi anahtarınla) ve herhangi bir sitenin videosunun üzerinde göster. |
 | ⏩ **İntro atlama** | Sitenin kendi “İntroyu atla” düğmesine basar; `Ctrl+.` ile elle 85 saniye atlanır. |
+| ✕ **Açılır pencereleri kapatma** | Sitenin kendiliğinden açılan pencerelerini kapatır (hoş geldin, Discord, yeni adres…). |
 | ⏭️ **Otomatik sonraki bölüm** | Bölüm sona yaklaşınca sonraki bölüm 10 saniyelik geri sayımdan sonra başlar. |
 | 🌙 **Uyku zamanlayıcı** | 15–120 dakika sonra ya da geçerli video bitince videoyu duraklat (veya uygulamayı kapat). |
 | ⭐ **Favoriler** | Favori siteler `Ctrl+1…9` ile tek tuşla açılır. |
@@ -248,6 +248,7 @@ Site odaktayken sayfanın ana videosunda (iframe içinde olsa bile) çalışır:
 - **Mini oynatıcı:** Pencere küçülüp ekranın köşesinde her zaman üstte kalır; tekrar basınca eski boyutuna döner.
 - **Klavye kontrolleri:** ana video için sarma, ses, hız ve oynat/duraklat (bkz. [Video oynatıcı](#video-oynatıcı)).
 - **İntro atlama:** sitenin kendi “İntroyu atla” (özet, jenerik) düğmesine otomatik basılır; `Ctrl+.` ile elle 85 saniye atlanır. Ayarlardan kapatılabilir.
+- **Açılır pencereleri kapatma:** sitenin kendiliğinden açtığı pencereler (hoş geldin, Discord / Telegram, yeni adres, reklam engelleyici uyarıları) kendi kapatma düğmesiyle kapatılır; sizin açtığınız pencerelere, oynatıcıya ve arama kutularına dokunulmaz, dışarı götüren bağlantılara asla tıklanmaz. Ayarlardan kapatılabilir.
 - **Otomatik sonraki bölüm:** bitişe 15 saniye kala sayfa ve oynatıcı çerçevelerinde “sonraki bölüm” bağlantısı aranır; iptal edilebilen veya atlanabilen (“Şimdi oynat”) 10 saniyelik geri sayımdan sonra bu bağlantıya gidilir. Ayarlardan kapatılabilir.
 - **Uyku zamanlayıcı:** 15, 30, 45, 60, 90 veya 120 dakika ya da “Bu video bitince”; “+10 dk” süreyi uzatır. Bitmeden bir dakika önce bildirim gelir. Süre dolunca video duraklatılır ve tam ekrandan çıkılır ya da uygulama kapanır (ayar). Zamanlayıcı video sonunu beklerken ve tetiklendikten sonraki 5 dakika boyunca otomatik sonraki bölüm bekletilir.
 
@@ -375,46 +376,10 @@ Varsayılan profil klasörün kendisini kullanır; diğer profiller `profiles/<i
 
 - Anonim kullanım istatistikleri için **Google Analytics 4** kullanılır. Bu **isteğe bağlıdır**: varsayılan olarak açıktır ve ayarlardan her an kapatılabilir. GA4 kimlikleri olmadan derlenen sürümler hiçbir şey göndermez.
 - Gönderilenler: olay adları ve kaba değerler (site adı, sürüm, dil, platform), rastgele bir istemci kimliğiyle (UUID). İki dakikalık gerçek oynatmadan sonra film, **“Film adı (yıl)”** başlıklı bir sayfa görüntüleme olarak bir kez gönderilir (yıl sayfadan ya da anahtar girdiysen TMDB'den alınır); her seferinde yeni bir rastgele kimlikle ve gerçek adres yerine sabit bir adresle; böylece film adları sayılabilir ama sana veya birbirine asla bağlanamaz.
+- **Ülke:** IP adresinden değil, sistemin bölge ayarından alınır (örneğin `TR`); kullanım olayları ve hata raporlarıyla gönderilir, film adlarıyla asla gönderilmez.
 - **Hata raporları** aynı onayla gönderilir: yakalanmamış hatalar ve çöken süreçler `app_error` olayları olarak gönderilir; içerikleri hata türü, dosya yollarından, adreslerden, e-posta adreslerinden ve kimliklerden arındırılmış ilk satırı, hatanın uygulama kodunda nerede oluştuğu, sürüm ve platformdur. Aynı hata her çalıştırmada bir kez gönderilir, çalıştırma başına en fazla 10 hata.
 - Analitik istekleri, siteleri koruyan reklam engelleyiciden ayrı, kendi oturumunu kullanır.
 - URL'ler ve arama metni **asla** gönderilmez. Arama geçmişi diske yazılmaz; izleme geçmişi ve istatistikler bu bilgisayarda kalır ve ayarlardan kapatılabilir.
-
----
-
-## Proje yapısı
-
-```
-src/
-├── main/                 Ana süreç (Electron)
-│   ├── index.js          Giriş noktası, modülleri birbirine bağlar
-│   ├── security.js       Popup / yönlendirme / reklam / pencere engelleme
-│   ├── window.js         Ana pencere, site görünümü, paneller, mini oynatıcı
-│   ├── navigation.js     Site açma, açılış sitesi, izinli URL kontrolü
-│   ├── menu.js           Gizli menü ve klavye kısayolları
-│   ├── catalog.js        Site listesi, favoriler, gruplar
-│   ├── settings.js       Kullanıcı ayarları
-│   ├── store.js          JSON dosya deposu ve profil klasörleri
-│   ├── i18n.js           Çeviri yükleme ve tema
-│   ├── lock.js           Çocuk kilidi (PIN özeti, kilitli gruplar)
-│   ├── pin-prompt.js     PIN penceresi
-│   ├── analytics.js      İsteğe bağlı anonim istatistik (GA4)
-│   ├── error-report.js   Anonim hata raporları (istatistik onayıyla)
-│   ├── features/         IPC: arama, kütüphane, geçmiş, oynatıcı, palet, keşfet, alt yazı, uyku zamanlayıcı, sonraki bölüm,
-│   │                     intro atlama, kilit, profiller, yedekleme, eşitleme, güncellemeler, site listesi, sağlık…
-│   └── services/         Arama motoru, TMDB, site sağlığı ve yoklama, site listesi, eşitleme dosyası, güncelleme denetimi, video bulma,
-│                         sonraki bölüm, uyku zamanlayıcı, alt yazı, film başlıkları, veri depoları
-├── preload/index.js      Arayüz sayfalarına güvenli API köprüsü
-├── renderer/             Arayüz sayfaları: toolbar, search, library, palette, settings, subtitles, PIN, about
-│   ├── styles/           Alanlara göre stil dosyaları (styles.css bunları öncelik sırasıyla içe aktarır)
-│   └── scripts/          Her sayfaya bir betik ve shared.js (ana süreç ve testlerin de kullandığı yardımcılar)
-├── data/sites.js         Site listesi
-├── data/analytics.js     GA4 yapılandırması (kimlikler: ortam değişkeni veya analytics.local.json)
-└── locales/*.json        26 dil dosyası
-test/                     Birim testleri (*.test.js) ve uçtan uca test (e2e/smoke.js)
-scripts/                  Haftalık site listesi kontrolü (site-report.js, fmhy.js) ve sürüm notları
-packaging/homebrew/       Homebrew cask şablonu
-docs/                     26 dilde README'ler, ekran görüntüleri, macOS imzalama kılavuzu
-```
 
 ---
 

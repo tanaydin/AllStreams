@@ -21,7 +21,6 @@ Built on Electron; runs on Linux, Windows and macOS. The site list is compiled f
 - [Development and building](#development-and-building)
 - [Data folder, sync and backup](#data-folder-sync-and-backup)
 - [Privacy](#privacy)
-- [Project structure](#project-structure)
 - [Adding a site](#adding-a-site)
 - [Adding a language](#adding-a-language)
 - [License](#license)
@@ -41,6 +40,7 @@ Built on Electron; runs on Linux, Windows and macOS. The site list is compiled f
 | 📚 **Library** | Watch later list, playlists with items from different sites, the series you follow, watch history and watch statistics. |
 | 💬 **Subtitles** | Load a local subtitle file or search OpenSubtitles (with your own key) and show it over any site's video. |
 | ⏩ **Skip intros** | Clicks the site's own "Skip intro" button; `Ctrl+.` skips 85 seconds by hand. |
+| ✕ **Close pop-ups** | Closes the site's own pop-ups that open by themselves (welcome, Discord, new domain…). |
 | ⏭️ **Auto next episode** | Near the end of an episode the next one starts after a 10-second countdown. |
 | 🌙 **Sleep timer** | Pause the video (or quit) after 15–120 minutes or when the current video ends. |
 | ⭐ **Favorites** | Open favorite sites with a single key: `Ctrl+1…9`. |
@@ -248,6 +248,7 @@ These work while the site has focus, on the page's main video (even inside an if
 - **Mini player:** the window shrinks to a corner of the screen and stays on top; press again to restore.
 - **Keyboard controls:** seek, volume, speed and play/pause for the main video (see [Video player](#video-player)).
 - **Skip intros:** the site's own "Skip intro" (recap, credits) button is clicked automatically; `Ctrl+.` skips 85 seconds by hand. Can be turned off in settings.
+- **Close pop-ups:** pop-ups that a site opens by itself (welcome, Discord / Telegram, new domain, ad blocker notices) are closed with their own close button; pop-ups you open, the player and search boxes are left alone, and links that lead away are never clicked. Can be turned off in settings.
 - **Auto next episode:** 15 seconds before the end, the page and its player frames are searched for a "next episode" link; it is followed after a 10-second countdown that can be cancelled or skipped ("Play now"). Can be turned off in settings.
 - **Sleep timer:** 15, 30, 45, 60, 90 or 120 minutes, or "when this video ends"; "+10 min" extends it. A notification comes one minute before. When it ends the video pauses and fullscreen is left, or the app quits (setting). Auto next episode is held while the timer waits for the video end and for 5 minutes after it fires.
 
@@ -375,46 +376,10 @@ The default profile uses the folder itself; other profiles live in `profiles/<id
 
 - **Google Analytics 4** is used for anonymous usage statistics. It is **optional**: it is on by default and can be turned off at any time in settings. Builds without GA4 credentials never send anything.
 - Sent: event names and coarse values (site name, version, language, platform) with a random client id (UUID). After two minutes of real playback, the film is sent once as a page view titled **"Film title (year)"** (the year comes from the page, or from TMDB if you set a key), with a new random id each time and a fixed address instead of the real one, so titles can be counted but never linked to you or to each other.
+- **Country:** taken from the system's region setting (for example `TR`), not from the IP address; sent with the usage events and error reports, never with film titles.
 - **Error reports** go with the same consent: uncaught errors and crashed processes are sent as `app_error` events with the error type, its first line cleaned of file paths, addresses, e-mail addresses and ids, where in the app's code it happened, the version and the platform. The same error is sent once per run, at most 10 per run.
 - Analytics requests use their own session, apart from the ad blocker that protects the sites.
 - URLs and search text are **never** sent. Search history is never written to disk; watch history and statistics stay on this computer and can be turned off in settings.
-
----
-
-## Project structure
-
-```
-src/
-├── main/                 Main process (Electron)
-│   ├── index.js          Entry point, wires the modules together
-│   ├── security.js       Popup / redirect / ad / window blocking
-│   ├── window.js         Main window, site view, panels, mini player
-│   ├── navigation.js     Opening sites, startup site, allowed-URL checks
-│   ├── menu.js           Hidden menu and keyboard shortcuts
-│   ├── catalog.js        Site list, favorites, groups
-│   ├── settings.js       User settings
-│   ├── store.js          JSON file store and profile folders
-│   ├── i18n.js           Translation loading and theme
-│   ├── lock.js           Parental lock (PIN hash, locked groups)
-│   ├── pin-prompt.js     PIN window
-│   ├── analytics.js      Optional anonymous statistics (GA4)
-│   ├── error-report.js   Anonymous error reports (with the statistics consent)
-│   ├── features/         IPC: search, library, history, player, palette, discover, subtitles, sleep timer, next episode,
-│   │                     intro skip, lock, profiles, backup, sync, updates, site list, health…
-│   └── services/         Search engine, TMDB, site health and probe, site list, sync file, update check, video detection,
-│                         next episode, sleep timer, subtitles, film titles, data stores
-├── preload/index.js      Safe API bridge for the UI pages
-├── renderer/             UI pages: toolbar, search, library, palette, settings, subtitles, PIN, about
-│   ├── styles/           Stylesheets by area (styles.css imports them in cascade order)
-│   └── scripts/          One script per page, plus shared.js (helpers also used by main and tests)
-├── data/sites.js         Site list
-├── data/analytics.js     GA4 configuration (credentials: env or analytics.local.json)
-└── locales/*.json        26 language files
-test/                     Unit tests (*.test.js) and the end-to-end test (e2e/smoke.js)
-scripts/                  Weekly site list check (site-report.js, fmhy.js) and release notes
-packaging/homebrew/       Homebrew cask template
-docs/                     READMEs in 26 languages, screenshots, macOS signing guide
-```
 
 ---
 

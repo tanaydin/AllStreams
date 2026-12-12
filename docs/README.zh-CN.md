@@ -21,7 +21,6 @@
 - [开发与构建](#开发与构建)
 - [数据文件夹、同步与备份](#数据文件夹同步与备份)
 - [隐私](#隐私)
-- [项目结构](#项目结构)
 - [添加站点](#添加站点)
 - [添加语言](#添加语言)
 - [许可证](#许可证)
@@ -41,6 +40,7 @@
 | 📚 **媒体库** | 稍后观看列表、可包含不同站点内容的播放列表、你追的剧集、观看历史以及观看统计。 |
 | 💬 **字幕** | 加载本地字幕文件，或（使用你自己的密钥）搜索 OpenSubtitles，并显示在任意站点的视频上。 |
 | ⏩ **跳过片头** | 自动点击站点自带的“跳过片头”按钮；`Ctrl+.` 可手动快进 85 秒。 |
+| ✕ **关闭弹窗** | 关闭网站自行弹出的窗口(欢迎、Discord、新域名…)。 |
 | ⏭️ **自动播放下一集** | 一集快结束时，10 秒倒计时后自动开始下一集。 |
 | 🌙 **睡眠定时** | 在 15–120 分钟后或当前视频结束时暂停视频（或退出应用）。 |
 | ⭐ **收藏** | 一键打开收藏的站点：`Ctrl+1…9`。 |
@@ -248,6 +248,7 @@
 - **迷你播放器：** 窗口缩小到屏幕一角并保持置顶；再按一次即可恢复。
 - **键盘控制：** 主视频的跳转、音量、速度和播放/暂停（参见[视频播放器](#视频播放器)）。
 - **跳过片头：** 自动点击站点自带的“跳过片头”（回顾、片尾）按钮；`Ctrl+.` 可手动快进 85 秒。可在设置中关闭。
+- **关闭弹窗:** 网站自行弹出的窗口(欢迎、Discord / Telegram、新域名、广告拦截提示)会用它自己的关闭按钮关闭;你自己打开的窗口、播放器和搜索框不受影响,也绝不会点击通往外部的链接。可在设置中关闭。
 - **自动播放下一集：** 结束前 15 秒，会在页面及其播放器框架中查找"下一集"链接；10 秒倒计时后跳转，倒计时可以取消或跳过（"立即播放"）。可在设置中关闭。
 - **睡眠定时：** 15、30、45、60、90 或 120 分钟，或"本视频结束时"；"+10 分钟"可延长。结束前一分钟会弹出通知。结束时视频暂停并退出全屏，或退出应用（取决于设置）。在定时等待视频结束期间以及触发后 5 分钟内，自动播放下一集会暂停。
 
@@ -375,46 +376,10 @@ GitHub Actions（`.github/workflows/build.yml`）会运行两套测试，然后�
 
 - 匿名使用统计使用 **Google Analytics 4**。此功能是**可选的**：默认开启，可随时在设置中关闭。未配置 GA4 凭据的构建版本从不发送任何数据。
 - 发送的内容：事件名称和粗略数值（站点名称、版本、语言、平台），附带一个随机客户端 ID（UUID）。实际播放满两分钟后，影片会以标题为 **"影片标题 (年份)"** 的页面浏览发送一次（年份取自页面，或在设置了密钥时取自 TMDB），每次使用新的随机 ID，并用固定地址代替真实地址，因此标题可以被计数，但永远无法与你或彼此关联。
+- **国家/地区:** 取自系统的区域设置(例如 `CN`),而非 IP 地址;随使用事件和错误报告发送,从不与影片标题一起发送。
 - **错误报告**遵循同一项同意：未捕获的错误和崩溃的进程会作为 `app_error` 事件发送，包含错误类型、去除了文件路径、地址、电子邮件地址和各类 ID 的错误首行、错误在应用代码中发生的位置、版本和平台。同一错误每次运行只发送一次，每次运行最多 10 条。
 - 统计请求使用独立的会话，与保护站点的广告拦截器分开。
 - 网址和搜索文本**从不**发送。搜索历史从不写入磁盘；观看历史和统计只保存在本机，并可在设置中关闭。
-
----
-
-## 项目结构
-
-```
-src/
-├── main/                 Main process (Electron)
-│   ├── index.js          Entry point, wires the modules together
-│   ├── security.js       Popup / redirect / ad / window blocking
-│   ├── window.js         Main window, site view, panels, mini player
-│   ├── navigation.js     Opening sites, startup site, allowed-URL checks
-│   ├── menu.js           Hidden menu and keyboard shortcuts
-│   ├── catalog.js        Site list, favorites, groups
-│   ├── settings.js       User settings
-│   ├── store.js          JSON file store and profile folders
-│   ├── i18n.js           Translation loading and theme
-│   ├── lock.js           Parental lock (PIN hash, locked groups)
-│   ├── pin-prompt.js     PIN window
-│   ├── analytics.js      Optional anonymous statistics (GA4)
-│   ├── error-report.js   Anonymous error reports (with the statistics consent)
-│   ├── features/         IPC: search, library, history, player, palette, discover, subtitles, sleep timer, next episode,
-│   │                     intro skip, lock, profiles, backup, sync, updates, site list, health…
-│   └── services/         Search engine, TMDB, site health and probe, site list, sync file, update check, video detection,
-│                         next episode, sleep timer, subtitles, film titles, data stores
-├── preload/index.js      Safe API bridge for the UI pages
-├── renderer/             UI pages: toolbar, search, library, palette, settings, subtitles, PIN, about
-│   ├── styles/           Stylesheets by area (styles.css imports them in cascade order)
-│   └── scripts/          One script per page, plus shared.js (helpers also used by main and tests)
-├── data/sites.js         Site list
-├── data/analytics.js     GA4 configuration (credentials: env or analytics.local.json)
-└── locales/*.json        26 language files
-test/                     Unit tests (*.test.js) and the end-to-end test (e2e/smoke.js)
-scripts/                  Weekly site list check (site-report.js, fmhy.js) and release notes
-packaging/homebrew/       Homebrew cask template
-docs/                     READMEs in 26 languages, screenshots, macOS signing guide
-```
 
 ---
 

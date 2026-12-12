@@ -21,7 +21,6 @@ Electron पर बना; Linux, Windows और macOS पर चलता ह�
 - [डेवलपमेंट और बिल्ड](#डेवलपमेंट-और-बिल्ड)
 - [डेटा फ़ोल्डर, सिंक और बैकअप](#डेटा-फ़ोल्डर-सिंक-और-बैकअप)
 - [गोपनीयता](#गोपनीयता)
-- [प्रोजेक्ट संरचना](#प्रोजेक्ट-संरचना)
 - [साइट जोड़ना](#साइट-जोड़ना)
 - [भाषा जोड़ना](#भाषा-जोड़ना)
 - [लाइसेंस](#लाइसेंस)
@@ -41,6 +40,7 @@ Electron पर बना; Linux, Windows और macOS पर चलता ह�
 | 📚 **लाइब्रेरी** | बाद में देखें सूची, अलग-अलग साइटों के आइटम वाली प्लेलिस्ट, आपकी फ़ॉलो की गई सीरीज़, देखने का इतिहास और देखने के आँकड़े। |
 | 💬 **सबटाइटल** | कोई स्थानीय सबटाइटल फ़ाइल लोड करें या OpenSubtitles पर (अपनी कुंजी से) खोजें और उसे किसी भी साइट के वीडियो के ऊपर दिखाएँ। |
 | ⏩ **इंट्रो छोड़ें** | साइट का अपना "Skip intro" बटन दबाता है; `Ctrl+.` से हाथ से 85 सेकंड आगे बढ़ें। |
+| ✕ **पॉप-अप बंद करना** | साइट के अपने-आप खुलने वाले पॉप-अप बंद करता है (स्वागत, Discord, नया डोमेन…)। |
 | ⏭️ **अगला एपिसोड अपने आप** | एपिसोड के अंत के पास 10 सेकंड की उलटी गिनती के बाद अगला एपिसोड शुरू होता है। |
 | 🌙 **स्लीप टाइमर** | 15–120 मिनट बाद या वर्तमान वीडियो खत्म होने पर वीडियो रोकें (या ऐप बंद करें)। |
 | ⭐ **पसंदीदा** | पसंदीदा साइटें एक ही कुंजी से खोलें: `Ctrl+1…9`। |
@@ -248,6 +248,7 @@ Electron पर बना; Linux, Windows और macOS पर चलता ह�
 - **मिनी प्लेयर:** विंडो स्क्रीन के एक कोने में सिकुड़ जाती है और सबसे ऊपर रहती है; बहाल करने के लिए फिर से दबाएँ।
 - **कीबोर्ड नियंत्रण:** मुख्य वीडियो के लिए आगे-पीछे जाना, आवाज़, गति और चलाना/रोकना ([वीडियो प्लेयर](#वीडियो-प्लेयर) देखें)।
 - **इंट्रो छोड़ें:** साइट का अपना "Skip intro" (रीकैप, क्रेडिट) बटन अपने-आप दबाया जाता है; `Ctrl+.` से हाथ से 85 सेकंड आगे बढ़ें। सेटिंग्स में बंद किया जा सकता है।
+- **पॉप-अप बंद करना:** साइट द्वारा अपने-आप खोले गए पॉप-अप (स्वागत, Discord / Telegram, नया डोमेन, ऐड ब्लॉकर सूचनाएँ) उनके अपने बंद करने वाले बटन से बंद किए जाते हैं; आपके खोले पॉप-अप, प्लेयर और खोज बॉक्स को नहीं छुआ जाता, और बाहर ले जाने वाले लिंक कभी नहीं दबाए जाते। सेटिंग्स में बंद किया जा सकता है।
 - **अगला एपिसोड अपने आप:** अंत से 15 सेकंड पहले, पेज और उसके प्लेयर फ़्रेम में "अगला एपिसोड" लिंक खोजा जाता है; 10 सेकंड की उलटी गिनती के बाद उस पर जाया जाता है, जिसे रद्द या छोड़ा जा सकता है ("अभी चलाएँ")। सेटिंग्स में बंद किया जा सकता है।
 - **स्लीप टाइमर:** 15, 30, 45, 60, 90 या 120 मिनट, या "यह वीडियो खत्म होने पर"; "+10 मि" इसे बढ़ाता है। एक मिनट पहले सूचना आती है। समाप्त होने पर वीडियो रुक जाता है और पूर्ण स्क्रीन से बाहर निकला जाता है, या ऐप बंद हो जाता है (सेटिंग)। जब टाइमर वीडियो खत्म होने की प्रतीक्षा कर रहा हो और उसके चलने के 5 मिनट बाद तक, अगला एपिसोड अपने आप नहीं चलता।
 
@@ -375,46 +376,10 @@ GitHub Actions (`.github/workflows/build.yml`) दोनों परीक्�
 
 - अनाम उपयोग आँकड़ों के लिए **Google Analytics 4** का उपयोग किया जाता है। यह **वैकल्पिक** है: यह डिफ़ॉल्ट रूप से चालू रहता है और सेटिंग्स में कभी भी बंद किया जा सकता है। GA4 क्रेडेंशियल के बिना बने बिल्ड कभी कुछ नहीं भेजते।
 - क्या भेजा जाता है: इवेंट नाम और सामान्य मान (साइट का नाम, संस्करण, भाषा, प्लेटफ़ॉर्म) एक यादृच्छिक क्लाइंट आईडी (UUID) के साथ। दो मिनट के वास्तविक प्लेबैक के बाद फ़िल्म एक बार **"फ़िल्म का नाम (वर्ष)"** शीर्षक वाले पेज व्यू के रूप में भेजी जाती है (वर्ष पेज से आता है, या आपने कुंजी सेट की है तो TMDB से), हर बार एक नई यादृच्छिक आईडी के साथ और असली पते की जगह एक निश्चित पते के साथ, ताकि नामों की गिनती हो सके पर उन्हें आपसे या आपस में कभी जोड़ा न जा सके।
+- **देश:** IP पते से नहीं, सिस्टम की क्षेत्र सेटिंग से लिया जाता है (जैसे `IN`); उपयोग इवेंट और त्रुटि रिपोर्ट के साथ भेजा जाता है, फ़िल्म शीर्षकों के साथ कभी नहीं।
 - **त्रुटि रिपोर्ट** उसी सहमति के साथ भेजी जाती हैं: अनहैंडल्ड त्रुटियाँ और क्रैश हुई प्रक्रियाएँ `app_error` इवेंट के रूप में भेजी जाती हैं, जिनमें त्रुटि का प्रकार, फ़ाइल पथ, पते, ईमेल पते और आईडी हटाकर साफ़ की गई उसकी पहली पंक्ति, ऐप के कोड में वह कहाँ हुई, संस्करण और प्लेटफ़ॉर्म होते हैं। एक ही त्रुटि हर रन में एक बार भेजी जाती है, हर रन में अधिकतम 10।
 - एनालिटिक्स अनुरोध अपने अलग सत्र का उपयोग करते हैं, साइटों की सुरक्षा करने वाले विज्ञापन अवरोधक से अलग।
 - URL और खोज टेक्स्ट **कभी** नहीं भेजे जाते। खोज इतिहास कभी डिस्क पर नहीं लिखा जाता; देखने का इतिहास और आँकड़े इसी कंप्यूटर पर रहते हैं और सेटिंग्स में बंद किए जा सकते हैं।
-
----
-
-## प्रोजेक्ट संरचना
-
-```
-src/
-├── main/                 Main process (Electron)
-│   ├── index.js          Entry point, wires the modules together
-│   ├── security.js       Popup / redirect / ad / window blocking
-│   ├── window.js         Main window, site view, panels, mini player
-│   ├── navigation.js     Opening sites, startup site, allowed-URL checks
-│   ├── menu.js           Hidden menu and keyboard shortcuts
-│   ├── catalog.js        Site list, favorites, groups
-│   ├── settings.js       User settings
-│   ├── store.js          JSON file store and profile folders
-│   ├── i18n.js           Translation loading and theme
-│   ├── lock.js           Parental lock (PIN hash, locked groups)
-│   ├── pin-prompt.js     PIN window
-│   ├── analytics.js      Optional anonymous statistics (GA4)
-│   ├── error-report.js   Anonymous error reports (with the statistics consent)
-│   ├── features/         IPC: search, library, history, player, palette, discover, subtitles, sleep timer, next episode,
-│   │                     intro skip, lock, profiles, backup, sync, updates, site list, health…
-│   └── services/         Search engine, TMDB, site health and probe, site list, sync file, update check, video detection,
-│                         next episode, sleep timer, subtitles, film titles, data stores
-├── preload/index.js      Safe API bridge for the UI pages
-├── renderer/             UI pages: toolbar, search, library, palette, settings, subtitles, PIN, about
-│   ├── styles/           Stylesheets by area (styles.css imports them in cascade order)
-│   └── scripts/          One script per page, plus shared.js (helpers also used by main and tests)
-├── data/sites.js         Site list
-├── data/analytics.js     GA4 configuration (credentials: env or analytics.local.json)
-└── locales/*.json        26 language files
-test/                     Unit tests (*.test.js) and the end-to-end test (e2e/smoke.js)
-scripts/                  Weekly site list check (site-report.js, fmhy.js) and release notes
-packaging/homebrew/       Homebrew cask template
-docs/                     READMEs in 26 languages, screenshots, macOS signing guide
-```
 
 ---
 

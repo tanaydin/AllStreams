@@ -21,7 +21,6 @@ Zbudowana na Electron; działa w systemach Linux, Windows i macOS. Lista witryn 
 - [Rozwój i budowanie](#rozwój-i-budowanie)
 - [Folder danych, synchronizacja i kopia zapasowa](#folder-danych-synchronizacja-i-kopia-zapasowa)
 - [Prywatność](#prywatność)
-- [Struktura projektu](#struktura-projektu)
 - [Dodawanie witryny](#dodawanie-witryny)
 - [Dodawanie języka](#dodawanie-języka)
 - [Licencja](#licencja)
@@ -41,6 +40,7 @@ Zbudowana na Electron; działa w systemach Linux, Windows i macOS. Lista witryn 
 | 📚 **Biblioteka** | Lista Do obejrzenia później, playlisty z pozycjami z różnych witryn, obserwowane seriale, historia oglądania i statystyki oglądania. |
 | 💬 **Napisy** | Wczytaj lokalny plik z napisami lub wyszukaj je w OpenSubtitles (z własnym kluczem) i wyświetl na wideo dowolnej witryny. |
 | ⏩ **Pomijanie czołówek** | Klika przycisk „Pomiń czołówkę” samej witryny; `Ctrl+.` ręcznie przewija o 85 sekund. |
+| ✕ **Zamykanie wyskakujących okien** | Zamyka wyskakujące okna strony, które otwierają się same (powitanie, Discord, nowa domena…). |
 | ⏭️ **Automatycznie następny odcinek** | Pod koniec odcinka następny zaczyna się po 10-sekundowym odliczaniu. |
 | 🌙 **Wyłącznik czasowy** | Wstrzymuje wideo (lub zamyka aplikację) po 15–120 minutach lub po zakończeniu bieżącego filmu. |
 | ⭐ **Ulubione** | Otwieraj ulubione witryny jednym klawiszem: `Ctrl+1…9`. |
@@ -248,6 +248,7 @@ Działają, gdy witryna ma fokus, na głównym wideo strony (nawet w iframe):
 - **Miniodtwarzacz:** okno zmniejsza się do rogu ekranu i pozostaje na wierzchu; naciśnij ponownie, aby przywrócić.
 - **Sterowanie klawiaturą:** przewijanie, głośność, prędkość i odtwarzanie/wstrzymanie głównego wideo (zobacz [Odtwarzacz wideo](#odtwarzacz-wideo)).
 - **Pomijanie czołówek:** przycisk „Pomiń czołówkę” (streszczenie, napisy końcowe) samej witryny jest klikany automatycznie; `Ctrl+.` ręcznie przewija o 85 sekund. Można to wyłączyć w ustawieniach.
+- **Zamykanie wyskakujących okien:** okna, które strona otwiera sama (powitanie, Discord / Telegram, nowa domena, komunikaty o blokerze reklam), są zamykane ich własnym przyciskiem zamknięcia; okna otwarte przez Ciebie, odtwarzacz i pola wyszukiwania pozostają nietknięte, a linki prowadzące na zewnątrz nigdy nie są klikane. Można wyłączyć w ustawieniach.
 - **Automatycznie następny odcinek:** 15 sekund przed końcem strona i ramki jej odtwarzacza są przeszukiwane pod kątem linku „następny odcinek”; przejście następuje po 10-sekundowym odliczaniu, które można anulować lub pominąć („Odtwórz teraz”). Można to wyłączyć w ustawieniach.
 - **Wyłącznik czasowy:** 15, 30, 45, 60, 90 lub 120 minut albo „Po zakończeniu tego filmu”; „+10 min” go przedłuża. Powiadomienie pojawia się minutę wcześniej. Po upływie czasu wideo jest wstrzymywane i opuszczany jest pełny ekran albo aplikacja się zamyka (ustawienie). Automatyczny następny odcinek jest wstrzymany, gdy wyłącznik czeka na koniec filmu, oraz przez 5 minut po jego zadziałaniu.
 
@@ -375,46 +376,10 @@ Profil domyślny używa samego folderu; pozostałe profile znajdują się w `pro
 
 - Do anonimowych statystyk użytkowania używany jest **Google Analytics 4**. Jest to **opcjonalne**: domyślnie włączone i można je w każdej chwili wyłączyć w ustawieniach. Wersje zbudowane bez danych GA4 nigdy niczego nie wysyłają.
 - Wysyłane są: nazwy zdarzeń i ogólne wartości (nazwa strony, wersja, język, platforma) z losowym identyfikatorem klienta (UUID). Po dwóch minutach rzeczywistego odtwarzania film jest wysyłany raz jako odsłona strony o tytule **„Tytuł filmu (rok)”** (rok pochodzi ze strony lub z TMDB, jeśli ustawiono klucz), za każdym razem z nowym losowym identyfikatorem i stałym adresem zamiast prawdziwego, dzięki czemu tytuły można policzyć, ale nigdy powiązać z Tobą ani ze sobą.
+- **Kraj:** pobierany z ustawienia regionu systemu (na przykład `PL`), nie z adresu IP; wysyłany ze zdarzeniami użycia i raportami błędów, nigdy z tytułami filmów.
 - **Raporty błędów** podlegają tej samej zgodzie: nieobsłużone błędy i awarie procesów są wysyłane jako zdarzenia `app_error` z typem błędu, jego pierwszym wierszem oczyszczonym ze ścieżek plików, adresów, adresów e-mail i identyfikatorów, miejscem w kodzie aplikacji, w którym wystąpił, wersją i platformą. Ten sam błąd jest wysyłany raz na uruchomienie, maksymalnie 10 na uruchomienie.
 - Żądania analityczne używają własnej sesji, oddzielnej od blokera reklam chroniącego witryny.
 - Adresy URL i wyszukiwane frazy **nigdy** nie są wysyłane. Historia wyszukiwania nigdy nie jest zapisywana na dysku; historia oglądania i statystyki pozostają na tym komputerze i można je wyłączyć w ustawieniach.
-
----
-
-## Struktura projektu
-
-```
-src/
-├── main/                 Main process (Electron)
-│   ├── index.js          Entry point, wires the modules together
-│   ├── security.js       Popup / redirect / ad / window blocking
-│   ├── window.js         Main window, site view, panels, mini player
-│   ├── navigation.js     Opening sites, startup site, allowed-URL checks
-│   ├── menu.js           Hidden menu and keyboard shortcuts
-│   ├── catalog.js        Site list, favorites, groups
-│   ├── settings.js       User settings
-│   ├── store.js          JSON file store and profile folders
-│   ├── i18n.js           Translation loading and theme
-│   ├── lock.js           Parental lock (PIN hash, locked groups)
-│   ├── pin-prompt.js     PIN window
-│   ├── analytics.js      Optional anonymous statistics (GA4)
-│   ├── error-report.js   Anonymous error reports (with the statistics consent)
-│   ├── features/         IPC: search, library, history, player, palette, discover, subtitles, sleep timer, next episode,
-│   │                     intro skip, lock, profiles, backup, sync, updates, site list, health…
-│   └── services/         Search engine, TMDB, site health and probe, site list, sync file, update check, video detection,
-│                         next episode, sleep timer, subtitles, film titles, data stores
-├── preload/index.js      Safe API bridge for the UI pages
-├── renderer/             UI pages: toolbar, search, library, palette, settings, subtitles, PIN, about
-│   ├── styles/           Stylesheets by area (styles.css imports them in cascade order)
-│   └── scripts/          One script per page, plus shared.js (helpers also used by main and tests)
-├── data/sites.js         Site list
-├── data/analytics.js     GA4 configuration (credentials: env or analytics.local.json)
-└── locales/*.json        26 language files
-test/                     Unit tests (*.test.js) and the end-to-end test (e2e/smoke.js)
-scripts/                  Weekly site list check (site-report.js, fmhy.js) and release notes
-packaging/homebrew/       Homebrew cask template
-docs/                     READMEs in 26 languages, screenshots, macOS signing guide
-```
 
 ---
 

@@ -21,7 +21,6 @@ Postaveno na Electronu; běží na Linuxu, Windows a macOS. Seznam webů je sest
 - [Vývoj a sestavení](#vývoj-a-sestavení)
 - [Datová složka, synchronizace a záloha](#datová-složka-synchronizace-a-záloha)
 - [Soukromí](#soukromí)
-- [Struktura projektu](#struktura-projektu)
 - [Přidání webu](#přidání-webu)
 - [Přidání jazyka](#přidání-jazyka)
 - [Licence](#licence)
@@ -41,6 +40,7 @@ Postaveno na Electronu; běží na Linuxu, Windows a macOS. Seznam webů je sest
 | 📚 **Knihovna** | Seznam Přehrát později, playlisty s položkami z různých webů, seriály, které sledujete, historie sledování a statistiky sledování. |
 | 💬 **Titulky** | Načtěte místní soubor s titulky nebo je vyhledejte na OpenSubtitles (s vlastním klíčem) a zobrazte je přes video libovolného webu. |
 | ⏩ **Přeskakování úvodů** | Klikne na vlastní tlačítko webu „Přeskočit úvod“; `Ctrl+.` ručně přeskočí 85 sekund. |
+| ✕ **Zavírání vyskakovacích oken** | Zavírá vyskakovací okna webu, která se otevřou sama (uvítání, Discord, nová doména…). |
 | ⏭️ **Automaticky další díl** | Ke konci dílu se po 10sekundovém odpočtu spustí další. |
 | 🌙 **Časovač vypnutí** | Pozastaví video (nebo ukončí aplikaci) po 15–120 minutách nebo po skončení aktuálního videa. |
 | ⭐ **Oblíbené** | Oblíbené weby otevřete jedinou klávesou: `Ctrl+1…9`. |
@@ -248,6 +248,7 @@ Fungují, když má web fokus, pro hlavní video stránky (i uvnitř iframe):
 - **Miniaturní přehrávač:** okno se zmenší do rohu obrazovky a zůstane navrchu; dalším stisknutím se obnoví.
 - **Ovládání klávesnicí:** přetáčení, hlasitost, rychlost a přehrát/pozastavit pro hlavní video (viz [Videopřehrávač](#videopřehrávač)).
 - **Přeskakování úvodů:** na vlastní tlačítko webu „Přeskočit úvod“ (rekapitulace, titulky) se klikne automaticky; `Ctrl+.` ručně přeskočí 85 sekund. Lze vypnout v nastavení.
+- **Zavírání vyskakovacích oken:** okna, která web otevře sám (uvítání, Discord / Telegram, nová doména, upozornění na blokování reklam), se zavřou jejich vlastním tlačítkem; okna otevřená vámi, přehrávač a vyhledávací pole zůstanou, odkazy vedoucí pryč se nikdy nekliknou. Lze vypnout v nastavení.
 - **Automaticky další díl:** 15 sekund před koncem se na stránce a v rámcích jejího přehrávače hledá odkaz na „další díl“; otevře se po 10sekundovém odpočtu, který lze zrušit nebo přeskočit („Přehrát hned“). Lze vypnout v nastavení.
 - **Časovač vypnutí:** 15, 30, 45, 60, 90 nebo 120 minut, nebo „Po skončení tohoto videa“; „+10 min“ ho prodlouží. Minutu předem přijde oznámení. Po uplynutí se video pozastaví a opustí se celá obrazovka, nebo se aplikace ukončí (nastavení). Automatické přehrání dalšího dílu je pozdrženo, dokud časovač čeká na konec videa, a 5 minut po jeho spuštění.
 
@@ -375,46 +376,10 @@ Výchozí profil používá samotnou složku; ostatní profily jsou v `profiles/
 
 - Pro anonymní statistiky používání se používá **Google Analytics 4**. Je to **volitelné**: ve výchozím stavu je zapnuto a v nastavení ho lze kdykoli vypnout. Sestavení bez přístupových údajů GA4 nikdy nic neodesílají.
 - Odesílá se: názvy událostí a hrubé hodnoty (název webu, verze, jazyk, platforma) s náhodným ID klienta (UUID). Po dvou minutách skutečného přehrávání se jednou odešle film jako zobrazení stránky s názvem **„Název filmu (rok)“** (rok pochází ze stránky, nebo z TMDB, pokud jste nastavili klíč), pokaždé s novým náhodným ID a s pevnou adresou místo skutečné, takže názvy lze spočítat, ale nikdy propojit s vámi ani mezi sebou.
+- **Země:** převzatá z nastavení oblasti systému (například `CZ`), ne z IP adresy; odesílá se s událostmi používání a hlášeními chyb, nikdy s názvy filmů.
 - **Hlášení chyb** se řídí stejným souhlasem: neošetřené chyby a spadlé procesy se odesílají jako události `app_error` s typem chyby, jejím prvním řádkem očištěným od cest k souborům, adres, e-mailových adres a ID, místem v kódu aplikace, kde k chybě došlo, verzí a platformou. Stejná chyba se odešle jednou za běh, nejvýše 10 za běh.
 - Požadavky analytiky používají vlastní relaci, oddělenou od blokování reklam, které chrání weby.
 - Adresy URL a hledaný text se **nikdy** neodesílají. Historie vyhledávání se nikdy nezapisuje na disk; historie a statistiky sledování zůstávají v tomto počítači a lze je vypnout v nastavení.
-
----
-
-## Struktura projektu
-
-```
-src/
-├── main/                 Main process (Electron)
-│   ├── index.js          Entry point, wires the modules together
-│   ├── security.js       Popup / redirect / ad / window blocking
-│   ├── window.js         Main window, site view, panels, mini player
-│   ├── navigation.js     Opening sites, startup site, allowed-URL checks
-│   ├── menu.js           Hidden menu and keyboard shortcuts
-│   ├── catalog.js        Site list, favorites, groups
-│   ├── settings.js       User settings
-│   ├── store.js          JSON file store and profile folders
-│   ├── i18n.js           Translation loading and theme
-│   ├── lock.js           Parental lock (PIN hash, locked groups)
-│   ├── pin-prompt.js     PIN window
-│   ├── analytics.js      Optional anonymous statistics (GA4)
-│   ├── error-report.js   Anonymous error reports (with the statistics consent)
-│   ├── features/         IPC: search, library, history, player, palette, discover, subtitles, sleep timer, next episode,
-│   │                     intro skip, lock, profiles, backup, sync, updates, site list, health…
-│   └── services/         Search engine, TMDB, site health and probe, site list, sync file, update check, video detection,
-│                         next episode, sleep timer, subtitles, film titles, data stores
-├── preload/index.js      Safe API bridge for the UI pages
-├── renderer/             UI pages: toolbar, search, library, palette, settings, subtitles, PIN, about
-│   ├── styles/           Stylesheets by area (styles.css imports them in cascade order)
-│   └── scripts/          One script per page, plus shared.js (helpers also used by main and tests)
-├── data/sites.js         Site list
-├── data/analytics.js     GA4 configuration (credentials: env or analytics.local.json)
-└── locales/*.json        26 language files
-test/                     Unit tests (*.test.js) and the end-to-end test (e2e/smoke.js)
-scripts/                  Weekly site list check (site-report.js, fmhy.js) and release notes
-packaging/homebrew/       Homebrew cask template
-docs/                     READMEs in 26 languages, screenshots, macOS signing guide
-```
 
 ---
 

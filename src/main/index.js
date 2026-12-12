@@ -46,6 +46,7 @@ const { registerNextEpisode } = require('./features/next-episode');
 const { registerPalette } = require('./features/palette');
 const { registerSleepTimer } = require('./features/sleep-timer');
 const { registerIntroSkip } = require('./features/intro-skip');
+const { registerPopupClose } = require('./features/popup-close');
 const { registerDiscover } = require('./features/discover');
 const { registerLock } = require('./features/lock');
 const { registerUpdates } = require('./features/updates');
@@ -119,6 +120,7 @@ async function start() {
   registerSync(ctx);
   const sleep = registerSleepTimer(ctx);
   registerIntroSkip(ctx);
+  registerPopupClose(ctx);
   registerSubtitles(ctx);
   registerDiscover({ ...ctx, search });
   const updates = registerUpdates(ctx);

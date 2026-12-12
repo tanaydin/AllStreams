@@ -21,7 +21,6 @@ Construit pe Electron; rulează pe Linux, Windows și macOS. Lista de site-uri e
 - [Dezvoltare și compilare](#dezvoltare-și-compilare)
 - [Folderul de date, sincronizarea și copia de rezervă](#folderul-de-date-sincronizarea-și-copia-de-rezervă)
 - [Confidențialitate](#confidențialitate)
-- [Structura proiectului](#structura-proiectului)
 - [Adăugarea unui site](#adăugarea-unui-site)
 - [Adăugarea unei limbi](#adăugarea-unei-limbi)
 - [Licență](#licență)
@@ -41,6 +40,7 @@ Construit pe Electron; rulează pe Linux, Windows și macOS. Lista de site-uri e
 | 📚 **Bibliotecă** | Lista De vizionat mai târziu, playlisturi cu elemente de pe site-uri diferite, serialele pe care le urmărești, istoricul vizionărilor și statisticile de vizionare. |
 | 💬 **Subtitrări** | Încarcă un fișier de subtitrare local sau caută pe OpenSubtitles (cu propria cheie) și afișează-l peste videoclipul oricărui site. |
 | ⏩ **Sari peste intro** | Apasă butonul „Sari peste intro” al site-ului; `Ctrl+.` sare manual 85 de secunde. |
+| ✕ **Închiderea ferestrelor pop-up** | Închide ferestrele pop-up ale site-ului care se deschid singure (bun venit, Discord, domeniu nou…). |
 | ⏭️ **Episodul următor automat** | Aproape de finalul unui episod, următorul pornește după o numărătoare inversă de 10 secunde. |
 | 🌙 **Temporizator de oprire** | Pune videoclipul pe pauză (sau închide aplicația) după 15–120 de minute sau când se termină videoclipul curent. |
 | ⭐ **Favorite** | Deschide site-urile favorite cu o singură tastă: `Ctrl+1…9`. |
@@ -248,6 +248,7 @@ Acestea funcționează cât timp site-ul are focusul, pe videoclipul principal a
 - **Mini player:** fereastra se micșorează într-un colț al ecranului și rămâne deasupra; apasă din nou pentru a o restaura.
 - **Controale de la tastatură:** derulare, volum, viteză și redare/pauză pentru videoclipul principal (vezi [Player video](#player-video)).
 - **Sari peste intro:** butonul „Sari peste intro” (rezumat, generic) al site-ului este apăsat automat; `Ctrl+.` sare manual 85 de secunde. Poate fi dezactivat din setări.
+- **Închiderea ferestrelor pop-up:** ferestrele pe care un site le deschide singur (bun venit, Discord / Telegram, domeniu nou, avertismente despre blocarea reclamelor) sunt închise cu propriul buton de închidere; cele deschise de tine, playerul și casetele de căutare nu sunt atinse, iar linkurile spre exterior nu sunt apăsate niciodată. Se poate dezactiva din setări.
 - **Episodul următor automat:** cu 15 secunde înainte de final, pagina și cadrele playerului sunt căutate pentru un link „episodul următor”; acesta este urmat după o numărătoare inversă de 10 secunde, care poate fi anulată sau sărită („Redă acum”). Poate fi dezactivat din setări.
 - **Temporizator de oprire:** 15, 30, 45, 60, 90 sau 120 de minute, sau „Când se termină acest video”; „+10 min” îl prelungește. O notificare apare cu un minut înainte. La final, videoclipul se pune pe pauză și se iese din ecranul complet, sau aplicația se închide (setare). Episodul următor automat este suspendat cât timp temporizatorul așteaptă finalul videoclipului și timp de 5 minute după declanșare.
 
@@ -375,46 +376,10 @@ Profilul implicit folosește folderul însuși; celelalte profiluri se află în
 
 - Pentru statisticile anonime de utilizare se folosește **Google Analytics 4**. Este **opțional**: este activat implicit și poate fi dezactivat oricând din setări. Versiunile compilate fără date de acces GA4 nu trimit niciodată nimic.
 - Se trimit: numele evenimentelor și valori generale (numele site-ului, versiunea, limba, platforma) cu un ID de client aleatoriu (UUID). După două minute de redare reală, filmul este trimis o dată ca vizualizare de pagină cu titlul **„Titlul filmului (an)”** (anul provine din pagină sau din TMDB dacă ai setat o cheie), de fiecare dată cu un nou ID aleatoriu și cu o adresă fixă în locul celei reale, astfel încât titlurile pot fi numărate, dar niciodată asociate cu tine sau între ele.
+- **Țara:** preluată din setarea de regiune a sistemului (de exemplu `RO`), nu din adresa IP; trimisă cu evenimentele de utilizare și rapoartele de erori, niciodată cu titlurile filmelor.
 - **Rapoartele de erori** se trimit cu același consimțământ: erorile neprinse și procesele care s-au oprit brusc sunt trimise ca evenimente `app_error` cu tipul erorii, prima ei linie curățată de căi de fișiere, adrese, adrese de e-mail și ID-uri, locul din codul aplicației unde a apărut, versiunea și platforma. Aceeași eroare este trimisă o singură dată pe rulare, cel mult 10 pe rulare.
 - Cererile de analiză folosesc o sesiune proprie, separată de blocarea reclamelor care protejează site-urile.
 - URL-urile și textul căutărilor **nu** sunt trimise niciodată. Istoricul căutărilor nu este scris niciodată pe disc; istoricul și statisticile vizionărilor rămân pe acest computer și pot fi dezactivate din setări.
-
----
-
-## Structura proiectului
-
-```
-src/
-├── main/                 Main process (Electron)
-│   ├── index.js          Entry point, wires the modules together
-│   ├── security.js       Popup / redirect / ad / window blocking
-│   ├── window.js         Main window, site view, panels, mini player
-│   ├── navigation.js     Opening sites, startup site, allowed-URL checks
-│   ├── menu.js           Hidden menu and keyboard shortcuts
-│   ├── catalog.js        Site list, favorites, groups
-│   ├── settings.js       User settings
-│   ├── store.js          JSON file store and profile folders
-│   ├── i18n.js           Translation loading and theme
-│   ├── lock.js           Parental lock (PIN hash, locked groups)
-│   ├── pin-prompt.js     PIN window
-│   ├── analytics.js      Optional anonymous statistics (GA4)
-│   ├── error-report.js   Anonymous error reports (with the statistics consent)
-│   ├── features/         IPC: search, library, history, player, palette, discover, subtitles, sleep timer, next episode,
-│   │                     intro skip, lock, profiles, backup, sync, updates, site list, health…
-│   └── services/         Search engine, TMDB, site health and probe, site list, sync file, update check, video detection,
-│                         next episode, sleep timer, subtitles, film titles, data stores
-├── preload/index.js      Safe API bridge for the UI pages
-├── renderer/             UI pages: toolbar, search, library, palette, settings, subtitles, PIN, about
-│   ├── styles/           Stylesheets by area (styles.css imports them in cascade order)
-│   └── scripts/          One script per page, plus shared.js (helpers also used by main and tests)
-├── data/sites.js         Site list
-├── data/analytics.js     GA4 configuration (credentials: env or analytics.local.json)
-└── locales/*.json        26 language files
-test/                     Unit tests (*.test.js) and the end-to-end test (e2e/smoke.js)
-scripts/                  Weekly site list check (site-report.js, fmhy.js) and release notes
-packaging/homebrew/       Homebrew cask template
-docs/                     READMEs in 26 languages, screenshots, macOS signing guide
-```
 
 ---
 

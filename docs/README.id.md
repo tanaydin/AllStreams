@@ -21,7 +21,6 @@ Dibangun di atas Electron; berjalan di Linux, Windows, dan macOS. Daftar situs d
 - [Pengembangan dan build](#pengembangan-dan-build)
 - [Folder data, sinkronisasi, dan cadangan](#folder-data-sinkronisasi-dan-cadangan)
 - [Privasi](#privasi)
-- [Struktur proyek](#struktur-proyek)
 - [Menambahkan situs](#menambahkan-situs)
 - [Menambahkan bahasa](#menambahkan-bahasa)
 - [Lisensi](#lisensi)
@@ -41,6 +40,7 @@ Dibangun di atas Electron; berjalan di Linux, Windows, dan macOS. Daftar situs d
 | 📚 **Pustaka** | Daftar Tonton nanti, daftar putar berisi item dari berbagai situs, serial yang Anda ikuti, riwayat tontonan, dan statistik tontonan. |
 | 💬 **Subtitle** | Muat file subtitle lokal atau cari di OpenSubtitles (dengan kunci Anda sendiri) dan tampilkan di atas video situs mana pun. |
 | ⏩ **Lewati intro** | Menekan tombol "Lewati intro" milik situs; `Ctrl+.` melompat 85 detik secara manual. |
+| ✕ **Tutup pop-up** | Menutup pop-up situs yang terbuka sendiri (sambutan, Discord, domain baru…). |
 | ⏭️ **Putar episode berikutnya otomatis** | Menjelang akhir episode, episode berikutnya dimulai setelah hitungan mundur 10 detik. |
 | 🌙 **Pengatur waktu tidur** | Jeda video (atau tutup aplikasi) setelah 15–120 menit atau saat video yang diputar selesai. |
 | ⭐ **Favorit** | Buka situs favorit dengan satu tombol: `Ctrl+1…9`. |
@@ -248,6 +248,7 @@ Pintasan ini berfungsi saat situs sedang fokus, pada video utama halaman (bahkan
 - **Pemutar mini:** jendela mengecil ke sudut layar dan tetap di atas; tekan lagi untuk memulihkan.
 - **Kontrol keyboard:** lompat, volume, kecepatan, dan putar/jeda untuk video utama (lihat [Pemutar video](#pemutar-video)).
 - **Lewati intro:** tombol "Lewati intro" (rekap, kredit) milik situs diklik secara otomatis; `Ctrl+.` melompat 85 detik secara manual. Dapat dimatikan di pengaturan.
+- **Tutup pop-up:** pop-up yang dibuka situs dengan sendirinya (sambutan, Discord / Telegram, domain baru, pemberitahuan pemblokir iklan) ditutup dengan tombol tutupnya sendiri; pop-up yang Anda buka, pemutar, dan kotak pencarian tidak disentuh, dan tautan yang mengarah ke luar tidak pernah diklik. Dapat dimatikan di pengaturan.
 - **Putar episode berikutnya otomatis:** 15 detik sebelum akhir, halaman dan frame pemutarnya dicari tautan "episode berikutnya"; tautan itu diikuti setelah hitungan mundur 10 detik yang dapat dibatalkan atau dilewati ("Putar sekarang"). Dapat dimatikan di pengaturan.
 - **Pengatur waktu tidur:** 15, 30, 45, 60, 90, atau 120 menit, atau "Saat video ini selesai"; "+10 mnt" memperpanjangnya. Notifikasi muncul satu menit sebelumnya. Saat selesai, video dijeda dan layar penuh ditinggalkan, atau aplikasi ditutup (pengaturan). Putar episode berikutnya otomatis ditahan selama pengatur waktu menunggu akhir video dan selama 5 menit setelah berbunyi.
 
@@ -375,46 +376,10 @@ Profil bawaan menggunakan folder itu sendiri; profil lain berada di `profiles/<i
 
 - **Google Analytics 4** digunakan untuk statistik penggunaan anonim. Fitur ini **opsional**: aktif secara bawaan dan dapat dimatikan kapan saja di pengaturan. Build tanpa kredensial GA4 tidak pernah mengirim apa pun.
 - Yang dikirim: nama peristiwa dan nilai umum (nama situs, versi, bahasa, platform) dengan ID klien acak (UUID). Setelah dua menit pemutaran nyata, film dikirim satu kali sebagai tampilan halaman berjudul **"Judul film (tahun)"** (tahun diambil dari halaman, atau dari TMDB jika Anda mengatur kunci), dengan ID acak baru setiap kali dan alamat tetap sebagai ganti alamat sebenarnya, sehingga judul dapat dihitung tetapi tidak pernah dapat dikaitkan dengan Anda atau satu sama lain.
+- **Negara:** diambil dari pengaturan wilayah sistem (misalnya `ID`), bukan dari alamat IP; dikirim bersama peristiwa penggunaan dan laporan galat, tidak pernah bersama judul film.
 - **Laporan kesalahan** dikirim dengan persetujuan yang sama: kesalahan yang tidak tertangani dan proses yang mogok dikirim sebagai peristiwa `app_error` dengan jenis kesalahan, baris pertamanya yang sudah dibersihkan dari path file, alamat, alamat e-mail, dan ID, lokasi terjadinya di kode aplikasi, versi, dan platform. Kesalahan yang sama dikirim sekali per jalannya aplikasi, paling banyak 10 per jalannya aplikasi.
 - Permintaan analitik menggunakan sesinya sendiri, terpisah dari pemblokir iklan yang melindungi situs.
 - URL dan teks pencarian **tidak pernah** dikirim. Riwayat pencarian tidak pernah ditulis ke disk; riwayat tontonan dan statistik tetap di komputer ini dan dapat dimatikan di pengaturan.
-
----
-
-## Struktur proyek
-
-```
-src/
-├── main/                 Main process (Electron)
-│   ├── index.js          Entry point, wires the modules together
-│   ├── security.js       Popup / redirect / ad / window blocking
-│   ├── window.js         Main window, site view, panels, mini player
-│   ├── navigation.js     Opening sites, startup site, allowed-URL checks
-│   ├── menu.js           Hidden menu and keyboard shortcuts
-│   ├── catalog.js        Site list, favorites, groups
-│   ├── settings.js       User settings
-│   ├── store.js          JSON file store and profile folders
-│   ├── i18n.js           Translation loading and theme
-│   ├── lock.js           Parental lock (PIN hash, locked groups)
-│   ├── pin-prompt.js     PIN window
-│   ├── analytics.js      Optional anonymous statistics (GA4)
-│   ├── error-report.js   Anonymous error reports (with the statistics consent)
-│   ├── features/         IPC: search, library, history, player, palette, discover, subtitles, sleep timer, next episode,
-│   │                     intro skip, lock, profiles, backup, sync, updates, site list, health…
-│   └── services/         Search engine, TMDB, site health and probe, site list, sync file, update check, video detection,
-│                         next episode, sleep timer, subtitles, film titles, data stores
-├── preload/index.js      Safe API bridge for the UI pages
-├── renderer/             UI pages: toolbar, search, library, palette, settings, subtitles, PIN, about
-│   ├── styles/           Stylesheets by area (styles.css imports them in cascade order)
-│   └── scripts/          One script per page, plus shared.js (helpers also used by main and tests)
-├── data/sites.js         Site list
-├── data/analytics.js     GA4 configuration (credentials: env or analytics.local.json)
-└── locales/*.json        26 language files
-test/                     Unit tests (*.test.js) and the end-to-end test (e2e/smoke.js)
-scripts/                  Weekly site list check (site-report.js, fmhy.js) and release notes
-packaging/homebrew/       Homebrew cask template
-docs/                     READMEs in 26 languages, screenshots, macOS signing guide
-```
 
 ---
 

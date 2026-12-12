@@ -21,7 +21,6 @@ Construído com Electron; funciona em Linux, Windows e macOS. A lista de sites f
 - [Desenvolvimento e compilação](#desenvolvimento-e-compilação)
 - [Pasta de dados, sincronização e backup](#pasta-de-dados-sincronização-e-backup)
 - [Privacidade](#privacidade)
-- [Estrutura do projeto](#estrutura-do-projeto)
 - [Adicionar um site](#adicionar-um-site)
 - [Adicionar um idioma](#adicionar-um-idioma)
 - [Licença](#licença)
@@ -41,6 +40,7 @@ Construído com Electron; funciona em Linux, Windows e macOS. A lista de sites f
 | 📚 **Biblioteca** | Lista Assistir depois, playlists com itens de sites diferentes, as séries que você acompanha, histórico e estatísticas de exibição. |
 | 💬 **Legendas** | Carregue um arquivo de legenda local ou pesquise no OpenSubtitles (com sua própria chave) e exiba-a sobre o vídeo de qualquer site. |
 | ⏩ **Pular aberturas** | Clica no botão "Pular abertura" do próprio site; `Ctrl+.` pula 85 segundos manualmente. |
+| ✕ **Fechar pop-ups** | Fecha os pop-ups do site que abrem sozinhos (boas-vindas, Discord, novo domínio…). |
 | ⏭️ **Próximo episódio automático** | Perto do fim de um episódio, o próximo começa após uma contagem regressiva de 10 segundos. |
 | 🌙 **Temporizador de suspensão** | Pause o vídeo (ou saia do app) após 15–120 minutos ou quando o vídeo atual terminar. |
 | ⭐ **Favoritos** | Abra sites favoritos com uma única tecla: `Ctrl+1…9`. |
@@ -248,6 +248,7 @@ Funcionam enquanto o site está em foco, no vídeo principal da página (mesmo d
 - **Miniplayer:** a janela encolhe para um canto da tela e fica sempre visível; pressione novamente para restaurar.
 - **Controles de teclado:** avançar/voltar, volume, velocidade e reproduzir/pausar para o vídeo principal (veja [Player de vídeo](#player-de-vídeo)).
 - **Pular aberturas:** o botão "Pular abertura" (recapitulação, créditos) do próprio site é clicado automaticamente; `Ctrl+.` pula 85 segundos manualmente. Pode ser desativado nas configurações.
+- **Fechar pop-ups:** os pop-ups que um site abre sozinho (boas-vindas, Discord / Telegram, novo domínio, avisos de bloqueador de anúncios) são fechados com o próprio botão de fechar; os que você abre, o player e as caixas de busca não são tocados, e links que levam para fora nunca são clicados. Pode ser desativado nas configurações.
 - **Próximo episódio automático:** 15 segundos antes do fim, a página e os quadros do player são examinados em busca de um link de "próximo episódio"; ele é seguido após uma contagem regressiva de 10 segundos que pode ser cancelada ou pulada ("Reproduzir agora"). Pode ser desativado nas configurações.
 - **Temporizador de suspensão:** 15, 30, 45, 60, 90 ou 120 minutos, ou "Quando este vídeo terminar"; "+10 min" o prolonga. Uma notificação chega um minuto antes. Ao terminar, o vídeo é pausado e a tela cheia é encerrada, ou o app é fechado (configuração). O próximo episódio automático fica suspenso enquanto o temporizador espera o fim do vídeo e por 5 minutos depois que ele dispara.
 
@@ -375,46 +376,10 @@ O perfil padrão usa a própria pasta; os outros perfis ficam em `profiles/<id>/
 
 - O **Google Analytics 4** é usado para estatísticas de uso anônimas. É **opcional**: vem ativado por padrão e pode ser desativado a qualquer momento nas configurações. Builds sem credenciais do GA4 nunca enviam nada.
 - É enviado: nomes de eventos e valores gerais (nome do site, versão, idioma, plataforma) com um ID de cliente aleatório (UUID). Após dois minutos de reprodução real, o filme é enviado uma vez como uma visualização de página intitulada **"Título do filme (ano)"** (o ano vem da página, ou do TMDB se você definir uma chave), com um novo ID aleatório a cada vez e um endereço fixo em vez do real, para que os títulos possam ser contados, mas nunca vinculados a você nem entre si.
+- **País:** obtido da configuração de região do sistema (por exemplo `BR`), não do endereço IP; enviado com os eventos de uso e os relatórios de erros, nunca com os títulos de filmes.
 - **Relatórios de erros** seguem o mesmo consentimento: erros não tratados e processos que travaram são enviados como eventos `app_error` com o tipo do erro, sua primeira linha limpa de caminhos de arquivos, endereços, endereços de e-mail e IDs, o ponto do código do app onde ocorreu, a versão e a plataforma. O mesmo erro é enviado uma vez por execução, no máximo 10 por execução.
 - As requisições de análise usam uma sessão própria, separada do bloqueador de anúncios que protege os sites.
 - URLs e textos de pesquisa **nunca** são enviados. O histórico de pesquisa nunca é gravado no disco; o histórico de exibição e as estatísticas ficam neste computador e podem ser desativados nas configurações.
-
----
-
-## Estrutura do projeto
-
-```
-src/
-├── main/                 Main process (Electron)
-│   ├── index.js          Entry point, wires the modules together
-│   ├── security.js       Popup / redirect / ad / window blocking
-│   ├── window.js         Main window, site view, panels, mini player
-│   ├── navigation.js     Opening sites, startup site, allowed-URL checks
-│   ├── menu.js           Hidden menu and keyboard shortcuts
-│   ├── catalog.js        Site list, favorites, groups
-│   ├── settings.js       User settings
-│   ├── store.js          JSON file store and profile folders
-│   ├── i18n.js           Translation loading and theme
-│   ├── lock.js           Parental lock (PIN hash, locked groups)
-│   ├── pin-prompt.js     PIN window
-│   ├── analytics.js      Optional anonymous statistics (GA4)
-│   ├── error-report.js   Anonymous error reports (with the statistics consent)
-│   ├── features/         IPC: search, library, history, player, palette, discover, subtitles, sleep timer, next episode,
-│   │                     intro skip, lock, profiles, backup, sync, updates, site list, health…
-│   └── services/         Search engine, TMDB, site health and probe, site list, sync file, update check, video detection,
-│                         next episode, sleep timer, subtitles, film titles, data stores
-├── preload/index.js      Safe API bridge for the UI pages
-├── renderer/             UI pages: toolbar, search, library, palette, settings, subtitles, PIN, about
-│   ├── styles/           Stylesheets by area (styles.css imports them in cascade order)
-│   └── scripts/          One script per page, plus shared.js (helpers also used by main and tests)
-├── data/sites.js         Site list
-├── data/analytics.js     GA4 configuration (credentials: env or analytics.local.json)
-└── locales/*.json        26 language files
-test/                     Unit tests (*.test.js) and the end-to-end test (e2e/smoke.js)
-scripts/                  Weekly site list check (site-report.js, fmhy.js) and release notes
-packaging/homebrew/       Homebrew cask template
-docs/                     READMEs in 26 languages, screenshots, macOS signing guide
-```
 
 ---
 

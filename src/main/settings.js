@@ -19,6 +19,7 @@ const DEFAULTS = {
   theme: 'system',         // 'system', 'dark' or 'light'
   sleepAction: 'pause',     // sleep timer: 'pause' the video or 'quit' the app
   autoSkipIntro: true,      // click the site's "Skip intro" button
+  autoClosePopups: true,    // close the site's own pop-ups that open by themselves
   autoNext: true,           // play the next episode automatically
   checkUpdates: true,       // look for a new version on GitHub at startup and once a day
   skippedVersion: '',       // version the user chose to skip in the update prompt

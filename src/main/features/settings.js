@@ -69,6 +69,9 @@ function setSetting(key, value) {
     case 'autoSkipIntro':
       settings.autoSkipIntro = !!value;
       break;
+    case 'autoClosePopups':
+      settings.autoClosePopups = !!value;
+      break;
     case 'autoNext':
       settings.autoNext = !!value;
       break;

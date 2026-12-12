@@ -1,0 +1,110 @@
+// Closes the site's own pop-up windows ("Welcome", "Join our Discord", "New domain",
+// "Disable your ad blocker"…) that open by themselves, in one frame.
+//
+// A pop-up is only touched when:
+//   - the user did not click or press a key in the page in the last few seconds (then it is
+//     probably something they opened: search, login, server list…);
+//   - it holds no video, no password field and no search box.
+// It is closed with its own close button (×, "Close"…); an announcement-like pop-up may also be
+// dismissed with "Start exploring" / "Got it" / "Not now"…, then with Esc, and last by hiding it.
+// Links that lead away ("Join Discord", "Instagram") and sign-up / download buttons are never clicked.
+
+// Announcement-like text
+const NOTICE_TEXT = /\b(welcome|discord|telegram|instagram|twitter|reddit|whatsapp|announcement|notice|new (domain|address|url|link|site)|bookmark|mirror|ad\s*-?block(er)?|ads?\s*blocker|disable (your )?(ad|ads)|whitelist|donat(e|ion)|support us|subscribe|newsletter|vpn|install (our|the) app|download (our|the) app|join (us|our))\b|hoş geldin|duyuru|willkommen|bienvenue|bienvenido|benvenuto|bem-vindo|добро пожаловать/i;
+// Close control: aria-label / title / class / id, or its whole text
+const CLOSE_ATTR = /(^|[\s_-])(close|dismiss)([\s_-]|$)|btn-?close|close-?(btn|button|icon|modal|popup)|modal-?close|popup-?close|kapat|schließen|fermer|cerrar|chiudi|fechar|закрыть/i;
+const CLOSE_TEXT = /^(×|✕|✖|✗|x|close|dismiss|kapat|schließen|fermer|cerrar|chiudi|fechar|закрыть)$/i;
+// Dismiss buttons of an announcement
+const DISMISS_TEXT = /^(start exploring|explore|continue( to (the )?(site|website))?|got it!?|ok(ay)?!?|no,? thanks|maybe later|not now|later|i understand|understood|enter( (the )?site)?|go to (the )?site|let'?s go|skip|tamam|anladım|daha sonra|devam( et)?|weiter|später|plus tard|compris|más tarde|entendido|più tardi|capito|mais tarde|entendi|понятно|позже)$/i;
+// Never click these
+const NEVER = /discord|telegram|instagram|twitter|reddit|whatsapp|facebook|youtube|join|subscribe|sign\s*(in|up)|log\s*in|register|download|install|donate|allow|accept all|premium|buy|upgrade/i;
+
+const INPUT_QUIET_MS = 4000;
+
+const closePopupScript = `(() => {
+  const NOTICE = ${NOTICE_TEXT}, CLOSE_ATTR = ${CLOSE_ATTR}, CLOSE_TEXT = ${CLOSE_TEXT};
+  const DISMISS = ${DISMISS_TEXT}, NEVER = ${NEVER};
+  // Remember the user's last click / key press in this frame
+  if (!window.__asInputWatch) {
+    window.__asInputWatch = true;
+    window.__asLastInput = 0;
+    const mark = (e) => { if (e.isTrusted) window.__asLastInput = Date.now(); };
+    for (const ev of ['pointerdown', 'mousedown', 'keydown', 'touchstart']) addEventListener(ev, mark, true);
+  }
+  if (Date.now() - window.__asLastInput < ${INPUT_QUIET_MS}) return null;
+
+  const vw = innerWidth, vh = innerHeight;
+  const visible = (el) => {
+    const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+    return r.width >= 8 && r.height >= 8 && r.bottom > 0 && r.right > 0 && r.top < vh && r.left < vw &&
+      cs.visibility !== 'hidden' && cs.display !== 'none' && Number(cs.opacity) >= 0.1;
+  };
+  const attrs = (el) => [el.id, typeof el.className === 'string' ? el.className : (el.className && el.className.baseVal) || '',
+    el.getAttribute('aria-label'), el.getAttribute('title'), el.getAttribute('data-testid'), el.getAttribute('data-dismiss'),
+    el.getAttribute('data-bs-dismiss')].filter(Boolean).join(' ');
+  const textOf = (el) => (el.innerText || el.textContent || '').replace(/\\s+/g, ' ').trim();
+
+  // Candidates: dialogs by role / name, and the fixed layer in the middle of the screen
+  const set = new Set(document.querySelectorAll('[role="dialog"], [role="alertdialog"], [aria-modal="true"], dialog[open], ' +
+    '[class*="modal" i], [class*="popup" i], [id*="modal" i], [id*="popup" i]'));
+  for (const el of document.elementsFromPoint(vw / 2, vh / 2)) {
+    for (let n = el; n && n !== document.body && n !== document.documentElement; n = n.parentElement) {
+      if (getComputedStyle(n).position === 'fixed') { set.add(n); break; }
+    }
+  }
+  // A pop-up floats above the page: it, or a parent, is position: fixed
+  const floating = (el) => {
+    for (let n = el; n && n !== document.body; n = n.parentElement) if (getComputedStyle(n).position === 'fixed') return true;
+    return false;
+  };
+  for (const box of set) {
+    if (box === document.body || box === document.documentElement) continue;
+    if (box.dataset.asPopupDone === '3' || !visible(box) || !floating(box)) continue;
+    const r = box.getBoundingClientRect();
+    if (r.width < 160 || r.height < 80) continue;
+    // Not a pop-up: a page-wide layout element, the player, a form the user is filling in
+    if (box.querySelector('video') || box.matches('video')) continue;
+    if (box.querySelector('input[type="password"], input[type="search"], [role="combobox"], [role="searchbox"]')) continue;
+    if (r.width >= vw * 0.98 && r.height >= vh * 0.98 && box.children.length > 3 && textOf(box).length > 1500) continue;
+    const text = textOf(box).slice(0, 1500);
+    if (!text) continue;
+    const notice = NOTICE.test(text);
+    const controls = [...box.querySelectorAll('button, a, [role="button"], [class*="close" i], [aria-label]')].filter(visible);
+    const safe = (el) => {
+      const t = textOf(el).slice(0, 60), a = attrs(el);
+      if (NEVER.test(t) || (NEVER.test(a) && !CLOSE_ATTR.test(a))) return false;
+      const link = el.closest('a[href]');
+      if (link && !/^(#|javascript:)/i.test(link.getAttribute('href') || '') && link.target !== '' && link.target !== '_self') return false;
+      if (link && link.host && link.host !== location.host) return false;
+      return true;
+    };
+    let target = controls.find((el) => safe(el) && (CLOSE_ATTR.test(attrs(el)) || CLOSE_TEXT.test(textOf(el))));
+    if (!target && notice) target = controls.find((el) => safe(el) && DISMISS.test(textOf(el)));
+    const step = Number(box.dataset.asPopupDone || 0);
+    box.dataset.asPopupDone = String(step + 1);
+    if (target && step === 0) { target.click(); return text.slice(0, 40); }
+    if (!notice) continue;
+    if (step <= 1) {
+      // Esc closes most dialog libraries
+      (document.activeElement || document.body).dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', keyCode: 27, bubbles: true }));
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', keyCode: 27, bubbles: true }));
+      if (step === 1) return text.slice(0, 40);
+      continue;
+    }
+    // Still open: hide it, its dark backdrop and the scroll lock
+    let layer = box;
+    for (let n = box; n && n !== document.body; n = n.parentElement) if (getComputedStyle(n).position === 'fixed') layer = n;
+    layer.style.setProperty('display', 'none', 'important');
+    for (const el of document.querySelectorAll('body *')) {
+      const cs = getComputedStyle(el);
+      if (cs.position !== 'fixed' || el.contains(layer)) continue;
+      const b = el.getBoundingClientRect();
+      if (b.width >= vw * 0.9 && b.height >= vh * 0.9 && !textOf(el) && !el.querySelector('video, iframe, img')) el.style.setProperty('display', 'none', 'important');
+    }
+    for (const el of [document.documentElement, document.body]) { el.style.overflow = ''; el.style.pointerEvents = ''; }
+    return text.slice(0, 40);
+  }
+  return null;
+})()`;
+
+module.exports = { closePopupScript, NOTICE_TEXT, CLOSE_ATTR, CLOSE_TEXT, DISMISS_TEXT, NEVER };

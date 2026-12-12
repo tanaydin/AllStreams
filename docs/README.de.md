@@ -21,7 +21,6 @@ Basiert auf Electron; läuft unter Linux, Windows und macOS. Die Website-Liste w
 - [Entwicklung und Build](#entwicklung-und-build)
 - [Datenordner, Synchronisierung und Sicherung](#datenordner-synchronisierung-und-sicherung)
 - [Datenschutz](#datenschutz)
-- [Projektstruktur](#projektstruktur)
 - [Eine Website hinzufügen](#eine-website-hinzufügen)
 - [Eine Sprache hinzufügen](#eine-sprache-hinzufügen)
 - [Lizenz](#lizenz)
@@ -41,6 +40,7 @@ Basiert auf Electron; läuft unter Linux, Windows und macOS. Die Website-Liste w
 | 📚 **Bibliothek** | „Später ansehen“-Liste, Playlists mit Einträgen von verschiedenen Websites, die Serien, denen du folgst, Wiedergabeverlauf und Wiedergabestatistiken. |
 | 💬 **Untertitel** | Eine lokale Untertiteldatei laden oder OpenSubtitles durchsuchen (mit deinem eigenen Schlüssel) und sie über dem Video jeder Website anzeigen. |
 | ⏩ **Intros überspringen** | Klickt den „Intro überspringen“-Knopf der Website; `Ctrl+.` springt von Hand 85 Sekunden vor. |
+| ✕ **Pop-ups schließen** | Schließt Pop-ups der Website, die sich von selbst öffnen (Willkommen, Discord, neue Domain…). |
 | ⏭️ **Nächste Folge automatisch** | Kurz vor dem Ende einer Folge startet die nächste nach einem 10-Sekunden-Countdown. |
 | 🌙 **Schlaftimer** | Das Video nach 15–120 Minuten oder am Ende des aktuellen Videos pausieren (oder die App beenden). |
 | ⭐ **Favoriten** | Lieblingsseiten mit einer einzigen Taste öffnen: `Ctrl+1…9`. |
@@ -248,6 +248,7 @@ Diese funktionieren, solange die Website den Fokus hat, für das Hauptvideo der 
 - **Mini-Player:** Das Fenster schrumpft in eine Bildschirmecke und bleibt im Vordergrund; erneut drücken zum Wiederherstellen.
 - **Tastatursteuerung:** Spulen, Lautstärke, Geschwindigkeit und Wiedergabe/Pause für das Hauptvideo (siehe [Videoplayer](#videoplayer)).
 - **Intros überspringen:** Der eigene „Intro überspringen“-Knopf der Website (auch Rückblick, Abspann) wird automatisch geklickt; `Ctrl+.` springt von Hand 85 Sekunden vor. Lässt sich in den Einstellungen ausschalten.
+- **Pop-ups schließen:** Pop-ups, die eine Website von selbst öffnet (Willkommen, Discord / Telegram, neue Domain, Hinweise zum Werbeblocker), werden mit ihrem eigenen Schließen-Knopf geschlossen; selbst geöffnete Fenster, der Player und Suchfelder bleiben unberührt, und Links nach außen werden nie angeklickt. In den Einstellungen abschaltbar.
 - **Nächste Folge automatisch:** 15 Sekunden vor dem Ende werden die Seite und ihre Player-Frames nach einem Link „nächste Folge“ durchsucht; ihm wird nach einem 10-Sekunden-Countdown gefolgt, der abgebrochen oder übersprungen werden kann („Jetzt abspielen“). Kann in den Einstellungen deaktiviert werden.
 - **Schlaftimer:** 15, 30, 45, 60, 90 oder 120 Minuten oder „Wenn dieses Video endet“; „+10 Min.“ verlängert ihn. Eine Minute vorher kommt eine Benachrichtigung. Am Ende wird das Video pausiert und der Vollbildmodus verlassen oder die App beendet (Einstellung). Die automatische nächste Folge wird zurückgehalten, solange der Timer auf das Videoende wartet, und noch 5 Minuten nach seinem Auslösen.
 
@@ -375,46 +376,10 @@ Das Standardprofil verwendet den Ordner selbst; andere Profile liegen in `profil
 
 - Für anonyme Nutzungsstatistiken wird **Google Analytics 4** verwendet. Das ist **optional**: Es ist standardmäßig eingeschaltet und kann jederzeit in den Einstellungen ausgeschaltet werden. Builds ohne GA4-Zugangsdaten senden nie etwas.
 - Gesendet werden: Ereignisnamen und grobe Werte (Website-Name, Version, Sprache, Plattform) mit einer zufälligen Client-ID (UUID). Nach zwei Minuten tatsächlicher Wiedergabe wird der Film einmal als Seitenaufruf mit dem Titel **„Filmtitel (Jahr)“** gesendet (das Jahr stammt von der Seite oder von TMDB, falls du einen Schlüssel eingetragen hast), jedes Mal mit einer neuen zufälligen ID und einer festen Adresse statt der echten – Titel lassen sich so zählen, aber nie dir oder einander zuordnen.
+- **Land:** aus der Regionseinstellung des Systems (zum Beispiel `DE`), nicht aus der IP-Adresse; wird mit den Nutzungsereignissen und Fehlerberichten gesendet, nie mit Filmtiteln.
 - **Fehlerberichte** werden mit derselben Zustimmung gesendet: Nicht abgefangene Fehler und abgestürzte Prozesse werden als `app_error`-Ereignisse gesendet, mit dem Fehlertyp, seiner ersten Zeile (bereinigt um Dateipfade, Adressen, E-Mail-Adressen und IDs), der Stelle im Code der App, an der er auftrat, der Version und der Plattform. Derselbe Fehler wird einmal pro Programmlauf gesendet, höchstens 10 pro Lauf.
 - Analyse-Anfragen nutzen eine eigene Sitzung, getrennt vom Werbeblocker, der die Websites schützt.
 - URLs und Suchtexte werden **nie** gesendet. Der Suchverlauf wird nie auf die Festplatte geschrieben; Wiedergabeverlauf und Statistiken bleiben auf diesem Computer und können in den Einstellungen deaktiviert werden.
-
----
-
-## Projektstruktur
-
-```
-src/
-├── main/                 Main process (Electron)
-│   ├── index.js          Entry point, wires the modules together
-│   ├── security.js       Popup / redirect / ad / window blocking
-│   ├── window.js         Main window, site view, panels, mini player
-│   ├── navigation.js     Opening sites, startup site, allowed-URL checks
-│   ├── menu.js           Hidden menu and keyboard shortcuts
-│   ├── catalog.js        Site list, favorites, groups
-│   ├── settings.js       User settings
-│   ├── store.js          JSON file store and profile folders
-│   ├── i18n.js           Translation loading and theme
-│   ├── lock.js           Parental lock (PIN hash, locked groups)
-│   ├── pin-prompt.js     PIN window
-│   ├── analytics.js      Optional anonymous statistics (GA4)
-│   ├── error-report.js   Anonymous error reports (with the statistics consent)
-│   ├── features/         IPC: search, library, history, player, palette, discover, subtitles, sleep timer, next episode,
-│   │                     intro skip, lock, profiles, backup, sync, updates, site list, health…
-│   └── services/         Search engine, TMDB, site health and probe, site list, sync file, update check, video detection,
-│                         next episode, sleep timer, subtitles, film titles, data stores
-├── preload/index.js      Safe API bridge for the UI pages
-├── renderer/             UI pages: toolbar, search, library, palette, settings, subtitles, PIN, about
-│   ├── styles/           Stylesheets by area (styles.css imports them in cascade order)
-│   └── scripts/          One script per page, plus shared.js (helpers also used by main and tests)
-├── data/sites.js         Site list
-├── data/analytics.js     GA4 configuration (credentials: env or analytics.local.json)
-└── locales/*.json        26 language files
-test/                     Unit tests (*.test.js) and the end-to-end test (e2e/smoke.js)
-scripts/                  Weekly site list check (site-report.js, fmhy.js) and release notes
-packaging/homebrew/       Homebrew cask template
-docs/                     READMEs in 26 languages, screenshots, macOS signing guide
-```
 
 ---
 

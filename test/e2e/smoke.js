@@ -129,6 +129,12 @@ app.whenReady().then(async () => {
     await wait(800);
     check('Ctrl+. skips 85 s', (await site.executeJavaScript('document.getElementById("v").currentTime')) === 95);
 
+    // Site pop-ups that open by themselves are closed; a search dialog is left open
+    await site.loadFile(path.join(__dirname, 'fixtures', 'popup.html'));
+    await wait(6000);
+    const pops = await site.executeJavaScript("['welcome', 'notice', 'search'].map((id) => !!document.getElementById(id)).join() + '|' + (document.body.dataset.discord || '')");
+    check('site pop-ups closed, search dialog kept, Discord link not clicked', pops === 'false,false,true|', pops);
+
     // Theme
     ipcMain.emit('set-setting', {}, 'theme', 'light');
     await wait(800);
@@ -249,6 +255,10 @@ app.whenReady().then(async () => {
       check('right PIN opens settings', !!page('settings') && lock.isUnlocked());
     }
 
+    // Statistics carry the country of the system's region setting, never a made-up value
+    const { countryOf } = require('../../src/main/analytics');
+    const sysCountry = countryOf(app.getLocaleCountryCode());
+    check('analytics country from the region setting', countryOf('tr') === 'TR' && countryOf('419') === '' && countryOf('') === '' && /^([A-Z]{2})?$/.test(sysCountry), JSON.stringify(sysCountry));
     check('no script errors on local pages', errors.length === 0, errors.join(' | '));
     code = checks.every((c) => c.ok) ? 0 : 1;
   } catch (e) {

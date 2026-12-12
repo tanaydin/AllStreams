@@ -21,7 +21,6 @@ Electron で構築され、Linux、Windows、macOS で動作します。サイ�
 - [開発とビルド](#開発とビルド)
 - [データフォルダ、同期、バックアップ](#データフォルダ同期バックアップ)
 - [プライバシー](#プライバシー)
-- [プロジェクト構成](#プロジェクト構成)
 - [サイトの追加](#サイトの追加)
 - [言語の追加](#言語の追加)
 - [ライセンス](#ライセンス)
@@ -41,6 +40,7 @@ Electron で構築され、Linux、Windows、macOS で動作します。サイ�
 | 📚 **ライブラリ** | 後で見るリスト、複数サイトのアイテムを含むプレイリスト、フォロー中のシリーズ、視聴履歴、視聴統計。 |
 | 💬 **字幕** | ローカルの字幕ファイルを読み込むか、OpenSubtitles を（自分のキーで）検索して、どのサイトの動画にも重ねて表示します。 |
 | ⏩ **イントロのスキップ** | サイトの「イントロをスキップ」ボタンを自動で押します。`Ctrl+.` で手動で 85 秒スキップします。 |
+| ✕ **ポップアップを閉じる** | サイトが勝手に開くポップアップ(ようこそ、Discord、新ドメイン…)を閉じます。 |
 | ⏭️ **次のエピソードを自動再生** | エピソードの終わり近くになると、10 秒のカウントダウンの後に次のエピソードが始まります。 |
 | 🌙 **スリープタイマー** | 15〜120 分後、または再生中の動画が終わったときに動画を一時停止（またはアプリを終了）します。 |
 | ⭐ **お気に入り** | お気に入りサイトをワンキーで開けます: `Ctrl+1…9`。 |
@@ -248,6 +248,7 @@ TMDB の候補をクリックすると、検索の進行に合わせて、それ
 - **ミニプレーヤー:** ウィンドウが画面の隅に縮小して最前面に表示されます。もう一度押すと元に戻ります。
 - **キーボード操作:** メイン動画のシーク、音量、速度、再生／一時停止（[動画プレーヤー](#動画プレーヤー) を参照）。
 - **イントロのスキップ:** サイトの「イントロをスキップ」（あらすじ、エンドロール）ボタンを自動で押します。`Ctrl+.` で手動で 85 秒スキップします。設定でオフにできます。
+- **ポップアップを閉じる:** サイトが勝手に開くポップアップ(ようこそ、Discord / Telegram、新ドメイン、広告ブロッカーの案内)は、そのポップアップ自身の閉じるボタンで閉じます。自分で開いたもの、プレーヤー、検索ボックスには触れず、外部へのリンクは決してクリックしません。設定でオフにできます。
 - **次のエピソードを自動再生:** 終了の 15 秒前に、ページとそのプレーヤーフレームから「次のエピソード」のリンクを探します。見つかると 10 秒のカウントダウンの後に移動します。カウントダウンはキャンセルまたはスキップ（「今すぐ再生」）できます。設定でオフにできます。
 - **スリープタイマー:** 15、30、45、60、90、120 分、または「この動画が終わったら」。「+10 分」で延長できます。終了の 1 分前に通知が表示されます。終了すると動画が一時停止して全画面表示が解除されるか、アプリが終了します（設定による）。タイマーが動画の終わりを待っている間と、作動後 5 分間は、次のエピソードの自動再生は保留されます。
 
@@ -375,46 +376,10 @@ GitHub Actions（`.github/workflows/build.yml`）は両方のテストスイー�
 
 - 匿名の利用統計には **Google Analytics 4** を使用します。これは**任意**です。初期設定ではオンになっており、設定からいつでもオフにできます。GA4 の認証情報なしでビルドされたアプリは何も送信しません。
 - 送信される内容：イベント名と大まかな値（サイト名、バージョン、言語、プラットフォーム）をランダムなクライアント ID（UUID）とともに送信します。実際に 2 分間再生されると、映画が **「映画のタイトル（公開年）」** というタイトルのページビューとして 1 回だけ送信されます（公開年はページから、またはキーを設定していれば TMDB から取得されます）。毎回新しいランダム ID を使い、実際のアドレスの代わりに固定のアドレスを送ります。そのためタイトルは集計できますが、あなたや他のタイトルと結び付けられることはありません。
+- **国:** IP アドレスではなく、システムの地域設定から取得します(例: `JP`)。利用イベントとエラー報告と一緒に送られ、映画タイトルと一緒には送られません。
 - **エラーレポート** も同じ同意にもとづきます: 捕捉されなかったエラーやクラッシュしたプロセスは、エラーの種類、ファイルパス・アドレス・メールアドレス・ID を取り除いた最初の 1 行、アプリのコード内の発生箇所、バージョン、プラットフォームを含む `app_error` イベントとして送信されます。同じエラーは 1 回の実行につき 1 度だけ、1 回の実行で最大 10 件まで送信されます。
 - アナリティクスのリクエストは、サイトを保護する広告ブロッカーとは別の専用セッションを使用します。
 - URL と検索テキストは**決して**送信されません。検索履歴はディスクに書き込まれず、視聴履歴と統計はこのパソコンにのみ保存され、設定でオフにできます。
-
----
-
-## プロジェクト構成
-
-```
-src/
-├── main/                 Main process (Electron)
-│   ├── index.js          Entry point, wires the modules together
-│   ├── security.js       Popup / redirect / ad / window blocking
-│   ├── window.js         Main window, site view, panels, mini player
-│   ├── navigation.js     Opening sites, startup site, allowed-URL checks
-│   ├── menu.js           Hidden menu and keyboard shortcuts
-│   ├── catalog.js        Site list, favorites, groups
-│   ├── settings.js       User settings
-│   ├── store.js          JSON file store and profile folders
-│   ├── i18n.js           Translation loading and theme
-│   ├── lock.js           Parental lock (PIN hash, locked groups)
-│   ├── pin-prompt.js     PIN window
-│   ├── analytics.js      Optional anonymous statistics (GA4)
-│   ├── error-report.js   Anonymous error reports (with the statistics consent)
-│   ├── features/         IPC: search, library, history, player, palette, discover, subtitles, sleep timer, next episode,
-│   │                     intro skip, lock, profiles, backup, sync, updates, site list, health…
-│   └── services/         Search engine, TMDB, site health and probe, site list, sync file, update check, video detection,
-│                         next episode, sleep timer, subtitles, film titles, data stores
-├── preload/index.js      Safe API bridge for the UI pages
-├── renderer/             UI pages: toolbar, search, library, palette, settings, subtitles, PIN, about
-│   ├── styles/           Stylesheets by area (styles.css imports them in cascade order)
-│   └── scripts/          One script per page, plus shared.js (helpers also used by main and tests)
-├── data/sites.js         Site list
-├── data/analytics.js     GA4 configuration (credentials: env or analytics.local.json)
-└── locales/*.json        26 language files
-test/                     Unit tests (*.test.js) and the end-to-end test (e2e/smoke.js)
-scripts/                  Weekly site list check (site-report.js, fmhy.js) and release notes
-packaging/homebrew/       Homebrew cask template
-docs/                     READMEs in 26 languages, screenshots, macOS signing guide
-```
 
 ---
 

@@ -21,7 +21,6 @@ Byggd på Electron; körs på Linux, Windows och macOS. Sajtlistan är sammanst�
 - [Utveckling och bygge](#utveckling-och-bygge)
 - [Datamapp, synkronisering och säkerhetskopia](#datamapp-synkronisering-och-säkerhetskopia)
 - [Integritet](#integritet)
-- [Projektstruktur](#projektstruktur)
 - [Lägga till en sajt](#lägga-till-en-sajt)
 - [Lägga till ett språk](#lägga-till-ett-språk)
 - [Licens](#licens)
@@ -41,6 +40,7 @@ Byggd på Electron; körs på Linux, Windows och macOS. Sajtlistan är sammanst�
 | 📚 **Bibliotek** | Titta senare-lista, spellistor med objekt från olika sajter, serierna du följer, tittarhistorik och tittarstatistik. |
 | 💬 **Undertexter** | Läs in en lokal undertextfil eller sök på OpenSubtitles (med din egen nyckel) och visa den över videon på vilken sajt som helst. |
 | ⏩ **Hoppa över intron** | Klickar på sajtens egen "Hoppa över intro"-knapp; `Ctrl+.` hoppar 85 sekunder för hand. |
+| ✕ **Stäng popupfönster** | Stänger webbplatsens popupfönster som öppnas av sig själva (välkommen, Discord, ny domän…). |
 | ⏭️ **Spela nästa avsnitt automatiskt** | Nära slutet av ett avsnitt startar nästa efter en nedräkning på 10 sekunder. |
 | 🌙 **Insomningstimer** | Pausa videon (eller avsluta) efter 15–120 minuter eller när den aktuella videon slutar. |
 | ⭐ **Favoriter** | Öppna favoritsajter med en enda tangent: `Ctrl+1…9`. |
@@ -248,6 +248,7 @@ Dessa fungerar när sajten har fokus, på sidans huvudvideo (även inuti en ifra
 - **Minispelare:** fönstret krymper till ett hörn av skärmen och ligger överst; tryck igen för att återställa.
 - **Tangentbordskontroller:** spolning, volym, hastighet och spela/pausa för huvudvideon (se [Videospelare](#videospelare)).
 - **Hoppa över intron:** sajtens egen "Hoppa över intro"-knapp (sammanfattning, eftertexter) klickas automatiskt; `Ctrl+.` hoppar 85 sekunder för hand. Kan stängas av i inställningarna.
+- **Stäng popupfönster:** popupfönster som en webbplats öppnar av sig själv (välkommen, Discord / Telegram, ny domän, meddelanden om annonsblockerare) stängs med sin egen stängknapp; fönster du öppnar själv, spelaren och sökrutor lämnas orörda, och länkar som leder bort klickas aldrig. Kan stängas av i inställningarna.
 - **Spela nästa avsnitt automatiskt:** 15 sekunder före slutet söks sidan och dess spelarramar igenom efter en länk till "nästa avsnitt"; den följs efter en nedräkning på 10 sekunder som kan avbrytas eller hoppas över ("Spela nu"). Kan stängas av i inställningarna.
 - **Insomningstimer:** 15, 30, 45, 60, 90 eller 120 minuter, eller "När den här videon slutar"; "+10 min" förlänger den. En avisering kommer en minut innan. När den löper ut pausas videon och helskärmsläget lämnas, eller så avslutas appen (inställning). Automatisk uppspelning av nästa avsnitt hålls tillbaka medan timern väntar på att videon ska ta slut och i 5 minuter efter att den har löst ut.
 
@@ -375,46 +376,10 @@ Standardprofilen använder själva mappen; andra profiler finns i `profiles/<id>
 
 - **Google Analytics 4** används för anonym användningsstatistik. Det är **valfritt**: det är påslaget som standard och kan när som helst stängas av i inställningarna. Byggen utan GA4-uppgifter skickar aldrig något.
 - Det som skickas: händelsenamn och grova värden (sajtnamn, version, språk, plattform) med ett slumpmässigt klient-ID (UUID). Efter två minuters verklig uppspelning skickas filmen en gång som en sidvisning med titeln **"Filmtitel (år)"** (året hämtas från sidan, eller från TMDB om du har angett en nyckel), med ett nytt slumpmässigt ID varje gång och en fast adress i stället för den verkliga, så att titlar kan räknas men aldrig kopplas till dig eller till varandra.
+- **Land:** hämtas från systemets regioninställning (till exempel `SE`), inte från IP-adressen; skickas med användningshändelserna och felrapporterna, aldrig med filmtitlar.
 - **Felrapporter** omfattas av samma samtycke: ohanterade fel och processer som kraschat skickas som `app_error`-händelser med feltypen, dess första rad rensad från filsökvägar, adresser, e-postadresser och id:n, var i appens kod det hände, versionen och plattformen. Samma fel skickas en gång per körning, högst 10 per körning.
 - Statistikförfrågningarna använder en egen session, skild från annonsblockeraren som skyddar sajterna.
 - URL:er och söktext skickas **aldrig**. Sökhistoriken skrivs aldrig till disk; tittarhistorik och statistik stannar på den här datorn och kan stängas av i inställningarna.
-
----
-
-## Projektstruktur
-
-```
-src/
-├── main/                 Main process (Electron)
-│   ├── index.js          Entry point, wires the modules together
-│   ├── security.js       Popup / redirect / ad / window blocking
-│   ├── window.js         Main window, site view, panels, mini player
-│   ├── navigation.js     Opening sites, startup site, allowed-URL checks
-│   ├── menu.js           Hidden menu and keyboard shortcuts
-│   ├── catalog.js        Site list, favorites, groups
-│   ├── settings.js       User settings
-│   ├── store.js          JSON file store and profile folders
-│   ├── i18n.js           Translation loading and theme
-│   ├── lock.js           Parental lock (PIN hash, locked groups)
-│   ├── pin-prompt.js     PIN window
-│   ├── analytics.js      Optional anonymous statistics (GA4)
-│   ├── error-report.js   Anonymous error reports (with the statistics consent)
-│   ├── features/         IPC: search, library, history, player, palette, discover, subtitles, sleep timer, next episode,
-│   │                     intro skip, lock, profiles, backup, sync, updates, site list, health…
-│   └── services/         Search engine, TMDB, site health and probe, site list, sync file, update check, video detection,
-│                         next episode, sleep timer, subtitles, film titles, data stores
-├── preload/index.js      Safe API bridge for the UI pages
-├── renderer/             UI pages: toolbar, search, library, palette, settings, subtitles, PIN, about
-│   ├── styles/           Stylesheets by area (styles.css imports them in cascade order)
-│   └── scripts/          One script per page, plus shared.js (helpers also used by main and tests)
-├── data/sites.js         Site list
-├── data/analytics.js     GA4 configuration (credentials: env or analytics.local.json)
-└── locales/*.json        26 language files
-test/                     Unit tests (*.test.js) and the end-to-end test (e2e/smoke.js)
-scripts/                  Weekly site list check (site-report.js, fmhy.js) and release notes
-packaging/homebrew/       Homebrew cask template
-docs/                     READMEs in 26 languages, screenshots, macOS signing guide
-```
 
 ---
 

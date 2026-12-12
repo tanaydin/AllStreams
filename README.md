@@ -2,7 +2,7 @@
 
 A desktop browser for 480+ streaming sites that blocks popups, redirects and ads. Built with Electron for Linux, Windows and macOS.
 
-Multi-site search with filters and a "where to watch" view, TMDB discover, continue watching, library, series and playlists, subtitles, intro skipping, watch statistics, command palette (`Ctrl+P`), auto next episode, sleep timer, picture-in-picture, profiles with parental lock, sync between computers through a cloud folder, in-app updates, dark / light themes and 26 languages.
+Multi-site search with filters and a "where to watch" view, TMDB discover, continue watching, library, series and playlists, subtitles, intro skipping, closing site pop-ups, watch statistics, command palette (`Ctrl+P`), auto next episode, sleep timer, picture-in-picture, profiles with parental lock, sync between computers through a cloud folder, in-app updates, dark / light themes and 26 languages.
 
 ![AllStreams](docs/screenshots/where-to-watch.png)
 
@@ -22,7 +22,7 @@ Multi-site search with filters and a "where to watch" view, TMDB discover, conti
 
 ## Privacy
 
-Anonymous usage statistics use **Google Analytics 4** and are **optional**: on by default, can be turned off at any time in settings. Watched films are sent as "Film title (year)" page views with a new random id each time, so they cannot be linked to anyone. With the same consent, app errors are reported without file paths or addresses. URLs and search text are never sent.
+Anonymous usage statistics use **Google Analytics 4** and are **optional**: on by default, can be turned off at any time in settings. Watched films are sent as "Film title (year)" page views with a new random id each time, so they cannot be linked to anyone. With the same consent, app errors are reported without file paths or addresses. The country comes from the system's region setting, not from the IP address. URLs and search text are never sent.
 
 ## Install
 
