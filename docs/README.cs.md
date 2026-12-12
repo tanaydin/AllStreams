@@ -341,9 +341,9 @@ Aplikace pro macOS zatím není notarizovaná: pokud macOS hlásí, že je pošk
 
 ## Aktualizace
 
-- Při spuštění a jednou denně se aplikace ptá GitHubu na nejnovější vydání (v Nastavení → Aktualizace to lze vypnout; „Zkontrolovat aktualizace“ tamtéž, v okně O aplikaci a v nabídce zkontroluje hned). Výzva ukazuje poznámky k vydání a nabízí Stáhnout / Později / Přeskočit tuto verzi.
+- Při spuštění a jednou denně se aplikace ptá GitHubu na nejnovější vydání (v Nastavení → Aktualizace to lze vypnout; „Zkontrolovat aktualizace“ tamtéž, v okně O aplikaci a v nabídce zkontroluje hned). Výzva ukazuje poznámky k vydání a nabízí Aktualizovat / Později / Přeskočit tuto verzi / Stránka ke stažení.
 - **Instalátor pro Windows a AppImage pro Linux** stáhnou aktualizaci na pozadí a nainstalují ji při restartu.
-- **macOS, `.deb` a přenosný `.exe`** se také aktualizují v aplikaci: stáhne se nový balíček; aplikace pro macOS a `.exe` se po ukončení aplikace nahradí a znovu spustí, `.deb` se nainstaluje poté, co si systém vyžádá heslo. Pokud to nejde (např. do složky aplikace nelze zapisovat), otevře se stránka vydání; s Homebrew spusťte `brew upgrade --cask allstreams`.
+- **macOS, `.deb` a přenosný `.exe`** se také aktualizují v aplikaci: stáhne se nový balíček; aplikace pro macOS a `.exe` se po ukončení aplikace nahradí a znovu spustí (u složky bez práva zápisu si systém vyžádá heslo správce; aplikace spuštěná přímo ze Stažených se nainstaluje do Aplikací), `.deb` se nainstaluje poté, co si systém vyžádá heslo. Pokud aktualizaci nelze nainstalovat, aplikace nabídne Zkusit znovu nebo stránku ke stažení; s Homebrew můžete spustit i `brew upgrade --cask allstreams`.
 - **Seznam webů** se aktualizuje na všech platformách bez nové verze (viz [Weby](#weby)).
 
 ---

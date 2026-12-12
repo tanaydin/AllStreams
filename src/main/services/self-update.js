@@ -1,7 +1,8 @@
 // In-app updates for the packages electron-updater cannot replace (features/updates.js): the
 // unsigned macOS app, the portable Windows .exe and the Linux .deb. The new package is downloaded
 // from the GitHub release; the macOS app and the portable .exe are swapped by a small script
-// once the app has quit, the .deb is installed with pkexec (the system's password prompt).
+// once the app has quit (with the system's administrator prompt when the app folder is not
+// writable), the .deb is installed with pkexec (the system's password prompt).
 // Pure helpers: which package this is, which release file it needs, the swap scripts.
 const path = require('path');
 
@@ -38,24 +39,46 @@ const translocated = (bundle) => /\/AppTranslocation\//.test(String(bundle));
 
 const sh = (s) => "'" + String(s).replace(/'/g, "'\\''") + "'";
 
-// Waits for the app to quit, swaps the bundle (the old one comes back if that fails), drops the
-// download quarantine and opens the new version
-function macScript({ pid, oldApp, newApp }) {
+// Puts the new bundle in place of the old one (or where there was none); the old one comes back
+// if that fails. Drops the download quarantine. Runs as the user or, through macScript, as admin.
+function macSwapScript({ oldApp, newApp }) {
   const o = sh(oldApp), n = sh(newApp), b = sh(oldApp + '.old');
   return [
     '#!/bin/sh',
-    `while kill -0 ${Number(pid)} 2>/dev/null; do sleep 0.5; done`,
     `rm -rf ${b}`,
-    `if mv ${o} ${b} && mv ${n} ${o}; then rm -rf ${b}; else rm -rf ${o}; mv ${b} ${o}; fi`,
+    `if [ -e ${o} ]; then mv ${o} ${b} || exit 1; fi`,
+    `if ditto ${n} ${o}; then rm -rf ${b}; else rm -rf ${o}; if [ -e ${b} ]; then mv ${b} ${o}; fi; exit 1; fi`,
     `xattr -dr com.apple.quarantine ${o} 2>/dev/null`,
-    `open ${o}`,
+    `rm -rf ${n}`,
+    '',
+  ].join('\n');
+}
+
+// Waits for the app to quit, runs the swap script (admin: behind macOS's administrator password
+// prompt, for an app folder the user cannot write to), then opens the app: the new version, or
+// the old one when the swap was cancelled or failed
+function macScript({ pid, oldApp, swapFile, admin }) {
+  const run = admin
+    ? `osascript -e 'on run argv' -e 'do shell script "/bin/sh " & quoted form of (item 1 of argv) with administrator privileges' -e 'end run' ${sh(swapFile)}`
+    : `/bin/sh ${sh(swapFile)}`;
+  return [
+    '#!/bin/sh',
+    `while kill -0 ${Number(pid)} 2>/dev/null; do sleep 0.5; done`,
+    run,
+    `rm -f ${sh(swapFile)}`,
+    `open ${sh(oldApp)}`,
     'rm -f "$0"',
     '',
   ].join('\n');
 }
 
+// Where the update goes when the running app cannot be replaced in place: macOS runs an app that
+// was never moved out of Downloads from a read-only copy, so the new one goes to Applications
+const macTarget = (bundle) => (translocated(bundle) ? '/Applications/' + path.posix.basename(bundle) : bundle);
+
 // Waits until the running .exe can be replaced (it is locked while the app runs), then starts
-// the new one; gives up after about two minutes and keeps the old one
+// the new one; gives up after about two minutes and keeps the old one. For a folder the user
+// cannot write to it runs elevated (portableElevateArgs).
 function portableScript({ target, newExe }) {
   const q = (s) => '"' + String(s).replace(/"/g, '') + '"';
   return [
@@ -76,7 +99,11 @@ function portableScript({ target, newExe }) {
   ].join('\r\n');
 }
 
+// PowerShell arguments that run the swap script behind Windows' administrator prompt (UAC)
+const portableElevateArgs = (script) => ['-NoProfile', '-NonInteractive', '-Command',
+  `Start-Process -FilePath cmd.exe -ArgumentList '/c "${String(script).replace(/["']/g, '')}"' -Verb RunAs -WindowStyle Hidden`];
+
 // pkexec arguments that install a downloaded .deb (Linux only: always a POSIX path)
 const debInstallArgs = (file) => ['dpkg', '-i', path.posix.resolve(file)];
 
-module.exports = { packageKind, assetName, assetUrl, appBundle, translocated, macScript, portableScript, debInstallArgs };
+module.exports = { packageKind, assetName, assetUrl, appBundle, translocated, macTarget, macSwapScript, macScript, portableScript, portableElevateArgs, debInstallArgs };

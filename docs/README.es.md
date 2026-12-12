@@ -341,9 +341,9 @@ La aplicación de macOS aún no está notarizada: si macOS dice que está dañad
 
 ## Actualizaciones
 
-- Al iniciarse y una vez al día, la aplicación consulta a GitHub la última versión (se puede desactivar en Ajustes → Actualizaciones; «Buscar actualizaciones» allí, en Acerca de y en el menú comprueba al instante). El aviso muestra las notas de la versión y ofrece Descargar / Más tarde / Omitir esta versión.
+- Al iniciarse y una vez al día, la aplicación consulta a GitHub la última versión (se puede desactivar en Ajustes → Actualizaciones; «Buscar actualizaciones» allí, en Acerca de y en el menú comprueba al instante). El aviso muestra las notas de la versión y ofrece Actualizar / Más tarde / Omitir esta versión / Página de descarga.
 - **El instalador de Windows y el AppImage de Linux** descargan la actualización en segundo plano y la instalan al reiniciar.
-- **macOS, el `.deb` y el `.exe` portátil** también se actualizan dentro de la aplicación: se descarga el nuevo paquete; la app de macOS y el `.exe` se reemplazan al cerrar la aplicación y se vuelven a abrir, el `.deb` se instala después de que el sistema pida tu contraseña. Si no es posible (por ejemplo, la carpeta de la app no admite escritura), se abre la página de la versión; con Homebrew ejecuta `brew upgrade --cask allstreams`.
+- **macOS, el `.deb` y el `.exe` portátil** también se actualizan dentro de la aplicación: se descarga el nuevo paquete; la app de macOS y el `.exe` se reemplazan al cerrar la aplicación y se vuelven a abrir (en una carpeta sin permiso de escritura el sistema pide una contraseña de administrador; una app abierta directamente desde Descargas se instala en Aplicaciones), el `.deb` se instala después de que el sistema pida tu contraseña. Si una actualización no se puede instalar, la app ofrece Reintentar o la página de descarga; con Homebrew también puedes ejecutar `brew upgrade --cask allstreams`.
 - La **lista de sitios** se actualiza en todas las plataformas sin una nueva versión (consulta [Sitios](#sitios)).
 
 ---

@@ -341,9 +341,9 @@ Aplikasi macOS belum dinotarisasi: jika macOS mengatakan aplikasi rusak, jalanka
 
 ## Pembaruan
 
-- Saat mulai dan sekali sehari, aplikasi menanyakan rilis terbaru ke GitHub (dapat dimatikan di Pengaturan → Pembaruan; "Periksa pembaruan" di sana, di Tentang, dan di menu langsung memeriksa). Pemberitahuannya menampilkan catatan rilis dan menawarkan Unduh / Nanti / Lewati versi ini.
+- Saat mulai dan sekali sehari, aplikasi menanyakan rilis terbaru ke GitHub (dapat dimatikan di Pengaturan → Pembaruan; "Periksa pembaruan" di sana, di Tentang, dan di menu langsung memeriksa). Pemberitahuannya menampilkan catatan rilis dan menawarkan Perbarui / Nanti / Lewati versi ini / Halaman unduhan.
 - **Penginstal Windows dan AppImage Linux** mengunduh pembaruan di latar belakang dan memasangnya saat dimulai ulang.
-- **macOS, `.deb`, dan `.exe` portabel** juga diperbarui di dalam aplikasi: paket baru diunduh; aplikasi macOS dan `.exe` diganti saat aplikasi ditutup lalu dibuka lagi, `.deb` dipasang setelah sistem meminta kata sandi Anda. Jika tidak memungkinkan (misalnya folder aplikasi tidak dapat ditulisi), halaman rilis dibuka; dengan Homebrew jalankan `brew upgrade --cask allstreams`.
+- **macOS, `.deb`, dan `.exe` portabel** juga diperbarui di dalam aplikasi: paket baru diunduh; aplikasi macOS dan `.exe` diganti saat aplikasi ditutup lalu dibuka lagi (untuk folder yang tidak dapat ditulisi, sistem meminta kata sandi administrator; aplikasi yang dijalankan langsung dari Unduhan dipasang ke Aplikasi), `.deb` dipasang setelah sistem meminta kata sandi Anda. Jika pembaruan tidak dapat dipasang, aplikasi menawarkan Coba lagi atau halaman unduhan; dengan Homebrew Anda juga dapat menjalankan `brew upgrade --cask allstreams`.
 - **Daftar situs** diperbarui di semua platform tanpa versi baru (lihat [Situs](#situs)).
 
 ---

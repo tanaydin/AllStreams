@@ -341,9 +341,9 @@ macOS uygulaması henüz noter onaylı (notarized) değil: macOS uygulamanın ha
 
 ## Güncellemeler
 
-- Uygulama açılışta ve günde bir kez GitHub'a en son sürümü sorar (Ayarlar → Güncellemeler'den kapatılabilir; oradaki, Hakkında penceresindeki ve menüdeki “Güncellemeleri denetle” hemen denetler). Bildirim sürüm notlarını gösterir ve İndir / Sonra / Bu sürümü atla seçeneklerini sunar.
+- Uygulama açılışta ve günde bir kez GitHub'a en son sürümü sorar (Ayarlar → Güncellemeler'den kapatılabilir; oradaki, Hakkında penceresindeki ve menüdeki “Güncellemeleri denetle” hemen denetler). Bildirim sürüm notlarını gösterir ve Güncelle / Sonra / Bu sürümü atla / İndirme sayfası seçeneklerini sunar.
 - **Windows kurulum sürümü ve Linux AppImage** güncellemeyi arka planda indirir ve yeniden başlatınca kurar.
-- **macOS, `.deb` ve taşınabilir `.exe`** de uygulamanın içinden güncellenir: yeni paket indirilir; macOS uygulaması ve `.exe` uygulama kapanınca değiştirilip yeniden açılır, `.deb` sistem parolanı sorduktan sonra kurulur. Bu mümkün değilse (örneğin uygulama klasörüne yazılamıyorsa) sürüm sayfası açılır; Homebrew ile `brew upgrade --cask allstreams` çalıştırın.
+- **macOS, `.deb` ve taşınabilir `.exe`** de uygulamanın içinden güncellenir: yeni paket indirilir; macOS uygulaması ve `.exe` uygulama kapanınca değiştirilip yeniden açılır (yazma izni olmayan bir klasörde sistem yönetici parolası sorar; doğrudan İndirilenler'den çalıştırılan uygulama Uygulamalar klasörüne kurulur), `.deb` sistem parolanı sorduktan sonra kurulur. Güncelleme kurulamazsa uygulama Tekrar dene ya da indirme sayfası seçeneklerini sunar; Homebrew ile `brew upgrade --cask allstreams` da çalıştırabilirsiniz.
 - **Site listesi** her platformda yeni sürüm gerektirmeden güncellenir (bkz. [Siteler](#siteler)).
 
 ---

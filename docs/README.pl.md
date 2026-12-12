@@ -341,9 +341,9 @@ Aplikacja dla macOS nie jest jeszcze notaryzowana: jeśli macOS zgłasza, że je
 
 ## Aktualizacje
 
-- Przy starcie i raz dziennie aplikacja pyta GitHuba o najnowsze wydanie (można to wyłączyć w Ustawienia → Aktualizacje; „Sprawdź aktualizacje” tam, w oknie O programie i w menu sprawdza od razu). Okno pokazuje informacje o wydaniu i oferuje Pobierz / Później / Pomiń tę wersję.
+- Przy starcie i raz dziennie aplikacja pyta GitHuba o najnowsze wydanie (można to wyłączyć w Ustawienia → Aktualizacje; „Sprawdź aktualizacje” tam, w oknie O programie i w menu sprawdza od razu). Okno pokazuje informacje o wydaniu i oferuje Aktualizuj / Później / Pomiń tę wersję / Strona pobierania.
 - **Instalator Windows i AppImage dla Linuksa** pobierają aktualizację w tle i instalują ją przy ponownym uruchomieniu.
-- **macOS, `.deb` i przenośny `.exe`** też aktualizują się w aplikacji: nowy pakiet jest pobierany; aplikacja macOS i `.exe` są podmieniane po zamknięciu aplikacji i uruchamiane ponownie, a `.deb` jest instalowany po podaniu hasła w oknie systemu. Jeśli to niemożliwe (np. folder aplikacji jest tylko do odczytu), otwiera się strona wydania; z Homebrew uruchom `brew upgrade --cask allstreams`.
+- **macOS, `.deb` i przenośny `.exe`** też aktualizują się w aplikacji: nowy pakiet jest pobierany; aplikacja macOS i `.exe` są podmieniane po zamknięciu aplikacji i uruchamiane ponownie (w folderze bez prawa zapisu system prosi o hasło administratora; aplikacja uruchomiona prosto z Pobranych jest instalowana w Aplikacjach), a `.deb` jest instalowany po podaniu hasła w oknie systemu. Jeśli aktualizacji nie da się zainstalować, aplikacja proponuje Spróbuj ponownie lub stronę pobierania; z Homebrew możesz też uruchomić `brew upgrade --cask allstreams`.
 - **Lista witryn** aktualizuje się na każdej platformie bez nowej wersji (zobacz [Witryny](#witryny)).
 
 ---

@@ -341,9 +341,9 @@ Die macOS-App ist noch nicht notarisiert: Meldet macOS, sie sei beschädigt, fü
 
 ## Updates
 
-- Beim Start und einmal täglich fragt die App GitHub nach dem neuesten Release (unter Einstellungen → Updates abschaltbar; „Nach Updates suchen“ dort, im Fenster „Über“ und im Menü prüft sofort). Der Hinweis zeigt die Versionshinweise und bietet Herunterladen / Später / Diese Version überspringen an.
+- Beim Start und einmal täglich fragt die App GitHub nach dem neuesten Release (unter Einstellungen → Updates abschaltbar; „Nach Updates suchen“ dort, im Fenster „Über“ und im Menü prüft sofort). Der Hinweis zeigt die Versionshinweise und bietet Aktualisieren / Später / Diese Version überspringen / Download-Seite an.
 - **Windows-Installer und Linux-AppImage** laden das Update im Hintergrund herunter und installieren es beim Neustart.
-- **macOS, `.deb` und die portable `.exe`** aktualisieren sich ebenfalls in der App: Das neue Paket wird heruntergeladen; die macOS-App und die `.exe` werden beim Beenden ersetzt und neu gestartet, das `.deb` wird installiert, nachdem das System nach deinem Passwort gefragt hat. Geht das nicht (etwa weil der App-Ordner nicht beschreibbar ist), öffnet sich die Release-Seite; mit Homebrew `brew upgrade --cask allstreams` ausführen.
+- **macOS, `.deb` und die portable `.exe`** aktualisieren sich ebenfalls in der App: Das neue Paket wird heruntergeladen; die macOS-App und die `.exe` werden beim Beenden ersetzt und neu gestartet (bei einem nicht beschreibbaren Ordner fragt das System nach einem Administratorpasswort; eine direkt aus „Downloads“ gestartete App wird in „Programme“ installiert), das `.deb` wird installiert, nachdem das System nach deinem Passwort gefragt hat. Lässt sich ein Update nicht installieren, bietet die App „Erneut versuchen“ oder die Download-Seite an; mit Homebrew geht auch `brew upgrade --cask allstreams`.
 - Die **Website-Liste** aktualisiert sich auf jeder Plattform ohne neue Version (siehe [Websites](#websites)).
 
 ---

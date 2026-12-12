@@ -341,9 +341,9 @@ A macOS-alkalmazás még nincs hitelesítve (notarizálva): ha a macOS azt jelzi
 
 ## Frissítések
 
-- Indításkor és naponta egyszer az alkalmazás lekérdezi a GitHubtól a legújabb kiadást (ez a Beállítások → Frissítések alatt kikapcsolható; az ottani, a Névjegy ablakban és a menüben található „Frissítések keresése” azonnal ellenőriz). Az értesítés megmutatja a kiadási megjegyzéseket, és felkínálja a Letöltés / Később / Verzió kihagyása lehetőséget.
+- Indításkor és naponta egyszer az alkalmazás lekérdezi a GitHubtól a legújabb kiadást (ez a Beállítások → Frissítések alatt kikapcsolható; az ottani, a Névjegy ablakban és a menüben található „Frissítések keresése” azonnal ellenőriz). Az értesítés megmutatja a kiadási megjegyzéseket, és felkínálja a Frissítés / Később / Verzió kihagyása / Letöltési oldal lehetőséget.
 - A **Windows-telepítő és a Linux AppImage** a háttérben letölti a frissítést, és újraindításkor telepíti.
-- **A macOS, a `.deb` és a hordozható `.exe`** is az alkalmazáson belül frissül: az új csomag letöltődik; a macOS-alkalmazás és az `.exe` kilépéskor cserélődik, majd újraindul, a `.deb` pedig a rendszer jelszókérése után települ. Ha ez nem lehetséges (például az alkalmazás mappája nem írható), a kiadási oldal nyílik meg; Homebrew esetén futtasd: `brew upgrade --cask allstreams`.
+- **A macOS, a `.deb` és a hordozható `.exe`** is az alkalmazáson belül frissül: az új csomag letöltődik; a macOS-alkalmazás és az `.exe` kilépéskor cserélődik, majd újraindul (nem írható mappánál a rendszer rendszergazdai jelszót kér; a Letöltések mappából közvetlenül futtatott alkalmazás az Alkalmazások mappába települ), a `.deb` pedig a rendszer jelszókérése után települ. Ha egy frissítés nem telepíthető, az alkalmazás az Újra vagy a letöltési oldal lehetőséget kínálja; Homebrew esetén a `brew upgrade --cask allstreams` is működik.
 - A **webhelylista** minden platformon új verzió nélkül frissül (lásd [Webhelyek](#webhelyek)).
 
 ---

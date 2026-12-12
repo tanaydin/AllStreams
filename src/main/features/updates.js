@@ -5,7 +5,8 @@
 //   - Windows installer, Linux AppImage, signed macOS: electron-updater, installed on restart
 //   - unsigned macOS, the portable .exe, the .deb: services/self-update.js (the new package is
 //     downloaded; the app / .exe is swapped after quitting, the .deb installed with pkexec)
-// If that is not possible here or fails, the release page is opened instead.
+// The release page opens only when the user picks "Download page" (in the prompt, or after a
+// failed install next to "Try again").
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -69,7 +70,25 @@ function registerUpdates({ ui }) {
 
   const toast = (text) => { if (!ui.win.isDestroyed()) ui.toToolbar('toast', { text, ms: 6000 }); };
 
-  // Download in the background, then offer to restart; any failure falls back to the release page
+  // The install did not work: try again, or (the user's choice) the download page
+  const failed = async (e) => {
+    console.error('Update could not be installed:', e && e.message);
+    installing = false;
+    if (ui.win.isDestroyed()) return;
+    const { response } = await dialog.showMessageBox(ui.win, {
+      type: 'warning',
+      title: 'AllStreams',
+      message: t('updateInstallFailed'),
+      detail: String((e && e.message) || ''),
+      buttons: [t('updateRetry'), t('updateOpenPage'), t('updateLater')],
+      defaultId: 0,
+      cancelId: 2,
+    });
+    if (response === 0) getUpdate();
+    if (response === 1) openPage();
+  };
+
+  // Download in the background, then offer to restart
   const install = async () => {
     if (installing) return;
     installing = true;
@@ -94,10 +113,7 @@ function registerUpdates({ ui }) {
       });
       if (response === 0) setImmediate(() => autoUpdater.quitAndInstall());
     } catch (e) {
-      console.error('Update could not be installed:', e && e.message);
-      installing = false;
-      toast(t('updateInstallFailed'));
-      openPage();
+      failed(e);
     }
   };
 
@@ -135,50 +151,51 @@ function registerUpdates({ ui }) {
         return;
       }
 
-      let script, runScript;
+      let runScript;
       if (kind === 'mac') {
-        const bundle = selfUpdate.appBundle(process.execPath);
-        const dir = path.dirname(bundle);
-        if (selfUpdate.translocated(bundle) || !writable(dir) || !writable(bundle)) throw new Error('the app folder is not writable');
-        const work = path.join(dir, '.AllStreams-update');
-        fs.rmSync(work, { recursive: true, force: true });
-        fs.mkdirSync(work);
+        // An app run straight from Downloads (read-only copy) is installed to Applications
+        const target = selfUpdate.macTarget(selfUpdate.appBundle(process.execPath));
+        const admin = !writable(path.dirname(target)) || (fs.existsSync(target) && !writable(target));
+        const work = fs.mkdtempSync(path.join(os.tmpdir(), 'allstreams-update-'));
         const zip = path.join(work, name);
         await download(url, zip);
         await run('ditto', ['-x', '-k', zip, work]);
         fs.rmSync(zip, { force: true });
         const found = fs.readdirSync(work).find((f) => f.endsWith('.app'));
         if (!found) throw new Error('no app in the download');
-        script = path.join(os.tmpdir(), 'allstreams-update.sh');
-        fs.writeFileSync(script, selfUpdate.macScript({ pid: process.pid, oldApp: bundle, newApp: path.join(work, found) }), { mode: 0o755 });
+        const swapFile = path.join(work, 'swap.sh');
+        fs.writeFileSync(swapFile, selfUpdate.macSwapScript({ oldApp: target, newApp: path.join(work, found) }), { mode: 0o755 });
+        const script = path.join(work, 'update.sh');
+        fs.writeFileSync(script, selfUpdate.macScript({ pid: process.pid, oldApp: target, swapFile, admin }), { mode: 0o755 });
         runScript = () => spawn('/bin/sh', [script], { detached: true, stdio: 'ignore' }).unref();
       } else {
         const target = process.env.PORTABLE_EXECUTABLE_FILE;
-        if (!writable(path.dirname(target))) throw new Error('the app folder is not writable');
-        const newExe = target + '.new';
+        // A folder the user cannot write to (Program Files): the swap runs after the UAC prompt
+        const elevate = !writable(path.dirname(target));
+        const newExe = elevate ? path.join(os.tmpdir(), name) : target + '.new';
         await download(url, newExe);
-        script = path.join(os.tmpdir(), 'allstreams-update.cmd');
+        const script = path.join(os.tmpdir(), 'allstreams-update.cmd');
         fs.writeFileSync(script, selfUpdate.portableScript({ target, newExe }));
-        runScript = () => spawn('cmd.exe', ['/c', script], { detached: true, stdio: 'ignore', windowsHide: true }).unref();
+        runScript = elevate
+          ? () => spawn('powershell.exe', selfUpdate.portableElevateArgs(script), { detached: true, stdio: 'ignore', windowsHide: true }).unref()
+          : () => spawn('cmd.exe', ['/c', script], { detached: true, stdio: 'ignore', windowsHide: true }).unref();
       }
       // The swap runs once the app has quit, now or whenever the user quits ("Later")
       app.once('will-quit', runScript);
       if (await askRestart(version)) setImmediate(() => app.quit());
     } catch (e) {
-      console.error('Update could not be installed:', e && e.message);
-      installing = false;
-      toast(t('updateInstallFailed'));
-      openPage();
+      failed(e);
     }
   };
 
+  // In the app by default; a package that cannot update itself says so and offers the page
   const getUpdate = () => {
     if (canSelfUpdate()) return install();
     const kind = packageKind();
-    return kind ? installPackage(kind) : openPage();
+    return kind ? installPackage(kind) : failed(new Error(t('updateNotHere')));
   };
 
-  // Download / Later / Skip this version
+  // Update / Later / Skip this version / Download page
   const prompt = async (latest) => {
     if (prompting || installing || ui.win.isDestroyed()) return;
     prompting = true;
@@ -188,12 +205,13 @@ function registerUpdates({ ui }) {
         title: 'AllStreams',
         message: fill(t('updateAvailable'), { version: latest.version }),
         detail: [fill(t('updateDetail'), { current: app.getVersion() }), notesText(latest.notes)].filter(Boolean).join('\n\n'),
-        buttons: [t('updateDownload'), t('updateLater'), t('updateSkip')],
+        buttons: [t('updateDownload'), t('updateLater'), t('updateSkip'), t('updateOpenPage')],
         defaultId: 0,
         cancelId: 1,
       });
       if (response === 0) getUpdate();
       if (response === 2) { settings.skippedVersion = latest.version; save(); }
+      if (response === 3) openPage();
     } finally {
       prompting = false;
     }

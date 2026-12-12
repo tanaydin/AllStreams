@@ -43,36 +43,68 @@ test('self-update: portable script swaps the .exe, then starts it', () => {
   assert.ok(s.includes('\r\n'));
 });
 
-// The macOS swap script is plain sh: run it for real on fake bundles (xattr and open stubbed)
-test('self-update: mac script waits for the app, swaps the bundle and opens it', { skip: process.platform === 'win32' }, async () => {
+// The macOS scripts are plain sh: run them for real on fake bundles. ditto, xattr, open and
+// osascript are stubbed (ditto copies; osascript runs the swap script it is given, as admin would).
+function macRig() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'allstreams-su-'));
   const bin = path.join(dir, 'bin'); fs.mkdirSync(bin);
-  for (const c of ['xattr', 'open']) fs.writeFileSync(path.join(bin, c), `#!/bin/sh\necho ${c} "$@" >> ${dir}/calls\n`, { mode: 0o755 });
-  const oldApp = path.join(dir, "My Apps", "AllStreams.app"), newApp = path.join(dir, 'upd', 'AllStreams.app');
-  fs.mkdirSync(oldApp, { recursive: true }); fs.writeFileSync(path.join(oldApp, 'v'), 'old');
-  fs.mkdirSync(newApp, { recursive: true }); fs.writeFileSync(path.join(newApp, 'v'), 'new');
+  const stub = (name, body) => fs.writeFileSync(path.join(bin, name), `#!/bin/sh\necho ${name} "$@" >> '${dir}/calls'\n${body}\n`, { mode: 0o755 });
+  stub('ditto', 'cp -R "$1" "$2"');
+  stub('xattr', '');
+  stub('open', '');
+  stub('osascript', 'for a; do last="$a"; done; /bin/sh "$last"');
+  const env = { ...process.env, PATH: bin + ':' + process.env.PATH };
+  const calls = () => (fs.existsSync(path.join(dir, 'calls')) ? fs.readFileSync(path.join(dir, 'calls'), 'utf8') : '');
+  return { dir, env, calls };
+}
+function macRun(rig, { pid, oldApp, newApp, admin }) {
+  const swapFile = path.join(rig.dir, 'swap.sh'), script = path.join(rig.dir, 'u.sh');
+  fs.writeFileSync(swapFile, u.macSwapScript({ oldApp, newApp }), { mode: 0o755 });
+  fs.writeFileSync(script, u.macScript({ pid, oldApp, swapFile, admin }), { mode: 0o755 });
+  return sh('/bin/sh', [script], { env: rig.env, timeout: 10000 }).then(() => ({ swapFile, script }));
+}
+const bundle = (p, v) => { fs.mkdirSync(p, { recursive: true }); fs.writeFileSync(path.join(p, 'v'), v); };
+
+test('self-update: mac script waits for the app, swaps the bundle and opens it', { skip: process.platform === 'win32' }, async () => {
+  const rig = macRig();
+  const oldApp = path.join(rig.dir, 'My Apps', 'AllStreams.app'), newApp = path.join(rig.dir, 'upd', 'AllStreams.app');
+  bundle(oldApp, 'old'); bundle(newApp, 'new');
   const sleeper = spawn('sleep', ['1']);
-  const script = path.join(dir, 'u.sh');
-  fs.writeFileSync(script, u.macScript({ pid: sleeper.pid, oldApp, newApp }), { mode: 0o755 });
   const t0 = Date.now();
-  await sh('/bin/sh', [script], { env: { ...process.env, PATH: bin + ':' + process.env.PATH }, timeout: 10000 });
+  const { swapFile, script } = await macRun(rig, { pid: sleeper.pid, oldApp, newApp, admin: false });
   assert.ok(Date.now() - t0 >= 700, 'waited for the app to quit');
   assert.equal(fs.readFileSync(path.join(oldApp, 'v'), 'utf8'), 'new');
-  assert.ok(!fs.existsSync(oldApp + '.old'));
-  assert.ok(!fs.existsSync(script), 'script removes itself');
-  assert.match(fs.readFileSync(path.join(dir, 'calls'), 'utf8'), /xattr -dr com\.apple\.quarantine .*AllStreams\.app\nopen .*AllStreams\.app/);
-  fs.rmSync(dir, { recursive: true, force: true });
+  assert.ok(!fs.existsSync(oldApp + '.old') && !fs.existsSync(newApp));
+  assert.ok(!fs.existsSync(script) && !fs.existsSync(swapFile), 'scripts remove themselves');
+  assert.doesNotMatch(rig.calls(), /osascript/);
+  assert.match(rig.calls(), /xattr -dr com\.apple\.quarantine .*AllStreams\.app\nopen .*AllStreams\.app/);
+  fs.rmSync(rig.dir, { recursive: true, force: true });
+});
+
+test('self-update: mac script asks for the admin password for a folder the user cannot write to', { skip: process.platform === 'win32' }, async () => {
+  const rig = macRig();
+  const oldApp = path.join(rig.dir, 'Applications', 'AllStreams.app'), newApp = path.join(rig.dir, 'upd', 'AllStreams.app');
+  bundle(oldApp, 'old'); bundle(newApp, 'new');
+  await macRun(rig, { pid: 999999, oldApp, newApp, admin: true });
+  assert.match(rig.calls(), /^osascript -e on run argv -e do shell script .* with administrator privileges -e end run .*swap\.sh$/m);
+  assert.equal(fs.readFileSync(path.join(oldApp, 'v'), 'utf8'), 'new');
+  fs.rmSync(rig.dir, { recursive: true, force: true });
 });
 
 test('self-update: mac script keeps the old app when the new one is missing', { skip: process.platform === 'win32' }, async () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'allstreams-su-'));
-  const bin = path.join(dir, 'bin'); fs.mkdirSync(bin);
-  for (const c of ['xattr', 'open']) fs.writeFileSync(path.join(bin, c), '#!/bin/sh\n', { mode: 0o755 });
-  const oldApp = path.join(dir, 'AllStreams.app');
-  fs.mkdirSync(oldApp); fs.writeFileSync(path.join(oldApp, 'v'), 'old');
-  const script = path.join(dir, 'u.sh');
-  fs.writeFileSync(script, u.macScript({ pid: 999999, oldApp, newApp: path.join(dir, 'missing.app') }), { mode: 0o755 });
-  await sh('/bin/sh', [script], { env: { ...process.env, PATH: bin + ':' + process.env.PATH }, timeout: 10000 });
+  const rig = macRig();
+  const oldApp = path.join(rig.dir, 'AllStreams.app');
+  bundle(oldApp, 'old');
+  await macRun(rig, { pid: 999999, oldApp, newApp: path.join(rig.dir, 'missing.app'), admin: false });
   assert.equal(fs.readFileSync(path.join(oldApp, 'v'), 'utf8'), 'old');
-  fs.rmSync(dir, { recursive: true, force: true });
+  assert.match(rig.calls(), /open .*AllStreams\.app/, 'the old app opens again');
+  fs.rmSync(rig.dir, { recursive: true, force: true });
+});
+
+test('self-update: an app run from Downloads is installed to Applications; elevated .exe swap', () => {
+  assert.equal(u.macTarget('/private/var/folders/x/AppTranslocation/ABC/d/AllStreams.app'), '/Applications/AllStreams.app');
+  assert.equal(u.macTarget('/Users/a/Apps/AllStreams.app'), '/Users/a/Apps/AllStreams.app');
+  const args = u.portableElevateArgs('C:\\Temp\\allstreams-update.cmd');
+  assert.equal(args[0], '-NoProfile');
+  assert.match(args[3], /Start-Process -FilePath cmd\.exe -ArgumentList '\/c "C:\\Temp\\allstreams-update\.cmd"' -Verb RunAs/);
 });

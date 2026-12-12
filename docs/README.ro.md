@@ -341,9 +341,9 @@ Aplicația pentru macOS nu este încă notarizată: dacă macOS spune că este d
 
 ## Actualizări
 
-- La pornire și o dată pe zi, aplicația cere de la GitHub cea mai recentă versiune (se poate dezactiva din Setări → Actualizări; „Caută actualizări” de acolo, din Despre și din meniu verifică imediat). Notificarea arată notele de versiune și oferă Descarcă / Mai târziu / Omite această versiune.
+- La pornire și o dată pe zi, aplicația cere de la GitHub cea mai recentă versiune (se poate dezactiva din Setări → Actualizări; „Caută actualizări” de acolo, din Despre și din meniu verifică imediat). Notificarea arată notele de versiune și oferă Actualizează / Mai târziu / Omite această versiune / Pagina de descărcare.
 - **Programul de instalare pentru Windows și AppImage-ul pentru Linux** descarcă actualizarea în fundal și o instalează la repornire.
-- **macOS, `.deb` și `.exe`-ul portabil** se actualizează și ele în aplicație: noul pachet este descărcat; aplicația macOS și `.exe`-ul sunt înlocuite la închidere și repornite, iar `.deb`-ul este instalat după ce sistemul îți cere parola. Dacă nu se poate (de exemplu, folderul aplicației nu permite scrierea), se deschide pagina versiunii; cu Homebrew rulează `brew upgrade --cask allstreams`.
+- **macOS, `.deb` și `.exe`-ul portabil** se actualizează și ele în aplicație: noul pachet este descărcat; aplicația macOS și `.exe`-ul sunt înlocuite la închidere și repornite (pentru un folder fără drept de scriere, sistemul cere o parolă de administrator; o aplicație pornită direct din Descărcări este instalată în Aplicații), iar `.deb`-ul este instalat după ce sistemul îți cere parola. Dacă o actualizare nu se poate instala, aplicația oferă Încearcă din nou sau pagina de descărcare; cu Homebrew poți rula și `brew upgrade --cask allstreams`.
 - **Lista de site-uri** se actualizează pe toate platformele fără o versiune nouă (vezi [Site-uri](#site-uri)).
 
 ---

@@ -341,9 +341,9 @@ O app para macOS ainda não é notarizado: se o macOS disser que ele está danif
 
 ## Atualizações
 
-- Na inicialização e uma vez por dia, o app consulta o GitHub em busca da versão mais recente (Configurações → Atualizações permite desativar isso; "Procurar atualizações" ali, em Sobre e no menu verifica na hora). O aviso mostra as notas da versão e oferece Baixar / Mais tarde / Ignorar esta versão.
+- Na inicialização e uma vez por dia, o app consulta o GitHub em busca da versão mais recente (Configurações → Atualizações permite desativar isso; "Procurar atualizações" ali, em Sobre e no menu verifica na hora). O aviso mostra as notas da versão e oferece Atualizar / Mais tarde / Ignorar esta versão / Página de download.
 - **O instalador do Windows e o AppImage do Linux** baixam a atualização em segundo plano e a instalam ao reiniciar.
-- **macOS, `.deb` e o `.exe` portátil** também se atualizam dentro do app: o novo pacote é baixado; o app do macOS e o `.exe` são substituídos quando o app fecha e abrem de novo, o `.deb` é instalado depois que o sistema pede sua senha. Se não for possível (por exemplo, a pasta do app não permite gravação), a página da versão é aberta; com Homebrew execute `brew upgrade --cask allstreams`.
+- **macOS, `.deb` e o `.exe` portátil** também se atualizam dentro do app: o novo pacote é baixado; o app do macOS e o `.exe` são substituídos quando o app fecha e abrem de novo (numa pasta sem permissão de gravação o sistema pede uma senha de administrador; um app aberto direto de Downloads é instalado em Aplicativos), o `.deb` é instalado depois que o sistema pede sua senha. Se uma atualização não puder ser instalada, o app oferece Tentar novamente ou a página de download; com Homebrew você também pode executar `brew upgrade --cask allstreams`.
 - A **lista de sites** é atualizada em todas as plataformas sem uma nova versão (veja [Sites](#sites)).
 
 ---

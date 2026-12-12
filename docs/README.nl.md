@@ -341,9 +341,9 @@ De macOS-app is nog niet genotariseerd: als macOS meldt dat hij beschadigd is, v
 
 ## Updates
 
-- Bij het opstarten en eenmaal per dag vraagt de app GitHub naar de nieuwste release (Instellingen → Updates kan dit uitzetten; "Zoeken naar updates" daar, in Over en in het menu controleert meteen). De melding toont de release-opmerkingen en biedt Downloaden / Later / Deze versie overslaan.
+- Bij het opstarten en eenmaal per dag vraagt de app GitHub naar de nieuwste release (Instellingen → Updates kan dit uitzetten; "Zoeken naar updates" daar, in Over en in het menu controleert meteen). De melding toont de release-opmerkingen en biedt Bijwerken / Later / Deze versie overslaan / Downloadpagina.
 - **Het Windows-installatieprogramma en de Linux-AppImage** downloaden de update op de achtergrond en installeren hem bij het herstarten.
-- **macOS, `.deb` en de draagbare `.exe`** worden ook in de app bijgewerkt: het nieuwe pakket wordt gedownload; de macOS-app en de `.exe` worden bij het afsluiten vervangen en opnieuw gestart, de `.deb` wordt geïnstalleerd nadat het systeem om je wachtwoord vraagt. Lukt dat niet (bijvoorbeeld omdat de app-map niet beschrijfbaar is), dan opent de releasepagina; met Homebrew voer je `brew upgrade --cask allstreams` uit.
+- **macOS, `.deb` en de draagbare `.exe`** worden ook in de app bijgewerkt: het nieuwe pakket wordt gedownload; de macOS-app en de `.exe` worden bij het afsluiten vervangen en opnieuw gestart (bij een map zonder schrijfrechten vraagt het systeem om een beheerderswachtwoord; een app die rechtstreeks uit Downloads draait, wordt in Apps geïnstalleerd), de `.deb` wordt geïnstalleerd nadat het systeem om je wachtwoord vraagt. Lukt het installeren niet, dan biedt de app Opnieuw proberen of de downloadpagina aan; met Homebrew kan ook `brew upgrade --cask allstreams`.
 - De **sitelijst** wordt op elk platform bijgewerkt zonder nieuwe versie (zie [Sites](#sites)).
 
 ---

@@ -341,9 +341,9 @@ L'app per macOS non è ancora notarizzata: se macOS dice che è danneggiata, ese
 
 ## Aggiornamenti
 
-- All'avvio e una volta al giorno l'app chiede a GitHub l'ultima release (si può disattivare in Impostazioni → Aggiornamenti; «Cerca aggiornamenti» lì, in Informazioni e nel menu controlla subito). L'avviso mostra le note di rilascio e offre Scarica / Più tardi / Salta questa versione.
+- All'avvio e una volta al giorno l'app chiede a GitHub l'ultima release (si può disattivare in Impostazioni → Aggiornamenti; «Cerca aggiornamenti» lì, in Informazioni e nel menu controlla subito). L'avviso mostra le note di rilascio e offre Aggiorna / Più tardi / Salta questa versione / Pagina di download.
 - **L'installer di Windows e l'AppImage di Linux** scaricano l'aggiornamento in background e lo installano al riavvio.
-- **macOS, il `.deb` e l’`.exe` portatile** si aggiornano anch’essi nell’app: il nuovo pacchetto viene scaricato; l’app macOS e l’`.exe` vengono sostituiti alla chiusura e riaperti, il `.deb` viene installato dopo che il sistema chiede la password. Se non è possibile (ad esempio la cartella dell’app non è scrivibile) si apre la pagina della versione; con Homebrew esegui `brew upgrade --cask allstreams`.
+- **macOS, il `.deb` e l’`.exe` portatile** si aggiornano anch’essi nell’app: il nuovo pacchetto viene scaricato; l’app macOS e l’`.exe` vengono sostituiti alla chiusura e riaperti (per una cartella non scrivibile il sistema chiede una password di amministratore; un’app avviata direttamente da Download viene installata in Applicazioni), il `.deb` viene installato dopo che il sistema chiede la password. Se un aggiornamento non si installa, l’app propone Riprova o la pagina di download; con Homebrew puoi anche eseguire `brew upgrade --cask allstreams`.
 - L'**elenco dei siti** si aggiorna su tutte le piattaforme senza una nuova versione (vedi [Siti](#siti)).
 
 ---

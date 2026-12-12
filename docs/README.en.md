@@ -341,9 +341,9 @@ The macOS app is not notarized yet: if macOS says it is damaged, run `xattr -dr 
 
 ## Updates
 
-- At startup and once a day the app asks GitHub for the latest release (Settings → Updates can turn this off; "Check for updates" there, in About and in the menu checks at once). The prompt shows the release notes and offers Download / Later / Skip this version.
+- At startup and once a day the app asks GitHub for the latest release (Settings → Updates can turn this off; "Check for updates" there, in About and in the menu checks at once). The prompt shows the release notes and offers Update / Later / Skip this version / Download page.
 - **Windows installer and Linux AppImage** download the update in the background and install it on restart.
-- **macOS, `.deb` and the portable `.exe`** update in the app too: the new package is downloaded; the macOS app and the `.exe` are replaced when the app quits and it starts again, the `.deb` is installed after the system asks for your password. If that is not possible (for example, the app folder is not writable), the release page opens; with Homebrew run `brew upgrade --cask allstreams`.
+- **macOS, `.deb` and the portable `.exe`** update in the app too: the new package is downloaded; the macOS app and the `.exe` are replaced when the app quits and start again (for a folder you cannot write to, the system asks for an administrator password; an app run straight from Downloads is installed to Applications), the `.deb` is installed after the system asks for your password. If an update cannot be installed, the app offers Try again or the download page; with Homebrew you can also run `brew upgrade --cask allstreams`.
 - The **site list** updates on every platform without a new version (see [Sites](#sites)).
 
 ---

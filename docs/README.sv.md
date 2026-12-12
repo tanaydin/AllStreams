@@ -341,9 +341,9 @@ macOS-appen är ännu inte notariserad: om macOS säger att den är skadad, kör
 
 ## Uppdateringar
 
-- Vid start och en gång om dagen frågar appen GitHub efter den senaste versionen (Inställningar → Uppdateringar kan stänga av detta; "Sök efter uppdateringar" där, i Om och i menyn söker direkt). Dialogen visar versionsinformationen och erbjuder Ladda ner / Senare / Hoppa över den här versionen.
+- Vid start och en gång om dagen frågar appen GitHub efter den senaste versionen (Inställningar → Uppdateringar kan stänga av detta; "Sök efter uppdateringar" där, i Om och i menyn söker direkt). Dialogen visar versionsinformationen och erbjuder Uppdatera / Senare / Hoppa över den här versionen / Nedladdningssida.
 - **Windows-installationsprogrammet och Linux-AppImage** laddar ner uppdateringen i bakgrunden och installerar den vid omstart.
-- **macOS, `.deb` och den portabla `.exe`-filen** uppdateras också i appen: det nya paketet laddas ned; macOS-appen och `.exe`-filen byts ut när appen avslutas och startas igen, `.deb` installeras efter att systemet frågat efter ditt lösenord. Om det inte går (till exempel om appmappen inte är skrivbar) öppnas versionssidan; med Homebrew kör du `brew upgrade --cask allstreams`.
+- **macOS, `.deb` och den portabla `.exe`-filen** uppdateras också i appen: det nya paketet laddas ned; macOS-appen och `.exe`-filen byts ut när appen avslutas och startas igen (för en mapp utan skrivrätt frågar systemet efter ett administratörslösenord; en app som körs direkt från Hämtade filer installeras i Program), `.deb` installeras efter att systemet frågat efter ditt lösenord. Om en uppdatering inte kan installeras erbjuder appen Försök igen eller nedladdningssidan; med Homebrew kan du också köra `brew upgrade --cask allstreams`.
 - **Sajtlistan** uppdateras på alla plattformar utan en ny version (se [Sajter](#sajter)).
 
 ---

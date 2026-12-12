@@ -341,9 +341,9 @@ L'application macOS n'est pas encore notarisée : si macOS indique qu'elle est e
 
 ## Mises à jour
 
-- Au démarrage puis une fois par jour, l'application demande à GitHub la dernière version (désactivable dans Paramètres → Mises à jour ; « Rechercher des mises à jour » à cet endroit, dans À propos et dans le menu vérifie immédiatement). La fenêtre affiche les notes de version et propose Télécharger / Plus tard / Ignorer cette version.
+- Au démarrage puis une fois par jour, l'application demande à GitHub la dernière version (désactivable dans Paramètres → Mises à jour ; « Rechercher des mises à jour » à cet endroit, dans À propos et dans le menu vérifie immédiatement). La fenêtre affiche les notes de version et propose Mettre à jour / Plus tard / Ignorer cette version / Page de téléchargement.
 - **L'installateur Windows et l'AppImage Linux** téléchargent la mise à jour en arrière-plan et l'installent au redémarrage.
-- **macOS, le `.deb` et le `.exe` portable** se mettent aussi à jour dans l’application : le nouveau paquet est téléchargé ; l’app macOS et le `.exe` sont remplacés à la fermeture puis relancés, le `.deb` est installé après la demande de mot de passe du système. Si ce n’est pas possible (par exemple dossier de l’app non modifiable), la page de la version s’ouvre ; avec Homebrew, lancez `brew upgrade --cask allstreams`.
+- **macOS, le `.deb` et le `.exe` portable** se mettent aussi à jour dans l’application : le nouveau paquet est téléchargé ; l’app macOS et le `.exe` sont remplacés à la fermeture puis relancés (pour un dossier non modifiable, le système demande un mot de passe administrateur ; une app lancée directement depuis Téléchargements est installée dans Applications), le `.deb` est installé après la demande de mot de passe du système. Si une mise à jour ne peut pas être installée, l’app propose Réessayer ou la page de téléchargement ; avec Homebrew, `brew upgrade --cask allstreams` fonctionne aussi.
 - La **liste des sites** se met à jour sur toutes les plateformes sans nouvelle version (voir [Sites](#sites)).
 
 ---

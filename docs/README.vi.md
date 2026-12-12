@@ -341,9 +341,9 @@ chmod +x AllStreams-*-linux-x86_64.AppImage
 
 ## Cập nhật
 
-- Khi khởi động và mỗi ngày một lần, ứng dụng hỏi GitHub về bản phát hành mới nhất (có thể tắt trong Cài đặt → Cập nhật; nút "Kiểm tra cập nhật" ở đó, trong Giới thiệu và trong menu sẽ kiểm tra ngay). Thông báo hiển thị ghi chú phát hành và đưa ra các lựa chọn Tải xuống / Để sau / Bỏ qua phiên bản này.
+- Khi khởi động và mỗi ngày một lần, ứng dụng hỏi GitHub về bản phát hành mới nhất (có thể tắt trong Cài đặt → Cập nhật; nút "Kiểm tra cập nhật" ở đó, trong Giới thiệu và trong menu sẽ kiểm tra ngay). Thông báo hiển thị ghi chú phát hành và đưa ra các lựa chọn Cập nhật / Để sau / Bỏ qua phiên bản này / Trang tải xuống.
 - **Trình cài đặt Windows và Linux AppImage** tải bản cập nhật ở chế độ nền và cài đặt khi khởi động lại.
-- **macOS, `.deb` và `.exe` di động** cũng được cập nhật trong ứng dụng: gói mới được tải về; ứng dụng macOS và `.exe` được thay khi ứng dụng thoát rồi mở lại, `.deb` được cài sau khi hệ thống hỏi mật khẩu. Nếu không thể (ví dụ thư mục ứng dụng không ghi được), trang phát hành sẽ mở; với Homebrew hãy chạy `brew upgrade --cask allstreams`.
+- **macOS, `.deb` và `.exe` di động** cũng được cập nhật trong ứng dụng: gói mới được tải về; ứng dụng macOS và `.exe` được thay khi ứng dụng thoát rồi mở lại (với thư mục không có quyền ghi, hệ thống sẽ hỏi mật khẩu quản trị; ứng dụng chạy thẳng từ Downloads sẽ được cài vào Applications), `.deb` được cài sau khi hệ thống hỏi mật khẩu. Nếu không cài được bản cập nhật, ứng dụng đưa ra lựa chọn Thử lại hoặc trang tải xuống; với Homebrew bạn cũng có thể chạy `brew upgrade --cask allstreams`.
 - **Danh sách trang** được cập nhật trên mọi nền tảng mà không cần phiên bản mới (xem [Các trang](#các-trang)).
 
 ---
