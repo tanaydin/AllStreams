@@ -1,7 +1,11 @@
 const { contextBridge, ipcRenderer } = require('electron');
 contextBridge.exposeInMainWorld('api', {
   sites: () => ipcRenderer.invoke('sites'),
-  openSite: (i) => ipcRenderer.send('open-site', i),
+  openSite: (i, opts) => ipcRenderer.send('open-site', i, opts),
+  // Tabs
+  tabNew: () => ipcRenderer.send('tab-new'),
+  tabClose: (id) => ipcRenderer.send('tab-close', id),
+  tabSwitch: (id) => ipcRenderer.send('tab-switch', id),
   nav: (cmd) => ipcRenderer.send('nav', cmd),
   siteStep: (d) => ipcRenderer.send('site-step', d),
   onFocusToolbarSearch: (cb) => ipcRenderer.on('focus-toolbar-search', () => cb()),
@@ -17,6 +21,7 @@ contextBridge.exposeInMainWorld('api', {
   openSettings: () => ipcRenderer.send('open-settings'),
   getSettings: () => ipcRenderer.invoke('settings'),
   setSetting: (key, value) => ipcRenderer.send('set-setting', key, value),
+  setSettingChecked: (key, value) => ipcRenderer.invoke('set-setting-checked', key, value),
   closeWindow: () => ipcRenderer.send('close-window'),
   // About
   openAbout: () => ipcRenderer.send('open-about'),
@@ -33,7 +38,7 @@ contextBridge.exposeInMainWorld('api', {
   searchForget: (key) => ipcRenderer.send('search-forget', key),
   onSearchRecent: (cb) => ipcRenderer.on('search-recent', (_e, list) => cb(list)),
   searchStop: () => ipcRenderer.send('search-stop'),
-  openResult: (site, url) => ipcRenderer.send('open-result', site, url),
+  openResult: (site, url, opts) => ipcRenderer.send('open-result', site, url, opts),
   favorites: () => ipcRenderer.invoke('favorites'),
   onSearchBegin: (cb) => ipcRenderer.on('search-begin', (_e, p) => cb(p)),
   onSearchResult: (cb) => ipcRenderer.on('search-result', (_e, p) => cb(p)),
@@ -45,7 +50,7 @@ contextBridge.exposeInMainWorld('api', {
   onLibrary: (cb) => ipcRenderer.on('library', (_e, d) => cb(d)),
   itemMenu: (item) => ipcRenderer.send('item-menu', item),
   pageMenu: () => ipcRenderer.send('page-menu'),
-  openItem: (item, playlistId) => ipcRenderer.send('open-item', item, playlistId),
+  openItem: (item, playlistId, opts) => ipcRenderer.send('open-item', item, playlistId, opts),
   playlistStep: (d) => ipcRenderer.send('playlist-step', d),
   // Site health
   healthInfo: () => ipcRenderer.invoke('health-info'),
@@ -120,4 +125,8 @@ contextBridge.exposeInMainWorld('api', {
   libraryAction: (action, args) => ipcRenderer.send('library-action', action, args),
   watchlistImport: () => ipcRenderer.invoke('watchlist-import'),
   watchlistOpen: (id) => ipcRenderer.send('watchlist-open', id),
+  // Anime list sync (AniList, MyAnimeList)
+  animeAccounts: () => ipcRenderer.invoke('anime-accounts'),
+  animeConnect: (service) => ipcRenderer.invoke('anime-connect', service),
+  animeDisconnect: (service) => ipcRenderer.invoke('anime-disconnect', service),
 });

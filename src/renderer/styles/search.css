@@ -61,6 +61,14 @@
   &.on:hover:not(:disabled) { background: var(--accent-hover); }
 }
 
+/* Recent searches: × deletes one */
+.recent-chip { display: inline-flex; align-items: center; gap: 4px; padding-inline-end: 4px; }
+.chip-del {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px; border-radius: 50%; font-size: 14px; line-height: 1; opacity: .6;
+  &:hover { opacity: 1; background: rgba(127, 127, 127, .3); }
+}
+
 /* ==================== Search: view switch and merged titles ==================== */
 
 .view-switch { display: flex; gap: 4px; }

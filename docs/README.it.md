@@ -35,6 +35,7 @@ Basato su Electron; funziona su Linux, Windows e macOS. L'elenco dei siti è com
 | 🎞️ **Scopri** | Film e serie di tendenza, popolari, nuovi e più votati da TMDB, più suggerimenti basati su ciò che hai guardato. |
 | 🔎 **Cerca su tutti i siti** | Cerca un film o una serie su centinaia di siti contemporaneamente; i risultati sono mostrati per sito o uniti per titolo, con filtri per anno, tipo e genere. |
 | 📍 **Dove guardarlo** | Scegli una corrispondenza TMDB e vedi in tempo reale quali siti hanno quel film, incluse altre versioni e seguiti, oltre ai servizi di streaming ufficiali che lo offrono nel tuo paese. |
+| 🗂️ **Schede** | Tieni aperti più siti o film fianco a fianco; clic centrale o `Ctrl`+clic su un risultato per aprirlo in una nuova scheda. |
 | ⌨️ **Tavolozza comandi** | `Ctrl+P` trova qualsiasi sito, film salvato, playlist, voce della cronologia, profilo o comando digitando poche lettere. |
 | ⏯️ **Riprendi da dove avevi interrotto** | Ogni film/episodio guardato viene registrato, la posizione del video è salvata ogni 5 secondi e ripristinata alla riapertura della pagina. |
 | 📚 **Libreria** | Lista Guarda più tardi, playlist con elementi da siti diversi, le serie che segui, cronologia di visione e statistiche di visione. |
@@ -44,7 +45,11 @@ Basato su Electron; funziona su Linux, Windows e macOS. L'elenco dei siti è com
 | ⏩ **Salta le intro** | Clicca il pulsante «Salta intro» del sito stesso; `Ctrl+.` salta 85 secondi a mano. |
 | ✕ **Chiusura dei popup** | Chiude i popup del sito che si aprono da soli (benvenuto, Discord, nuovo dominio…); `Ctrl+Shift+X` chiude qualsiasi altro. |
 | 🎹 **Tasti multimediali** | I tasti riproduci/pausa, successivo e precedente della tastiera o delle cuffie controllano il video, anche con l'app in background. |
-| ⏭️ **Episodio successivo automatico** | Verso la fine di un episodio il successivo parte dopo un conto alla rovescia di 10 secondi. |
+| ⏭️ **Episodio successivo automatico** | Durante i titoli di coda l'episodio successivo parte dopo un conto alla rovescia di 10 secondi; se la pagina non ha un pulsante "successivo", viene provato l'indirizzo dell'episodio successivo. |
+| 🔊 **Amplificazione e livellamento del volume** | `Ctrl+↑` oltre il 100% amplifica i video troppo bassi fino al 300%; il livellamento alza i dialoghi bassi e abbassa le scene rumorose. |
+| 🎌 **Sincronizzazione lista anime** | Gli episodi finiti sui siti di anime vengono segnati come visti su AniList o MyAnimeList. |
+| 🌐 **DNS sicuro e proxy** | Il DNS over HTTPS (Cloudflare, Google, Quad9, AdGuard o un tuo server) aggira i blocchi a livello DNS; un proxy HTTP / SOCKS può trasportare il traffico dei siti. |
+| 🔗 **Link allstreams://** | Copia un link a qualsiasi pagina; aperto altrove, la apre in AllStreams in una nuova scheda. |
 | 🌙 **Timer di spegnimento** | Mette in pausa il video (o chiude l'app) dopo 15–120 minuti o alla fine del video corrente. |
 | ⭐ **Preferiti** | Apri i siti preferiti con un solo tasto: `Ctrl+1…9`. |
 | 🖼️ **Picture-in-picture e mini lettore** | Sposta il video in una finestra PiP, o riduci l'app a una piccola finestra sempre in primo piano. |
@@ -127,11 +132,14 @@ Il menu dell'applicazione è nascosto, ma tutte le sue scorciatoie funzionano. S
 
 | Scorciatoia | Azione |
 |---|---|
-| `Alt + ←` | Indietro |
+| `Alt + ←` | Indietro (all'inizio di una pagina aperta dai risultati di ricerca: torna ai risultati) |
 | `Alt + →` | Avanti |
 | `F5` | Ricarica |
 | `Ctrl + PageUp` | Sito precedente |
 | `Ctrl + PageDown` | Sito successivo |
+| `Ctrl + T` | Nuova scheda (con il sito corrente) |
+| `Ctrl + W` | Chiudi scheda |
+| `Ctrl + Tab` / `Ctrl + Shift + Tab` | Scheda successiva / precedente |
 | `F11` | Schermo intero |
 | `F12` | Strumenti per sviluppatori (DevTools; nascosti quando il controllo parentale è attivo) |
 
@@ -157,6 +165,7 @@ Il menu dell'applicazione è nascosto, ma tutte le sue scorciatoie funzionano. S
 | `Ctrl + Shift + S` | Timer di spegnimento |
 | `Ctrl + Shift + U` | Sottotitoli |
 | `Ctrl + Shift + X` | Chiudi il popup in primo piano |
+| `Ctrl + Shift + N` | Attiva / disattiva il livellamento del volume |
 
 ### Lettore video
 
@@ -165,7 +174,7 @@ Funzionano quando il sito ha il focus, sul video principale della pagina (anche 
 | Scorciatoia | Azione |
 |---|---|
 | `Ctrl + →` / `Ctrl + ←` | Avanti / indietro di 10 secondi |
-| `Ctrl + ↑` / `Ctrl + ↓` | Alza / abbassa il volume |
+| `Ctrl + ↑` / `Ctrl + ↓` | Alza / abbassa il volume; oltre il 100% il volume viene amplificato fino al 300% |
 | `Ctrl + ]` / `Ctrl + [` | Più veloce / più lento (passi di 0,25×) |
 | `Ctrl + \` | Velocità normale |
 | `Ctrl + Space` | Riproduci / pausa |
@@ -188,7 +197,9 @@ Funzionano anche i tasti multimediali della tastiera e delle cuffie, anche quand
 |---|---|
 | `←` `→` `⟳` `⌂` | Indietro, avanti, ricarica, home page del sito |
 | 🔍 Casella di ricerca | Cerca su tutti i siti (la freccia a discesa mostra le ricerche recenti) |
+| ↩ Risultati | Torna ai risultati di ricerca (mostrato su una pagina aperta da essi) |
 | `‹` selettore sito `›` | Sito precedente / elenco siti / sito successivo |
+| ＋ | Nuova scheda |
 | 📚 | Libreria |
 | 🔖 | Salva questa pagina |
 | ⧉ | Picture-in-picture |
@@ -211,10 +222,12 @@ Funzionano anche i tasti multimediali della tastiera e delle cuffie, anche quand
 
 ### Ricerca su più siti
 - Vengono cercati prima i preferiti, poi tutti gli altri siti abilitati, a partire da quelli che funzionano meglio su questo computer: quanto spesso un sito ha risposto, ha avuto risultati e quanto velocemente, appreso dalle ricerche precedenti (quelle recenti contano di più). Passa il mouse sul nome di un sito per vederne i numeri.
-- Il numero di siti cercati contemporaneamente è regolabile (1–24 o tutti i siti insieme, predefinito 6; la modifica vale anche per la ricerca in corso).
+- Il numero di siti cercati contemporaneamente è regolabile (1–32, predefinito 6; la modifica vale anche per la ricerca in corso).
 - I gruppi in cui cercare possono essere scelti nella schermata di ricerca.
 - I risultati possono essere mostrati **per sito** o **uniti per titolo**.
-- Le ricerche restano in memoria per la sessione; ripeterne una mostra i risultati all'istante. Sono elencate le ultime 30 ricerche (mai scritte su disco).
+- Ripetere una ricerca ne mostra subito i risultati. Le ultime 30 ricerche sono elencate nella schermata di ricerca; cliccane una per tornare ai suoi risultati. Con **Ricorda le ricerche** (Impostazioni → Privacy e sicurezza, attivo per impostazione predefinita) le ultime 20 ricerche completate e i loro risultati restano anche dopo la chiusura dell'app; disattivarlo o "Cancella" le elimina.
+- **Ritorno ai risultati:** una pagina aperta dai risultati mostra "↩ Risultati" nella barra degli strumenti, e `Alt+←` alla sua prima pagina riporta anch'esso lì: risultati, filtri e posizione di scorrimento come li hai lasciati.
+- Clic centrale o `Ctrl`+clic su un risultato per aprirlo in una nuova scheda e tenere i risultati davanti a te.
 - Una ricerca può essere interrotta in qualsiasi momento.
 - **In riproduzione:** una casella di ricerca vuota propone il nome del film o della serie aperti nella pagina, selezionato: Invio lo cerca sugli altri siti, scrivere lo sostituisce.
 - **Filtri:** un intervallo di anni si applica alle corrispondenze TMDB e ai risultati dei siti il cui titolo contiene un anno (i risultati senza anno restano visibili); tipo (film / serie) e genere filtrano le corrispondenze TMDB.
@@ -274,11 +287,34 @@ Funzionano anche i tasti multimediali della tastiera e delle cuffie, anche quand
 - **Picture-in-picture:** PiP nativo per il video principale della pagina; ripiega sul mini lettore quando il sito lo rifiuta.
 - **Mini lettore:** la finestra si riduce in un angolo dello schermo e resta in primo piano; premi di nuovo per ripristinarla.
 - **Controlli da tastiera:** avanzamento, volume, velocità e riproduci/pausa per il video principale (vedi [Lettore video](#lettore-video)).
+- **Amplificazione del volume:** al 100% `Ctrl+↑` prosegue a 125%, 150%… fino al 300% tramite Web Audio; `Ctrl+↓` toglie prima l'amplificazione. I lettori che trasmettono da un altro indirizzo senza permesso per questo (CORS) non vengono toccati, perché l'amplificazione li renderebbe muti; un avviso lo segnala.
+- **Livellamento del volume:** Impostazioni → Riproduzione → Uniforma il volume (o `Ctrl+Shift+N`) fa passare il video attraverso un compressore: dialoghi bassi più forti, esplosioni più morbide. Disattivato per impostazione predefinita.
 - **Salta le intro:** il pulsante «Salta intro» (riassunto, titoli di coda) del sito stesso viene cliccato automaticamente; `Ctrl+.` salta 85 secondi a mano. Si può disattivare nelle impostazioni.
 - **Chiusura dei popup:** i popup che un sito apre da solo (benvenuto, Discord / Telegram, nuovo dominio, avvisi sul blocco degli annunci) vengono chiusi con il loro pulsante di chiusura; quelli aperti da te, il lettore e le caselle di ricerca non vengono toccati e i link verso l'esterno non vengono mai cliccati. Si può disattivare nelle impostazioni. `Ctrl+Shift+X` (anche nella tavolozza comandi) chiude a mano il popup in primo piano, anche uno che il controllo automatico lascia stare; se il suo pulsante di chiusura non fa nulla, viene nascosto. Anche un livello posto sopra il video (pubblicità o avviso sopra il player) viene chiuso con il suo pulsante; i controlli del player non vengono mai toccati.
 - **Tasti multimediali:** riproduci/pausa, successivo e precedente sulla tastiera o sulle cuffie (vedi [Lettore video](#lettore-video)).
-- **Episodio successivo automatico:** 15 secondi prima della fine, la pagina e i frame del suo lettore vengono analizzati alla ricerca di un link "episodio successivo"; viene seguito dopo un conto alla rovescia di 10 secondi che può essere annullato o saltato ("Riproduci ora"). Può essere disattivato nelle impostazioni.
+- **Episodio successivo automatico:** verso la fine, la pagina e i frame del suo lettore vengono analizzati alla ricerca di un link "episodio successivo"; viene seguito dopo un conto alla rovescia di 10 secondi che può essere annullato o saltato ("Riproduci ora"). Nelle pagine degli episodi il conto alla rovescia parte durante i titoli di coda: 60 secondi prima della fine per impostazione predefinita (Impostazioni → Riproduzione → Conto alla rovescia del prossimo episodio: proprio alla fine, 30, 60, 90 o 120 secondi); gli altri video aspettano gli ultimi 15 secondi. Se la pagina non ha un link all'episodio successivo, il suo indirizzo viene ricavato da quello attuale (numero dell'episodio + 1) e proposto solo se il sito risponde. Uscire durante i titoli di coda conta comunque l'episodio come visto. Può essere disattivato nelle impostazioni.
 - **Timer di spegnimento:** 15, 30, 45, 60, 90 o 120 minuti, oppure "Alla fine di questo video"; "+10 min" lo prolunga. Una notifica arriva un minuto prima. Allo scadere il video viene messo in pausa e si esce dallo schermo intero, oppure l'app si chiude (impostazione). L'episodio successivo automatico viene sospeso mentre il timer attende la fine del video e per 5 minuti dopo lo scadere.
+
+### Schede
+- `Ctrl+T` o ＋ apre una nuova scheda con il sito corrente; un clic centrale o `Ctrl`+clic su un risultato di ricerca, un elemento della libreria o una serie lo apre in una nuova scheda. Fino a 10 schede.
+- Con più di una scheda compare una barra delle schede sotto la barra degli strumenti: clic per passare, clic centrale o ✕ per chiudere (`Ctrl+W`), `Ctrl+Tab` / `Ctrl+Shift+Tab` per spostarsi tra di esse. Con una sola scheda la finestra appare come prima.
+- Lasciando una scheda il suo video va in pausa. Tutto il resto (continua a guardare, cronologia, sottotitoli, episodio successivo, salto dell'intro) segue la scheda in primo piano.
+- Ogni scheda va solo ai domini del proprio sito.
+
+### Link allstreams://
+- Il menu di salvataggio 🔖 ha **Copia link AllStreams**: `allstreams://open?url=…`. Aperto in un browser o in una chat su un computer con AllStreams, apre la pagina in una nuova scheda.
+- Inoltre `allstreams://search?q=…` (cerca su tutti i siti) e `allstreams://film?title=…&year=…&type=movie|tv&id=<TMDB id>` ("dove guardare").
+- Si aprono solo pagine dei siti presenti nell'elenco; un sito nascosto dal controllo parentale no.
+
+### Rete
+- **DNS sicuro:** Impostazioni → Rete → DNS sicuro (DNS over HTTPS): Cloudflare, Google, Quad9, AdGuard (blocca anche i domini pubblicitari) o un tuo indirizzo DNS-over-HTTPS. Gli indirizzi dei siti vengono così risolti in modo cifrato, aggirando il blocco DNS del fornitore di internet. Si applica subito a tutta l'app.
+- **Proxy:** `scheme://host:port` con http, https, socks4 o socks5 (ad esempio Tor su `socks5://127.0.0.1:9050`). Trasporta il traffico dei siti, della ricerca, del controllo dei siti, di TMDB e degli aggiornamenti. Vuoto = connessione diretta.
+
+### Sincronizzazione lista anime
+- Impostazioni → Ricerca e servizi → Sincronizzazione lista anime: collega AniList e / o MyAnimeList. Quando un episodio su un sito del gruppo **Anime** viene guardato fino alla fine (o lasciato durante i titoli di coda per il successivo), viene segnato come visto sulla tua lista: l'avanzamento va solo avanti, una serie finita non viene toccata e l'ultimo episodio la segna come completata.
+- La serie viene abbinata in modo rigoroso per titolo e stagione; se l'abbinamento non è certo, non viene cambiato nulla.
+- Ogni servizio richiede un client ID dell'API: AniList su anilist.co/settings/developer (URL di reindirizzamento `https://anilist.co/api/v2/oauth/pin`), MyAnimeList su myanimelist.net/apiconfig (tipo "other", URL di reindirizzamento `http://localhost/allstreams`). L'accesso avviene in una piccola finestra dell'app.
+- I token restano su questo computer (`accounts.json`, cifrato con il portachiavi di sistema dove disponibile) e non fanno parte dei backup né del file di sincronizzazione.
 
 ### Profili
 - Ogni profilo ha i propri preferiti, libreria, cronologia, impostazioni e una **sessione del browser separata** (cookie, accessi ai siti).
@@ -399,7 +435,7 @@ Tutti i dati si trovano nella cartella dei dati utente (condivisa dalle build di
 | Windows | `%APPDATA%\allstreams\` |
 | macOS | `~/Library/Application Support/allstreams/` |
 
-File per profilo: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`.
+File per profilo: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (ricerche ricordate), `accounts.json` (accesso ad AniList / MyAnimeList, mai sincronizzato né incluso nei backup).
 File globali: `profiles.json` (profili e hash dei PIN del controllo parentale), `site-list.json` (elenco dei siti scaricato da GitHub), `site-health.json`, `site-overrides.json` (domini dei siti spostati), `search-templates.json` (cache dei modelli di ricerca), `sync.json` (cartella di sincronizzazione di questo computer), `analytics-id.json`.
 Il profilo predefinito usa la cartella stessa; gli altri profili si trovano in `profiles/<id>/`.
 
@@ -417,7 +453,8 @@ Il profilo predefinito usa la cartella stessa; gli altri profili si trovano in `
 - I **rapporti sugli errori** vengono inviati con lo stesso consenso: gli errori non gestiti e i processi andati in crash vengono inviati come eventi `app_error` con il tipo di errore, la sua prima riga ripulita da percorsi di file, indirizzi, indirizzi e-mail e identificativi, il punto del codice dell'app in cui si è verificato, la versione e la piattaforma. Lo stesso errore viene inviato una volta per esecuzione, al massimo 10 per esecuzione.
 - Le richieste di statistiche usano una sessione propria, separata dal blocco pubblicità che protegge i siti.
 - **TMDB** (solo con la tua chiave): il testo di ricerca, i nomi delle serie che segui (per cercare nuovi episodi) e il titolo visualizzato (per i servizi ufficiali) vanno a TMDB, come con qualsiasi app TMDB.
-- URL e testi di ricerca non vengono **mai** inviati alle statistiche. La cronologia delle ricerche non viene mai scritta su disco; la cronologia di visione e le statistiche restano su questo computer e possono essere disattivate nelle impostazioni.
+- URL e testi di ricerca non vengono **mai** inviati alle statistiche. Le ricerche ricordate, la cronologia di visione e le statistiche restano su questo computer e possono essere disattivate nelle impostazioni.
+- **AniList / MyAnimeList** (solo dopo averli collegati): il nome della serie anime e l'episodio che hai finito vengono inviati a quel servizio per aggiornare la tua lista.
 
 ---
 

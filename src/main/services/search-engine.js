@@ -8,7 +8,7 @@ const { BrowserWindow } = require('electron');
 const { createPool } = require('./worker-pool');
 
 const DEFAULT_CONCURRENCY = 6; // sites searched in parallel (per search, changeable while it runs)
-const MAX_CONCURRENCY = 24;   // each one is a hidden browser window; 0 means every site at once
+const MAX_CONCURRENCY = 32;   // each one is a hidden browser window
 const SITE_TIMEOUT = 25000;   // hard limit per site (ms)
 const LOAD_TIMEOUT = 12000;   // page load limit (ms)
 const MAX_RESULTS = 12;       // results kept per site
@@ -147,7 +147,7 @@ function createSearchEngine({ sites, ownWindows, siteAllows, antiPopupScript, ca
     return best.filter((it) => siteAllows(site, it.url));
   }
 
-  const clampConcurrency = (n) => (n === 0 ? Infinity : Math.max(1, Math.min(MAX_CONCURRENCY, Math.round(n) || DEFAULT_CONCURRENCY)));
+  const clampConcurrency = (n) => Math.max(1, Math.min(MAX_CONCURRENCY, Math.round(n) || DEFAULT_CONCURRENCY));
   let pool = null;
 
   function destroyWorkers() {

@@ -35,6 +35,7 @@ Zbudowana na Electron; działa w systemach Linux, Windows i macOS. Lista witryn 
 | 🎞️ **Odkrywaj** | Filmy i seriale na czasie, popularne, nowe i najwyżej oceniane z TMDB oraz propozycje na podstawie tego, co oglądałeś. |
 | 🔎 **Wyszukiwanie we wszystkich witrynach** | Wyszukuje film lub serial na setkach witryn jednocześnie; wyniki są pokazywane według witryny lub łączone według tytułu, z filtrami roku, typu i gatunku. |
 | 📍 **Gdzie obejrzeć** | Wybierz dopasowanie z TMDB i zobacz na żywo, które witryny mają ten film, łącznie z innymi wersjami i kontynuacjami, a także oficjalne serwisy streamingowe, które oferują go w Twoim kraju. |
+| 🗂️ **Karty** | Trzymaj kilka witryn lub filmów otwartych obok siebie; kliknij wynik środkowym przyciskiem lub z `Ctrl`, aby otworzyć go w nowej karcie. |
 | ⌨️ **Paleta poleceń** | `Ctrl+P` znajduje dowolną witrynę, zapisany film, playlistę, wpis historii, profil lub polecenie po wpisaniu kilku liter. |
 | ⏯️ **Kontynuuj tam, gdzie skończyłeś** | Każdy obejrzany film/odcinek jest zapisywany, pozycja wideo jest zapamiętywana co 5 sekund i przywracana po ponownym otwarciu strony. |
 | 📚 **Biblioteka** | Lista Do obejrzenia później, playlisty z pozycjami z różnych witryn, obserwowane seriale, historia oglądania i statystyki oglądania. |
@@ -44,7 +45,11 @@ Zbudowana na Electron; działa w systemach Linux, Windows i macOS. Lista witryn 
 | ⏩ **Pomijanie czołówek** | Klika przycisk „Pomiń czołówkę” samej witryny; `Ctrl+.` ręcznie przewija o 85 sekund. |
 | ✕ **Zamykanie wyskakujących okien** | Zamyka wyskakujące okna strony, które otwierają się same (powitanie, Discord, nowa domena…); `Ctrl+Shift+X` zamyka każde inne. |
 | 🎹 **Klawisze multimedialne** | Klawisze odtwórz/wstrzymaj, następny i poprzedni na klawiaturze lub w słuchawkach sterują wideo, nawet gdy aplikacja działa w tle. |
-| ⏭️ **Automatycznie następny odcinek** | Pod koniec odcinka następny zaczyna się po 10-sekundowym odliczaniu. |
+| ⏭️ **Automatycznie następny odcinek** | Podczas napisów końcowych następny odcinek zaczyna się po 10-sekundowym odliczaniu; gdy strona nie ma przycisku „dalej”, sprawdzany jest adres następnego odcinka. |
+| 🔊 **Wzmocnienie i wyrównywanie głośności** | `Ctrl+↑` powyżej 100% wzmacnia ciche filmy do 300%; wyrównywanie podgłaśnia ciche dialogi i ścisza głośne sceny. |
+| 🎌 **Synchronizacja listy anime** | Odcinki obejrzane do końca na witrynach z anime są oznaczane jako obejrzane na AniList lub MyAnimeList. |
+| 🌐 **Bezpieczny DNS i proxy** | DNS przez HTTPS (Cloudflare, Google, Quad9, AdGuard lub własny serwer) omija blokady na poziomie DNS; ruch witryn może iść przez proxy HTTP / SOCKS. |
+| 🔗 **Linki allstreams://** | Skopiuj link do dowolnej strony; otwarty gdzie indziej, otwiera ją w AllStreams w nowej karcie. |
 | 🌙 **Wyłącznik czasowy** | Wstrzymuje wideo (lub zamyka aplikację) po 15–120 minutach lub po zakończeniu bieżącego filmu. |
 | ⭐ **Ulubione** | Otwieraj ulubione witryny jednym klawiszem: `Ctrl+1…9`. |
 | 🖼️ **Obraz w obrazie i miniodtwarzacz** | Przenieś wideo do okna PiP lub zmniejsz aplikację do małego okna zawsze na wierzchu. |
@@ -127,11 +132,14 @@ Menu aplikacji jest ukryte, ale wszystkie jego skróty działają. W macOS używ
 
 | Skrót | Działanie |
 |---|---|
-| `Alt + ←` | Wstecz |
+| `Alt + ←` | Wstecz (na początku strony otwartej z wyników wyszukiwania: powrót do wyników) |
 | `Alt + →` | Dalej |
 | `F5` | Odśwież |
 | `Ctrl + PageUp` | Poprzednia witryna |
 | `Ctrl + PageDown` | Następna witryna |
+| `Ctrl + T` | Nowa karta (z bieżącą witryną) |
+| `Ctrl + W` | Zamknij kartę |
+| `Ctrl + Tab` / `Ctrl + Shift + Tab` | Następna / poprzednia karta |
 | `F11` | Pełny ekran |
 | `F12` | Narzędzia deweloperskie (DevTools; ukryte, gdy kontrola rodzicielska jest włączona) |
 
@@ -157,6 +165,7 @@ Menu aplikacji jest ukryte, ale wszystkie jego skróty działają. W macOS używ
 | `Ctrl + Shift + S` | Wyłącznik czasowy |
 | `Ctrl + Shift + U` | Napisy |
 | `Ctrl + Shift + X` | Zamknij wyskakujące okno na wierzchu |
+| `Ctrl + Shift + N` | Włącz / wyłącz wyrównywanie głośności |
 
 ### Odtwarzacz wideo
 
@@ -165,7 +174,7 @@ Działają, gdy witryna ma fokus, na głównym wideo strony (nawet w iframe):
 | Skrót | Działanie |
 |---|---|
 | `Ctrl + →` / `Ctrl + ←` | Przewiń do przodu / do tyłu o 10 sekund |
-| `Ctrl + ↑` / `Ctrl + ↓` | Głośniej / ciszej |
+| `Ctrl + ↑` / `Ctrl + ↓` | Głośniej / ciszej; powyżej 100% głośność jest wzmacniana do 300% |
 | `Ctrl + ]` / `Ctrl + [` | Szybciej / wolniej (kroki 0,25×) |
 | `Ctrl + \` | Normalna prędkość |
 | `Ctrl + Space` | Odtwórz / wstrzymaj |
@@ -188,7 +197,9 @@ Działają też klawisze multimedialne klawiatury i słuchawek, nawet gdy AllStr
 |---|---|
 | `←` `→` `⟳` `⌂` | Wstecz, dalej, odśwież, strona główna witryny |
 | 🔍 Pole wyszukiwania | Szukaj we wszystkich witrynach (strzałka rozwijana pokazuje ostatnie wyszukiwania) |
+| ↩ Wyniki | Powrót do wyników wyszukiwania (widoczny na stronie otwartej z wyników) |
 | `‹` wybór witryny `›` | Poprzednia witryna / lista witryn / następna witryna |
+| ＋ | Nowa karta |
 | 📚 | Biblioteka |
 | 🔖 | Zapisz tę stronę |
 | ⧉ | Obraz w obrazie |
@@ -211,10 +222,12 @@ Działają też klawisze multimedialne klawiatury i słuchawek, nawet gdy AllStr
 
 ### Wyszukiwanie w wielu witrynach
 - Najpierw przeszukiwane są ulubione, a potem wszystkie inne włączone witryny, zaczynając od tych, które na tym komputerze działają najlepiej: jak często witryna odpowiadała, czy miała wyniki i jak szybko, na podstawie wcześniejszych wyszukiwań (najnowsze liczą się najbardziej). Najedź na nazwę witryny, aby zobaczyć jej liczby.
-- Liczbę witryn przeszukiwanych jednocześnie można ustawić (1–24 lub wszystkie witryny naraz, domyślnie 6; zmiana dotyczy też trwającego wyszukiwania).
+- Liczbę witryn przeszukiwanych jednocześnie można ustawić (1–32, domyślnie 6; zmiana dotyczy też trwającego wyszukiwania).
 - Na ekranie wyszukiwania można wybrać grupy do przeszukania.
 - Wyniki mogą być pokazywane **według witryny** lub **łączone według tytułu**.
-- Wyszukiwania są przechowywane w pamięci przez czas sesji; powtórzenie wyszukiwania od razu pokazuje wyniki. Wyświetlanych jest ostatnich 30 wyszukiwań (nigdy nie są zapisywane na dysku).
+- Powtórzenie wyszukiwania od razu pokazuje jego wyniki. Ostatnich 30 wyszukiwań jest wyświetlanych na ekranie wyszukiwania; kliknij jedno, aby wrócić do jego wyników. Przy włączonym **Zapamiętuj wyszukiwania** (Ustawienia → Prywatność i bezpieczeństwo, domyślnie włączone) ostatnie 20 zakończonych wyszukiwań wraz z wynikami zostaje zachowanych po zamknięciu aplikacji; wyłączenie tej opcji lub „Wyczyść” je usuwa.
+- **Powrót do wyników:** strona otwarta z wyników pokazuje „↩ Wyniki” na pasku narzędzi, a `Alt+←` na jej pierwszej stronie również tam wraca: wyniki, filtry i pozycja przewinięcia takie, jakie je zostawiłeś.
+- Kliknij wynik środkowym przyciskiem lub z `Ctrl`, aby otworzyć go w nowej karcie i mieć wyniki dalej przed sobą.
 - Wyszukiwanie można zatrzymać w dowolnym momencie.
 - **Co jest oglądane:** puste pole wyszukiwania podpowiada zaznaczoną nazwę filmu lub serialu otwartego na stronie: Enter szuka go na innych stronach, pisanie go zastępuje.
 - **Filtry:** zakres lat dotyczy dopasowań z TMDB i wyników z witryn, których tytuł zawiera rok (wyniki bez roku pozostają widoczne); typ (film / serial) i gatunek filtrują dopasowania z TMDB.
@@ -274,11 +287,34 @@ Działają też klawisze multimedialne klawiatury i słuchawek, nawet gdy AllStr
 - **Obraz w obrazie:** natywny PiP dla głównego wideo strony; gdy witryna odmawia, używany jest miniodtwarzacz.
 - **Miniodtwarzacz:** okno zmniejsza się do rogu ekranu i pozostaje na wierzchu; naciśnij ponownie, aby przywrócić.
 - **Sterowanie klawiaturą:** przewijanie, głośność, prędkość i odtwarzanie/wstrzymanie głównego wideo (zobacz [Odtwarzacz wideo](#odtwarzacz-wideo)).
+- **Wzmocnienie głośności:** przy 100% `Ctrl+↑` idzie dalej do 125%, 150%… aż do 300% przez Web Audio; `Ctrl+↓` najpierw cofa wzmocnienie. Odtwarzacze, które strumieniują z innego adresu bez zgody na to (CORS), pozostają nietknięte, bo wzmocnienie by je wyciszyło; informuje o tym komunikat.
+- **Wyrównywanie głośności:** Ustawienia → Odtwarzanie → Wyrównuj głośność (lub `Ctrl+Shift+N`) przepuszcza wideo przez kompresor: ciche dialogi głośniej, wybuchy ciszej. Domyślnie wyłączone.
 - **Pomijanie czołówek:** przycisk „Pomiń czołówkę” (streszczenie, napisy końcowe) samej witryny jest klikany automatycznie; `Ctrl+.` ręcznie przewija o 85 sekund. Można to wyłączyć w ustawieniach.
 - **Zamykanie wyskakujących okien:** okna, które strona otwiera sama (powitanie, Discord / Telegram, nowa domena, komunikaty o blokerze reklam), są zamykane ich własnym przyciskiem zamknięcia; okna otwarte przez Ciebie, odtwarzacz i pola wyszukiwania pozostają nietknięte, a linki prowadzące na zewnątrz nigdy nie są klikane. Można wyłączyć w ustawieniach. `Ctrl+Shift+X` (także w palecie poleceń) ręcznie zamyka wyskakujące okno na wierzchu, nawet takie, które automatyczne sprawdzanie zostawia w spokoju; jeśli jego przycisk zamknięcia nic nie robi, okno zostaje ukryte. Warstwa nałożona na wideo (reklama lub komunikat nad odtwarzaczem) też jest zamykana jej własnym przyciskiem; elementów sterujących odtwarzacza nigdy się nie dotyka.
 - **Klawisze multimedialne:** odtwórz/wstrzymaj, następny i poprzedni na klawiaturze lub w słuchawkach (zobacz [Odtwarzacz wideo](#odtwarzacz-wideo)).
-- **Automatycznie następny odcinek:** 15 sekund przed końcem strona i ramki jej odtwarzacza są przeszukiwane pod kątem linku „następny odcinek”; przejście następuje po 10-sekundowym odliczaniu, które można anulować lub pominąć („Odtwórz teraz”). Można to wyłączyć w ustawieniach.
+- **Automatycznie następny odcinek:** pod koniec strona i ramki jej odtwarzacza są przeszukiwane pod kątem linku „następny odcinek”; przejście następuje po 10-sekundowym odliczaniu, które można anulować lub pominąć („Odtwórz teraz”). Na stronach odcinków odliczanie zaczyna się podczas napisów końcowych: domyślnie 60 sekund przed końcem (Ustawienia → Odtwarzanie → Odliczanie do następnego odcinka: na samym końcu, 30, 60, 90 lub 120 sekund); inne filmy czekają na ostatnie 15 sekund. Gdy strona nie ma linku do następnego odcinka, jego adres jest odgadywany z bieżącego (numer odcinka + 1) i proponowany tylko wtedy, gdy witryna na niego odpowiada. Wyjście w trakcie napisów nadal zalicza odcinek jako obejrzany. Można to wyłączyć w ustawieniach.
 - **Wyłącznik czasowy:** 15, 30, 45, 60, 90 lub 120 minut albo „Po zakończeniu tego filmu”; „+10 min” go przedłuża. Powiadomienie pojawia się minutę wcześniej. Po upływie czasu wideo jest wstrzymywane i opuszczany jest pełny ekran albo aplikacja się zamyka (ustawienie). Automatyczny następny odcinek jest wstrzymany, gdy wyłącznik czeka na koniec filmu, oraz przez 5 minut po jego zadziałaniu.
+
+### Karty
+- `Ctrl+T` lub ＋ otwiera nową kartę z bieżącą witryną; kliknięcie środkowym przyciskiem lub z `Ctrl` wyniku wyszukiwania, pozycji biblioteki albo serialu otwiera je w nowej karcie. Maksymalnie 10 kart.
+- Przy więcej niż jednej karcie pod paskiem narzędzi pojawia się pasek kart: kliknij, aby przełączyć, środkowy przycisk lub ✕, aby zamknąć (`Ctrl+W`), `Ctrl+Tab` / `Ctrl+Shift+Tab`, aby przechodzić między nimi. Przy jednej karcie okno wygląda jak dotąd.
+- Opuszczenie karty wstrzymuje jej wideo. Wszystko inne (kontynuacja oglądania, historia, napisy, następny odcinek, pomijanie intro) dotyczy karty na wierzchu.
+- Każda karta przechodzi tylko do domen własnej witryny.
+
+### Linki allstreams://
+- Menu zapisywania 🔖 ma **Kopiuj link AllStreams**: `allstreams://open?url=…`. Otwarty w przeglądarce lub czacie na komputerze z AllStreams, otwiera stronę w nowej karcie.
+- Także `allstreams://search?q=…` (szukaj we wszystkich witrynach) i `allstreams://film?title=…&year=…&type=movie|tv&id=<TMDB id>` („gdzie obejrzeć”).
+- Otwierają się tylko strony witryn z listy; witryna ukryta przez kontrolę rodzicielską — nie.
+
+### Sieć
+- **Bezpieczny DNS:** Ustawienia → Sieć → Bezpieczny DNS (DNS przez HTTPS): Cloudflare, Google, Quad9, AdGuard (blokuje też domeny reklamowe) lub własny adres DNS-over-HTTPS. Adresy witryn są wtedy sprawdzane w sposób szyfrowany, co omija blokady DNS dostawcy internetu. Dotyczy od razu całej aplikacji.
+- **Proxy:** `scheme://host:port` z http, https, socks4 lub socks5 (na przykład Tor pod `socks5://127.0.0.1:9050`). Przenosi ruch witryn, wyszukiwania, sprawdzania witryn, TMDB i aktualizacji. Puste = połączenie bezpośrednie.
+
+### Synchronizacja listy anime
+- Ustawienia → Wyszukiwanie i usługi → Synchronizacja listy anime: połącz AniList i / lub MyAnimeList. Gdy odcinek na witrynie z grupy **Anime** zostanie obejrzany do końca (lub opuszczony podczas napisów, by przejść do następnego), zostaje oznaczony na Twojej liście jako obejrzany: postęp tylko rośnie, ukończony serial pozostaje nietknięty, a ostatni odcinek oznacza go jako ukończony.
+- Serial jest dopasowywany ściśle po tytule i sezonie; gdy dopasowanie nie jest pewne, nic się nie zmienia.
+- Każda usługa wymaga identyfikatora klienta API: AniList na anilist.co/settings/developer (adres przekierowania `https://anilist.co/api/v2/oauth/pin`), MyAnimeList na myanimelist.net/apiconfig (typ „other”, adres przekierowania `http://localhost/allstreams`). Logowanie odbywa się w małym oknie aplikacji.
+- Tokeny zostają na tym komputerze (`accounts.json`, zaszyfrowane systemowym pękiem kluczy, jeśli jest dostępny) i nie trafiają do kopii zapasowych ani pliku synchronizacji.
 
 ### Profile
 - Każdy profil ma własne ulubione, bibliotekę, historię, ustawienia i **osobną sesję przeglądarki** (ciasteczka, logowania do witryn).
@@ -399,7 +435,7 @@ Wszystkie dane znajdują się w folderze danych użytkownika (wspólnym dla wers
 | Windows | `%APPDATA%\allstreams\` |
 | macOS | `~/Library/Application Support/allstreams/` |
 
-Pliki profilu: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`.
+Pliki profilu: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (zapamiętane wyszukiwania), `accounts.json` (logowanie do AniList / MyAnimeList, nigdy nie synchronizowane ani nie kopiowane).
 Pliki globalne: `profiles.json` (profile i skróty ich PIN-ów kontroli rodzicielskiej), `site-list.json` (lista witryn pobrana z GitHuba), `site-health.json`, `site-overrides.json` (domeny przeniesionych witryn), `search-templates.json` (pamięć podręczna szablonów wyszukiwania), `sync.json` (folder synchronizacji tego komputera), `analytics-id.json`.
 Profil domyślny używa samego folderu; pozostałe profile znajdują się w `profiles/<id>/`.
 
@@ -417,7 +453,8 @@ Profil domyślny używa samego folderu; pozostałe profile znajdują się w `pro
 - **Raporty błędów** podlegają tej samej zgodzie: nieobsłużone błędy i awarie procesów są wysyłane jako zdarzenia `app_error` z typem błędu, jego pierwszym wierszem oczyszczonym ze ścieżek plików, adresów, adresów e-mail i identyfikatorów, miejscem w kodzie aplikacji, w którym wystąpił, wersją i platformą. Ten sam błąd jest wysyłany raz na uruchomienie, maksymalnie 10 na uruchomienie.
 - Żądania analityczne używają własnej sesji, oddzielnej od blokera reklam chroniącego witryny.
 - **TMDB** (tylko z własnym kluczem): wyszukiwany tekst, nazwy obserwowanych seriali (aby znaleźć nowe odcinki) i oglądany tytuł (dla oficjalnych serwisów) trafiają do TMDB, jak w każdej aplikacji korzystającej z TMDB.
-- Adresy URL i wyszukiwane frazy **nigdy** nie są wysyłane do statystyk. Historia wyszukiwania nigdy nie jest zapisywana na dysku; historia oglądania i statystyki pozostają na tym komputerze i można je wyłączyć w ustawieniach.
+- Adresy URL i wyszukiwane frazy **nigdy** nie są wysyłane do statystyk. Zapamiętane wyszukiwania, historia oglądania i statystyki pozostają na tym komputerze i można je wyłączyć w ustawieniach.
+- **AniList / MyAnimeList** (tylko po ich połączeniu): nazwa serialu anime i odcinek, który skończyłeś oglądać, trafiają do tej usługi, aby zaktualizować Twoją listę.
 
 ---
 

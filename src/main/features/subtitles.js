@@ -15,7 +15,6 @@ const { inFrames } = require('../services/video');
 const MAX_FILE = 5 * 1024 * 1024;
 
 function registerSubtitles({ ui, nav }) {
-  const wc = ui.wc;
   // { cues, label, lang, offset } of the subtitle shown, or null
   let current = null;
 
@@ -29,7 +28,7 @@ function registerSubtitles({ ui, nav }) {
   // Show the current subtitle on the video; false when no video is playing
   const show = async () => {
     const data = current && current.cues.map((c) => [c.start, c.end, c.text]);
-    const hit = await inFrames(wc, sub.showCuesScript(data, current ? current.offset : 0, current && current.lang), (r) => r === true);
+    const hit = await inFrames(ui.wc, sub.showCuesScript(data, current ? current.offset : 0, current && current.lang), (r) => r === true);
     return !!hit;
   };
 
@@ -43,18 +42,18 @@ function registerSubtitles({ ui, nav }) {
   };
 
   // A new page: the subtitle belongs to the old film
-  wc.on('did-navigate', () => { if (current) { current = null; sendState(); } });
+  ui.siteOn('did-navigate', () => { if (current) { current = null; sendState(); } });
   // Players often (re)load their frame after the page: show the subtitle there again
-  wc.on('did-frame-finish-load', (_e, isMain) => { if (current && !isMain) setTimeout(() => show().catch(() => {}), 1500); });
+  ui.siteOn('did-frame-finish-load', (_e, isMain) => { if (current && !isMain) setTimeout(() => show().catch(() => {}), 1500); });
 
   // What is playing: film name, year and episode, to fill in the search
   // (page metadata, the TMDB id in the address and the user's TMDB key: services/now-playing.js)
   ipcMain.handle('subtitle-info', async () => {
     const site = sites.find((s) => s === nav.current);
     const key = settings.tmdbKey;
-    const info = await wc.executeJavaScript(filmTitle.pageInfoScript, true).catch(() => null);
+    const info = await ui.wc.executeJavaScript(filmTitle.pageInfoScript, true).catch(() => null);
     const np = await nowPlaying({
-      url: wc.getURL(), title: wc.getTitle(), info, siteName: site && site.name,
+      url: ui.wc.getURL(), title: ui.wc.getTitle(), info, siteName: site && site.name,
       tmdbDetails: key ? (kind, id) => tmdbDetails(kind, id, key) : null,
       tmdbSearch: key ? (name) => searchTmdb(name, key, 'en') : null,
     });

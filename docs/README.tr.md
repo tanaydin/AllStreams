@@ -35,6 +35,7 @@ Electron tabanlıdır; Linux, Windows ve macOS'ta çalışır. Site listesi [fmh
 | 🎞️ **Keşfet** | TMDB'den trend, popüler, yeni ve en beğenilen filmler ve diziler; ayrıca izlediklerine göre öneriler. |
 | 🔎 **Tüm sitelerde arama** | Bir film veya diziyi aynı anda yüzlerce sitede arar; sonuçlar site site ya da başlığa göre gruplanmış gösterilir; yıl, tür ve kategori filtreleri vardır. |
 | 📍 **Nerede izlenir** | Bir TMDB eşleşmesi seç, o filmin hangi sitelerde olduğunu canlı gör; diğer sürümler ve devam filmleri dahil; ayrıca filmi ülkende sunan resmî yayın servisleri de listelenir. |
+| 🗂️ **Sekmeler** | Birden çok siteyi veya filmi yan yana açık tut; bir sonuca orta tıklayınca ya da `Ctrl`+tıklayınca yeni sekmede açılır. |
 | ⌨️ **Komut paleti** | `Ctrl+P` ile birkaç harf yazarak herhangi bir siteyi, kayıtlı filmi, oynatma listesini, geçmiş kaydını, profili veya komutu bul. |
 | ⏯️ **Kaldığın yerden devam** | İzlenen her film/bölüm kaydedilir, video konumu 5 saniyede bir saklanır ve sayfa açılınca otomatik geri sarılır. |
 | 📚 **Kütüphane** | “Sonra izle” listesi, farklı sitelerden öğeler içeren oynatma listeleri, takip ettiğin diziler, izleme geçmişi ve izleme istatistikleri. |
@@ -44,7 +45,11 @@ Electron tabanlıdır; Linux, Windows ve macOS'ta çalışır. Site listesi [fmh
 | ⏩ **İntro atlama** | Sitenin kendi “İntroyu atla” düğmesine basar; `Ctrl+.` ile elle 85 saniye atlanır. |
 | ✕ **Açılır pencereleri kapatma** | Sitenin kendiliğinden açılan pencerelerini kapatır (hoş geldin, Discord, yeni adres…); diğerlerini `Ctrl+Shift+X` kapatır. |
 | 🎹 **Medya tuşları** | Klavyedeki veya kulaklıktaki oynat/duraklat, sonraki ve önceki tuşları videoyu kontrol eder; uygulama arka plandayken bile. |
-| ⏭️ **Otomatik sonraki bölüm** | Bölüm sona yaklaşınca sonraki bölüm 10 saniyelik geri sayımdan sonra başlar. |
+| ⏭️ **Otomatik sonraki bölüm** | Jenerik sırasında sonraki bölüm 10 saniyelik geri sayımdan sonra başlar; sayfada sonraki bölüm düğmesi yoksa sonraki bölümün adresi denenir. |
+| 🔊 **Ses yükseltme ve dengeleme** | `Ctrl+↑` %100'ü geçince sessiz videoları %300'e kadar yükseltir; dengeleme sessiz diyalogları yükseltir, gürültülü sahneleri kısar. |
+| 🎌 **Anime listesi eşitleme** | Anime sitelerinde bitirilen bölümler AniList veya MyAnimeList'te izlendi olarak işaretlenir. |
+| 🌐 **Güvenli DNS ve proxy** | HTTPS üzerinden DNS (Cloudflare, Google, Quad9, AdGuard ya da kendi sunucun) DNS düzeyindeki engelleri aşar; site trafiği bir HTTP / SOCKS proxy üzerinden geçebilir. |
+| 🔗 **allstreams:// bağlantıları** | Herhangi bir sayfanın bağlantısını kopyala; başka bir yerde açınca AllStreams'te yeni bir sekmede açılır. |
 | 🌙 **Uyku zamanlayıcı** | 15–120 dakika sonra ya da geçerli video bitince videoyu duraklat (veya uygulamayı kapat). |
 | ⭐ **Favoriler** | Favori siteler `Ctrl+1…9` ile tek tuşla açılır. |
 | 🖼️ **Resim içinde resim ve mini oynatıcı** | Videoyu PiP penceresine al veya uygulamayı her zaman üstte duran küçük bir pencereye dönüştür. |
@@ -127,11 +132,14 @@ Uygulama menüsü gizlidir ama tüm kısayolları çalışır. macOS'ta `Ctrl` y
 
 | Kısayol | İşlev |
 |---|---|
-| `Alt + ←` | Geri |
+| `Alt + ←` | Geri (arama sonuçlarından açılan bir sayfanın başındayken: sonuçlara dön) |
 | `Alt + →` | İleri |
 | `F5` | Sayfayı yenile |
 | `Ctrl + PageUp` | Önceki site |
 | `Ctrl + PageDown` | Sonraki site |
+| `Ctrl + T` | Yeni sekme (geçerli siteyle) |
+| `Ctrl + W` | Sekmeyi kapat |
+| `Ctrl + Tab` / `Ctrl + Shift + Tab` | Sonraki / önceki sekme |
 | `F11` | Tam ekran |
 | `F12` | Geliştirici araçları (DevTools; çocuk kilidi açıkken gizli) |
 
@@ -157,6 +165,7 @@ Uygulama menüsü gizlidir ama tüm kısayolları çalışır. macOS'ta `Ctrl` y
 | `Ctrl + Shift + S` | Uyku zamanlayıcı |
 | `Ctrl + Shift + U` | Alt yazı |
 | `Ctrl + Shift + X` | Öndeki açılır pencereyi kapat |
+| `Ctrl + Shift + N` | Ses dengelemeyi aç / kapat |
 
 ### Video oynatıcı
 
@@ -165,7 +174,7 @@ Site odaktayken sayfanın ana videosunda (iframe içinde olsa bile) çalışır:
 | Kısayol | İşlev |
 |---|---|
 | `Ctrl + →` / `Ctrl + ←` | 10 saniye ileri / geri sar |
-| `Ctrl + ↑` / `Ctrl + ↓` | Sesi aç / kıs |
+| `Ctrl + ↑` / `Ctrl + ↓` | Sesi aç / kıs; %100'ün üstünde ses %300'e kadar yükseltilir |
 | `Ctrl + ]` / `Ctrl + [` | Hızlandır / yavaşlat (0,25× adımlarla) |
 | `Ctrl + \` | Normal hız |
 | `Ctrl + Space` | Oynat / duraklat |
@@ -188,7 +197,9 @@ Klavyenin ve kulaklığın medya tuşları da çalışır, AllStreams arka pland
 |---|---|
 | `←` `→` `⟳` `⌂` | Geri, ileri, yenile, sitenin ana sayfası |
 | 🔍 Arama kutusu | Tüm sitelerde ara (açılır ok son aramaları gösterir) |
+| ↩ Sonuçlar | Arama sonuçlarına dön (sonuçlardan açılan bir sayfada görünür) |
 | `‹` site seçici `›` | Önceki site / site listesi / sonraki site |
+| ＋ | Yeni sekme |
 | 📚 | Kütüphane |
 | 🔖 | Bu sayfayı kaydet |
 | ⧉ | Resim içinde resim |
@@ -211,10 +222,12 @@ Klavyenin ve kulaklığın medya tuşları da çalışır, AllStreams arka pland
 
 ### Çoklu site araması
 - Favoriler önce, ardından diğer etkin siteler aranır; bu bilgisayarda en iyi çalışanlar önce gelir: bir sitenin ne sıklıkla yanıt verdiği, sonuç bulup bulmadığı ve ne kadar hızlı olduğu önceki aramalardan öğrenilir (son aramalar daha ağır basar). Bir sitenin sayılarını görmek için fareyi adının üzerine getir.
-- Aynı anda aranan site sayısı ayarlanabilir (1–24 ya da tüm siteler aynı anda, varsayılan 6; değişiklik süren aramaya da uygulanır).
+- Aynı anda aranan site sayısı ayarlanabilir (1–32, varsayılan 6; değişiklik süren aramaya da uygulanır).
 - Hangi grupların aranacağı arama ekranından seçilebilir.
 - Sonuçlar **siteye göre** veya **başlığa göre birleştirilmiş** gösterilebilir.
-- Aramalar oturum boyunca hafızada tutulur; aynı arama tekrarlanınca sonuçlar anında gösterilir. Son 30 arama listelenir (diske yazılmaz).
+- Aynı arama tekrarlanınca sonuçlar anında gösterilir. Son 30 arama, arama ekranında listelenir; birine tıklayınca sonuçlarına geri dönülür. **Aramaları hatırla** (Ayarlar → Gizlilik ve güvenlik, varsayılan olarak açık) ile tamamlanan son 20 arama ve sonuçları uygulama kapandıktan sonra da saklanır; bu ayarı kapatmak ya da “Temizle” onları siler.
+- **Sonuçlara dönüş:** sonuçlardan açılan bir sayfada araç çubuğunda “↩ Sonuçlar” görünür; o sayfanın ilk adımında `Alt+←` de oraya döner: sonuçlar, filtreler ve kaydırma konumu bıraktığın gibidir.
+- Bir sonuca orta tıklarsan ya da `Ctrl`+tıklarsan yeni sekmede açılır ve sonuçlar önünde kalır.
 - Arama istendiği an durdurulabilir.
 - **Şu an izlenen:** boş arama kutusu, site sayfasında açık olan film ya da dizinin adını seçili olarak önerir: Enter onu diğer sitelerde arar, yazmaya başlamak onu siler.
 - **Filtreler:** yıl aralığı TMDB eşleşmelerine ve başlığında yıl bulunan site sonuçlarına uygulanır (yılı olmayan sonuçlar görünür kalır); tür (film / dizi) ve kategori TMDB eşleşmelerini filtreler.
@@ -274,11 +287,34 @@ Klavyenin ve kulaklığın medya tuşları da çalışır, AllStreams arka pland
 - **Resim içinde resim:** Sayfadaki ana video için yerel PiP; site izin vermezse otomatik olarak mini oynatıcıya geçer.
 - **Mini oynatıcı:** Pencere küçülüp ekranın köşesinde her zaman üstte kalır; tekrar basınca eski boyutuna döner.
 - **Klavye kontrolleri:** ana video için sarma, ses, hız ve oynat/duraklat (bkz. [Video oynatıcı](#video-oynatıcı)).
+- **Ses yükseltme:** `Ctrl+↑` %100'deyken Web Audio ile %125, %150… diye %300'e kadar devam eder; `Ctrl+↓` önce yükseltmeyi geri alır. Başka bir adresten buna izin vermeden (CORS) yayın yapan oynatıcılara dokunulmaz, çünkü yükseltme onları sessizleştirirdi; bunu bir bildirim söyler.
+- **Ses dengeleme:** Ayarlar → Oynatma → Ses seviyesini dengele (ya da `Ctrl+Shift+N`) videoyu bir sıkıştırıcıdan (compressor) geçirir: sessiz diyaloglar daha yüksek, patlamalar daha alçak. Varsayılan olarak kapalıdır.
 - **İntro atlama:** sitenin kendi “İntroyu atla” (özet, jenerik) düğmesine otomatik basılır; `Ctrl+.` ile elle 85 saniye atlanır. Ayarlardan kapatılabilir.
 - **Açılır pencereleri kapatma:** sitenin kendiliğinden açtığı pencereler (hoş geldin, Discord / Telegram, yeni adres, reklam engelleyici uyarıları) kendi kapatma düğmesiyle kapatılır; sizin açtığınız pencerelere, oynatıcıya ve arama kutularına dokunulmaz, dışarı götüren bağlantılara asla tıklanmaz. Ayarlardan kapatılabilir. `Ctrl+Shift+X` (komut paletinde de var) öndeki açılır pencereyi elle kapatır, otomatik kontrolün dokunmadığı bir pencere olsa bile; kapatma düğmesi işe yaramazsa pencere gizlenir. Videonun üstüne yerleştirilen bir katman (oynatıcının üzerindeki reklam ya da duyuru) da kendi kapatma düğmesiyle kapatılır; oynatıcının kendi düğmelerine asla dokunulmaz.
 - **Medya tuşları:** klavyede veya kulaklıkta oynat/duraklat, sonraki ve önceki (bkz. [Video oynatıcı](#video-oynatıcı)).
-- **Otomatik sonraki bölüm:** bitişe 15 saniye kala sayfa ve oynatıcı çerçevelerinde “sonraki bölüm” bağlantısı aranır; iptal edilebilen veya atlanabilen (“Şimdi oynat”) 10 saniyelik geri sayımdan sonra bu bağlantıya gidilir. Ayarlardan kapatılabilir.
+- **Otomatik sonraki bölüm:** sona yaklaşınca sayfa ve oynatıcı çerçevelerinde “sonraki bölüm” bağlantısı aranır; iptal edilebilen veya atlanabilen (“Şimdi oynat”) 10 saniyelik geri sayımdan sonra bu bağlantıya gidilir. Bölüm sayfalarında geri sayım jenerik sırasında başlar: varsayılan olarak bitişe 60 saniye kala (Ayarlar → Oynatma → Sonraki bölüm geri sayımı: en sonda, 30, 60, 90 veya 120 saniye); diğer videolar son 15 saniyeyi bekler. Sayfada sonraki bölüm bağlantısı yoksa sonraki bölümün adresi geçerli adresten tahmin edilir (bölüm numarası + 1) ve yalnızca site bu adrese yanıt verirse önerilir. Jenerik sırasında ayrılsan da bölüm izlenmiş sayılır. Ayarlardan kapatılabilir.
 - **Uyku zamanlayıcı:** 15, 30, 45, 60, 90 veya 120 dakika ya da “Bu video bitince”; “+10 dk” süreyi uzatır. Bitmeden bir dakika önce bildirim gelir. Süre dolunca video duraklatılır ve tam ekrandan çıkılır ya da uygulama kapanır (ayar). Zamanlayıcı video sonunu beklerken ve tetiklendikten sonraki 5 dakika boyunca otomatik sonraki bölüm bekletilir.
+
+### Sekmeler
+- `Ctrl+T` ya da ＋ geçerli siteyle yeni bir sekme açar; bir arama sonucuna, kütüphane öğesine veya diziye orta tıklamak ya da `Ctrl`+tıklamak onu yeni sekmede açar. En fazla 10 sekme.
+- Birden çok sekme varken araç çubuğunun altında bir sekme şeridi belirir: geçmek için tıkla, kapatmak için orta tıkla ya da ✕'e bas (`Ctrl+W`), aralarında `Ctrl+Tab` / `Ctrl+Shift+Tab` ile geçiş yap. Tek sekmeyle pencere eskisi gibi görünür.
+- Bir sekmeden ayrılınca videosu duraklatılır. Geri kalan her şey (izlemeye devam, geçmiş, alt yazı, sonraki bölüm, intro atlama) öndeki sekmeyi izler.
+- Her sekme yalnızca kendi sitesinin alan adlarına gider.
+
+### allstreams:// bağlantıları
+- 🔖 kaydetme menüsünde **AllStreams bağlantısını kopyala** vardır: `allstreams://open?url=…`. AllStreams kurulu bir bilgisayarda tarayıcıda ya da bir sohbette açılınca sayfayı yeni bir sekmede açar.
+- Ayrıca `allstreams://search?q=…` (tüm sitelerde ara) ve `allstreams://film?title=…&year=…&type=movie|tv&id=<TMDB id>` (“nerede izlenir”).
+- Yalnızca listedeki sitelerin sayfaları açılır; çocuk kilidiyle gizlenen bir site açılmaz.
+
+### Ağ
+- **Güvenli DNS:** Ayarlar → Ağ → Güvenli DNS (HTTPS üzerinden DNS): Cloudflare, Google, Quad9, AdGuard (reklam alan adlarını da engeller) ya da kendi DNS-over-HTTPS adresin. Site adresleri böylece şifreli olarak sorgulanır; bu da internet sağlayıcısının DNS engellerini aşar. Tüm uygulamaya bir anda uygulanır.
+- **Proxy:** http, https, socks4 veya socks5 ile `scheme://host:port` (örneğin Tor için `socks5://127.0.0.1:9050`). Sitelerin, aramanın, site kontrolünün, TMDB'nin ve güncellemelerin trafiğini taşır. Boş = doğrudan bağlantı.
+
+### Anime listesi eşitleme
+- Ayarlar → Arama ve servisler → Anime listesi eşitleme: AniList ve / veya MyAnimeList'i bağla. **Anime** grubundaki bir sitede bir bölüm sonuna kadar izlenince (ya da sonrakine geçmek için jenerik sırasında ayrılınca) listende izlendi olarak işaretlenir: ilerleme yalnızca ileri gider, bitmiş bir diziye dokunulmaz ve son bölüm diziyi tamamlandı olarak işaretler.
+- Dizi, başlık ve sezona göre sıkı biçimde eşleştirilir; eşleşme kesin değilse hiçbir şey değiştirilmez.
+- Her servis bir API istemci kimliği (client ID) ister: AniList için anilist.co/settings/developer (yönlendirme adresi `https://anilist.co/api/v2/oauth/pin`), MyAnimeList için myanimelist.net/apiconfig (tür “other”, yönlendirme adresi `http://localhost/allstreams`). Giriş, uygulamanın küçük bir penceresinde yapılır.
+- Erişim anahtarları (token) bu bilgisayarda kalır (`accounts.json`, mümkünse sistem anahtarlığıyla şifrelenir) ve yedeklere ya da eşitleme dosyasına girmez.
 
 ### Profiller
 - Her profilin kendi favorileri, kütüphanesi, geçmişi, ayarları ve **ayrı tarayıcı oturumu** (çerezler, site girişleri) vardır.
@@ -399,7 +435,7 @@ Tüm veriler kullanıcı veri klasöründe saklanır (geliştirme ve paketlenmi�
 | Windows | `%APPDATA%\allstreams\` |
 | macOS | `~/Library/Application Support/allstreams/` |
 
-Profil başına dosyalar: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`.
+Profil başına dosyalar: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (hatırlanan aramalar), `accounts.json` (AniList / MyAnimeList girişi; asla eşitlenmez ve yedeklenmez).
 Genel dosyalar: `profiles.json` (profiller ve çocuk kilidi PIN özetleri), `site-list.json` (GitHub'dan indirilen site listesi), `site-health.json`, `site-overrides.json` (taşınan site alan adları), `search-templates.json` (arama şablonu önbelleği), `sync.json` (bu bilgisayarın eşitleme klasörü), `analytics-id.json`.
 Varsayılan profil klasörün kendisini kullanır; diğer profiller `profiles/<id>/` içinde bulunur.
 
@@ -417,7 +453,8 @@ Varsayılan profil klasörün kendisini kullanır; diğer profiller `profiles/<i
 - **Hata raporları** aynı onayla gönderilir: yakalanmamış hatalar ve çöken süreçler `app_error` olayları olarak gönderilir; içerikleri hata türü, dosya yollarından, adreslerden, e-posta adreslerinden ve kimliklerden arındırılmış ilk satırı, hatanın uygulama kodunda nerede oluştuğu, sürüm ve platformdur. Aynı hata her çalıştırmada bir kez gönderilir, çalıştırma başına en fazla 10 hata.
 - Analitik istekleri, siteleri koruyan reklam engelleyiciden ayrı, kendi oturumunu kullanır.
 - **TMDB** (yalnızca kendi anahtarınla): arama metni, takip ettiğin dizilerin adları (yeni bölümleri bulmak için) ve görüntülenen yapımın adı (resmî servisler için) her TMDB uygulamasında olduğu gibi TMDB'ye gider.
-- URL'ler ve arama metni istatistiklere **asla** gönderilmez. Arama geçmişi diske yazılmaz; izleme geçmişi ve istatistikler bu bilgisayarda kalır ve ayarlardan kapatılabilir.
+- URL'ler ve arama metni istatistiklere **asla** gönderilmez. Hatırlanan aramalar, izleme geçmişi ve istatistikler bu bilgisayarda kalır ve ayarlardan kapatılabilir.
+- **AniList / MyAnimeList** (yalnızca bağladıktan sonra): bitirdiğin anime dizisinin adı ve bölümü, listeni güncellemek için o servise gider.
 
 ---
 

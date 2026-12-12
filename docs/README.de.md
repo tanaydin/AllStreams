@@ -35,6 +35,7 @@ Basiert auf Electron; läuft unter Linux, Windows und macOS. Die Website-Liste w
 | 🎞️ **Entdecken** | Angesagte, beliebte, neue und bestbewertete Filme und Serien von TMDB, dazu Vorschläge auf Basis dessen, was du gesehen hast. |
 | 🔎 **Alle Websites durchsuchen** | Sucht einen Film oder eine Serie gleichzeitig auf Hunderten Websites; Ergebnisse werden pro Website oder nach Titel zusammengefasst angezeigt, mit Filtern für Jahr, Typ und Genre. |
 | 📍 **Wo ansehen** | Wähle einen TMDB-Treffer und sieh live, welche Websites diesen Film haben, inklusive anderer Fassungen und Fortsetzungen, dazu die offiziellen Streamingdienste, die ihn in deinem Land anbieten. |
+| 🗂️ **Tabs** | Mehrere Websites oder Filme nebeneinander offen halten; ein Ergebnis mit Mittelklick oder `Ctrl`+Klick in einem neuen Tab öffnen. |
 | ⌨️ **Befehlspalette** | `Ctrl+P` findet jede Website, jeden gespeicherten Film, jede Playlist, jeden Verlaufseintrag, jedes Profil und jeden Befehl, wenn du ein paar Buchstaben tippst. |
 | ⏯️ **Dort weiterschauen, wo du aufgehört hast** | Jeder angesehene Film und jede Folge wird erfasst; die Videoposition wird alle 5 Sekunden gespeichert und beim erneuten Öffnen der Seite wiederhergestellt. |
 | 📚 **Bibliothek** | „Später ansehen“-Liste, Playlists mit Einträgen von verschiedenen Websites, die Serien, denen du folgst, Wiedergabeverlauf und Wiedergabestatistiken. |
@@ -44,7 +45,11 @@ Basiert auf Electron; läuft unter Linux, Windows und macOS. Die Website-Liste w
 | ⏩ **Intros überspringen** | Klickt den „Intro überspringen“-Knopf der Website; `Ctrl+.` springt von Hand 85 Sekunden vor. |
 | ✕ **Pop-ups schließen** | Schließt Pop-ups der Website, die sich von selbst öffnen (Willkommen, Discord, neue Domain…); `Ctrl+Shift+X` schließt jedes andere. |
 | 🎹 **Medientasten** | Wiedergabe/Pause-, Weiter- und Zurück-Tasten auf Tastatur oder Headset steuern das Video, auch wenn die App im Hintergrund ist. |
-| ⏭️ **Nächste Folge automatisch** | Kurz vor dem Ende einer Folge startet die nächste nach einem 10-Sekunden-Countdown. |
+| ⏭️ **Nächste Folge automatisch** | Während des Abspanns startet die nächste Folge nach einem 10-Sekunden-Countdown; hat die Seite keinen Weiter-Knopf, wird die Adresse der nächsten Folge ausprobiert. |
+| 🔊 **Lautstärke-Boost und -Ausgleich** | `Ctrl+↑` über 100 % hinaus macht leise Videos bis zu 300 % lauter; der Ausgleich macht leise Dialoge lauter und laute Szenen leiser. |
+| 🎌 **Anime-Listen-Synchronisierung** | Auf Anime-Websites zu Ende gesehene Folgen werden auf AniList oder MyAnimeList als gesehen markiert. |
+| 🌐 **Sicheres DNS und Proxy** | DNS über HTTPS (Cloudflare, Google, Quad9, AdGuard oder ein eigener Server) umgeht Sperren auf DNS-Ebene; ein HTTP- / SOCKS-Proxy kann den Verkehr der Websites übernehmen. |
+| 🔗 **allstreams://-Links** | Kopiere einen Link zu jeder Seite; woanders geöffnet, erscheint sie in AllStreams in einem neuen Tab. |
 | 🌙 **Schlaftimer** | Das Video nach 15–120 Minuten oder am Ende des aktuellen Videos pausieren (oder die App beenden). |
 | ⭐ **Favoriten** | Lieblingsseiten mit einer einzigen Taste öffnen: `Ctrl+1…9`. |
 | 🖼️ **Bild im Bild und Mini-Player** | Das Video in ein Bild-im-Bild-Fenster lösen oder die App zu einem kleinen, immer oben liegenden Fenster verkleinern. |
@@ -127,11 +132,14 @@ Das Anwendungsmenü ist ausgeblendet, aber alle seine Tastenkürzel funktioniere
 
 | Tastenkürzel | Aktion |
 |---|---|
-| `Alt + ←` | Zurück |
+| `Alt + ←` | Zurück (am Anfang einer aus den Suchergebnissen geöffneten Seite: zurück zu den Ergebnissen) |
 | `Alt + →` | Vorwärts |
 | `F5` | Neu laden |
 | `Ctrl + PageUp` | Vorherige Website |
 | `Ctrl + PageDown` | Nächste Website |
+| `Ctrl + T` | Neuer Tab (mit der aktuellen Website) |
+| `Ctrl + W` | Tab schließen |
+| `Ctrl + Tab` / `Ctrl + Shift + Tab` | Nächster / vorheriger Tab |
 | `F11` | Vollbild |
 | `F12` | Entwicklerwerkzeuge (DevTools; bei aktiver Kindersicherung ausgeblendet) |
 
@@ -157,6 +165,7 @@ Das Anwendungsmenü ist ausgeblendet, aber alle seine Tastenkürzel funktioniere
 | `Ctrl + Shift + S` | Schlaftimer |
 | `Ctrl + Shift + U` | Untertitel |
 | `Ctrl + Shift + X` | Vorderstes Pop-up schließen |
+| `Ctrl + Shift + N` | Lautstärkeausgleich ein / aus |
 
 ### Videoplayer
 
@@ -165,7 +174,7 @@ Diese funktionieren, solange die Website den Fokus hat, für das Hauptvideo der 
 | Tastenkürzel | Aktion |
 |---|---|
 | `Ctrl + →` / `Ctrl + ←` | 10 Sekunden vor / zurück |
-| `Ctrl + ↑` / `Ctrl + ↓` | Lauter / leiser |
+| `Ctrl + ↑` / `Ctrl + ↓` | Lauter / leiser; über 100 % wird die Lautstärke bis zu 300 % verstärkt |
 | `Ctrl + ]` / `Ctrl + [` | Schneller / langsamer (in 0,25×-Schritten) |
 | `Ctrl + \` | Normale Geschwindigkeit |
 | `Ctrl + Space` | Wiedergabe / Pause |
@@ -188,7 +197,9 @@ Auch die Medientasten von Tastatur und Headset funktionieren, selbst wenn AllStr
 |---|---|
 | `←` `→` `⟳` `⌂` | Zurück, vorwärts, neu laden, Startseite der Website |
 | 🔍 Suchfeld | Alle Websites durchsuchen (der Dropdown-Pfeil zeigt die letzten Suchen) |
+| ↩ Ergebnisse | Zurück zu den Suchergebnissen (erscheint auf einer aus ihnen geöffneten Seite) |
 | `‹` Website-Auswahl `›` | Vorherige Website / Website-Liste / nächste Website |
+| ＋ | Neuer Tab |
 | 📚 | Bibliothek |
 | 🔖 | Diese Seite speichern |
 | ⧉ | Bild im Bild |
@@ -211,10 +222,12 @@ Auch die Medientasten von Tastatur und Headset funktionieren, selbst wenn AllStr
 
 ### Suche über mehrere Websites
 - Zuerst werden die Favoriten durchsucht, danach alle anderen aktivierten Websites, die auf diesem Computer am besten funktionierenden zuerst: wie oft eine Website geantwortet hat, Ergebnisse hatte und wie schnell, gelernt aus früheren Suchen (neuere zählen am meisten). Fahre mit der Maus über den Namen einer Website, um ihre Werte zu sehen.
-- Die Anzahl gleichzeitig durchsuchter Websites ist einstellbar (1–24 oder alle Websites auf einmal, Standard 6; eine Änderung gilt auch für die laufende Suche).
+- Die Anzahl gleichzeitig durchsuchter Websites ist einstellbar (1–32, Standard 6; eine Änderung gilt auch für die laufende Suche).
 - Die zu durchsuchenden Gruppen können im Suchbildschirm gewählt werden.
 - Ergebnisse können **nach Website** oder **nach Titel zusammengefasst** angezeigt werden.
-- Suchen werden für die Sitzung im Speicher gehalten; eine wiederholte Suche zeigt die Ergebnisse sofort. Die letzten 30 Suchen werden aufgelistet (nie auf die Festplatte geschrieben).
+- Eine wiederholte Suche zeigt ihre Ergebnisse sofort. Die letzten 30 Suchen werden im Suchbildschirm aufgelistet; ein Klick auf eine führt zurück zu ihren Ergebnissen. Mit **Suchen merken** (Einstellungen → Datenschutz & Sicherheit, standardmäßig an) bleiben die letzten 20 abgeschlossenen Suchen samt Ergebnissen auch nach dem Beenden der App erhalten; Ausschalten oder „Leeren“ löscht sie.
+- **Zurück zu den Ergebnissen:** Eine aus den Ergebnissen geöffnete Seite zeigt „↩ Ergebnisse“ in der Symbolleiste, und `Alt+←` auf ihrer ersten Seite führt ebenfalls dorthin zurück: Ergebnisse, Filter und Scrollposition so, wie du sie verlassen hast.
+- Mittelklick oder `Ctrl`+Klick auf ein Ergebnis öffnet es in einem neuen Tab, und die Ergebnisse bleiben vor dir.
 - Eine Suche kann jederzeit angehalten werden.
 - **Was gerade läuft:** Ein leeres Suchfeld schlägt den Namen des Films oder der Serie auf der Seite vor, markiert: Enter sucht danach auf den anderen Seiten, Tippen ersetzt ihn.
 - **Filter:** Ein Jahresbereich gilt für TMDB-Treffer und für Website-Ergebnisse mit Jahr im Titel (Ergebnisse ohne Jahr bleiben sichtbar); Typ (Film / Serie) und Genre filtern die TMDB-Treffer.
@@ -274,11 +287,34 @@ Auch die Medientasten von Tastatur und Headset funktionieren, selbst wenn AllStr
 - **Bild im Bild:** natives Bild im Bild für das Hauptvideo der Seite; fällt auf den Mini-Player zurück, wenn die Website es verweigert.
 - **Mini-Player:** Das Fenster schrumpft in eine Bildschirmecke und bleibt im Vordergrund; erneut drücken zum Wiederherstellen.
 - **Tastatursteuerung:** Spulen, Lautstärke, Geschwindigkeit und Wiedergabe/Pause für das Hauptvideo (siehe [Videoplayer](#videoplayer)).
+- **Lautstärke-Boost:** `Ctrl+↑` geht bei 100 % weiter auf 125 %, 150 %… bis 300 % über Web Audio; `Ctrl+↓` nimmt zuerst den Boost zurück. Player, die ohne Erlaubnis dafür (CORS) von einer anderen Adresse streamen, bleiben unberührt, da der Boost sie stumm schalten würde; ein Hinweis sagt das.
+- **Lautstärkeausgleich:** Einstellungen → Wiedergabe → Lautstärke ausgleichen (oder `Ctrl+Shift+N`) schickt das Video durch einen Kompressor: leise Dialoge lauter, Explosionen leiser. Standardmäßig aus.
 - **Intros überspringen:** Der eigene „Intro überspringen“-Knopf der Website (auch Rückblick, Abspann) wird automatisch geklickt; `Ctrl+.` springt von Hand 85 Sekunden vor. Lässt sich in den Einstellungen ausschalten.
 - **Pop-ups schließen:** Pop-ups, die eine Website von selbst öffnet (Willkommen, Discord / Telegram, neue Domain, Hinweise zum Werbeblocker), werden mit ihrem eigenen Schließen-Knopf geschlossen; selbst geöffnete Fenster, der Player und Suchfelder bleiben unberührt, und Links nach außen werden nie angeklickt. In den Einstellungen abschaltbar. `Ctrl+Shift+X` (auch in der Befehlspalette) schließt das vorderste Pop-up von Hand, auch eines, das die automatische Prüfung in Ruhe lässt; bewirkt sein Schließen-Knopf nichts, wird es ausgeblendet. Eine Ebene über dem Video (Werbung oder Hinweis über dem Player) wird ebenfalls mit ihrem eigenen Schließen-Knopf geschlossen; die Bedienelemente des Players werden nie angetastet.
 - **Medientasten:** Wiedergabe/Pause, Weiter und Zurück auf Tastatur oder Headset (siehe [Videoplayer](#videoplayer)).
-- **Nächste Folge automatisch:** 15 Sekunden vor dem Ende werden die Seite und ihre Player-Frames nach einem Link „nächste Folge“ durchsucht; ihm wird nach einem 10-Sekunden-Countdown gefolgt, der abgebrochen oder übersprungen werden kann („Jetzt abspielen“). Kann in den Einstellungen deaktiviert werden.
+- **Nächste Folge automatisch:** Kurz vor dem Ende werden die Seite und ihre Player-Frames nach einem Link „nächste Folge“ durchsucht; ihm wird nach einem 10-Sekunden-Countdown gefolgt, der abgebrochen oder übersprungen werden kann („Jetzt abspielen“). Auf Folgenseiten beginnt der Countdown während des Abspanns: standardmäßig 60 Sekunden vor dem Ende (Einstellungen → Wiedergabe → Countdown zur nächsten Folge: ganz am Ende, 30, 60, 90 oder 120 Sekunden); andere Videos warten auf die letzten 15 Sekunden. Hat die Seite keinen Link zur nächsten Folge, wird deren Adresse aus der aktuellen abgeleitet (Folgennummer + 1) und nur angeboten, wenn die Website darauf antwortet. Wer während des Abspanns geht, hat die Folge trotzdem gesehen. Kann in den Einstellungen deaktiviert werden.
 - **Schlaftimer:** 15, 30, 45, 60, 90 oder 120 Minuten oder „Wenn dieses Video endet“; „+10 Min.“ verlängert ihn. Eine Minute vorher kommt eine Benachrichtigung. Am Ende wird das Video pausiert und der Vollbildmodus verlassen oder die App beendet (Einstellung). Die automatische nächste Folge wird zurückgehalten, solange der Timer auf das Videoende wartet, und noch 5 Minuten nach seinem Auslösen.
+
+### Tabs
+- `Ctrl+T` oder ＋ öffnet einen neuen Tab mit der aktuellen Website; ein Mittelklick oder `Ctrl`+Klick auf ein Suchergebnis, einen Bibliothekseintrag oder eine Serie öffnet sie in einem neuen Tab. Bis zu 10 Tabs.
+- Mit mehr als einem Tab erscheint unter der Symbolleiste eine Tableiste: Klick zum Wechseln, Mittelklick oder ✕ zum Schließen (`Ctrl+W`), `Ctrl+Tab` / `Ctrl+Shift+Tab` zum Durchblättern. Mit nur einem Tab sieht das Fenster aus wie bisher.
+- Beim Verlassen eines Tabs wird sein Video pausiert. Alles andere (Weiterschauen, Verlauf, Untertitel, nächste Folge, Intros überspringen) folgt dem vorderen Tab.
+- Jeder Tab ruft nur die Domains seiner eigenen Website auf.
+
+### allstreams://-Links
+- Das 🔖-Speichermenü hat **AllStreams-Link kopieren**: `allstreams://open?url=…`. In einem Browser oder Chat auf einem Computer mit AllStreams geöffnet, erscheint die Seite in einem neuen Tab.
+- Außerdem `allstreams://search?q=…` (alle Websites durchsuchen) und `allstreams://film?title=…&year=…&type=movie|tv&id=<TMDB id>` („Wo ansehen“).
+- Es öffnen sich nur Seiten von Websites aus der Liste; eine durch die Kindersicherung ausgeblendete Website nicht.
+
+### Netzwerk
+- **Sicheres DNS:** Einstellungen → Netzwerk → Sicheres DNS (DNS über HTTPS): Cloudflare, Google, Quad9, AdGuard (blockiert auch Werbedomains) oder eine eigene DNS-over-HTTPS-Adresse. Website-Adressen werden dann verschlüsselt aufgelöst, was DNS-Sperren des Internetanbieters umgeht. Gilt sofort für die ganze App.
+- **Proxy:** `scheme://host:port` mit http, https, socks4 oder socks5 (zum Beispiel Tor unter `socks5://127.0.0.1:9050`). Übernimmt den Verkehr der Websites, der Suche, der Website-Prüfung, von TMDB und der Updates. Leer = direkte Verbindung.
+
+### Anime-Listen-Synchronisierung
+- Einstellungen → Suche & Dienste → Anime-Listen-Synchronisierung: AniList und / oder MyAnimeList verbinden. Wird eine Folge auf einer Website der Gruppe **Anime** bis zum Ende gesehen (oder während des Abspanns für die nächste verlassen), wird sie auf deiner Liste als gesehen markiert: Der Fortschritt geht nur vorwärts, eine abgeschlossene Serie bleibt unberührt, und die letzte Folge markiert sie als abgeschlossen.
+- Die Serie wird streng nach Titel und Staffel zugeordnet; ist die Zuordnung nicht sicher, wird nichts geändert.
+- Jeder Dienst braucht eine API-Client-ID: AniList unter anilist.co/settings/developer (Weiterleitungs-URL `https://anilist.co/api/v2/oauth/pin`), MyAnimeList unter myanimelist.net/apiconfig (Typ „other“, Weiterleitungs-URL `http://localhost/allstreams`). Die Anmeldung läuft in einem kleinen Fenster der App.
+- Die Tokens bleiben auf diesem Computer (`accounts.json`, wo verfügbar mit dem Schlüsselbund des Systems verschlüsselt) und sind weder Teil von Sicherungen noch der Sync-Datei.
 
 ### Profile
 - Jedes Profil hat eigene Favoriten, Bibliothek, Verlauf, Einstellungen und eine **eigene Browser-Sitzung** (Cookies, Website-Anmeldungen).
@@ -399,7 +435,7 @@ Alle Daten liegen im Benutzerdatenordner (Entwicklungs- und paketierte Builds te
 | Windows | `%APPDATA%\allstreams\` |
 | macOS | `~/Library/Application Support/allstreams/` |
 
-Dateien pro Profil: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`.
+Dateien pro Profil: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (gemerkte Suchen), `accounts.json` (Anmeldung bei AniList / MyAnimeList, nie synchronisiert oder gesichert).
 Globale Dateien: `profiles.json` (Profile und die PIN-Hashes ihrer Kindersicherung), `site-list.json` (von GitHub heruntergeladene Website-Liste), `site-health.json`, `site-overrides.json` (Domains umgezogener Websites), `search-templates.json` (Cache für Suchvorlagen), `sync.json` (Sync-Ordner dieses Computers), `analytics-id.json`.
 Das Standardprofil verwendet den Ordner selbst; andere Profile liegen in `profiles/<id>/`.
 
@@ -417,7 +453,8 @@ Das Standardprofil verwendet den Ordner selbst; andere Profile liegen in `profil
 - **Fehlerberichte** werden mit derselben Zustimmung gesendet: Nicht abgefangene Fehler und abgestürzte Prozesse werden als `app_error`-Ereignisse gesendet, mit dem Fehlertyp, seiner ersten Zeile (bereinigt um Dateipfade, Adressen, E-Mail-Adressen und IDs), der Stelle im Code der App, an der er auftrat, der Version und der Plattform. Derselbe Fehler wird einmal pro Programmlauf gesendet, höchstens 10 pro Lauf.
 - Analyse-Anfragen nutzen eine eigene Sitzung, getrennt vom Werbeblocker, der die Websites schützt.
 - **TMDB** (nur mit deinem eigenen Schlüssel): Suchtexte, die Namen der Serien, denen du folgst (um neue Folgen zu finden), und der angesehene Titel (für offizielle Dienste) gehen an TMDB, wie bei jeder TMDB-App.
-- URLs und Suchtexte werden **nie** an die Statistik gesendet. Der Suchverlauf wird nie auf die Festplatte geschrieben; Wiedergabeverlauf und Statistiken bleiben auf diesem Computer und können in den Einstellungen deaktiviert werden.
+- URLs und Suchtexte werden **nie** an die Statistik gesendet. Gemerkte Suchen, Wiedergabeverlauf und Statistiken bleiben auf diesem Computer und können in den Einstellungen deaktiviert werden.
+- **AniList / MyAnimeList** (nur nachdem du sie verbunden hast): Der Name der Anime-Serie und die Folge, die du beendet hast, gehen an diesen Dienst, um deine Liste zu aktualisieren.
 
 ---
 

@@ -75,4 +75,12 @@ const findNextScript = () => `(() => {
 // Clicks the element tagged by findNextScript
 const clickNextScript = `(() => { const el = document.querySelector('[data-allstreams-next]'); if (el) { el.click(); return true; } return false; })()`;
 
-module.exports = { urlStepScore, scoreNextCandidate, findNextScript, clickNextScript, MIN_SCORE };
+// Seconds before the end at which the countdown may start. Episode pages use the user's choice
+// (during the end credits); other videos, and any unknown value, only at the very end.
+const END_SEC = 15;
+const CREDITS_LEADS = [15, 30, 60, 90, 120];
+function countdownStart(lead, isEpisode) {
+  return isEpisode && CREDITS_LEADS.includes(Number(lead)) ? Number(lead) : END_SEC;
+}
+
+module.exports = { urlStepScore, scoreNextCandidate, findNextScript, clickNextScript, MIN_SCORE, countdownStart, CREDITS_LEADS };

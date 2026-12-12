@@ -36,13 +36,13 @@ function renderSeries() {
     const btn = (label, cls, fn, tip) => {
       const b = document.createElement('button');
       b.className = cls; b.textContent = label; if (tip) b.title = tip;
-      b.addEventListener('click', fn);
+      if (fn.length) onOpen(b, fn); else b.addEventListener('click', fn);
       actions.appendChild(b);
       return b;
     };
     // After the episode was finished, "next episode" is the main action
-    btn('▶ ' + T.seriesContinue, done ? 'btn-secondary' : 'btn-primary', () => api.openItem({ url: s.url, site: s.site, title: s.title }), s.url);
-    if (s.nextUrl) btn('⏭ ' + T.seriesNext, done ? 'btn-primary' : 'btn-secondary', () => api.openItem({ url: s.nextUrl, site: s.site, title: s.name }), s.nextUrl);
+    btn('▶ ' + T.seriesContinue, done ? 'btn-secondary' : 'btn-primary', (o) => api.openItem({ url: s.url, site: s.site, title: s.title }, undefined, o), s.url);
+    if (s.nextUrl) btn('⏭ ' + T.seriesNext, done ? 'btn-primary' : 'btn-secondary', (o) => api.openItem({ url: s.nextUrl, site: s.site, title: s.name }, undefined, o), s.nextUrl);
     btn('✕', 'btn-secondary series-remove', () => api.libraryAction('removeSeries', { key: s.key }), T.remove);
     if (s.newEpisode) {
       const tag = document.createElement('span');
@@ -125,7 +125,7 @@ function renderCalendar() {
     const url = c.aired ? (c.isNew && c.nextUrl) || c.url : '';
     if (url) {
       row.title = url;
-      row.addEventListener('click', () => api.openItem({ url, site: c.site, title: c.name }));
+      onOpen(row, (o) => api.openItem({ url, site: c.site, title: c.name }, undefined, o));
     } else row.disabled = true;
     group.appendChild(row);
   }
@@ -399,7 +399,7 @@ function render() {
       res.textContent = (T.resumeAt || '{t}').replace('{t}', fmtTime(it.position)) + ' / ' + fmtTime(it.duration);
       b.appendChild(res);
     }
-    b.addEventListener('click', () => api.openItem(it, isPl ? view : undefined));
+    onOpen(b, (o) => api.openItem(it, isPl ? view : undefined, o));
 
     const tools = document.createElement('div');
     tools.className = 'item-tools';

@@ -35,6 +35,7 @@ Xây dựng trên Electron; chạy trên Linux, Windows và macOS. Danh sách tr
 | 🎞️ **Khám phá** | Phim lẻ và phim bộ thịnh hành, phổ biến, mới và được đánh giá cao từ TMDB, cùng các gợi ý dựa trên những gì bạn đã xem. |
 | 🔎 **Tìm trên mọi trang** | Tìm một phim lẻ hoặc phim bộ trên hàng trăm trang cùng lúc; kết quả hiển thị theo từng trang hoặc gộp theo tên phim, kèm bộ lọc năm, loại và thể loại. |
 | 📍 **Xem ở đâu** | Chọn một kết quả khớp từ TMDB và xem trực tiếp những trang nào có phim đó, kể cả các phiên bản khác và phần tiếp theo, cùng các dịch vụ phát trực tuyến chính thức có phim đó tại quốc gia của bạn. |
+| 🗂️ **Thẻ** | Mở nhiều trang hoặc phim cạnh nhau; nhấp chuột giữa hoặc `Ctrl`+nhấp vào một kết quả để mở nó trong thẻ mới. |
 | ⌨️ **Bảng lệnh** | `Ctrl+P` tìm bất kỳ trang, phim đã lưu, danh sách phát, mục lịch sử, hồ sơ hoặc lệnh nào chỉ bằng vài chữ cái. |
 | ⏯️ **Xem tiếp từ chỗ đã dừng** | Mọi phim/tập bạn xem đều được ghi lại, vị trí video được lưu mỗi 5 giây và khôi phục khi mở lại trang. |
 | 📚 **Thư viện** | Danh sách Xem sau, danh sách phát chứa mục từ nhiều trang khác nhau, các phim bộ bạn đang theo dõi, lịch sử xem và thống kê xem. |
@@ -44,7 +45,11 @@ Xây dựng trên Electron; chạy trên Linux, Windows và macOS. Danh sách tr
 | ⏩ **Bỏ qua đoạn mở đầu** | Bấm nút "Bỏ qua mở đầu" của chính trang; `Ctrl+.` tua thủ công 85 giây. |
 | ✕ **Đóng cửa sổ bật lên** | Đóng các cửa sổ bật lên tự mở của trang (chào mừng, Discord, tên miền mới…); `Ctrl+Shift+X` đóng mọi cửa sổ khác. |
 | 🎹 **Phím đa phương tiện** | Các phím phát/tạm dừng, tiếp theo và trước đó trên bàn phím hoặc tai nghe điều khiển video, kể cả khi ứng dụng chạy nền. |
-| ⏭️ **Tự động phát tập tiếp theo** | Gần cuối một tập, tập tiếp theo sẽ bắt đầu sau 10 giây đếm ngược. |
+| ⏭️ **Tự động phát tập tiếp theo** | Trong lúc chạy danh đề cuối, tập tiếp theo bắt đầu sau 10 giây đếm ngược; khi trang không có nút tập tiếp theo, địa chỉ của tập tiếp theo sẽ được thử. |
+| 🔊 **Tăng và cân bằng âm lượng** | `Ctrl+↑` vượt quá 100% tăng âm lượng video nhỏ tiếng lên đến 300%; cân bằng giúp lời thoại nhỏ to hơn và cảnh ồn ào nhẹ hơn. |
+| 🎌 **Đồng bộ danh sách anime** | Các tập xem xong trên trang anime được đánh dấu đã xem trên AniList hoặc MyAnimeList. |
+| 🌐 **DNS an toàn và proxy** | DNS qua HTTPS (Cloudflare, Google, Quad9, AdGuard hoặc máy chủ của riêng bạn) vượt qua chặn ở mức DNS; proxy HTTP / SOCKS có thể chuyển lưu lượng của các trang. |
+| 🔗 **Liên kết allstreams://** | Sao chép liên kết tới bất kỳ trang nào; khi mở ở nơi khác, trang đó hiện ra trong AllStreams ở một thẻ mới. |
 | 🌙 **Hẹn giờ ngủ** | Tạm dừng video (hoặc thoát) sau 15–120 phút hoặc khi video hiện tại kết thúc. |
 | ⭐ **Yêu thích** | Mở trang yêu thích chỉ bằng một phím: `Ctrl+1…9`. |
 | 🖼️ **Hình trong hình và trình phát mini** | Tách video ra cửa sổ PiP, hoặc thu nhỏ ứng dụng thành cửa sổ nhỏ luôn nằm trên cùng. |
@@ -127,11 +132,14 @@ Menu ứng dụng bị ẩn nhưng mọi phím tắt của nó vẫn hoạt đ�
 
 | Phím tắt | Thao tác |
 |---|---|
-| `Alt + ←` | Quay lại |
+| `Alt + ←` | Quay lại (ở đầu một trang mở từ kết quả tìm kiếm: quay về kết quả) |
 | `Alt + →` | Tiến tới |
 | `F5` | Tải lại |
 | `Ctrl + PageUp` | Trang trước |
 | `Ctrl + PageDown` | Trang tiếp theo |
+| `Ctrl + T` | Thẻ mới (với trang hiện tại) |
+| `Ctrl + W` | Đóng thẻ |
+| `Ctrl + Tab` / `Ctrl + Shift + Tab` | Thẻ tiếp theo / trước đó |
 | `F11` | Toàn màn hình |
 | `F12` | Công cụ nhà phát triển (DevTools; bị ẩn khi khóa trẻ em đang bật) |
 
@@ -157,6 +165,7 @@ Menu ứng dụng bị ẩn nhưng mọi phím tắt của nó vẫn hoạt đ�
 | `Ctrl + Shift + S` | Hẹn giờ ngủ |
 | `Ctrl + Shift + U` | Phụ đề |
 | `Ctrl + Shift + X` | Đóng cửa sổ bật lên phía trước |
+| `Ctrl + Shift + N` | Bật / tắt cân bằng âm lượng |
 
 ### Trình phát video
 
@@ -165,7 +174,7 @@ Các phím này hoạt động khi trang đang được chọn, với video chí
 | Phím tắt | Thao tác |
 |---|---|
 | `Ctrl + →` / `Ctrl + ←` | Tua tới / lùi 10 giây |
-| `Ctrl + ↑` / `Ctrl + ↓` | Tăng / giảm âm lượng |
+| `Ctrl + ↑` / `Ctrl + ↓` | Tăng / giảm âm lượng; trên 100% âm lượng được tăng cường đến 300% |
 | `Ctrl + ]` / `Ctrl + [` | Nhanh hơn / chậm hơn (mỗi bước 0,25×) |
 | `Ctrl + \` | Tốc độ bình thường |
 | `Ctrl + Space` | Phát / tạm dừng |
@@ -188,7 +197,9 @@ Các phím đa phương tiện của bàn phím và tai nghe cũng hoạt độn
 |---|---|
 | `←` `→` `⟳` `⌂` | Quay lại, tiến tới, tải lại, trang chủ của trang |
 | 🔍 Ô tìm kiếm | Tìm trên mọi trang (mũi tên thả xuống hiển thị tìm kiếm gần đây) |
+| ↩ Kết quả | Quay về kết quả tìm kiếm (hiện trên trang mở từ đó) |
 | `‹` bộ chọn trang `›` | Trang trước / danh sách trang / trang tiếp theo |
+| ＋ | Thẻ mới |
 | 📚 | Thư viện |
 | 🔖 | Lưu trang này |
 | ⧉ | Hình trong hình |
@@ -211,10 +222,12 @@ Các phím đa phương tiện của bàn phím và tai nghe cũng hoạt độn
 
 ### Tìm kiếm trên nhiều trang
 - Tìm trong các trang yêu thích trước, sau đó đến mọi trang đang bật khác, ưu tiên những trang hoạt động tốt nhất trên máy tính này: mức độ thường xuyên trang phản hồi, có kết quả và nhanh đến đâu, học được từ các lần tìm trước (lần gần đây có trọng số lớn nhất). Di chuột lên tên trang để xem các con số của nó.
-- Có thể điều chỉnh số trang được tìm cùng lúc (1–24 hoặc tất cả các trang cùng lúc, mặc định 6; thay đổi cũng áp dụng cho lượt tìm đang chạy).
+- Có thể điều chỉnh số trang được tìm cùng lúc (1–32, mặc định 6; thay đổi cũng áp dụng cho lượt tìm đang chạy).
 - Có thể chọn nhóm cần tìm trên màn hình tìm kiếm.
 - Kết quả có thể hiển thị **theo trang** hoặc **gộp theo tên phim**.
-- Các lượt tìm được giữ trong bộ nhớ trong suốt phiên; tìm lại sẽ hiện kết quả ngay lập tức. 30 lượt tìm gần nhất được liệt kê (không bao giờ ghi ra đĩa).
+- Tìm lại sẽ hiện kết quả ngay lập tức. 30 lượt tìm gần nhất được liệt kê trên màn hình tìm kiếm; nhấp vào một lượt để quay lại kết quả của nó. Với **Ghi nhớ tìm kiếm** (Cài đặt → Quyền riêng tư & an toàn, bật theo mặc định) 20 lượt tìm đã hoàn tất gần nhất và kết quả của chúng được giữ lại sau khi đóng ứng dụng; tắt tùy chọn này hoặc "Xóa" sẽ xóa chúng.
+- **Quay về kết quả:** trang mở từ kết quả hiện "↩ Kết quả" trên thanh công cụ, và `Alt+←` ở trang đầu tiên của nó cũng quay về đó: kết quả, bộ lọc và vị trí cuộn vẫn như khi bạn rời đi.
+- Nhấp chuột giữa hoặc `Ctrl`+nhấp vào một kết quả để mở nó trong thẻ mới mà vẫn giữ kết quả trước mặt.
 - Có thể dừng tìm kiếm bất cứ lúc nào.
 - **Đang phát:** ô tìm kiếm trống sẽ gợi ý tên phim hoặc phim bộ đang mở trên trang, được chọn sẵn: Enter tìm nó trên các trang khác, gõ phím sẽ thay thế nó.
 - **Bộ lọc:** khoảng năm áp dụng cho các kết quả khớp từ TMDB và cho kết quả của trang có năm trong tên (kết quả không có năm vẫn hiển thị); loại (phim lẻ / phim bộ) và thể loại lọc các kết quả khớp từ TMDB.
@@ -274,11 +287,34 @@ Các phím đa phương tiện của bàn phím và tai nghe cũng hoạt độn
 - **Hình trong hình:** PiP gốc cho video chính của trang; chuyển sang trình phát mini khi trang không cho phép.
 - **Trình phát mini:** cửa sổ thu nhỏ về một góc màn hình và luôn nằm trên cùng; nhấn lần nữa để khôi phục.
 - **Điều khiển bằng bàn phím:** tua, âm lượng, tốc độ và phát/tạm dừng cho video chính (xem [Trình phát video](#trình-phát-video)).
+- **Tăng âm lượng:** ở 100%, `Ctrl+↑` tiếp tục lên 125%, 150%… đến 300% qua Web Audio; `Ctrl+↓` giảm phần tăng cường trước. Trình phát truyền từ địa chỉ khác mà không có quyền cho việc này (CORS) sẽ không bị đụng tới, vì tăng âm lượng sẽ làm chúng mất tiếng; một thông báo sẽ cho biết điều đó.
+- **Cân bằng âm lượng:** Cài đặt → Phát → Cân bằng âm lượng (hoặc `Ctrl+Shift+N`) cho video đi qua bộ nén: lời thoại nhỏ to hơn, tiếng nổ nhẹ hơn. Tắt theo mặc định.
 - **Bỏ qua đoạn mở đầu:** nút "Bỏ qua mở đầu" (tóm tắt, đoạn kết) của chính trang được tự động bấm; `Ctrl+.` tua thủ công 85 giây. Có thể tắt trong cài đặt.
 - **Đóng cửa sổ bật lên:** các cửa sổ mà trang tự mở (chào mừng, Discord / Telegram, tên miền mới, thông báo về trình chặn quảng cáo) được đóng bằng chính nút đóng của chúng; cửa sổ do bạn mở, trình phát và ô tìm kiếm không bị động đến, và không bao giờ bấm vào liên kết dẫn ra ngoài. Có thể tắt trong cài đặt. `Ctrl+Shift+X` (cũng có trong bảng lệnh) đóng thủ công cửa sổ bật lên phía trước, kể cả cửa sổ mà kiểm tra tự động bỏ qua; nếu nút đóng của nó không có tác dụng, cửa sổ sẽ bị ẩn. Lớp đặt đè lên video (quảng cáo hoặc thông báo trên trình phát) cũng được đóng bằng nút đóng của chính nó; các nút điều khiển của trình phát không bao giờ bị chạm vào.
 - **Phím đa phương tiện:** phát/tạm dừng, tiếp theo và trước đó trên bàn phím hoặc tai nghe (xem [Trình phát video](#trình-phát-video)).
-- **Tự động phát tập tiếp theo:** 15 giây trước khi kết thúc, trang và các khung trình phát của nó được tìm liên kết "tập tiếp theo"; liên kết được mở sau 10 giây đếm ngược, có thể hủy hoặc bỏ qua ("Phát ngay"). Có thể tắt trong cài đặt.
+- **Tự động phát tập tiếp theo:** gần cuối, trang và các khung trình phát của nó được tìm liên kết "tập tiếp theo"; liên kết được mở sau 10 giây đếm ngược, có thể hủy hoặc bỏ qua ("Phát ngay"). Trên trang tập phim, đếm ngược bắt đầu trong lúc chạy danh đề cuối: mặc định 60 giây trước khi kết thúc (Cài đặt → Phát → Đếm ngược tập tiếp theo: ngay ở cuối, 30, 60, 90 hoặc 120 giây); các video khác chờ đến 15 giây cuối. Khi trang không có liên kết tập tiếp theo, địa chỉ của tập tiếp theo được đoán từ địa chỉ hiện tại (số tập + 1) và chỉ được đề xuất nếu trang phản hồi địa chỉ đó. Rời đi trong lúc chạy danh đề vẫn tính tập đó là đã xem. Có thể tắt trong cài đặt.
 - **Hẹn giờ ngủ:** 15, 30, 45, 60, 90 hoặc 120 phút, hoặc "Khi video này kết thúc"; "+10 phút" để kéo dài. Thông báo xuất hiện một phút trước đó. Khi hết giờ, video tạm dừng và thoát toàn màn hình, hoặc ứng dụng thoát (tùy cài đặt). Tự động phát tập tiếp theo bị tạm giữ khi hẹn giờ đang chờ video kết thúc và trong 5 phút sau khi hẹn giờ kích hoạt.
+
+### Thẻ
+- `Ctrl+T` hoặc ＋ mở thẻ mới với trang hiện tại; nhấp chuột giữa hoặc `Ctrl`+nhấp vào một kết quả tìm kiếm, mục thư viện hoặc phim bộ sẽ mở nó trong thẻ mới. Tối đa 10 thẻ.
+- Khi có nhiều hơn một thẻ, một dải thẻ hiện ra dưới thanh công cụ: nhấp để chuyển, nhấp chuột giữa hoặc ✕ để đóng (`Ctrl+W`), `Ctrl+Tab` / `Ctrl+Shift+Tab` để chuyển qua lại. Với một thẻ duy nhất, cửa sổ trông như trước.
+- Rời một thẻ sẽ tạm dừng video của thẻ đó. Mọi thứ khác (xem tiếp, lịch sử, phụ đề, tập tiếp theo, bỏ qua đoạn mở đầu) đi theo thẻ phía trước.
+- Mỗi thẻ chỉ đi đến các tên miền của trang riêng của nó.
+
+### Liên kết allstreams://
+- Menu lưu 🔖 có **Sao chép liên kết AllStreams**: `allstreams://open?url=…`. Khi mở trong trình duyệt hoặc cuộc trò chuyện trên máy tính có AllStreams, trang sẽ hiện ra trong thẻ mới.
+- Ngoài ra còn `allstreams://search?q=…` (tìm trên mọi trang) và `allstreams://film?title=…&year=…&type=movie|tv&id=<TMDB id>` ("xem ở đâu").
+- Chỉ trang của các trang web trong danh sách mới mở được; trang bị khóa trẻ em ẩn thì không.
+
+### Mạng
+- **DNS an toàn:** Cài đặt → Mạng → DNS an toàn (DNS qua HTTPS): Cloudflare, Google, Quad9, AdGuard (cũng chặn tên miền quảng cáo) hoặc địa chỉ DNS-over-HTTPS của riêng bạn. Khi đó địa chỉ các trang được tra cứu ở dạng mã hóa, giúp vượt qua chặn DNS của nhà mạng. Áp dụng cho toàn bộ ứng dụng cùng lúc.
+- **Proxy:** `scheme://host:port` với http, https, socks4 hoặc socks5 (ví dụ Tor tại `socks5://127.0.0.1:9050`). Chuyển lưu lượng của các trang, tìm kiếm, kiểm tra trang, TMDB và cập nhật. Để trống = kết nối trực tiếp.
+
+### Đồng bộ danh sách anime
+- Cài đặt → Tìm kiếm & dịch vụ → Đồng bộ danh sách anime: kết nối AniList và / hoặc MyAnimeList. Khi một tập trên trang thuộc nhóm **Anime** được xem đến hết (hoặc rời đi trong lúc chạy danh đề để sang tập tiếp theo), tập đó được đánh dấu đã xem trong danh sách của bạn: tiến độ chỉ tiến lên, bộ phim đã xem xong không bị đụng tới, và tập cuối đánh dấu nó là hoàn thành.
+- Bộ phim được khớp chặt chẽ theo tiêu đề và mùa; khi việc khớp không chắc chắn, không có gì bị thay đổi.
+- Mỗi dịch vụ cần một client ID API: AniList tại anilist.co/settings/developer (URL chuyển hướng `https://anilist.co/api/v2/oauth/pin`), MyAnimeList tại myanimelist.net/apiconfig (loại "other", URL chuyển hướng `http://localhost/allstreams`). Đăng nhập diễn ra trong một cửa sổ nhỏ của ứng dụng.
+- Token chỉ nằm trên máy tính này (`accounts.json`, được mã hóa bằng chuỗi khóa hệ thống khi có) và không nằm trong bản sao lưu hay tệp đồng bộ.
 
 ### Hồ sơ
 - Mỗi hồ sơ có yêu thích, thư viện, lịch sử, cài đặt và **phiên trình duyệt riêng** (cookie, đăng nhập trang).
@@ -399,7 +435,7 @@ Mọi dữ liệu nằm trong thư mục dữ liệu người dùng (bản phát
 | Windows | `%APPDATA%\allstreams\` |
 | macOS | `~/Library/Application Support/allstreams/` |
 
-Tệp theo từng hồ sơ: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`.
+Tệp theo từng hồ sơ: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (tìm kiếm được ghi nhớ), `accounts.json` (đăng nhập AniList / MyAnimeList, không bao giờ được đồng bộ hay sao lưu).
 Tệp dùng chung: `profiles.json` (các hồ sơ và mã băm PIN khóa trẻ em của chúng), `site-list.json` (danh sách trang tải từ GitHub), `site-health.json`, `site-overrides.json` (tên miền của các trang đã chuyển), `search-templates.json` (bộ nhớ đệm mẫu tìm kiếm), `sync.json` (thư mục đồng bộ của máy tính này), `analytics-id.json`.
 Hồ sơ mặc định dùng chính thư mục này; các hồ sơ khác nằm trong `profiles/<id>/`.
 
@@ -417,7 +453,8 @@ Hồ sơ mặc định dùng chính thư mục này; các hồ sơ khác nằm t
 - **Báo cáo lỗi** được gửi với cùng sự đồng ý đó: các lỗi không được xử lý và các tiến trình bị sập được gửi dưới dạng sự kiện `app_error` kèm loại lỗi, dòng đầu tiên của lỗi đã được xóa đường dẫn tệp, địa chỉ, địa chỉ e-mail và ID, vị trí xảy ra trong mã của ứng dụng, phiên bản và nền tảng. Cùng một lỗi chỉ được gửi một lần mỗi lần chạy, tối đa 10 lỗi mỗi lần chạy.
 - Các yêu cầu thống kê dùng phiên riêng, tách biệt với trình chặn quảng cáo bảo vệ các trang.
 - **TMDB** (chỉ khi dùng khóa của riêng bạn): nội dung tìm kiếm, tên các phim bộ bạn theo dõi (để tìm tập mới) và tựa phim đang xem (cho dịch vụ chính thức) được gửi đến TMDB, như với mọi ứng dụng TMDB.
-- URL và nội dung tìm kiếm **không bao giờ** được gửi đến phần thống kê. Lịch sử tìm kiếm không bao giờ được ghi xuống đĩa; lịch sử xem và thống kê chỉ nằm trên máy tính này và có thể tắt trong phần cài đặt.
+- URL và nội dung tìm kiếm **không bao giờ** được gửi đến phần thống kê. Tìm kiếm được ghi nhớ, lịch sử xem và thống kê chỉ nằm trên máy tính này và có thể tắt trong phần cài đặt.
+- **AniList / MyAnimeList** (chỉ sau khi bạn kết nối): tên bộ anime và tập bạn đã xem xong được gửi tới dịch vụ đó để cập nhật danh sách của bạn.
 
 ---
 

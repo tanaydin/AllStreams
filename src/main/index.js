@@ -24,7 +24,7 @@ require('./error-report').installErrorReporting();
 const bus = require('./bus');
 const settingsStore = require('./settings');
 const i18n = require('./i18n');
-const { sites, favorites } = require('./catalog');
+const { sites, favorites, siteAllows } = require('./catalog');
 const security = require('./security');
 const { createMainWindow } = require('./window');
 const { createNavigation } = require('./navigation');
@@ -56,10 +56,18 @@ const { registerDiscover } = require('./features/discover');
 const { registerLock } = require('./features/lock');
 const { registerUpdates } = require('./features/updates');
 const { registerSiteList } = require('./features/site-list');
+const { registerNetwork } = require('./features/network');
+const { registerDeepLinks } = require('./features/deep-link');
+const { registerAudio } = require('./features/audio');
+const { registerAnimeSync } = require('./features/anime-sync');
+const deepLinks = require('./features/deep-link');
 const lock = require('./lock');
 const { requestPin } = require('./pin-prompt');
 const store = require('./store');
 const catalog = require('./catalog');
+
+// allstreams:// links: macOS delivers them as an event, also the one that launched the app
+app.on('open-url', (e, url) => { e.preventDefault(); deepLinks.receive(url); });
 
 let starting = true; // the PIN prompt may be the only window during startup
 
@@ -94,18 +102,23 @@ async function start() {
   // Each profile browses in its own session (cookies, logins, site storage)
   const profileId = store.getProfiles().active;
   const partition = profileId === store.DEFAULT_ID ? null : 'persist:profile-' + profileId;
-  await security.setupSession(partition ? session.fromPartition(partition) : session.defaultSession);
+  const browsing = partition ? session.fromPartition(partition) : session.defaultSession;
+  await security.setupSession(browsing);
   security.guardWindows();
+  // Secure DNS and proxy apply before the first page loads
+  await registerNetwork({ browsing });
 
+  // Every site tab is locked down to its own site's domains
+  bus.on('tab-created', (tab) => security.hardenSiteContents(tab.wc, (url) => !!tab.site && siteAllows(tab.site, url)));
   const ui = createMainWindow({ partition });
-  app.on('second-instance', () => {
+  app.on('second-instance', (_e, argv) => {
     if (ui.win.isDestroyed()) return;
     if (ui.win.isMinimized()) ui.win.restore();
     ui.win.show();
     ui.win.focus();
+    deepLinks.fromArgv(argv);
   });
   const nav = createNavigation(ui);
-  security.hardenSiteContents(ui.wc, nav.isAllowedUrl);
 
   const historyStore = createHistory(dataFile('history.json'));
   const statsStore = createStats(dataFile('stats.json'));
@@ -132,28 +145,42 @@ async function start() {
   const updates = registerUpdates(ctx);
   registerSiteList(ctx);
   const nextEpisode = registerNextEpisode({ ...ctx, sleep });
+  const audio = registerAudio(ctx);
+  registerAnimeSync(ctx);
   registerMediaKeys({ ...ctx, library, nextEpisode });
   const palette = registerPalette({ ...ctx, library, profiles, dialogs, sitesFeature, player, search, sleep, popups });
+  registerDeepLinks({ ...ctx, search });
   const setTitle = () => ui.win.setTitle(store.getProfiles().list.length > 1 ? 'AllStreams · ' + profiles.activeName() : 'AllStreams');
   ui.win.on('page-title-updated', (e) => e.preventDefault());
   setTitle();
 
   // ---------- Keep the UI in sync ----------
-  const { wc, win } = ui;
+  const { win } = ui;
+  const tabTitle = (tab) => {
+    const site = nav.siteOfTab(tab);
+    const title = tab.wc.isDestroyed() ? '' : tab.wc.getTitle();
+    // A page that has no title yet shows its address: the site's name reads better
+    return !title || /^(https?:|file:|about:|www\.)/i.test(title) || /^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(title) ? site.name : title;
+  };
   const sendState = () => ui.toToolbar('state', {
     current: sites.indexOf(nav.current),
-    canBack: wc.navigationHistory.canGoBack(),
-    canForward: wc.navigationHistory.canGoForward(),
-    loading: wc.isLoading(),
+    canBack: ui.wc.navigationHistory.canGoBack() || !!ui.activeTab.fromSearch,
+    fromSearch: !!ui.activeTab.fromSearch,
+    canForward: ui.wc.navigationHistory.canGoForward(),
+    loading: ui.wc.isLoading(),
+    tabs: ui.tabs.length > 1 ? ui.tabs.map((tab) => ({
+      id: tab.id, title: tabTitle(tab).slice(0, 80), site: nav.siteOfTab(tab).name,
+      active: tab === ui.activeTab, loading: !tab.wc.isDestroyed() && tab.wc.isLoading(),
+    })) : [],
     favorites: favorites.indexes(),
     panel: ui.activePanel,
     playlist: library.activePlaylistState(),
     mini: ui.mini,
   });
-  ['did-navigate', 'did-navigate-in-page', 'did-start-loading', 'did-stop-loading'].forEach((ev) => wc.on(ev, sendState));
+  ['did-navigate', 'did-navigate-in-page', 'did-start-loading', 'did-stop-loading'].forEach((ev) => ui.siteOn(ev, sendState));
   win.webContents.on('did-finish-load', sendState);
 
-  const rebuildMenu = () => buildMenu({ ui, nav, sitesFeature, library, dialogs, player, palette, sleep, updates, popups });
+  const rebuildMenu = () => buildMenu({ ui, nav, sitesFeature, library, dialogs, player, palette, sleep, updates, popups, audio });
   bus.on('state', sendState);
   bus.on('menu', rebuildMenu);
   // Language and theme travel together in the i18n payload

@@ -35,6 +35,7 @@ Built on Electron; runs on Linux, Windows and macOS. The site list is compiled f
 | 🎞️ **Discover** | Trending, popular, new and top-rated films and series from TMDB, plus suggestions based on what you watched. |
 | 🔎 **Search every site** | Searches a film or series on hundreds of sites at once; results are shown per site or merged by title, with year, type and genre filters. |
 | 📍 **Where to watch** | Pick a TMDB match and see live which sites have that film, other versions and sequels included, plus the official streaming services that carry it in your country. |
+| 🗂️ **Tabs** | Keep several sites or films open side by side; middle click or `Ctrl`+click a result to open it in a new tab. |
 | ⌨️ **Command palette** | `Ctrl+P` finds any site, saved film, playlist, history entry, profile or command by typing a few letters. |
 | ⏯️ **Continue where you left off** | Every film/episode you watch is recorded, the video position is saved every 5 seconds and restored when the page reopens. |
 | 📚 **Library** | Watch later list, playlists with items from different sites, the series you follow, watch history and watch statistics. |
@@ -44,7 +45,11 @@ Built on Electron; runs on Linux, Windows and macOS. The site list is compiled f
 | ⏩ **Skip intros** | Clicks the site's own "Skip intro" button; `Ctrl+.` skips 85 seconds by hand. |
 | ✕ **Close pop-ups** | Closes the site's own pop-ups that open by themselves (welcome, Discord, new domain…); `Ctrl+Shift+X` closes any other one. |
 | 🎹 **Media keys** | Play / pause, next and previous keys on the keyboard or headset control the video, even with the app in the background. |
-| ⏭️ **Auto next episode** | Near the end of an episode the next one starts after a 10-second countdown. |
+| ⏭️ **Auto next episode** | During the end credits the next episode starts after a 10-second countdown; when the page has no next button, the next episode's address is tried. |
+| 🔊 **Volume boost and levelling** | `Ctrl+↑` past 100% boosts quiet videos up to 300%; levelling makes quiet dialogue louder and loud scenes softer. |
+| 🎌 **Anime list sync** | Episodes finished on anime sites are marked as watched on AniList or MyAnimeList. |
+| 🌐 **Secure DNS and proxy** | DNS over HTTPS (Cloudflare, Google, Quad9, AdGuard or your own) gets past DNS-level blocking; an HTTP / SOCKS proxy can carry site traffic. |
+| 🔗 **allstreams:// links** | Copy a link to any page; opening it elsewhere brings it up in AllStreams in a new tab. |
 | 🌙 **Sleep timer** | Pause the video (or quit) after 15–120 minutes or when the current video ends. |
 | ⭐ **Favorites** | Open favorite sites with a single key: `Ctrl+1…9`. |
 | 🖼️ **Picture-in-picture and mini player** | Pop the video into a PiP window, or shrink the app into a small always-on-top window. |
@@ -127,11 +132,14 @@ The application menu is hidden, but all of its shortcuts work. On macOS use `Cmd
 
 | Shortcut | Action |
 |---|---|
-| `Alt + ←` | Back |
+| `Alt + ←` | Back (at the start of a page opened from the search results: back to the results) |
 | `Alt + →` | Forward |
 | `F5` | Reload |
 | `Ctrl + PageUp` | Previous site |
 | `Ctrl + PageDown` | Next site |
+| `Ctrl + T` | New tab (with the current site) |
+| `Ctrl + W` | Close tab |
+| `Ctrl + Tab` / `Ctrl + Shift + Tab` | Next / previous tab |
 | `F11` | Fullscreen |
 | `F12` | Developer tools (DevTools; hidden while the parental lock is on) |
 
@@ -157,6 +165,7 @@ The application menu is hidden, but all of its shortcuts work. On macOS use `Cmd
 | `Ctrl + Shift + S` | Sleep timer |
 | `Ctrl + Shift + U` | Subtitles |
 | `Ctrl + Shift + X` | Close the pop-up in front |
+| `Ctrl + Shift + N` | Volume levelling on / off |
 
 ### Video player
 
@@ -165,7 +174,7 @@ These work while the site has focus, on the page's main video (even inside an if
 | Shortcut | Action |
 |---|---|
 | `Ctrl + →` / `Ctrl + ←` | Seek forward / back 10 seconds |
-| `Ctrl + ↑` / `Ctrl + ↓` | Volume up / down |
+| `Ctrl + ↑` / `Ctrl + ↓` | Volume up / down; past 100% the volume is boosted up to 300% |
 | `Ctrl + ]` / `Ctrl + [` | Faster / slower (0.25× steps) |
 | `Ctrl + \` | Normal speed |
 | `Ctrl + Space` | Play / pause |
@@ -188,7 +197,9 @@ The keyboard's and headset's media keys work too, also while AllStreams is in th
 |---|---|
 | `←` `→` `⟳` `⌂` | Back, forward, reload, site home page |
 | 🔍 Search box | Search all sites (the dropdown arrow shows recent searches) |
+| ↩ Results | Back to the search results (shown on a page opened from them) |
 | `‹` site picker `›` | Previous site / site list / next site |
+| ＋ | New tab |
 | 📚 | Library |
 | 🔖 | Save this page |
 | ⧉ | Picture-in-picture |
@@ -211,10 +222,12 @@ The keyboard's and headset's media keys work too, also while AllStreams is in th
 
 ### Multi-site search
 - Favorites are searched first, then every other enabled site, the ones that work best on this computer first: how often a site answered, had results and how fast, learned from earlier searches (recent ones count most). Hover a site's name to see its numbers.
-- Number of sites searched at the same time is adjustable (1–24 or all sites at once, default 6; a change applies to the running search too).
+- Number of sites searched at the same time is adjustable (1–32, default 6; a change applies to the running search too).
 - Groups to search can be chosen on the search screen.
 - Results can be shown **by site** or **merged by title**.
-- Searches are kept in memory for the session; repeating one shows results instantly. The last 30 searches are listed (never written to disk).
+- Repeating a search shows its results instantly. The last 30 searches are listed on the search screen; click one to go back to its results. With **Remember searches** (Settings → Privacy & safety, on by default) the last 20 finished searches and their results are kept after the app closes; turning it off or "Clear" deletes them.
+- **Back to the results:** a page opened from the results shows "↩ Results" in the toolbar, and `Alt+←` at its first page returns there too: results, filters and scroll position as you left them.
+- Middle click or `Ctrl`+click a result to open it in a new tab and keep the results in front of you.
 - A search can be stopped at any time.
 - **What's playing:** an empty search box offers the name of the film or series open on the site page, selected: Enter looks it up on the other sites, typing replaces it.
 - **Filters:** a year range applies to TMDB matches and to site results whose title has a year (results without a year stay visible); type (film / series) and genre filter the TMDB matches.
@@ -274,11 +287,34 @@ The keyboard's and headset's media keys work too, also while AllStreams is in th
 - **Picture-in-picture:** native PiP for the page's main video; falls back to the mini player when the site refuses.
 - **Mini player:** the window shrinks to a corner of the screen and stays on top; press again to restore.
 - **Keyboard controls:** seek, volume, speed and play/pause for the main video (see [Video player](#video-player)).
+- **Volume boost:** `Ctrl+↑` at 100% goes on to 125%, 150%… up to 300% through Web Audio; `Ctrl+↓` takes the boost back first. Players that stream from another address without permission for this (CORS) are left alone, since boosting would silence them; a notice says so.
+- **Volume levelling:** Settings → Playback → Even out the volume (or `Ctrl+Shift+N`) runs the video through a compressor: quiet dialogue louder, explosions softer. Off by default.
 - **Skip intros:** the site's own "Skip intro" (recap, credits) button is clicked automatically; `Ctrl+.` skips 85 seconds by hand. Can be turned off in settings.
 - **Close pop-ups:** pop-ups that a site opens by itself (welcome, Discord / Telegram, new domain, ad blocker notices) are closed with their own close button; pop-ups you open, the player and search boxes are left alone, and links that lead away are never clicked. Can be turned off in settings. `Ctrl+Shift+X` (also in the command palette) closes the pop-up in front by hand, even one the automatic check leaves alone; if its close button does nothing it is hidden. A layer placed on top of the video (an ad or notice over the player) is closed with its own close button too; the player's own controls are never touched.
 - **Media keys:** play / pause, next and previous on the keyboard or headset (see [Video player](#video-player)).
-- **Auto next episode:** 15 seconds before the end, the page and its player frames are searched for a "next episode" link; it is followed after a 10-second countdown that can be cancelled or skipped ("Play now"). Can be turned off in settings.
+- **Auto next episode:** near the end, the page and its player frames are searched for a "next episode" link; it is followed after a 10-second countdown that can be cancelled or skipped ("Play now"). On episode pages the countdown starts during the end credits: 60 seconds before the end by default (Settings → Playback: at the very end, 30, 60, 90 or 120 seconds); other videos wait for the last 15 seconds. When the page has no next episode link, the next episode's address is guessed from the current one (episode number + 1) and offered only if the site answers it. Leaving during the credits still counts the episode as watched. Can be turned off in settings.
 - **Sleep timer:** 15, 30, 45, 60, 90 or 120 minutes, or "when this video ends"; "+10 min" extends it. A notification comes one minute before. When it ends the video pauses and fullscreen is left, or the app quits (setting). Auto next episode is held while the timer waits for the video end and for 5 minutes after it fires.
+
+### Tabs
+- `Ctrl+T` or ＋ opens a new tab with the current site; a middle click or `Ctrl`+click on a search result, a library item or a series opens it in a new tab. Up to 10 tabs.
+- With more than one tab a tab strip appears under the toolbar: click to switch, middle click or ✕ to close (`Ctrl+W`), `Ctrl+Tab` / `Ctrl+Shift+Tab` to move between them. With a single tab the window looks as before.
+- Leaving a tab pauses its video. Everything else (continue watching, history, subtitles, next episode, intro skip) follows the tab in front.
+- Each tab only goes to its own site's domains.
+
+### allstreams:// links
+- The 🔖 save menu has **Copy AllStreams link**: `allstreams://open?url=…`. Opened in a browser or a chat on a computer with AllStreams, it brings the page up in a new tab.
+- Also `allstreams://search?q=…` (search every site) and `allstreams://film?title=…&year=…&type=movie|tv&id=<TMDB id>` ("where to watch").
+- Only pages of sites in the list open; a site hidden by the parental lock does not.
+
+### Network
+- **Secure DNS:** Settings → Network → Secure DNS: Cloudflare, Google, Quad9, AdGuard (also blocks ad domains) or your own DNS-over-HTTPS address. Site addresses are then looked up encrypted, which gets past an internet provider's DNS blocking. Applies to the whole app at once.
+- **Proxy:** `scheme://host:port` with http, https, socks4 or socks5 (for example Tor at `socks5://127.0.0.1:9050`). Carries the sites, search, site check, TMDB and update traffic. Empty = direct connection.
+
+### Anime list sync
+- Settings → Search & services → Anime list sync: connect AniList and / or MyAnimeList. When an episode on a site in the **Anime** group is watched to the end (or left during the credits for the next one), it is marked as watched on your list: progress moves forward only, a finished show is left alone, and the last episode marks it completed.
+- The series is matched strictly by title and season; when the match is not certain nothing is changed.
+- Each service needs an API client ID: AniList at anilist.co/settings/developer (redirect URL `https://anilist.co/api/v2/oauth/pin`), MyAnimeList at myanimelist.net/apiconfig (type "other", redirect URL `http://localhost/allstreams`). Sign-in runs in a small window of the app.
+- Tokens stay on this computer (`accounts.json`, encrypted with the system keychain where available) and are not part of backups or the sync file.
 
 ### Profiles
 - Every profile has its own favorites, library, history, settings and **separate browser session** (cookies, site logins).
@@ -399,7 +435,7 @@ All data lives in the user data folder (development and packaged builds share it
 | Windows | `%APPDATA%\allstreams\` |
 | macOS | `~/Library/Application Support/allstreams/` |
 
-Per-profile files: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`.
+Per-profile files: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (remembered searches), `accounts.json` (AniList / MyAnimeList sign-in, never synced or backed up).
 Global files: `profiles.json` (profiles and their parental-lock PIN hashes), `site-list.json` (site list downloaded from GitHub), `site-health.json`, `site-overrides.json` (moved site domains), `search-templates.json` (search template cache), `sync.json` (sync folder of this computer), `analytics-id.json`.
 The default profile uses the folder itself; other profiles live in `profiles/<id>/`.
 
@@ -417,7 +453,8 @@ The default profile uses the folder itself; other profiles live in `profiles/<id
 - **Error reports** go with the same consent: uncaught errors and crashed processes are sent as `app_error` events with the error type, its first line cleaned of file paths, addresses, e-mail addresses and ids, where in the app's code it happened, the version and the platform. The same error is sent once per run, at most 10 per run.
 - Analytics requests use their own session, apart from the ad blocker that protects the sites.
 - **TMDB** (only with your own key): search text, the names of the series you follow (to look up new episodes) and the title being viewed (for official services) go to TMDB, as with any TMDB app.
-- URLs and search text are **never** sent to the statistics. Search history is never written to disk; watch history and statistics stay on this computer and can be turned off in settings.
+- URLs and search text are **never** sent to the statistics. Remembered searches, watch history and statistics stay on this computer and can be turned off in settings.
+- **AniList / MyAnimeList** (only after you connect them): the name of the anime series and the episode you finished go to that service, to update your list.
 
 ---
 

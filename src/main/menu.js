@@ -5,8 +5,8 @@ const { settings } = require('./settings');
 const { sites, groupIds, isEnabled, isDown, favorites } = require('./catalog');
 const lock = require('./lock');
 
-function buildMenu({ ui, nav, sitesFeature, library, dialogs, player, palette, sleep, updates, popups }) {
-  const { wc, win } = ui;
+function buildMenu({ ui, nav, sitesFeature, library, dialogs, player, palette, sleep, updates, popups, audio }) {
+  const { win } = ui;
   // macOS expects the app menu first (About, Hide, Quit with Cmd+Q) and an Edit menu, without
   // which Cmd+C / Cmd+V do not work in text fields
   const macMenus = process.platform === 'darwin' ? [
@@ -35,9 +35,15 @@ function buildMenu({ ui, nav, sitesFeature, library, dialogs, player, palette, s
       { label: t('prevSite'), accelerator: 'CmdOrCtrl+PageUp', click: () => nav.step(-1) },
       { label: t('nextSite'), accelerator: 'CmdOrCtrl+PageDown', click: () => nav.step(1) },
       { label: t('reload'), accelerator: 'F5', click: () => nav.command('reload') },
+      { type: 'separator' },
+      { label: t('tabNew'), accelerator: 'CmdOrCtrl+T', click: () => nav.newTab() },
+      { label: t('tabClose'), accelerator: 'CmdOrCtrl+W', click: () => nav.closeTab() },
+      { label: t('tabNext'), accelerator: 'Ctrl+Tab', click: () => ui.stepTab(1) },
+      { label: t('tabPrev'), accelerator: 'Ctrl+Shift+Tab', click: () => ui.stepTab(-1) },
+      { type: 'separator' },
       { label: t('fullscreen'), accelerator: 'F11', click: () => win.setFullScreen(!win.isFullScreen()) },
       // Developer tools could bypass the parental lock
-      ...(lock.isUnlocked() ? [{ label: 'DevTools', accelerator: 'F12', click: () => wc.toggleDevTools() }] : []),
+      ...(lock.isUnlocked() ? [{ label: 'DevTools', accelerator: 'F12', click: () => ui.wc.toggleDevTools() }] : []),
       { type: 'separator' },
       { label: t('search'), accelerator: 'CmdOrCtrl+K', click: ui.focusToolbarSearch },
       { label: t('palette'), accelerator: 'CmdOrCtrl+P', click: palette.toggle },
@@ -46,6 +52,7 @@ function buildMenu({ ui, nav, sitesFeature, library, dialogs, player, palette, s
       { label: t('playlistPrev'), accelerator: 'CmdOrCtrl+Shift+Left', click: () => library.playlistStep(-1) },
       { label: t('playlistNext'), accelerator: 'CmdOrCtrl+Shift+Right', click: () => library.playlistStep(1) },
       { label: t('pip'), accelerator: 'CmdOrCtrl+Shift+P', click: player.pip },
+      { label: t('normalizeAudio'), type: 'checkbox', checked: !!settings.audioNormalize, accelerator: 'CmdOrCtrl+Shift+N', click: audio.toggle },
       { label: t('miniPlayer'), accelerator: 'CmdOrCtrl+Shift+M', click: player.toggleMini },
       { label: t('sleepTimer'), accelerator: 'CmdOrCtrl+Shift+S', click: sleep.showMenu },
       { label: t('subtitles'), accelerator: 'CmdOrCtrl+Shift+U', click: dialogs.openSubtitles },

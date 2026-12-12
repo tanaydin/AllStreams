@@ -35,6 +35,7 @@ Basé sur Electron ; fonctionne sous Linux, Windows et macOS. La liste des sites
 | 🎞️ **Découvrir** | Films et séries tendances, populaires, nouveaux et les mieux notés sur TMDB, ainsi que des suggestions selon ce que vous avez regardé. |
 | 🔎 **Recherche sur tous les sites** | Recherche un film ou une série sur des centaines de sites à la fois ; les résultats sont affichés par site ou regroupés par titre, avec des filtres par année, type et genre. |
 | 📍 **Où regarder** | Choisissez une correspondance TMDB et voyez en direct quels sites proposent ce film, autres versions et suites comprises, ainsi que les services de streaming officiels qui le proposent dans votre pays. |
+| 🗂️ **Onglets** | Gardez plusieurs sites ou films ouverts côte à côte ; clic du milieu ou `Ctrl`+clic sur un résultat pour l'ouvrir dans un nouvel onglet. |
 | ⌨️ **Palette de commandes** | `Ctrl+P` trouve n'importe quel site, film enregistré, playlist, entrée d'historique, profil ou commande en tapant quelques lettres. |
 | ⏯️ **Reprenez là où vous vous êtes arrêté** | Chaque film/épisode regardé est enregistré, la position de la vidéo est sauvegardée toutes les 5 secondes et restaurée à la réouverture de la page. |
 | 📚 **Bibliothèque** | Liste « À regarder plus tard », playlists avec des éléments provenant de différents sites, les séries que vous suivez, historique de visionnage et statistiques de visionnage. |
@@ -44,7 +45,11 @@ Basé sur Electron ; fonctionne sous Linux, Windows et macOS. La liste des sites
 | ⏩ **Passer les intros** | Clique sur le bouton « Passer l'intro » du site lui-même ; `Ctrl+.` avance de 85 secondes à la main. |
 | ✕ **Fermeture des fenêtres surgissantes** | Ferme les fenêtres surgissantes du site qui s'ouvrent d'elles-mêmes (bienvenue, Discord, nouveau domaine…) ; `Ctrl+Shift+X` ferme toutes les autres. |
 | 🎹 **Touches multimédia** | Les touches lecture/pause, suivant et précédent du clavier ou du casque contrôlent la vidéo, même quand l'application est en arrière-plan. |
-| ⏭️ **Épisode suivant automatique** | Vers la fin d'un épisode, le suivant démarre après un compte à rebours de 10 secondes. |
+| ⏭️ **Épisode suivant automatique** | Pendant le générique de fin, l'épisode suivant démarre après un compte à rebours de 10 secondes ; quand la page n'a pas de bouton « suivant », l'adresse de l'épisode suivant est essayée. |
+| 🔊 **Amplification et égalisation du volume** | `Ctrl+↑` au-delà de 100 % amplifie les vidéos trop faibles jusqu'à 300 % ; l'égalisation rend les dialogues faibles plus forts et les scènes bruyantes plus douces. |
+| 🎌 **Synchronisation de liste d'anime** | Les épisodes terminés sur les sites d'anime sont marqués comme vus sur AniList ou MyAnimeList. |
+| 🌐 **DNS sécurisé et proxy** | Le DNS over HTTPS (Cloudflare, Google, Quad9, AdGuard ou votre propre serveur) contourne les blocages au niveau DNS ; un proxy HTTP / SOCKS peut acheminer le trafic des sites. |
+| 🔗 **Liens allstreams://** | Copiez un lien vers n'importe quelle page ; ouvert ailleurs, il l'affiche dans AllStreams dans un nouvel onglet. |
 | 🌙 **Minuteur de veille** | Met la vidéo en pause (ou quitte l'application) après 15 à 120 minutes ou à la fin de la vidéo en cours. |
 | ⭐ **Favoris** | Ouvrez vos sites favoris d'une seule touche : `Ctrl+1…9`. |
 | 🖼️ **Image dans l'image et mini-lecteur** | Détachez la vidéo dans une fenêtre PiP, ou réduisez l'application en une petite fenêtre toujours au premier plan. |
@@ -127,11 +132,14 @@ Le menu de l'application est masqué, mais tous ses raccourcis fonctionnent. Sou
 
 | Raccourci | Action |
 |---|---|
-| `Alt + ←` | Précédent |
+| `Alt + ←` | Précédent (au début d'une page ouverte depuis les résultats de recherche : retour aux résultats) |
 | `Alt + →` | Suivant |
 | `F5` | Recharger |
 | `Ctrl + PageUp` | Site précédent |
 | `Ctrl + PageDown` | Site suivant |
+| `Ctrl + T` | Nouvel onglet (avec le site actuel) |
+| `Ctrl + W` | Fermer l'onglet |
+| `Ctrl + Tab` / `Ctrl + Shift + Tab` | Onglet suivant / précédent |
 | `F11` | Plein écran |
 | `F12` | Outils de développement (DevTools ; masqués lorsque le contrôle parental est actif) |
 
@@ -157,6 +165,7 @@ Le menu de l'application est masqué, mais tous ses raccourcis fonctionnent. Sou
 | `Ctrl + Shift + S` | Minuteur de veille |
 | `Ctrl + Shift + U` | Sous-titres |
 | `Ctrl + Shift + X` | Fermer la fenêtre surgissante au premier plan |
+| `Ctrl + Shift + N` | Activer / désactiver l'égalisation du volume |
 
 ### Lecteur vidéo
 
@@ -165,7 +174,7 @@ Ces raccourcis fonctionnent lorsque le site a le focus, sur la vidéo principale
 | Raccourci | Action |
 |---|---|
 | `Ctrl + →` / `Ctrl + ←` | Avancer / reculer de 10 secondes |
-| `Ctrl + ↑` / `Ctrl + ↓` | Augmenter / baisser le volume |
+| `Ctrl + ↑` / `Ctrl + ↓` | Augmenter / baisser le volume ; au-delà de 100 %, le volume est amplifié jusqu'à 300 % |
 | `Ctrl + ]` / `Ctrl + [` | Plus rapide / plus lent (par pas de 0,25×) |
 | `Ctrl + \` | Vitesse normale |
 | `Ctrl + Space` | Lecture / pause |
@@ -188,7 +197,9 @@ Les touches multimédia du clavier et du casque fonctionnent aussi, même quand 
 |---|---|
 | `←` `→` `⟳` `⌂` | Précédent, suivant, recharger, page d'accueil du site |
 | 🔍 Champ de recherche | Rechercher sur tous les sites (la flèche déroulante affiche les recherches récentes) |
+| ↩ Résultats | Retour aux résultats de recherche (affiché sur une page ouverte depuis ceux-ci) |
 | `‹` sélecteur de site `›` | Site précédent / liste des sites / site suivant |
+| ＋ | Nouvel onglet |
 | 📚 | Bibliothèque |
 | 🔖 | Enregistrer cette page |
 | ⧉ | Image dans l'image |
@@ -211,10 +222,12 @@ Les touches multimédia du clavier et du casque fonctionnent aussi, même quand 
 
 ### Recherche multi-sites
 - Les favoris sont recherchés en premier, puis tous les autres sites activés, en commençant par ceux qui fonctionnent le mieux sur cet ordinateur : à quelle fréquence un site a répondu, a eu des résultats et à quelle vitesse, appris des recherches précédentes (les plus récentes comptent le plus). Survolez le nom d'un site pour voir ses chiffres.
-- Le nombre de sites recherchés simultanément est réglable (1–24 ou tous les sites à la fois, 6 par défaut ; un changement s’applique aussi à la recherche en cours).
+- Le nombre de sites recherchés simultanément est réglable (1–32, 6 par défaut ; un changement s’applique aussi à la recherche en cours).
 - Les groupes à rechercher peuvent être choisis sur l'écran de recherche.
 - Les résultats peuvent être affichés **par site** ou **regroupés par titre**.
-- Les recherches sont conservées en mémoire pendant la session ; en répéter une affiche les résultats instantanément. Les 30 dernières recherches sont listées (jamais écrites sur le disque).
+- Répéter une recherche affiche ses résultats instantanément. Les 30 dernières recherches sont listées sur l'écran de recherche ; cliquez sur l'une d'elles pour revenir à ses résultats. Avec **Mémoriser les recherches** (Paramètres → Confidentialité et sécurité, activé par défaut), les 20 dernières recherches terminées et leurs résultats sont conservés après la fermeture de l'application ; le désactiver ou « Effacer » les supprime.
+- **Retour aux résultats :** une page ouverte depuis les résultats affiche « ↩ Résultats » dans la barre d'outils, et `Alt+←` sur sa première page y revient aussi : résultats, filtres et position de défilement tels que vous les avez laissés.
+- Clic du milieu ou `Ctrl`+clic sur un résultat pour l'ouvrir dans un nouvel onglet tout en gardant les résultats sous les yeux.
 - Une recherche peut être arrêtée à tout moment.
 - **En cours de lecture :** un champ de recherche vide propose le nom du film ou de la série ouvert sur la page, sélectionné : Entrée le cherche sur les autres sites, taper le remplace.
 - **Filtres :** une plage d'années s'applique aux correspondances TMDB et aux résultats des sites dont le titre contient une année (les résultats sans année restent visibles) ; le type (film / série) et le genre filtrent les correspondances TMDB.
@@ -274,11 +287,34 @@ Les touches multimédia du clavier et du casque fonctionnent aussi, même quand 
 - **Image dans l'image :** PiP natif pour la vidéo principale de la page ; bascule sur le mini-lecteur lorsque le site le refuse.
 - **Mini-lecteur :** la fenêtre se réduit dans un coin de l'écran et reste au premier plan ; appuyez de nouveau pour la restaurer.
 - **Commandes clavier :** avance/recul, volume, vitesse et lecture/pause pour la vidéo principale (voir [Lecteur vidéo](#lecteur-vidéo)).
+- **Amplification du volume :** à 100 %, `Ctrl+↑` continue à 125 %, 150 %… jusqu'à 300 % via Web Audio ; `Ctrl+↓` retire d'abord l'amplification. Les lecteurs qui diffusent depuis une autre adresse sans autorisation pour cela (CORS) ne sont pas touchés, car l'amplification les rendrait muets ; une notification le signale.
+- **Égalisation du volume :** Paramètres → Lecture → Égaliser le volume (ou `Ctrl+Shift+N`) fait passer la vidéo par un compresseur : dialogues faibles plus forts, explosions plus douces. Désactivée par défaut.
 - **Passer les intros :** le bouton « Passer l'intro » (récap, générique) du site lui-même est cliqué automatiquement ; `Ctrl+.` avance de 85 secondes à la main. Peut être désactivé dans les paramètres.
 - **Fermeture des fenêtres surgissantes:** les fenêtres qu'un site ouvre de lui-même (bienvenue, Discord / Telegram, nouveau domaine, avertissements de bloqueur de publicités) sont fermées avec leur propre bouton de fermeture ; celles que vous ouvrez, le lecteur et les champs de recherche ne sont pas touchés, et les liens vers l'extérieur ne sont jamais cliqués. Désactivable dans les paramètres. `Ctrl+Shift+X` (aussi dans la palette de commandes) ferme à la main la fenêtre surgissante au premier plan, même celle que la vérification automatique laisse tranquille ; si son bouton de fermeture ne fait rien, elle est masquée. Une couche placée sur la vidéo (publicité ou annonce sur le lecteur) est aussi fermée avec son propre bouton de fermeture ; les commandes du lecteur ne sont jamais touchées.
 - **Touches multimédia :** lecture/pause, suivant et précédent sur le clavier ou le casque (voir [Lecteur vidéo](#lecteur-vidéo)).
-- **Épisode suivant automatique :** 15 secondes avant la fin, la page et les cadres de son lecteur sont parcourus à la recherche d'un lien « épisode suivant » ; il est suivi après un compte à rebours de 10 secondes qui peut être annulé ou passé (« Lire maintenant »). Peut être désactivé dans les paramètres.
+- **Épisode suivant automatique :** vers la fin, la page et les cadres de son lecteur sont parcourus à la recherche d'un lien « épisode suivant » ; il est suivi après un compte à rebours de 10 secondes qui peut être annulé ou passé (« Lire maintenant »). Sur les pages d'épisode, le compte à rebours démarre pendant le générique de fin : 60 secondes avant la fin par défaut (Paramètres → Lecture → Compte à rebours de l'épisode suivant : tout à la fin, 30, 60, 90 ou 120 secondes) ; les autres vidéos attendent les 15 dernières secondes. Quand la page n'a pas de lien vers l'épisode suivant, son adresse est déduite de l'adresse actuelle (numéro d'épisode + 1) et proposée seulement si le site y répond. Quitter pendant le générique compte quand même l'épisode comme vu. Peut être désactivé dans les paramètres.
 - **Minuteur de veille :** 15, 30, 45, 60, 90 ou 120 minutes, ou « À la fin de cette vidéo » ; « +10 min » le prolonge. Une notification arrive une minute avant. À l'échéance, la vidéo se met en pause et le plein écran est quitté, ou l'application se ferme (paramètre). L'épisode suivant automatique est suspendu tant que le minuteur attend la fin de la vidéo et pendant 5 minutes après son déclenchement.
+
+### Onglets
+- `Ctrl+T` ou ＋ ouvre un nouvel onglet avec le site actuel ; un clic du milieu ou `Ctrl`+clic sur un résultat de recherche, un élément de la bibliothèque ou une série l'ouvre dans un nouvel onglet. Jusqu'à 10 onglets.
+- Avec plus d'un onglet, une barre d'onglets apparaît sous la barre d'outils : cliquez pour changer, clic du milieu ou ✕ pour fermer (`Ctrl+W`), `Ctrl+Tab` / `Ctrl+Shift+Tab` pour passer de l'un à l'autre. Avec un seul onglet, la fenêtre reste comme avant.
+- Quitter un onglet met sa vidéo en pause. Tout le reste (reprendre la lecture, historique, sous-titres, épisode suivant, passage de l'intro) suit l'onglet au premier plan.
+- Chaque onglet ne va que vers les domaines de son propre site.
+
+### Liens allstreams://
+- Le menu d'enregistrement 🔖 propose **Copier le lien AllStreams** : `allstreams://open?url=…`. Ouvert dans un navigateur ou une discussion sur un ordinateur où AllStreams est installé, il affiche la page dans un nouvel onglet.
+- Aussi `allstreams://search?q=…` (rechercher sur tous les sites) et `allstreams://film?title=…&year=…&type=movie|tv&id=<TMDB id>` (« où regarder »).
+- Seules les pages des sites de la liste s'ouvrent ; un site masqué par le contrôle parental ne s'ouvre pas.
+
+### Réseau
+- **DNS sécurisé :** Paramètres → Réseau → DNS sécurisé (DNS over HTTPS) : Cloudflare, Google, Quad9, AdGuard (bloque aussi les domaines publicitaires) ou votre propre adresse DNS-over-HTTPS. Les adresses des sites sont alors résolues de façon chiffrée, ce qui contourne le blocage DNS du fournisseur d'accès. S'applique à toute l'application d'un coup.
+- **Proxy :** `scheme://host:port` avec http, https, socks4 ou socks5 (par exemple Tor sur `socks5://127.0.0.1:9050`). Achemine le trafic des sites, de la recherche, de la vérification des sites, de TMDB et des mises à jour. Vide = connexion directe.
+
+### Synchronisation de liste d'anime
+- Paramètres → Recherche et services → Synchronisation de liste d'anime : connectez AniList et / ou MyAnimeList. Quand un épisode sur un site du groupe **Anime** est regardé jusqu'au bout (ou quitté pendant le générique pour le suivant), il est marqué comme vu sur votre liste : la progression ne fait qu'avancer, une série terminée n'est pas touchée et le dernier épisode la marque comme terminée.
+- La série est associée strictement par titre et saison ; si l'association n'est pas certaine, rien n'est modifié.
+- Chaque service demande un identifiant client d'API : AniList sur anilist.co/settings/developer (URL de redirection `https://anilist.co/api/v2/oauth/pin`), MyAnimeList sur myanimelist.net/apiconfig (type « other », URL de redirection `http://localhost/allstreams`). La connexion se fait dans une petite fenêtre de l'application.
+- Les jetons restent sur cet ordinateur (`accounts.json`, chiffré avec le trousseau du système quand il est disponible) et ne font partie ni des sauvegardes ni du fichier de synchronisation.
 
 ### Profils
 - Chaque profil a ses propres favoris, bibliothèque, historique, paramètres et **session de navigation séparée** (cookies, connexions aux sites).
@@ -399,7 +435,7 @@ Toutes les données se trouvent dans le dossier de données utilisateur (partag�
 | Windows | `%APPDATA%\allstreams\` |
 | macOS | `~/Library/Application Support/allstreams/` |
 
-Fichiers par profil : `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`.
+Fichiers par profil : `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (recherches mémorisées), `accounts.json` (connexion AniList / MyAnimeList, jamais synchronisé ni sauvegardé).
 Fichiers globaux : `profiles.json` (profils et hachages de leur code PIN de contrôle parental), `site-list.json` (liste des sites téléchargée depuis GitHub), `site-health.json`, `site-overrides.json` (domaines des sites déplacés), `search-templates.json` (cache des modèles de recherche), `sync.json` (dossier de synchronisation de cet ordinateur), `analytics-id.json`.
 Le profil par défaut utilise le dossier lui-même ; les autres profils se trouvent dans `profiles/<id>/`.
 
@@ -417,7 +453,8 @@ Le profil par défaut utilise le dossier lui-même ; les autres profils se trouv
 - Les **rapports d'erreur** sont envoyés avec le même consentement : les erreurs non interceptées et les processus plantés sont envoyés comme événements `app_error` avec le type d'erreur, sa première ligne débarrassée des chemins de fichiers, adresses, adresses e-mail et identifiants, l'endroit du code de l'application où elle s'est produite, la version et la plateforme. Une même erreur est envoyée une fois par exécution, 10 au maximum par exécution.
 - Les requêtes de statistiques utilisent leur propre session, distincte du bloqueur de publicités qui protège les sites.
 - **TMDB** (uniquement avec votre propre clé) : le texte recherché, le nom des séries que vous suivez (pour trouver les nouveaux épisodes) et le titre affiché (pour les services officiels) sont envoyés à TMDB, comme avec toute application TMDB.
-- Les URL et les recherches ne sont **jamais** envoyées aux statistiques. L’historique de recherche n’est jamais écrit sur le disque ; l’historique et les statistiques de visionnage restent sur cet ordinateur et peuvent être désactivés dans les paramètres.
+- Les URL et les recherches ne sont **jamais** envoyées aux statistiques. Les recherches mémorisées, l’historique et les statistiques de visionnage restent sur cet ordinateur et peuvent être désactivés dans les paramètres.
+- **AniList / MyAnimeList** (seulement après les avoir connectés) : le nom de la série d'anime et l'épisode que vous avez terminé sont envoyés à ce service pour mettre à jour votre liste.
 
 ---
 

@@ -109,6 +109,14 @@
         "owner": "tanaydin",
         "repo": "AllStreams"
       }
+    ],
+    "protocols": [
+      {
+        "name": "AllStreams link",
+        "schemes": [
+          "allstreams"
+        ]
+      }
     ]
   },
   "desktopName": "allstreams.desktop",

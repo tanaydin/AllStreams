@@ -35,6 +35,7 @@ Byggd på Electron; körs på Linux, Windows och macOS. Sajtlistan är sammanst�
 | 🎞️ **Upptäck** | Trendande, populära, nya och högst betygsatta filmer och serier från TMDB, plus förslag utifrån det du har tittat på. |
 | 🔎 **Sök på alla sajter** | Söker efter en film eller serie på hundratals sajter samtidigt; resultaten visas per sajt eller sammanslagna per titel, med filter för år, typ och genre. |
 | 📍 **Var kan jag se den** | Välj en TMDB-träff och se live vilka sajter som har filmen, inklusive andra versioner och uppföljare, plus de officiella streamingtjänsterna som har den i ditt land. |
+| 🗂️ **Flikar** | Ha flera sajter eller filmer öppna sida vid sida; mittenklicka eller `Ctrl`+klicka på ett resultat för att öppna det i en ny flik. |
 | ⌨️ **Kommandopalett** | `Ctrl+P` hittar valfri sajt, sparad film, spellista, historikpost, profil eller kommando när du skriver några bokstäver. |
 | ⏯️ **Fortsätt där du slutade** | Varje film/avsnitt du tittar på registreras, videopositionen sparas var 5:e sekund och återställs när sidan öppnas igen. |
 | 📚 **Bibliotek** | Titta senare-lista, spellistor med objekt från olika sajter, serierna du följer, tittarhistorik och tittarstatistik. |
@@ -44,7 +45,11 @@ Byggd på Electron; körs på Linux, Windows och macOS. Sajtlistan är sammanst�
 | ⏩ **Hoppa över intron** | Klickar på sajtens egen "Hoppa över intro"-knapp; `Ctrl+.` hoppar 85 sekunder för hand. |
 | ✕ **Stäng popupfönster** | Stänger webbplatsens popupfönster som öppnas av sig själva (välkommen, Discord, ny domän…); `Ctrl+Shift+X` stänger alla andra. |
 | 🎹 **Medieknappar** | Knapparna spela/pausa, nästa och föregående på tangentbordet eller headsetet styr videon, även när appen är i bakgrunden. |
-| ⏭️ **Spela nästa avsnitt automatiskt** | Nära slutet av ett avsnitt startar nästa efter en nedräkning på 10 sekunder. |
+| ⏭️ **Spela nästa avsnitt automatiskt** | Under eftertexterna startar nästa avsnitt efter en nedräkning på 10 sekunder; saknar sidan en nästa-knapp provas nästa avsnitts adress. |
+| 🔊 **Volymförstärkning och utjämning** | `Ctrl+↑` förbi 100 % förstärker tysta videor upp till 300 %; utjämning gör tyst dialog högre och högljudda scener mjukare. |
+| 🎌 **Synkning av animelista** | Avsnitt som du tittat klart på på animesajter markeras som sedda på AniList eller MyAnimeList. |
+| 🌐 **Säker DNS och proxy** | DNS över HTTPS (Cloudflare, Google, Quad9, AdGuard eller din egen) tar sig förbi blockering på DNS-nivå; en HTTP- / SOCKS-proxy kan bära sajternas trafik. |
+| 🔗 **allstreams://-länkar** | Kopiera en länk till valfri sida; öppnad någon annanstans visas den i AllStreams i en ny flik. |
 | 🌙 **Insomningstimer** | Pausa videon (eller avsluta) efter 15–120 minuter eller när den aktuella videon slutar. |
 | ⭐ **Favoriter** | Öppna favoritsajter med en enda tangent: `Ctrl+1…9`. |
 | 🖼️ **Bild-i-bild och minispelare** | Lyft ut videon i ett PiP-fönster eller krymp appen till ett litet fönster som alltid ligger överst. |
@@ -127,11 +132,14 @@ Programmenyn är dold, men alla dess kortkommandon fungerar. På macOS används 
 
 | Kortkommando | Åtgärd |
 |---|---|
-| `Alt + ←` | Bakåt |
+| `Alt + ←` | Bakåt (i början av en sida som öppnats från sökresultaten: tillbaka till resultaten) |
 | `Alt + →` | Framåt |
 | `F5` | Ladda om |
 | `Ctrl + PageUp` | Föregående sajt |
 | `Ctrl + PageDown` | Nästa sajt |
+| `Ctrl + T` | Ny flik (med den aktuella sajten) |
+| `Ctrl + W` | Stäng fliken |
+| `Ctrl + Tab` / `Ctrl + Shift + Tab` | Nästa / föregående flik |
 | `F11` | Helskärm |
 | `F12` | Utvecklarverktyg (DevTools; dolda när föräldralåset är på) |
 
@@ -157,6 +165,7 @@ Programmenyn är dold, men alla dess kortkommandon fungerar. På macOS används 
 | `Ctrl + Shift + S` | Insomningstimer |
 | `Ctrl + Shift + U` | Undertexter |
 | `Ctrl + Shift + X` | Stäng det främsta popupfönstret |
+| `Ctrl + Shift + N` | Volymutjämning på / av |
 
 ### Videospelare
 
@@ -165,7 +174,7 @@ Dessa fungerar när sajten har fokus, på sidans huvudvideo (även inuti en ifra
 | Kortkommando | Åtgärd |
 |---|---|
 | `Ctrl + →` / `Ctrl + ←` | Spola framåt / bakåt 10 sekunder |
-| `Ctrl + ↑` / `Ctrl + ↓` | Volym upp / ned |
+| `Ctrl + ↑` / `Ctrl + ↓` | Volym upp / ned; över 100 % förstärks volymen upp till 300 % |
 | `Ctrl + ]` / `Ctrl + [` | Snabbare / långsammare (steg om 0,25×) |
 | `Ctrl + \` | Normal hastighet |
 | `Ctrl + Space` | Spela / pausa |
@@ -188,7 +197,9 @@ Dessa fungerar när sajten har fokus, på sidans huvudvideo (även inuti en ifra
 |---|---|
 | `←` `→` `⟳` `⌂` | Bakåt, framåt, ladda om, sajtens startsida |
 | 🔍 Sökruta | Sök på alla sajter (rullgardinspilen visar senaste sökningar) |
+| ↩ Resultat | Tillbaka till sökresultaten (visas på en sida som öppnats från dem) |
 | `‹` sajtväljare `›` | Föregående sajt / sajtlista / nästa sajt |
+| ＋ | Ny flik |
 | 📚 | Bibliotek |
 | 🔖 | Spara den här sidan |
 | ⧉ | Bild-i-bild |
@@ -211,10 +222,12 @@ Dessa fungerar när sajten har fokus, på sidans huvudvideo (även inuti en ifra
 
 ### Sökning på flera sajter
 - Favoriter söks först, sedan alla andra aktiverade sajter, de som fungerar bäst på den här datorn först: hur ofta en sajt svarade, hade resultat och hur snabbt, inlärt från tidigare sökningar (de senaste väger tyngst). Håll muspekaren över en sajts namn för att se dess siffror.
-- Antalet sajter som söks samtidigt är justerbart (1–24 eller alla sajter på en gång, standard 6; en ändring gäller även den pågående sökningen).
+- Antalet sajter som söks samtidigt är justerbart (1–32, standard 6; en ändring gäller även den pågående sökningen).
 - Vilka grupper som ska sökas kan väljas på sökskärmen.
 - Resultaten kan visas **per sajt** eller **sammanslagna per titel**.
-- Sökningar hålls i minnet under sessionen; en upprepad sökning visar resultaten direkt. De senaste 30 sökningarna listas (skrivs aldrig till disk).
+- En upprepad sökning visar resultaten direkt. De senaste 30 sökningarna listas på sökskärmen; klicka på en för att gå tillbaka till dess resultat. Med **Kom ihåg sökningar** (Inställningar → Integritet och säkerhet, på som standard) sparas de senaste 20 avslutade sökningarna och deras resultat även efter att appen stängts; att stänga av det eller "Rensa" tar bort dem.
+- **Tillbaka till resultaten:** en sida som öppnats från resultaten visar "↩ Resultat" i verktygsfältet, och `Alt+←` på dess första sida går också tillbaka dit: resultat, filter och rullningsläge som du lämnade dem.
+- Mittenklicka eller `Ctrl`+klicka på ett resultat för att öppna det i en ny flik och ha kvar resultaten framför dig.
 - En sökning kan stoppas när som helst.
 - **Det som spelas:** en tom sökruta föreslår namnet på filmen eller serien som är öppen på sidan, markerat: Enter söker efter den på de andra sajterna, att skriva ersätter det.
 - **Filter:** ett årsintervall gäller TMDB-träffar och sajtresultat vars titel innehåller ett år (resultat utan år förblir synliga); typ (film / serie) och genre filtrerar TMDB-träffarna.
@@ -274,11 +287,34 @@ Dessa fungerar när sajten har fokus, på sidans huvudvideo (även inuti en ifra
 - **Bild-i-bild:** inbyggd PiP för sidans huvudvideo; faller tillbaka på minispelaren när sajten vägrar.
 - **Minispelare:** fönstret krymper till ett hörn av skärmen och ligger överst; tryck igen för att återställa.
 - **Tangentbordskontroller:** spolning, volym, hastighet och spela/pausa för huvudvideon (se [Videospelare](#videospelare)).
+- **Volymförstärkning:** vid 100 % fortsätter `Ctrl+↑` till 125 %, 150 %… upp till 300 % via Web Audio; `Ctrl+↓` tar bort förstärkningen först. Spelare som strömmar från en annan adress utan tillåtelse för detta (CORS) lämnas orörda, eftersom förstärkningen skulle tysta dem; ett meddelande säger det.
+- **Volymutjämning:** Inställningar → Uppspelning → Jämna ut volymen (eller `Ctrl+Shift+N`) skickar videon genom en kompressor: tyst dialog högre, explosioner mjukare. Av som standard.
 - **Hoppa över intron:** sajtens egen "Hoppa över intro"-knapp (sammanfattning, eftertexter) klickas automatiskt; `Ctrl+.` hoppar 85 sekunder för hand. Kan stängas av i inställningarna.
 - **Stäng popupfönster:** popupfönster som en webbplats öppnar av sig själv (välkommen, Discord / Telegram, ny domän, meddelanden om annonsblockerare) stängs med sin egen stängknapp; fönster du öppnar själv, spelaren och sökrutor lämnas orörda, och länkar som leder bort klickas aldrig. Kan stängas av i inställningarna. `Ctrl+Shift+X` (även i kommandopaletten) stänger det främsta popupfönstret för hand, även ett som den automatiska kontrollen lämnar orört; om dess stängknapp inte gör något döljs det. Ett lager ovanpå videon (en annons eller ett meddelande över spelaren) stängs också med sin egen stängknapp; spelarens egna kontroller rörs aldrig.
 - **Medieknappar:** spela/pausa, nästa och föregående på tangentbordet eller headsetet (se [Videospelare](#videospelare)).
-- **Spela nästa avsnitt automatiskt:** 15 sekunder före slutet söks sidan och dess spelarramar igenom efter en länk till "nästa avsnitt"; den följs efter en nedräkning på 10 sekunder som kan avbrytas eller hoppas över ("Spela nu"). Kan stängas av i inställningarna.
+- **Spela nästa avsnitt automatiskt:** nära slutet söks sidan och dess spelarramar igenom efter en länk till "nästa avsnitt"; den följs efter en nedräkning på 10 sekunder som kan avbrytas eller hoppas över ("Spela nu"). På avsnittssidor startar nedräkningen under eftertexterna: 60 sekunder före slutet som standard (Inställningar → Uppspelning → Nedräkning till nästa avsnitt: allra sist, 30, 60, 90 eller 120 sekunder); andra videor väntar till de sista 15 sekunderna. Saknar sidan en länk till nästa avsnitt gissas dess adress utifrån den aktuella (avsnittsnummer + 1) och erbjuds bara om sajten svarar på den. Lämnar du under eftertexterna räknas avsnittet ändå som sett. Kan stängas av i inställningarna.
 - **Insomningstimer:** 15, 30, 45, 60, 90 eller 120 minuter, eller "När den här videon slutar"; "+10 min" förlänger den. En avisering kommer en minut innan. När den löper ut pausas videon och helskärmsläget lämnas, eller så avslutas appen (inställning). Automatisk uppspelning av nästa avsnitt hålls tillbaka medan timern väntar på att videon ska ta slut och i 5 minuter efter att den har löst ut.
+
+### Flikar
+- `Ctrl+T` eller ＋ öppnar en ny flik med den aktuella sajten; ett mittenklick eller `Ctrl`+klick på ett sökresultat, ett biblioteksobjekt eller en serie öppnar det i en ny flik. Upp till 10 flikar.
+- Med mer än en flik visas en flikrad under verktygsfältet: klicka för att byta, mittenklicka eller ✕ för att stänga (`Ctrl+W`), `Ctrl+Tab` / `Ctrl+Shift+Tab` för att gå mellan dem. Med en enda flik ser fönstret ut som förut.
+- När du lämnar en flik pausas dess video. Allt annat (fortsätt titta, historik, undertexter, nästa avsnitt, hoppa över intro) följer fliken längst fram.
+- Varje flik går bara till sin egen sajts domäner.
+
+### allstreams://-länkar
+- Spara-menyn 🔖 har **Kopiera AllStreams-länk**: `allstreams://open?url=…`. Öppnad i en webbläsare eller chatt på en dator med AllStreams visas sidan i en ny flik.
+- Även `allstreams://search?q=…` (sök på alla sajter) och `allstreams://film?title=…&year=…&type=movie|tv&id=<TMDB id>` ("var kan jag se").
+- Endast sidor från sajter i listan öppnas; en sajt som döljs av föräldralåset gör det inte.
+
+### Nätverk
+- **Säker DNS:** Inställningar → Nätverk → Säker DNS (DNS över HTTPS): Cloudflare, Google, Quad9, AdGuard (blockerar även annonsdomäner) eller din egen DNS-over-HTTPS-adress. Sajtadresser slås då upp krypterat, vilket tar sig förbi internetleverantörens DNS-blockering. Gäller hela appen på en gång.
+- **Proxy:** `scheme://host:port` med http, https, socks4 eller socks5 (till exempel Tor på `socks5://127.0.0.1:9050`). Bär trafiken för sajterna, sökningen, sajtkontrollen, TMDB och uppdateringarna. Tomt = direkt anslutning.
+
+### Synkning av animelista
+- Inställningar → Sök och tjänster → Synkning av animelista: anslut AniList och / eller MyAnimeList. När ett avsnitt på en sajt i gruppen **Anime** ses till slutet (eller lämnas under eftertexterna för nästa) markeras det som sett på din lista: framstegen går bara framåt, en avslutad serie lämnas orörd och det sista avsnittet markerar den som klar.
+- Serien matchas strikt på titel och säsong; är matchningen inte säker ändras ingenting.
+- Varje tjänst behöver ett API-klient-ID: AniList på anilist.co/settings/developer (omdirigerings-URL `https://anilist.co/api/v2/oauth/pin`), MyAnimeList på myanimelist.net/apiconfig (typ "other", omdirigerings-URL `http://localhost/allstreams`). Inloggningen sker i ett litet fönster i appen.
+- Token stannar på den här datorn (`accounts.json`, krypterad med systemets nyckelring där det finns) och ingår inte i säkerhetskopior eller synkfilen.
 
 ### Profiler
 - Varje profil har egna favoriter, bibliotek, historik, inställningar och en **separat webbläsarsession** (cookies, sajtinloggningar).
@@ -399,7 +435,7 @@ All data finns i användardatamappen (utvecklings- och paketerade byggen delar d
 | Windows | `%APPDATA%\allstreams\` |
 | macOS | `~/Library/Application Support/allstreams/` |
 
-Filer per profil: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`.
+Filer per profil: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (sparade sökningar), `accounts.json` (inloggning på AniList / MyAnimeList, synkas eller säkerhetskopieras aldrig).
 Globala filer: `profiles.json` (profiler och deras PIN-hashar för föräldralåset), `site-list.json` (sajtlistan nedladdad från GitHub), `site-health.json`, `site-overrides.json` (flyttade sajtdomäner), `search-templates.json` (cache för sökmallar), `sync.json` (den här datorns synkroniseringsmapp), `analytics-id.json`.
 Standardprofilen använder själva mappen; andra profiler finns i `profiles/<id>/`.
 
@@ -417,7 +453,8 @@ Standardprofilen använder själva mappen; andra profiler finns i `profiles/<id>
 - **Felrapporter** omfattas av samma samtycke: ohanterade fel och processer som kraschat skickas som `app_error`-händelser med feltypen, dess första rad rensad från filsökvägar, adresser, e-postadresser och id:n, var i appens kod det hände, versionen och plattformen. Samma fel skickas en gång per körning, högst 10 per körning.
 - Statistikförfrågningarna använder en egen session, skild från annonsblockeraren som skyddar sajterna.
 - **TMDB** (bara med din egen nyckel): söktext, namnen på serierna du följer (för att hitta nya avsnitt) och titeln som visas (för officiella tjänster) går till TMDB, som med vilken TMDB-app som helst.
-- URL:er och söktext skickas **aldrig** till statistiken. Sökhistoriken skrivs aldrig till disk; tittarhistorik och statistik stannar på den här datorn och kan stängas av i inställningarna.
+- URL:er och söktext skickas **aldrig** till statistiken. Sparade sökningar, tittarhistorik och statistik stannar på den här datorn och kan stängas av i inställningarna.
+- **AniList / MyAnimeList** (bara efter att du anslutit dem): namnet på animeserien och avsnittet du tittat klart på skickas till den tjänsten för att uppdatera din lista.
 
 ---
 

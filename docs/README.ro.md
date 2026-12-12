@@ -35,6 +35,7 @@ Construit pe Electron; rulează pe Linux, Windows și macOS. Lista de site-uri e
 | 🎞️ **Descoperă** | Filme și seriale în tendințe, populare, noi și cele mai apreciate din TMDB, plus sugestii pe baza a ceea ce ai vizionat. |
 | 🔎 **Căutare pe toate site-urile** | Caută un film sau un serial pe sute de site-uri deodată; rezultatele sunt afișate pe site sau grupate după titlu, cu filtre de an, tip și gen. |
 | 📍 **Unde se poate viziona** | Alege o potrivire TMDB și vezi în timp real ce site-uri au filmul, inclusiv alte versiuni și continuări, plus serviciile oficiale de streaming care îl oferă în țara ta. |
+| 🗂️ **File** | Ține mai multe site-uri sau filme deschise unul lângă altul; clic de mijloc sau `Ctrl`+clic pe un rezultat pentru a-l deschide într-o filă nouă. |
 | ⌨️ **Paletă de comenzi** | `Ctrl+P` găsește orice site, film salvat, playlist, intrare din istoric, profil sau comandă tastând câteva litere. |
 | ⏯️ **Continuă de unde ai rămas** | Fiecare film/episod vizionat este înregistrat, poziția video este salvată la fiecare 5 secunde și restaurată când pagina se redeschide. |
 | 📚 **Bibliotecă** | Lista De vizionat mai târziu, playlisturi cu elemente de pe site-uri diferite, serialele pe care le urmărești, istoricul vizionărilor și statisticile de vizionare. |
@@ -44,7 +45,11 @@ Construit pe Electron; rulează pe Linux, Windows și macOS. Lista de site-uri e
 | ⏩ **Sari peste intro** | Apasă butonul „Sari peste intro” al site-ului; `Ctrl+.` sare manual 85 de secunde. |
 | ✕ **Închiderea ferestrelor pop-up** | Închide ferestrele pop-up ale site-ului care se deschid singure (bun venit, Discord, domeniu nou…); `Ctrl+Shift+X` o închide pe oricare alta. |
 | 🎹 **Taste media** | Tastele redare/pauză, următorul și anteriorul de pe tastatură sau căști controlează videoclipul, chiar și cu aplicația în fundal. |
-| ⏭️ **Episodul următor automat** | Aproape de finalul unui episod, următorul pornește după o numărătoare inversă de 10 secunde. |
+| ⏭️ **Episodul următor automat** | În timpul genericului de final, episodul următor pornește după o numărătoare inversă de 10 secunde; când pagina nu are buton „următorul”, se încearcă adresa episodului următor. |
+| 🔊 **Amplificarea și egalizarea volumului** | `Ctrl+↑` peste 100% amplifică videoclipurile încete până la 300%; egalizarea face dialogurile încete mai tari și scenele zgomotoase mai blânde. |
+| 🎌 **Sincronizarea listei de anime** | Episoadele terminate pe site-urile de anime sunt marcate ca vizionate pe AniList sau MyAnimeList. |
+| 🌐 **DNS securizat și proxy** | DNS prin HTTPS (Cloudflare, Google, Quad9, AdGuard sau propriul tău server) ocolește blocările la nivel de DNS; un proxy HTTP / SOCKS poate transporta traficul site-urilor. |
+| 🔗 **Linkuri allstreams://** | Copiază un link către orice pagină; deschis în altă parte, o afișează în AllStreams într-o filă nouă. |
 | 🌙 **Temporizator de oprire** | Pune videoclipul pe pauză (sau închide aplicația) după 15–120 de minute sau când se termină videoclipul curent. |
 | ⭐ **Favorite** | Deschide site-urile favorite cu o singură tastă: `Ctrl+1…9`. |
 | 🖼️ **Imagine în imagine și mini player** | Mută videoclipul într-o fereastră PiP sau micșorează aplicația într-o fereastră mică, mereu deasupra. |
@@ -127,11 +132,14 @@ Meniul aplicației este ascuns, dar toate comenzile sale rapide funcționează. 
 
 | Comandă rapidă | Acțiune |
 |---|---|
-| `Alt + ←` | Înapoi |
+| `Alt + ←` | Înapoi (la începutul unei pagini deschise din rezultatele căutării: înapoi la rezultate) |
 | `Alt + →` | Înainte |
 | `F5` | Reîncarcă |
 | `Ctrl + PageUp` | Site-ul anterior |
 | `Ctrl + PageDown` | Site-ul următor |
+| `Ctrl + T` | Filă nouă (cu site-ul curent) |
+| `Ctrl + W` | Închide fila |
+| `Ctrl + Tab` / `Ctrl + Shift + Tab` | Fila următoare / anterioară |
 | `F11` | Ecran complet |
 | `F12` | Instrumente pentru dezvoltatori (DevTools; ascunse cât timp controlul parental este activ) |
 
@@ -157,6 +165,7 @@ Meniul aplicației este ascuns, dar toate comenzile sale rapide funcționează. 
 | `Ctrl + Shift + S` | Temporizator de oprire |
 | `Ctrl + Shift + U` | Subtitrări |
 | `Ctrl + Shift + X` | Închide fereastra pop-up din față |
+| `Ctrl + Shift + N` | Pornește / oprește egalizarea volumului |
 
 ### Player video
 
@@ -165,7 +174,7 @@ Acestea funcționează cât timp site-ul are focusul, pe videoclipul principal a
 | Comandă rapidă | Acțiune |
 |---|---|
 | `Ctrl + →` / `Ctrl + ←` | Derulează înainte / înapoi 10 secunde |
-| `Ctrl + ↑` / `Ctrl + ↓` | Volum mai tare / mai încet |
+| `Ctrl + ↑` / `Ctrl + ↓` | Volum mai tare / mai încet; peste 100% volumul este amplificat până la 300% |
 | `Ctrl + ]` / `Ctrl + [` | Mai rapid / mai lent (pași de 0,25×) |
 | `Ctrl + \` | Viteză normală |
 | `Ctrl + Space` | Redare / pauză |
@@ -188,7 +197,9 @@ Funcționează și tastele media ale tastaturii și căștilor, chiar și când 
 |---|---|
 | `←` `→` `⟳` `⌂` | Înapoi, înainte, reîncarcă, pagina principală a site-ului |
 | 🔍 Caseta de căutare | Caută pe toate site-urile (săgeata derulantă afișează căutările recente) |
+| ↩ Rezultate | Înapoi la rezultatele căutării (apare pe o pagină deschisă din ele) |
 | `‹` selector de site `›` | Site-ul anterior / lista de site-uri / site-ul următor |
+| ＋ | Filă nouă |
 | 📚 | Bibliotecă |
 | 🔖 | Salvează această pagină |
 | ⧉ | Imagine în imagine |
@@ -211,10 +222,12 @@ Funcționează și tastele media ale tastaturii și căștilor, chiar și când 
 
 ### Căutare pe mai multe site-uri
 - Favoritele sunt căutate primele, apoi toate celelalte site-uri activate, începând cu cele care funcționează cel mai bine pe acest computer: cât de des a răspuns un site, dacă a avut rezultate și cât de repede, învățat din căutările anterioare (cele recente contează cel mai mult). Ține cursorul pe numele unui site pentru a-i vedea cifrele.
-- Numărul de site-uri căutate simultan este reglabil (1–24 sau toate site-urile deodată, implicit 6; schimbarea se aplică și căutării în curs).
+- Numărul de site-uri căutate simultan este reglabil (1–32, implicit 6; schimbarea se aplică și căutării în curs).
 - Grupurile de căutat pot fi alese din ecranul de căutare.
 - Rezultatele pot fi afișate **după site** sau **grupate după titlu**.
-- Căutările sunt păstrate în memorie pe durata sesiunii; repetarea uneia afișează rezultatele instantaneu. Sunt listate ultimele 30 de căutări (niciodată scrise pe disc).
+- Repetarea unei căutări îi afișează instantaneu rezultatele. Ultimele 30 de căutări sunt listate pe ecranul de căutare; dă clic pe una pentru a reveni la rezultatele ei. Cu **Ține minte căutările** (Setări → Confidențialitate și siguranță, activat implicit) ultimele 20 de căutări terminate și rezultatele lor sunt păstrate și după închiderea aplicației; dezactivarea opțiunii sau „Șterge” le elimină.
+- **Înapoi la rezultate:** o pagină deschisă din rezultate afișează „↩ Rezultate” în bara de instrumente, iar `Alt+←` pe prima ei pagină revine și el acolo: rezultate, filtre și poziția de derulare exact cum le-ai lăsat.
+- Clic de mijloc sau `Ctrl`+clic pe un rezultat pentru a-l deschide într-o filă nouă și a păstra rezultatele în fața ta.
 - O căutare poate fi oprită oricând.
 - **Ce rulează acum:** o casetă de căutare goală propune, selectat, numele filmului sau serialului deschis pe pagină: Enter îl caută pe celelalte site-uri, tastarea îl înlocuiește.
 - **Filtre:** intervalul de ani se aplică potrivirilor TMDB și rezultatelor de pe site-uri al căror titlu conține un an (rezultatele fără an rămân vizibile); tipul (film / serial) și genul filtrează potrivirile TMDB.
@@ -274,11 +287,34 @@ Funcționează și tastele media ale tastaturii și căștilor, chiar și când 
 - **Imagine în imagine:** PiP nativ pentru videoclipul principal al paginii; revine la mini player când site-ul refuză.
 - **Mini player:** fereastra se micșorează într-un colț al ecranului și rămâne deasupra; apasă din nou pentru a o restaura.
 - **Controale de la tastatură:** derulare, volum, viteză și redare/pauză pentru videoclipul principal (vezi [Player video](#player-video)).
+- **Amplificarea volumului:** la 100%, `Ctrl+↑` continuă la 125%, 150%… până la 300% prin Web Audio; `Ctrl+↓` retrage mai întâi amplificarea. Playerele care transmit de la altă adresă fără permisiune pentru asta (CORS) sunt lăsate în pace, deoarece amplificarea le-ar amuți; o notificare spune acest lucru.
+- **Egalizarea volumului:** Setări → Redare → Egalizează volumul (sau `Ctrl+Shift+N`) trece videoclipul printr-un compresor: dialogurile încete mai tari, exploziile mai blânde. Dezactivată implicit.
 - **Sari peste intro:** butonul „Sari peste intro” (rezumat, generic) al site-ului este apăsat automat; `Ctrl+.` sare manual 85 de secunde. Poate fi dezactivat din setări.
 - **Închiderea ferestrelor pop-up:** ferestrele pe care un site le deschide singur (bun venit, Discord / Telegram, domeniu nou, avertismente despre blocarea reclamelor) sunt închise cu propriul buton de închidere; cele deschise de tine, playerul și casetele de căutare nu sunt atinse, iar linkurile spre exterior nu sunt apăsate niciodată. Se poate dezactiva din setări. `Ctrl+Shift+X` (și din paleta de comenzi) închide manual fereastra pop-up din față, chiar și pe una pe care verificarea automată o lasă în pace; dacă butonul ei de închidere nu face nimic, este ascunsă. Un strat pus peste video (o reclamă sau un anunț peste player) este închis și el cu propriul buton; controalele playerului nu sunt atinse niciodată.
 - **Taste media:** redare/pauză, următorul și anteriorul pe tastatură sau căști (vezi [Player video](#player-video)).
-- **Episodul următor automat:** cu 15 secunde înainte de final, pagina și cadrele playerului sunt căutate pentru un link „episodul următor”; acesta este urmat după o numărătoare inversă de 10 secunde, care poate fi anulată sau sărită („Redă acum”). Poate fi dezactivat din setări.
+- **Episodul următor automat:** aproape de final, pagina și cadrele playerului sunt căutate pentru un link „episodul următor”; acesta este urmat după o numărătoare inversă de 10 secunde, care poate fi anulată sau sărită („Redă acum”). Pe paginile de episod numărătoarea începe în timpul genericului de final: implicit cu 60 de secunde înainte de final (Setări → Redare → Numărătoare inversă pentru episodul următor: chiar la final, 30, 60, 90 sau 120 de secunde); celelalte videoclipuri așteaptă ultimele 15 secunde. Când pagina nu are link către episodul următor, adresa acestuia este dedusă din cea curentă (numărul episodului + 1) și oferită doar dacă site-ul răspunde la ea. Dacă pleci în timpul genericului, episodul tot este considerat vizionat. Poate fi dezactivat din setări.
 - **Temporizator de oprire:** 15, 30, 45, 60, 90 sau 120 de minute, sau „Când se termină acest video”; „+10 min” îl prelungește. O notificare apare cu un minut înainte. La final, videoclipul se pune pe pauză și se iese din ecranul complet, sau aplicația se închide (setare). Episodul următor automat este suspendat cât timp temporizatorul așteaptă finalul videoclipului și timp de 5 minute după declanșare.
+
+### File
+- `Ctrl+T` sau ＋ deschide o filă nouă cu site-ul curent; un clic de mijloc sau `Ctrl`+clic pe un rezultat al căutării, un element din bibliotecă sau un serial îl deschide într-o filă nouă. Până la 10 file.
+- Cu mai mult de o filă, sub bara de instrumente apare o bandă de file: clic pentru a comuta, clic de mijloc sau ✕ pentru a închide (`Ctrl+W`), `Ctrl+Tab` / `Ctrl+Shift+Tab` pentru a trece de la una la alta. Cu o singură filă fereastra arată ca înainte.
+- Când părăsești o filă, videoclipul ei este pus pe pauză. Restul (continuă vizionarea, istoric, subtitrări, episodul următor, săritul introului) urmează fila din față.
+- Fiecare filă merge doar pe domeniile propriului site.
+
+### Linkuri allstreams://
+- Meniul de salvare 🔖 are **Copiază linkul AllStreams**: `allstreams://open?url=…`. Deschis într-un browser sau într-un chat pe un computer cu AllStreams, afișează pagina într-o filă nouă.
+- De asemenea `allstreams://search?q=…` (caută pe toate site-urile) și `allstreams://film?title=…&year=…&type=movie|tv&id=<TMDB id>` („unde vizionez”).
+- Se deschid doar paginile site-urilor din listă; un site ascuns de controlul parental nu se deschide.
+
+### Rețea
+- **DNS securizat:** Setări → Rețea → DNS securizat (DNS prin HTTPS): Cloudflare, Google, Quad9, AdGuard (blochează și domeniile de reclame) sau propria ta adresă DNS-over-HTTPS. Adresele site-urilor sunt atunci căutate criptat, ceea ce ocolește blocarea DNS a furnizorului de internet. Se aplică întregii aplicații deodată.
+- **Proxy:** `scheme://host:port` cu http, https, socks4 sau socks5 (de exemplu Tor la `socks5://127.0.0.1:9050`). Transportă traficul site-urilor, al căutării, al verificării site-urilor, al TMDB și al actualizărilor. Gol = conexiune directă.
+
+### Sincronizarea listei de anime
+- Setări → Căutare și servicii → Sincronizarea listei de anime: conectează AniList și / sau MyAnimeList. Când un episod de pe un site din grupul **Anime** este vizionat până la capăt (sau părăsit în timpul genericului pentru următorul), este marcat ca vizionat în lista ta: progresul merge doar înainte, un serial terminat este lăsat în pace, iar ultimul episod îl marchează ca finalizat.
+- Serialul este potrivit strict după titlu și sezon; când potrivirea nu este sigură, nu se schimbă nimic.
+- Fiecare serviciu are nevoie de un ID de client API: AniList la anilist.co/settings/developer (URL de redirecționare `https://anilist.co/api/v2/oauth/pin`), MyAnimeList la myanimelist.net/apiconfig (tip „other”, URL de redirecționare `http://localhost/allstreams`). Autentificarea se face într-o fereastră mică a aplicației.
+- Tokenurile rămân pe acest computer (`accounts.json`, criptat cu portcheiul sistemului acolo unde este disponibil) și nu fac parte din copiile de rezervă sau din fișierul de sincronizare.
 
 ### Profiluri
 - Fiecare profil are propriile favorite, bibliotecă, istoric, setări și o **sesiune de browser separată** (cookie-uri, autentificări pe site-uri).
@@ -399,7 +435,7 @@ Toate datele se află în folderul de date al utilizatorului (comun pentru versi
 | Windows | `%APPDATA%\allstreams\` |
 | macOS | `~/Library/Application Support/allstreams/` |
 
-Fișiere per profil: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`.
+Fișiere per profil: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (căutări ținute minte), `accounts.json` (autentificarea AniList / MyAnimeList, niciodată sincronizat sau salvat în copii de rezervă).
 Fișiere globale: `profiles.json` (profilurile și hash-urile PIN-urilor de control parental), `site-list.json` (lista de site-uri descărcată de pe GitHub), `site-health.json`, `site-overrides.json` (domeniile site-urilor mutate), `search-templates.json` (cache pentru șabloanele de căutare), `sync.json` (folderul de sincronizare al acestui computer), `analytics-id.json`.
 Profilul implicit folosește folderul însuși; celelalte profiluri se află în `profiles/<id>/`.
 
@@ -417,7 +453,8 @@ Profilul implicit folosește folderul însuși; celelalte profiluri se află în
 - **Rapoartele de erori** se trimit cu același consimțământ: erorile neprinse și procesele care s-au oprit brusc sunt trimise ca evenimente `app_error` cu tipul erorii, prima ei linie curățată de căi de fișiere, adrese, adrese de e-mail și ID-uri, locul din codul aplicației unde a apărut, versiunea și platforma. Aceeași eroare este trimisă o singură dată pe rulare, cel mult 10 pe rulare.
 - Cererile de analiză folosesc o sesiune proprie, separată de blocarea reclamelor care protejează site-urile.
 - **TMDB** (doar cu propria cheie): textul căutat, numele serialelor pe care le urmărești (pentru a găsi episoade noi) și titlul vizualizat (pentru serviciile oficiale) ajung la TMDB, ca în orice aplicație TMDB.
-- URL-urile și textul căutărilor **nu** sunt trimise niciodată către statistici. Istoricul căutărilor nu este scris niciodată pe disc; istoricul și statisticile vizionărilor rămân pe acest computer și pot fi dezactivate din setări.
+- URL-urile și textul căutărilor **nu** sunt trimise niciodată către statistici. Căutările ținute minte, istoricul și statisticile vizionărilor rămân pe acest computer și pot fi dezactivate din setări.
+- **AniList / MyAnimeList** (doar după ce le conectezi): numele serialului anime și episodul pe care l-ai terminat ajung la acel serviciu, pentru a-ți actualiza lista.
 
 ---
 

@@ -247,6 +247,8 @@ function applyI18n(p) {
   loadProfiles();
   loadLock();
   api.syncInfo().then(renderSync);
+  renderCreditsLead();
+  renderAccounts();
 }
 
 // ---------- Backup ----------
@@ -288,8 +290,7 @@ Promise.all([api.getSettings(), api.i18n(), api.sites()]).then(([{ settings, lan
   $('language').value = settings.language;
   $('startup').value = settings.startup;
   $('theme').value = settings.theme || 'system';
-  for (let n = 1; n <= 24; n++) $('searchConcurrency').add(new Option(String(n), String(n)));
-  $('searchConcurrency').add(new Option(T.allSites, '0')); // every site at once
+  for (let n = 1; n <= 32; n++) $('searchConcurrency').add(new Option(String(n), String(n)));
   $('searchConcurrency').value = String(settings.searchConcurrency);
   $('adblock').checked = settings.adblock;
   $('saveHistory').checked = settings.saveHistory;
@@ -302,9 +303,84 @@ Promise.all([api.getSettings(), api.i18n(), api.sites()]).then(([{ settings, lan
   $('sleepAction').value = settings.sleepAction || 'pause';
   $('tmdbKey').value = settings.tmdbKey || '';
   $('opensubtitlesKey').value = settings.opensubtitlesKey || '';
+  for (const n of [15, 30, 60, 90, 120]) $('creditsLead').add(new Option('', String(n)));
+  $('creditsLead').value = String(settings.creditsLead || 15);
+  $('audioNormalize').checked = !!settings.audioNormalize;
+  $('saveSearches').checked = settings.saveSearches !== false;
+  $('dns').value = settings.dns || 'system';
+  $('dnsUrl').value = settings.dnsUrl || '';
+  $('dnsUrl').hidden = $('dns').value !== 'custom';
+  $('proxy').value = settings.proxy || '';
   applyI18n(p);
 });
 api.onI18n(applyI18n);
+
+// ---------- Playback: next episode countdown, volume levelling ----------
+function renderCreditsLead() {
+  for (const o of $('creditsLead').options) o.textContent = o.value === '15' ? T.creditsLeadEnd : fill(T.creditsLeadSec, { n: o.value });
+}
+$('creditsLead').addEventListener('change', (e) => api.setSetting('creditsLead', Number(e.target.value)));
+$('audioNormalize').addEventListener('change', (e) => api.setSetting('audioNormalize', e.target.checked));
+$('saveSearches').addEventListener('change', (e) => api.setSetting('saveSearches', e.target.checked));
+
+// ---------- Network: secure DNS and proxy (checked by the main process) ----------
+const showStatus = (id, ok, bad) => {
+  $(id).textContent = ok ? '✓ ' + T.networkApplied : '⚠ ' + bad;
+  $(id).classList.toggle('error', !ok);
+};
+async function saveDns() {
+  const mode = $('dns').value;
+  $('dnsUrl').hidden = mode !== 'custom';
+  if (mode === 'custom') {
+    const r = await api.setSettingChecked('dnsUrl', $('dnsUrl').value.trim());
+    if (!r.ok || !r.value) { showStatus('dnsStatus', false, T.dnsInvalid); return; }
+  }
+  const r = await api.setSettingChecked('dns', mode);
+  showStatus('dnsStatus', r.ok, T.dnsInvalid);
+}
+$('dns').addEventListener('change', () => { if ($('dns').value !== 'custom' || $('dnsUrl').value.trim()) saveDns(); else { $('dnsUrl').hidden = false; $('dnsUrl').focus(); } });
+$('dnsUrl').addEventListener('change', saveDns);
+$('proxy').addEventListener('change', async () => {
+  const r = await api.setSettingChecked('proxy', $('proxy').value.trim());
+  if (r.ok) $('proxy').value = r.value;
+  showStatus('proxyStatus', r.ok, T.proxyInvalid);
+});
+
+// ---------- Anime list sync ----------
+let animeInfo = {};
+function renderAccounts() {
+  for (const row of document.querySelectorAll('.account-row')) {
+    const s = row.dataset.service, a = animeInfo[s] || {};
+    const input = row.querySelector('.account-client');
+    input.hidden = a.builtIn || a.connected;
+    if (document.activeElement !== input) input.value = a.clientId || '';
+    const btn = row.querySelector('.account-btn');
+    btn.textContent = a.connected ? T.accountDisconnect : T.accountConnect;
+    btn.disabled = !a.connected && !a.builtIn && !input.value.trim();
+    const st = row.querySelector('.account-status');
+    if (!st.classList.contains('error')) st.textContent = a.connected ? fill(T.accountConnected, { name: a.name }) : T.accountNotConnected;
+    document.querySelector('.account-help[data-service="' + s + '"]').hidden = a.builtIn || a.connected;
+  }
+}
+for (const row of document.querySelectorAll('.account-row')) {
+  const s = row.dataset.service;
+  const input = row.querySelector('.account-client');
+  const st = row.querySelector('.account-status');
+  input.addEventListener('input', () => { row.querySelector('.account-btn').disabled = !input.value.trim(); });
+  input.addEventListener('change', () => api.setSetting(s + 'ClientId', input.value.trim()));
+  row.querySelector('.account-btn').addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    st.classList.remove('error');
+    if ((animeInfo[s] || {}).connected) { animeInfo = await api.animeDisconnect(s); renderAccounts(); return; }
+    if (input.value.trim()) await api.setSettingChecked(s + 'ClientId', input.value.trim());
+    btn.disabled = true;
+    const r = await api.animeConnect(s);
+    if (r.ok) animeInfo = r.info;
+    else if (r.error) { st.textContent = '⚠ ' + T.accountFailed; st.classList.add('error'); }
+    renderAccounts();
+  });
+}
+api.animeAccounts().then((info) => { animeInfo = info; renderAccounts(); });
 
 // ---------- Side navigation: jump to a card, highlight the card in view ----------
 const navLinks = [...document.querySelectorAll('.settings-link')];

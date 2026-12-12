@@ -34,8 +34,10 @@ More details (packaging, environment variables, data folder) are in
   or unknown keys. If you cannot translate a string, use the English text and say so in the pull request.
 - **Privacy.** No telemetry beyond the anonymous statistics described in
   [docs/README.en.md](docs/README.en.md#privacy) (optional, Google Analytics 4, same consent for error
-  reports). Never send URLs or search text, never write search history to disk, and keep file paths,
-  addresses and ids out of error reports.
+  reports). Never send URLs or search text; searches are written to disk only in the
+  profile folder while "Remember searches" is on (and deleted when it is turned off); keep file paths,
+  addresses and ids out of error reports. Tokens for outside services (AniList, MyAnimeList) stay in
+  `accounts.json`, outside backups and the sync file.
 - Keep pull requests focused: one fix or feature per pull request.
 
 ## Adding or fixing a site

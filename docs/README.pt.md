@@ -35,6 +35,7 @@ Construído com Electron; funciona em Linux, Windows e macOS. A lista de sites f
 | 🎞️ **Descobrir** | Filmes e séries em alta, populares, novos e mais bem avaliados do TMDB, além de sugestões com base no que você assistiu. |
 | 🔎 **Pesquisa em todos os sites** | Pesquisa um filme ou série em centenas de sites ao mesmo tempo; os resultados são exibidos por site ou agrupados por título, com filtros de ano, tipo e gênero. |
 | 📍 **Onde assistir** | Escolha uma correspondência do TMDB e veja ao vivo quais sites têm esse filme, incluindo outras versões e continuações, além dos serviços de streaming oficiais que o oferecem no seu país. |
+| 🗂️ **Abas** | Mantenha vários sites ou filmes abertos lado a lado; clique do meio ou `Ctrl`+clique em um resultado para abri-lo em uma nova aba. |
 | ⌨️ **Paleta de comandos** | `Ctrl+P` encontra qualquer site, filme salvo, playlist, item do histórico, perfil ou comando digitando poucas letras. |
 | ⏯️ **Continue de onde parou** | Cada filme/episódio assistido é registrado, a posição do vídeo é salva a cada 5 segundos e restaurada quando a página é reaberta. |
 | 📚 **Biblioteca** | Lista Assistir depois, playlists com itens de sites diferentes, as séries que você acompanha, histórico e estatísticas de exibição. |
@@ -44,7 +45,11 @@ Construído com Electron; funciona em Linux, Windows e macOS. A lista de sites f
 | ⏩ **Pular aberturas** | Clica no botão "Pular abertura" do próprio site; `Ctrl+.` pula 85 segundos manualmente. |
 | ✕ **Fechar pop-ups** | Fecha os pop-ups do site que abrem sozinhos (boas-vindas, Discord, novo domínio…); `Ctrl+Shift+X` fecha qualquer outro. |
 | 🎹 **Teclas de mídia** | As teclas reproduzir/pausar, próximo e anterior do teclado ou do fone de ouvido controlam o vídeo, mesmo com o app em segundo plano. |
-| ⏭️ **Próximo episódio automático** | Perto do fim de um episódio, o próximo começa após uma contagem regressiva de 10 segundos. |
+| ⏭️ **Próximo episódio automático** | Durante os créditos finais, o próximo episódio começa após uma contagem regressiva de 10 segundos; quando a página não tem botão de próximo, o endereço do próximo episódio é testado. |
+| 🔊 **Reforço e equilíbrio do volume** | `Ctrl+↑` acima de 100% reforça vídeos baixos até 300%; o equilíbrio deixa diálogos baixos mais altos e cenas barulhentas mais suaves. |
+| 🎌 **Sincronização da lista de anime** | Episódios terminados em sites de anime são marcados como assistidos no AniList ou no MyAnimeList. |
+| 🌐 **DNS seguro e proxy** | DNS sobre HTTPS (Cloudflare, Google, Quad9, AdGuard ou o seu próprio) contorna bloqueios no nível do DNS; um proxy HTTP / SOCKS pode levar o tráfego dos sites. |
+| 🔗 **Links allstreams://** | Copie um link para qualquer página; aberto em outro lugar, ele a abre no AllStreams em uma nova aba. |
 | 🌙 **Temporizador de suspensão** | Pause o vídeo (ou saia do app) após 15–120 minutos ou quando o vídeo atual terminar. |
 | ⭐ **Favoritos** | Abra sites favoritos com uma única tecla: `Ctrl+1…9`. |
 | 🖼️ **Picture-in-picture e miniplayer** | Coloque o vídeo em uma janela PiP ou reduza o app a uma pequena janela sempre visível. |
@@ -127,11 +132,14 @@ O menu do aplicativo fica oculto, mas todos os seus atalhos funcionam. No macOS 
 
 | Atalho | Ação |
 |---|---|
-| `Alt + ←` | Voltar |
+| `Alt + ←` | Voltar (no início de uma página aberta a partir dos resultados da pesquisa: volta aos resultados) |
 | `Alt + →` | Avançar |
 | `F5` | Recarregar |
 | `Ctrl + PageUp` | Site anterior |
 | `Ctrl + PageDown` | Próximo site |
+| `Ctrl + T` | Nova aba (com o site atual) |
+| `Ctrl + W` | Fechar aba |
+| `Ctrl + Tab` / `Ctrl + Shift + Tab` | Próxima aba / aba anterior |
 | `F11` | Tela cheia |
 | `F12` | Ferramentas de desenvolvedor (DevTools; ocultas enquanto o controle parental está ativo) |
 
@@ -157,6 +165,7 @@ O menu do aplicativo fica oculto, mas todos os seus atalhos funcionam. No macOS 
 | `Ctrl + Shift + S` | Temporizador de suspensão |
 | `Ctrl + Shift + U` | Legendas |
 | `Ctrl + Shift + X` | Fechar o pop-up da frente |
+| `Ctrl + Shift + N` | Ativar / desativar o equilíbrio do volume |
 
 ### Player de vídeo
 
@@ -165,7 +174,7 @@ Funcionam enquanto o site está em foco, no vídeo principal da página (mesmo d
 | Atalho | Ação |
 |---|---|
 | `Ctrl + →` / `Ctrl + ←` | Avançar / voltar 10 segundos |
-| `Ctrl + ↑` / `Ctrl + ↓` | Aumentar / diminuir o volume |
+| `Ctrl + ↑` / `Ctrl + ↓` | Aumentar / diminuir o volume; acima de 100% o volume é reforçado até 300% |
 | `Ctrl + ]` / `Ctrl + [` | Mais rápido / mais lento (passos de 0,25×) |
 | `Ctrl + \` | Velocidade normal |
 | `Ctrl + Space` | Reproduzir / pausar |
@@ -188,7 +197,9 @@ As teclas de mídia do teclado e do fone de ouvido também funcionam, inclusive 
 |---|---|
 | `←` `→` `⟳` `⌂` | Voltar, avançar, recarregar, página inicial do site |
 | 🔍 Caixa de pesquisa | Pesquisar em todos os sites (a seta suspensa mostra as pesquisas recentes) |
+| ↩ Resultados | Voltar aos resultados da pesquisa (aparece em uma página aberta a partir deles) |
 | `‹` seletor de sites `›` | Site anterior / lista de sites / próximo site |
+| ＋ | Nova aba |
 | 📚 | Biblioteca |
 | 🔖 | Salvar esta página |
 | ⧉ | Picture-in-picture |
@@ -211,10 +222,12 @@ As teclas de mídia do teclado e do fone de ouvido também funcionam, inclusive 
 
 ### Pesquisa em vários sites
 - Os favoritos são pesquisados primeiro, depois todos os outros sites ativados, começando pelos que funcionam melhor neste computador: com que frequência um site respondeu, teve resultados e com que rapidez, aprendido com pesquisas anteriores (as recentes contam mais). Passe o mouse sobre o nome de um site para ver seus números.
-- O número de sites pesquisados ao mesmo tempo é ajustável (1–24 ou todos os sites de uma vez, padrão 6; a mudança vale também para a pesquisa em andamento).
+- O número de sites pesquisados ao mesmo tempo é ajustável (1–32, padrão 6; a mudança vale também para a pesquisa em andamento).
 - Os grupos a pesquisar podem ser escolhidos na tela de pesquisa.
 - Os resultados podem ser exibidos **por site** ou **agrupados por título**.
-- As pesquisas ficam na memória durante a sessão; repetir uma mostra os resultados instantaneamente. As últimas 30 pesquisas são listadas (nunca gravadas em disco).
+- Repetir uma pesquisa mostra os resultados instantaneamente. As últimas 30 pesquisas são listadas na tela de pesquisa; clique em uma para voltar aos resultados dela. Com **Lembrar pesquisas** (Configurações → Privacidade e segurança, ativado por padrão) as últimas 20 pesquisas concluídas e seus resultados são mantidos depois que o app fecha; desativar a opção ou "Limpar" os apaga.
+- **Voltar aos resultados:** uma página aberta a partir dos resultados mostra "↩ Resultados" na barra de ferramentas, e `Alt+←` na primeira página dela também volta para lá: resultados, filtros e posição de rolagem como você os deixou.
+- Clique do meio ou `Ctrl`+clique em um resultado para abri-lo em uma nova aba e manter os resultados à sua frente.
 - Uma pesquisa pode ser interrompida a qualquer momento.
 - **O que está passando:** uma caixa de pesquisa vazia sugere o nome do filme ou série aberto na página, selecionado: Enter o procura nos outros sites e digitar o substitui.
 - **Filtros:** um intervalo de anos se aplica às correspondências do TMDB e aos resultados dos sites cujo título tem um ano (resultados sem ano continuam visíveis); tipo (filme / série) e gênero filtram as correspondências do TMDB.
@@ -274,11 +287,34 @@ As teclas de mídia do teclado e do fone de ouvido também funcionam, inclusive 
 - **Picture-in-picture:** PiP nativo para o vídeo principal da página; recorre ao miniplayer quando o site não permite.
 - **Miniplayer:** a janela encolhe para um canto da tela e fica sempre visível; pressione novamente para restaurar.
 - **Controles de teclado:** avançar/voltar, volume, velocidade e reproduzir/pausar para o vídeo principal (veja [Player de vídeo](#player-de-vídeo)).
+- **Reforço do volume:** em 100%, `Ctrl+↑` continua para 125%, 150%… até 300% via Web Audio; `Ctrl+↓` retira o reforço primeiro. Players que transmitem de outro endereço sem permissão para isso (CORS) não são alterados, pois o reforço os deixaria mudos; um aviso informa isso.
+- **Equilíbrio do volume:** Configurações → Reprodução → Equilibrar o volume (ou `Ctrl+Shift+N`) passa o vídeo por um compressor: diálogos baixos mais altos, explosões mais suaves. Desativado por padrão.
 - **Pular aberturas:** o botão "Pular abertura" (recapitulação, créditos) do próprio site é clicado automaticamente; `Ctrl+.` pula 85 segundos manualmente. Pode ser desativado nas configurações.
 - **Fechar pop-ups:** os pop-ups que um site abre sozinho (boas-vindas, Discord / Telegram, novo domínio, avisos de bloqueador de anúncios) são fechados com o próprio botão de fechar; os que você abre, o player e as caixas de busca não são tocados, e links que levam para fora nunca são clicados. Pode ser desativado nas configurações. `Ctrl+Shift+X` (também na paleta de comandos) fecha manualmente o pop-up da frente, mesmo um que a verificação automática deixa em paz; se o botão de fechar não fizer nada, ele é ocultado. Uma camada colocada sobre o vídeo (anúncio ou aviso em cima do player) também é fechada pelo próprio botão de fechar; os controles do player nunca são tocados.
 - **Teclas de mídia:** reproduzir/pausar, próximo e anterior no teclado ou no fone de ouvido (veja [Player de vídeo](#player-de-vídeo)).
-- **Próximo episódio automático:** 15 segundos antes do fim, a página e os quadros do player são examinados em busca de um link de "próximo episódio"; ele é seguido após uma contagem regressiva de 10 segundos que pode ser cancelada ou pulada ("Reproduzir agora"). Pode ser desativado nas configurações.
+- **Próximo episódio automático:** perto do fim, a página e os quadros do player são examinados em busca de um link de "próximo episódio"; ele é seguido após uma contagem regressiva de 10 segundos que pode ser cancelada ou pulada ("Reproduzir agora"). Em páginas de episódio a contagem começa durante os créditos finais: 60 segundos antes do fim por padrão (Configurações → Reprodução → Contagem regressiva do próximo episódio: bem no final, 30, 60, 90 ou 120 segundos); outros vídeos esperam os últimos 15 segundos. Quando a página não tem link de próximo episódio, o endereço do próximo episódio é deduzido do atual (número do episódio + 1) e só é oferecido se o site responder a ele. Sair durante os créditos ainda conta o episódio como assistido. Pode ser desativado nas configurações.
 - **Temporizador de suspensão:** 15, 30, 45, 60, 90 ou 120 minutos, ou "Quando este vídeo terminar"; "+10 min" o prolonga. Uma notificação chega um minuto antes. Ao terminar, o vídeo é pausado e a tela cheia é encerrada, ou o app é fechado (configuração). O próximo episódio automático fica suspenso enquanto o temporizador espera o fim do vídeo e por 5 minutos depois que ele dispara.
+
+### Abas
+- `Ctrl+T` ou ＋ abre uma nova aba com o site atual; um clique do meio ou `Ctrl`+clique em um resultado de pesquisa, um item da biblioteca ou uma série o abre em uma nova aba. Até 10 abas.
+- Com mais de uma aba, uma faixa de abas aparece abaixo da barra de ferramentas: clique para alternar, clique do meio ou ✕ para fechar (`Ctrl+W`), `Ctrl+Tab` / `Ctrl+Shift+Tab` para passar entre elas. Com uma única aba a janela fica como antes.
+- Sair de uma aba pausa o vídeo dela. Todo o resto (continuar assistindo, histórico, legendas, próximo episódio, pular abertura) acompanha a aba da frente.
+- Cada aba só vai aos domínios do próprio site.
+
+### Links allstreams://
+- O menu de salvar 🔖 tem **Copiar link do AllStreams**: `allstreams://open?url=…`. Aberto em um navegador ou em um chat num computador com o AllStreams, ele abre a página em uma nova aba.
+- Também `allstreams://search?q=…` (pesquisar em todos os sites) e `allstreams://film?title=…&year=…&type=movie|tv&id=<TMDB id>` ("onde assistir").
+- Só abrem páginas de sites da lista; um site oculto pelo controle parental não abre.
+
+### Rede
+- **DNS seguro:** Configurações → Rede → DNS seguro (DNS sobre HTTPS): Cloudflare, Google, Quad9, AdGuard (também bloqueia domínios de anúncios) ou o seu próprio endereço DNS-over-HTTPS. Os endereços dos sites passam a ser consultados de forma criptografada, o que contorna o bloqueio de DNS do provedor de internet. Vale para o app inteiro de uma vez.
+- **Proxy:** `scheme://host:port` com http, https, socks4 ou socks5 (por exemplo, Tor em `socks5://127.0.0.1:9050`). Leva o tráfego dos sites, da pesquisa, da verificação de sites, do TMDB e das atualizações. Vazio = conexão direta.
+
+### Sincronização da lista de anime
+- Configurações → Pesquisa e serviços → Sincronização da lista de anime: conecte o AniList e / ou o MyAnimeList. Quando um episódio em um site do grupo **Anime** é assistido até o fim (ou deixado durante os créditos para ir ao próximo), ele é marcado como assistido na sua lista: o progresso só avança, uma série terminada não é alterada e o último episódio a marca como concluída.
+- A série é associada de forma estrita por título e temporada; quando a correspondência não é certa, nada é alterado.
+- Cada serviço precisa de um ID de cliente da API: AniList em anilist.co/settings/developer (URL de redirecionamento `https://anilist.co/api/v2/oauth/pin`), MyAnimeList em myanimelist.net/apiconfig (tipo "other", URL de redirecionamento `http://localhost/allstreams`). O login acontece em uma pequena janela do app.
+- Os tokens ficam neste computador (`accounts.json`, criptografado com o chaveiro do sistema quando disponível) e não fazem parte dos backups nem do arquivo de sincronização.
 
 ### Perfis
 - Cada perfil tem seus próprios favoritos, biblioteca, histórico, configurações e uma **sessão de navegador separada** (cookies, logins de sites).
@@ -399,7 +435,7 @@ Todos os dados ficam na pasta de dados do usuário (compartilhada entre as vers�
 | Windows | `%APPDATA%\allstreams\` |
 | macOS | `~/Library/Application Support/allstreams/` |
 
-Arquivos por perfil: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`.
+Arquivos por perfil: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (pesquisas lembradas), `accounts.json` (login no AniList / MyAnimeList, nunca sincronizado nem incluído em backups).
 Arquivos globais: `profiles.json` (perfis e os hashes dos PINs do controle parental), `site-list.json` (lista de sites baixada do GitHub), `site-health.json`, `site-overrides.json` (domínios de sites que mudaram), `search-templates.json` (cache de modelos de pesquisa), `sync.json` (pasta de sincronização deste computador), `analytics-id.json`.
 O perfil padrão usa a própria pasta; os outros perfis ficam em `profiles/<id>/`.
 
@@ -417,7 +453,8 @@ O perfil padrão usa a própria pasta; os outros perfis ficam em `profiles/<id>/
 - **Relatórios de erros** seguem o mesmo consentimento: erros não tratados e processos que travaram são enviados como eventos `app_error` com o tipo do erro, sua primeira linha limpa de caminhos de arquivos, endereços, endereços de e-mail e IDs, o ponto do código do app onde ocorreu, a versão e a plataforma. O mesmo erro é enviado uma vez por execução, no máximo 10 por execução.
 - As requisições de análise usam uma sessão própria, separada do bloqueador de anúncios que protege os sites.
 - **TMDB** (somente com sua própria chave): o texto de pesquisa, os nomes das séries que você acompanha (para buscar novos episódios) e o título exibido (para os serviços oficiais) vão para o TMDB, como em qualquer app do TMDB.
-- URLs e textos de pesquisa **nunca** são enviados para as estatísticas. O histórico de pesquisa nunca é gravado no disco; o histórico de exibição e as estatísticas ficam neste computador e podem ser desativados nas configurações.
+- URLs e textos de pesquisa **nunca** são enviados para as estatísticas. As pesquisas lembradas, o histórico de exibição e as estatísticas ficam neste computador e podem ser desativados nas configurações.
+- **AniList / MyAnimeList** (só depois que você os conectar): o nome da série de anime e o episódio que você terminou vão para esse serviço, para atualizar sua lista.
 
 ---
 

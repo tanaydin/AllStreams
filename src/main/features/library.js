@@ -1,7 +1,8 @@
 // Library: "watch later", playlists (items from any site) and the history list shown with them.
 const fs = require('fs');
 const path = require('path');
-const { app, ipcMain, Menu, BrowserWindow, dialog } = require('electron');
+const { app, ipcMain, Menu, BrowserWindow, dialog, clipboard } = require('electron');
+const { pageLink } = require('../services/deep-link');
 const analytics = require('../analytics');
 const playlistFile = require('../services/playlist-file');
 const { parseWatchlist } = require('../services/watchlist-file');
@@ -15,7 +16,7 @@ const { createLibrary } = require('../services/library-store');
 const { nextEpisodeUrl } = require('../services/episodes');
 
 function registerLibrary({ ui, nav, historyStore, statsStore, seriesStore }) {
-  const { wc, win } = ui;
+  const { win } = ui;
   const library = createLibrary(dataFile('library.json'));
   let activePlaylist = null; // { id, index } while playing from a playlist
 
@@ -26,10 +27,10 @@ function registerLibrary({ ui, nav, historyStore, statsStore, seriesStore }) {
     const state = !settings.tmdbKey ? 'noKey' : settings.newEpisodeAlerts === false ? 'off' : 'ok';
     return { state, items: state === 'ok' ? calendar(seriesStore.list()).map((c) => ({ ...c, nextUrl: nextEpisodeUrl(c.url) })) : [] };
   };
-  const payload = () => ({ ...library.get(), history: historyStore.list(), series: seriesList(), calendar: calendarView(), currentUrl: wc.getURL() });
+  const payload = () => ({ ...library.get(), history: historyStore.list(), series: seriesList(), calendar: calendarView(), currentUrl: ui.wc.getURL() });
   const broadcast = () => { ui.toPanels('library', payload()); bus.emit('state'); };
   bus.on('library', broadcast);
-  wc.on('did-navigate', broadcast);
+  ui.siteOn('did-navigate', broadcast);
 
   // Opening anything outside a playlist ends playlist mode
   bus.on('site-opening', ({ keepPlaylist }) => { if (!keepPlaylist) activePlaylist = null; });
@@ -46,7 +47,7 @@ function registerLibrary({ ui, nav, historyStore, statsStore, seriesStore }) {
   bus.on('sites-changed', () => { if (retryPending()) broadcast(); });
   retryPending();
 
-  const openItem = (it, playlistId) => {
+  const openItem = (it, playlistId, { newTab = false } = {}) => {
     const i = siteOfItem(it);
     if (i < 0) { ui.toToolbar('toast', t('playlistPendingOpen')); return; }
     if (playlistId) {
@@ -54,7 +55,7 @@ function registerLibrary({ ui, nav, historyStore, statsStore, seriesStore }) {
       const index = p ? p.items.findIndex((x) => x.url === it.url) : -1;
       activePlaylist = index >= 0 ? { id: playlistId, index } : null;
     }
-    nav.openSite(i, it.url, !!playlistId);
+    nav.openSite(i, it.url, !!playlistId, { newTab });
   };
 
   const playlistStep = (d) => {
@@ -82,12 +83,19 @@ function registerLibrary({ ui, nav, historyStore, statsStore, seriesStore }) {
         library.togglePlaylistItem(id, it);
         broadcast();
       } },
+      { type: 'separator' },
+      { label: t('copyLink'), enabled: !it.pending, click: () => {
+        clipboard.writeText(pageLink(it.url));
+        ui.toToolbar('toast', t('linkCopied'));
+        analytics.track('link_copy');
+      } },
     ];
     Menu.buildFromTemplate(template).popup({ window: BrowserWindow.fromWebContents(sender) || win });
   };
 
   // Item for the page currently open in the site view
   const currentPageItem = async () => {
+    const wc = ui.wc;
     const img = await wc.executeJavaScript(
       "(document.querySelector('meta[property=\"og:image\"]') || {}).content || ''", true).catch(() => '');
     return { title: wc.getTitle(), url: wc.getURL(), site: nav.current.name, img };
@@ -167,7 +175,7 @@ function registerLibrary({ ui, nav, historyStore, statsStore, seriesStore }) {
   ipcMain.on('stats-clear', () => { statsStore.clear(); broadcast(); });
   ipcMain.on('item-menu', (e, it) => { it = cleanItem(it); if (it) showItemMenu(e.sender, it); });
   ipcMain.on('page-menu', (e) => showPageMenu(e.sender));
-  ipcMain.on('open-item', (_e, it, playlistId) => { it = cleanItem(it); if (it) openItem(it, playlistId); });
+  ipcMain.on('open-item', (_e, it, playlistId, opts) => { it = cleanItem(it); if (it) openItem(it, playlistId, { newTab: !!(opts && opts.newTab) }); });
   ipcMain.on('playlist-step', (_e, d) => playlistStep(d === -1 ? -1 : 1));
   ipcMain.on('library-action', (_e, action, a = {}) => {
     switch (action) {

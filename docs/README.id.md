@@ -35,6 +35,7 @@ Dibangun di atas Electron; berjalan di Linux, Windows, dan macOS. Daftar situs d
 | 🎞️ **Jelajahi** | Film dan serial yang sedang tren, populer, baru, dan berating tertinggi dari TMDB, ditambah saran berdasarkan apa yang Anda tonton. |
 | 🔎 **Cari di semua situs** | Mencari film atau serial di ratusan situs sekaligus; hasil ditampilkan per situs atau digabung per judul, dengan filter tahun, jenis, dan genre. |
 | 📍 **Tonton di mana** | Pilih kecocokan TMDB dan lihat secara langsung situs mana yang memiliki film itu, termasuk versi lain dan sekuelnya, ditambah layanan streaming resmi yang menyediakannya di negara Anda. |
+| 🗂️ **Tab** | Buka beberapa situs atau film berdampingan; klik tengah atau `Ctrl`+klik hasil pencarian untuk membukanya di tab baru. |
 | ⌨️ **Palet perintah** | `Ctrl+P` menemukan situs, film tersimpan, daftar putar, entri riwayat, profil, atau perintah apa pun dengan mengetik beberapa huruf. |
 | ⏯️ **Lanjutkan dari terakhir kali** | Setiap film/episode yang Anda tonton dicatat, posisi video disimpan setiap 5 detik dan dipulihkan saat halaman dibuka kembali. |
 | 📚 **Pustaka** | Daftar Tonton nanti, daftar putar berisi item dari berbagai situs, serial yang Anda ikuti, riwayat tontonan, dan statistik tontonan. |
@@ -44,7 +45,11 @@ Dibangun di atas Electron; berjalan di Linux, Windows, dan macOS. Daftar situs d
 | ⏩ **Lewati intro** | Menekan tombol "Lewati intro" milik situs; `Ctrl+.` melompat 85 detik secara manual. |
 | ✕ **Tutup pop-up** | Menutup pop-up situs yang terbuka sendiri (sambutan, Discord, domain baru…); `Ctrl+Shift+X` menutup pop-up lainnya. |
 | 🎹 **Tombol media** | Tombol putar/jeda, berikutnya, dan sebelumnya di keyboard atau headset mengendalikan video, bahkan saat aplikasi berjalan di latar belakang. |
-| ⏭️ **Putar episode berikutnya otomatis** | Menjelang akhir episode, episode berikutnya dimulai setelah hitungan mundur 10 detik. |
+| ⏭️ **Putar episode berikutnya otomatis** | Saat kredit penutup, episode berikutnya dimulai setelah hitungan mundur 10 detik; jika halaman tidak punya tombol berikutnya, alamat episode berikutnya dicoba. |
+| 🔊 **Penguat dan perata volume** | `Ctrl+↑` melewati 100% menguatkan video yang pelan hingga 300%; perata membuat dialog pelan lebih keras dan adegan bising lebih lembut. |
+| 🎌 **Sinkronisasi daftar anime** | Episode yang selesai ditonton di situs anime ditandai sudah ditonton di AniList atau MyAnimeList. |
+| 🌐 **DNS aman dan proxy** | DNS melalui HTTPS (Cloudflare, Google, Quad9, AdGuard, atau server Anda sendiri) menembus pemblokiran tingkat DNS; proxy HTTP / SOCKS dapat membawa lalu lintas situs. |
+| 🔗 **Tautan allstreams://** | Salin tautan ke halaman mana pun; saat dibuka di tempat lain, halaman itu muncul di AllStreams dalam tab baru. |
 | 🌙 **Pengatur waktu tidur** | Jeda video (atau tutup aplikasi) setelah 15–120 menit atau saat video yang diputar selesai. |
 | ⭐ **Favorit** | Buka situs favorit dengan satu tombol: `Ctrl+1…9`. |
 | 🖼️ **Gambar dalam gambar dan pemutar mini** | Lepaskan video ke jendela PiP, atau perkecil aplikasi menjadi jendela kecil yang selalu di atas. |
@@ -127,11 +132,14 @@ Menu aplikasi disembunyikan, tetapi semua pintasannya berfungsi. Di macOS gunaka
 
 | Pintasan | Tindakan |
 |---|---|
-| `Alt + ←` | Kembali |
+| `Alt + ←` | Kembali (di awal halaman yang dibuka dari hasil pencarian: kembali ke hasil) |
 | `Alt + →` | Maju |
 | `F5` | Muat ulang |
 | `Ctrl + PageUp` | Situs sebelumnya |
 | `Ctrl + PageDown` | Situs berikutnya |
+| `Ctrl + T` | Tab baru (dengan situs saat ini) |
+| `Ctrl + W` | Tutup tab |
+| `Ctrl + Tab` / `Ctrl + Shift + Tab` | Tab berikutnya / sebelumnya |
 | `F11` | Layar penuh |
 | `F12` | Alat pengembang (DevTools; disembunyikan saat kunci orang tua aktif) |
 
@@ -157,6 +165,7 @@ Menu aplikasi disembunyikan, tetapi semua pintasannya berfungsi. Di macOS gunaka
 | `Ctrl + Shift + S` | Pengatur waktu tidur |
 | `Ctrl + Shift + U` | Subtitle |
 | `Ctrl + Shift + X` | Tutup pop-up paling depan |
+| `Ctrl + Shift + N` | Perata volume aktif / nonaktif |
 
 ### Pemutar video
 
@@ -165,7 +174,7 @@ Pintasan ini berfungsi saat situs sedang fokus, pada video utama halaman (bahkan
 | Pintasan | Tindakan |
 |---|---|
 | `Ctrl + →` / `Ctrl + ←` | Maju / mundur 10 detik |
-| `Ctrl + ↑` / `Ctrl + ↓` | Volume naik / turun |
+| `Ctrl + ↑` / `Ctrl + ↓` | Volume naik / turun; di atas 100% volume dikuatkan hingga 300% |
 | `Ctrl + ]` / `Ctrl + [` | Lebih cepat / lebih lambat (langkah 0,25×) |
 | `Ctrl + \` | Kecepatan normal |
 | `Ctrl + Space` | Putar / jeda |
@@ -188,7 +197,9 @@ Tombol media keyboard dan headset juga berfungsi, bahkan saat AllStreams berada 
 |---|---|
 | `←` `→` `⟳` `⌂` | Kembali, maju, muat ulang, beranda situs |
 | 🔍 Kotak pencarian | Cari di semua situs (panah tarik-turun menampilkan pencarian terbaru) |
+| ↩ Hasil | Kembali ke hasil pencarian (muncul di halaman yang dibuka dari hasil tersebut) |
 | `‹` pemilih situs `›` | Situs sebelumnya / daftar situs / situs berikutnya |
+| ＋ | Tab baru |
 | 📚 | Pustaka |
 | 🔖 | Simpan halaman ini |
 | ⧉ | Gambar dalam gambar |
@@ -211,10 +222,12 @@ Tombol media keyboard dan headset juga berfungsi, bahkan saat AllStreams berada 
 
 ### Pencarian multi-situs
 - Favorit dicari lebih dulu, lalu setiap situs aktif lainnya, dimulai dari yang paling baik kinerjanya di komputer ini: seberapa sering situs merespons, memberikan hasil, dan seberapa cepat, dipelajari dari pencarian sebelumnya (yang terbaru paling diperhitungkan). Arahkan kursor ke nama situs untuk melihat angkanya.
-- Jumlah situs yang dicari bersamaan dapat diatur (1–24 atau semua situs sekaligus, bawaan 6; perubahan juga berlaku untuk pencarian yang sedang berjalan).
+- Jumlah situs yang dicari bersamaan dapat diatur (1–32, bawaan 6; perubahan juga berlaku untuk pencarian yang sedang berjalan).
 - Grup yang dicari dapat dipilih di layar pencarian.
 - Hasil dapat ditampilkan **per situs** atau **digabung per judul**.
-- Pencarian disimpan di memori selama sesi; mengulanginya menampilkan hasil secara instan. 30 pencarian terakhir ditampilkan (tidak pernah ditulis ke disk).
+- Mengulangi pencarian menampilkan hasilnya secara instan. 30 pencarian terakhir ditampilkan di layar pencarian; klik salah satunya untuk kembali ke hasilnya. Dengan **Ingat pencarian** (Pengaturan → Privasi & keamanan, aktif secara bawaan) 20 pencarian terakhir yang selesai beserta hasilnya tetap disimpan setelah aplikasi ditutup; mematikannya atau "Hapus" akan menghapusnya.
+- **Kembali ke hasil:** halaman yang dibuka dari hasil menampilkan "↩ Hasil" di bilah alat, dan `Alt+←` di halaman pertamanya juga kembali ke sana: hasil, filter, dan posisi gulir seperti saat Anda tinggalkan.
+- Klik tengah atau `Ctrl`+klik hasil pencarian untuk membukanya di tab baru dan tetap menyimpan hasil di depan Anda.
 - Pencarian dapat dihentikan kapan saja.
 - **Yang sedang diputar:** kotak pencarian kosong menawarkan nama film atau serial yang terbuka di halaman, dalam keadaan terpilih: Enter mencarinya di situs lain, mengetik akan menggantinya.
 - **Filter:** rentang tahun berlaku untuk kecocokan TMDB dan hasil situs yang judulnya memuat tahun (hasil tanpa tahun tetap terlihat); jenis (film / serial) dan genre menyaring kecocokan TMDB.
@@ -274,11 +287,34 @@ Tombol media keyboard dan headset juga berfungsi, bahkan saat AllStreams berada 
 - **Gambar dalam gambar:** PiP bawaan untuk video utama halaman; beralih ke pemutar mini jika situs menolak.
 - **Pemutar mini:** jendela mengecil ke sudut layar dan tetap di atas; tekan lagi untuk memulihkan.
 - **Kontrol keyboard:** lompat, volume, kecepatan, dan putar/jeda untuk video utama (lihat [Pemutar video](#pemutar-video)).
+- **Penguat volume:** di 100%, `Ctrl+↑` berlanjut ke 125%, 150%… hingga 300% melalui Web Audio; `Ctrl+↓` menurunkan penguatan lebih dulu. Pemutar yang melakukan streaming dari alamat lain tanpa izin untuk ini (CORS) dibiarkan, karena penguatan akan membuatnya senyap; sebuah pemberitahuan menyampaikannya.
+- **Perata volume:** Pengaturan → Pemutaran → Ratakan volume (atau `Ctrl+Shift+N`) mengalirkan video melalui kompresor: dialog pelan lebih keras, ledakan lebih lembut. Nonaktif secara bawaan.
 - **Lewati intro:** tombol "Lewati intro" (rekap, kredit) milik situs diklik secara otomatis; `Ctrl+.` melompat 85 detik secara manual. Dapat dimatikan di pengaturan.
 - **Tutup pop-up:** pop-up yang dibuka situs dengan sendirinya (sambutan, Discord / Telegram, domain baru, pemberitahuan pemblokir iklan) ditutup dengan tombol tutupnya sendiri; pop-up yang Anda buka, pemutar, dan kotak pencarian tidak disentuh, dan tautan yang mengarah ke luar tidak pernah diklik. Dapat dimatikan di pengaturan. `Ctrl+Shift+X` (juga di palet perintah) menutup pop-up paling depan secara manual, termasuk yang dibiarkan oleh pemeriksaan otomatis; jika tombol tutupnya tidak berfungsi, pop-up itu disembunyikan. Lapisan yang diletakkan di atas video (iklan atau pengumuman di atas pemutar) juga ditutup dengan tombol tutupnya sendiri; kontrol pemutar sendiri tidak pernah disentuh.
 - **Tombol media:** putar/jeda, berikutnya, dan sebelumnya di keyboard atau headset (lihat [Pemutar video](#pemutar-video)).
-- **Putar episode berikutnya otomatis:** 15 detik sebelum akhir, halaman dan frame pemutarnya dicari tautan "episode berikutnya"; tautan itu diikuti setelah hitungan mundur 10 detik yang dapat dibatalkan atau dilewati ("Putar sekarang"). Dapat dimatikan di pengaturan.
+- **Putar episode berikutnya otomatis:** menjelang akhir, halaman dan frame pemutarnya dicari tautan "episode berikutnya"; tautan itu diikuti setelah hitungan mundur 10 detik yang dapat dibatalkan atau dilewati ("Putar sekarang"). Di halaman episode hitungan mundur dimulai saat kredit penutup: secara bawaan 60 detik sebelum akhir (Pengaturan → Pemutaran → Hitung mundur episode berikutnya: tepat di akhir, 30, 60, 90, atau 120 detik); video lain menunggu 15 detik terakhir. Jika halaman tidak punya tautan episode berikutnya, alamatnya ditebak dari alamat saat ini (nomor episode + 1) dan hanya ditawarkan jika situs meresponsnya. Keluar saat kredit tetap menghitung episode sebagai sudah ditonton. Dapat dimatikan di pengaturan.
 - **Pengatur waktu tidur:** 15, 30, 45, 60, 90, atau 120 menit, atau "Saat video ini selesai"; "+10 mnt" memperpanjangnya. Notifikasi muncul satu menit sebelumnya. Saat selesai, video dijeda dan layar penuh ditinggalkan, atau aplikasi ditutup (pengaturan). Putar episode berikutnya otomatis ditahan selama pengatur waktu menunggu akhir video dan selama 5 menit setelah berbunyi.
+
+### Tab
+- `Ctrl+T` atau ＋ membuka tab baru dengan situs saat ini; klik tengah atau `Ctrl`+klik pada hasil pencarian, item pustaka, atau serial membukanya di tab baru. Maksimal 10 tab.
+- Jika ada lebih dari satu tab, strip tab muncul di bawah bilah alat: klik untuk berpindah, klik tengah atau ✕ untuk menutup (`Ctrl+W`), `Ctrl+Tab` / `Ctrl+Shift+Tab` untuk berpindah di antaranya. Dengan satu tab, jendela tampak seperti sebelumnya.
+- Meninggalkan tab menjeda videonya. Semua hal lain (lanjutkan menonton, riwayat, subtitle, episode berikutnya, lewati intro) mengikuti tab paling depan.
+- Setiap tab hanya menuju domain situsnya sendiri.
+
+### Tautan allstreams://
+- Menu simpan 🔖 memiliki **Salin tautan AllStreams**: `allstreams://open?url=…`. Saat dibuka di peramban atau obrolan pada komputer yang memiliki AllStreams, halaman itu terbuka di tab baru.
+- Juga `allstreams://search?q=…` (cari di semua situs) dan `allstreams://film?title=…&year=…&type=movie|tv&id=<TMDB id>` ("tonton di mana").
+- Hanya halaman situs dalam daftar yang terbuka; situs yang disembunyikan kunci orang tua tidak.
+
+### Jaringan
+- **DNS aman:** Pengaturan → Jaringan → DNS aman (DNS melalui HTTPS): Cloudflare, Google, Quad9, AdGuard (juga memblokir domain iklan), atau alamat DNS-over-HTTPS Anda sendiri. Alamat situs kemudian dicari secara terenkripsi, sehingga menembus pemblokiran DNS penyedia internet. Berlaku langsung untuk seluruh aplikasi.
+- **Proxy:** `scheme://host:port` dengan http, https, socks4, atau socks5 (misalnya Tor di `socks5://127.0.0.1:9050`). Membawa lalu lintas situs, pencarian, pemeriksaan situs, TMDB, dan pembaruan. Kosong = koneksi langsung.
+
+### Sinkronisasi daftar anime
+- Pengaturan → Pencarian & layanan → Sinkronisasi daftar anime: hubungkan AniList dan / atau MyAnimeList. Saat episode di situs grup **Anime** ditonton sampai akhir (atau ditinggalkan saat kredit untuk lanjut ke berikutnya), episode itu ditandai sudah ditonton di daftar Anda: progres hanya maju, serial yang sudah selesai dibiarkan, dan episode terakhir menandainya selesai.
+- Serial dicocokkan secara ketat berdasarkan judul dan musim; jika kecocokan tidak pasti, tidak ada yang diubah.
+- Setiap layanan memerlukan client ID API: AniList di anilist.co/settings/developer (URL pengalihan `https://anilist.co/api/v2/oauth/pin`), MyAnimeList di myanimelist.net/apiconfig (jenis "other", URL pengalihan `http://localhost/allstreams`). Proses masuk berjalan di jendela kecil aplikasi.
+- Token tetap di komputer ini (`accounts.json`, dienkripsi dengan keychain sistem jika tersedia) dan tidak termasuk dalam cadangan maupun file sinkronisasi.
 
 ### Profil
 - Setiap profil memiliki favorit, pustaka, riwayat, pengaturan, dan **sesi peramban terpisah** (cookie, login situs) sendiri.
@@ -399,7 +435,7 @@ Semua data berada di folder data pengguna (digunakan bersama oleh build pengemba
 | Windows | `%APPDATA%\allstreams\` |
 | macOS | `~/Library/Application Support/allstreams/` |
 
-File per profil: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`.
+File per profil: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (pencarian yang diingat), `accounts.json` (login AniList / MyAnimeList, tidak pernah disinkronkan atau dicadangkan).
 File global: `profiles.json` (profil dan hash PIN kunci orang tuanya), `site-list.json` (daftar situs yang diunduh dari GitHub), `site-health.json`, `site-overrides.json` (domain situs yang pindah), `search-templates.json` (cache templat pencarian), `sync.json` (folder sinkronisasi komputer ini), `analytics-id.json`.
 Profil bawaan menggunakan folder itu sendiri; profil lain berada di `profiles/<id>/`.
 
@@ -417,7 +453,8 @@ Profil bawaan menggunakan folder itu sendiri; profil lain berada di `profiles/<i
 - **Laporan kesalahan** dikirim dengan persetujuan yang sama: kesalahan yang tidak tertangani dan proses yang mogok dikirim sebagai peristiwa `app_error` dengan jenis kesalahan, baris pertamanya yang sudah dibersihkan dari path file, alamat, alamat e-mail, dan ID, lokasi terjadinya di kode aplikasi, versi, dan platform. Kesalahan yang sama dikirim sekali per jalannya aplikasi, paling banyak 10 per jalannya aplikasi.
 - Permintaan analitik menggunakan sesinya sendiri, terpisah dari pemblokir iklan yang melindungi situs.
 - **TMDB** (hanya dengan kunci Anda sendiri): teks pencarian, nama serial yang Anda ikuti (untuk mencari episode baru), dan judul yang sedang dilihat (untuk layanan resmi) dikirim ke TMDB, seperti pada aplikasi TMDB mana pun.
-- URL dan teks pencarian **tidak pernah** dikirim ke statistik. Riwayat pencarian tidak pernah ditulis ke disk; riwayat tontonan dan statistik tetap di komputer ini dan dapat dimatikan di pengaturan.
+- URL dan teks pencarian **tidak pernah** dikirim ke statistik. Pencarian yang diingat, riwayat tontonan, dan statistik tetap di komputer ini dan dapat dimatikan di pengaturan.
+- **AniList / MyAnimeList** (hanya setelah Anda menghubungkannya): nama serial anime dan episode yang Anda selesaikan dikirim ke layanan tersebut untuk memperbarui daftar Anda.
 
 ---
 

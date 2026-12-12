@@ -35,6 +35,7 @@ Electron alapú; Linuxon, Windowson és macOS-en fut. A webhelylista a [fmhy.net
 | 🎞️ **Felfedezés** | Felkapott, népszerű, új és legjobbra értékelt filmek és sorozatok a TMDB-ből, valamint ajánlások a megnézettek alapján. |
 | 🔎 **Keresés minden webhelyen** | Egy filmet vagy sorozatot egyszerre több száz webhelyen keres; az eredmények oldalanként vagy cím szerint összevonva jelennek meg, év-, típus- és műfajszűrőkkel. |
 | 📍 **Hol nézhető** | Válasszon egy TMDB-találatot, és élőben láthatja, mely oldalakon érhető el az adott film, a más változatokat és folytatásokat is beleértve, valamint azokat a hivatalos streamingszolgáltatásokat, amelyek az Ön országában kínálják. |
+| 🗂️ **Lapok** | Több webhely vagy film is nyitva maradhat egymás mellett; középső kattintással vagy `Ctrl`+kattintással egy találat új lapon nyílik meg. |
 | ⌨️ **Parancspaletta** | A `Ctrl+P` néhány betű begépelésével megtalál bármely webhelyet, mentett filmet, lejátszási listát, előzménybejegyzést, profilt vagy parancsot. |
 | ⏯️ **Folytatás ott, ahol abbahagyta** | Minden megnézett film/epizód rögzítésre kerül, a videó pozíciója 5 másodpercenként mentődik, és az oldal újbóli megnyitásakor visszaáll. |
 | 📚 **Könyvtár** | Megnézem később lista, különböző oldalakról származó elemeket tartalmazó lejátszási listák, a követett sorozatok, megtekintési előzmények és megtekintési statisztika. |
@@ -44,7 +45,11 @@ Electron alapú; Linuxon, Windowson és macOS-en fut. A webhelylista a [fmhy.net
 | ⏩ **Intrók átugrása** | Rákattint a webhely saját „Intro átugrása” gombjára; a `Ctrl+.` kézzel 85 másodpercet ugrik előre. |
 | ✕ **Felugró ablakok bezárása** | Bezárja a webhely magától megnyíló felugró ablakait (üdvözlés, Discord, új domain…); a `Ctrl+Shift+X` bármely mást is bezár. |
 | 🎹 **Médiabillentyűk** | A billentyűzet vagy a headset lejátszás/szünet, következő és előző gombja vezérli a videót, akkor is, ha az alkalmazás a háttérben fut. |
-| ⏭️ **Következő rész automatikusan** | Egy epizód vége felé a következő egy 10 másodperces visszaszámlálás után elindul. |
+| ⏭️ **Következő rész automatikusan** | A stáblista alatt egy 10 másodperces visszaszámlálás után elindul a következő rész; ha az oldalon nincs „következő” gomb, a következő rész címét próbálja meg. |
+| 🔊 **Hangerő-erősítés és -kiegyenlítés** | A `Ctrl+↑` 100% fölött akár 300%-ig felerősíti a halk videókat; a kiegyenlítés a halk párbeszédeket hangosabbá, a hangos jeleneteket halkabbá teszi. |
+| 🎌 **Animelista szinkronizálása** | Az anime webhelyeken végignézett részek megtekintettként jelölődnek az AniListen vagy a MyAnimeListen. |
+| 🌐 **Biztonságos DNS és proxy** | A HTTPS-en keresztüli DNS (Cloudflare, Google, Quad9, AdGuard vagy saját szerver) megkerüli a DNS-szintű tiltásokat; a webhelyek forgalma HTTP / SOCKS proxyn is mehet. |
+| 🔗 **allstreams:// hivatkozások** | Másoljon hivatkozást bármely oldalra; máshol megnyitva az oldal az AllStreamsben, új lapon jelenik meg. |
 | 🌙 **Elalvási időzítő** | A videó szüneteltetése (vagy kilépés) 15–120 perc után, vagy amikor az aktuális videó véget ér. |
 | ⭐ **Kedvencek** | Kedvenc webhelyek megnyitása egyetlen billentyűvel: `Ctrl+1…9`. |
 | 🖼️ **Kép a képben és minilejátszó** | Emelje ki a videót egy PiP ablakba, vagy zsugorítsa az alkalmazást egy kis, mindig felül lévő ablakká. |
@@ -127,11 +132,14 @@ Az alkalmazás menüje rejtett, de minden billentyűparancsa működik. macOS-en
 
 | Billentyűparancs | Művelet |
 |---|---|
-| `Alt + ←` | Vissza |
+| `Alt + ←` | Vissza (a keresési találatokból megnyitott oldal elején: vissza a találatokhoz) |
 | `Alt + →` | Előre |
 | `F5` | Újratöltés |
 | `Ctrl + PageUp` | Előző webhely |
 | `Ctrl + PageDown` | Következő webhely |
+| `Ctrl + T` | Új lap (az aktuális webhellyel) |
+| `Ctrl + W` | Lap bezárása |
+| `Ctrl + Tab` / `Ctrl + Shift + Tab` | Következő / előző lap |
 | `F11` | Teljes képernyő |
 | `F12` | Fejlesztői eszközök (DevTools; a szülői felügyelet bekapcsolt állapotában rejtve) |
 
@@ -157,6 +165,7 @@ Az alkalmazás menüje rejtett, de minden billentyűparancsa működik. macOS-en
 | `Ctrl + Shift + S` | Elalvási időzítő |
 | `Ctrl + Shift + U` | Feliratok |
 | `Ctrl + Shift + X` | Az elöl lévő felugró ablak bezárása |
+| `Ctrl + Shift + N` | Hangerő-kiegyenlítés be / ki |
 
 ### Videólejátszó
 
@@ -165,7 +174,7 @@ Ezek akkor működnek, amikor a webhely van fókuszban, az oldal fő videóján 
 | Billentyűparancs | Művelet |
 |---|---|
 | `Ctrl + →` / `Ctrl + ←` | Ugrás előre / hátra 10 másodpercet |
-| `Ctrl + ↑` / `Ctrl + ↓` | Hangerő fel / le |
+| `Ctrl + ↑` / `Ctrl + ↓` | Hangerő fel / le; 100% fölött a hangerőt akár 300%-ig erősíti |
 | `Ctrl + ]` / `Ctrl + [` | Gyorsabb / lassabb (0,25×-es lépések) |
 | `Ctrl + \` | Normál sebesség |
 | `Ctrl + Space` | Lejátszás / szünet |
@@ -188,7 +197,9 @@ A billentyűzet és a headset médiabillentyűi is működnek, akkor is, ha az A
 |---|---|
 | `←` `→` `⟳` `⌂` | Vissza, előre, újratöltés, a webhely kezdőlapja |
 | 🔍 Keresőmező | Keresés minden webhelyen (a legördülő nyíl a legutóbbi kereséseket mutatja) |
+| ↩ Találatok | Vissza a keresési találatokhoz (a találatokból megnyitott oldalon látható) |
 | `‹` webhelyválasztó `›` | Előző webhely / webhelylista / következő webhely |
+| ＋ | Új lap |
 | 📚 | Könyvtár |
 | 🔖 | Oldal mentése |
 | ⧉ | Kép a képben |
@@ -211,10 +222,12 @@ A billentyűzet és a headset médiabillentyűi is működnek, akkor is, ha az A
 
 ### Keresés több webhelyen
 - Először a kedvencekben keres, majd az összes többi engedélyezett webhelyen, elöl azokkal, amelyek ezen a számítógépen a legjobban működnek: milyen gyakran válaszolt egy webhely, volt-e találata és milyen gyorsan, a korábbi keresésekből tanulva (a legutóbbiak számítanak a legtöbbet). Vigye az egeret egy webhely neve fölé a számai megtekintéséhez.
-- Az egyszerre keresett webhelyek száma állítható (1–24 vagy az összes webhely egyszerre, alapértelmezés: 6; a változás a folyamatban lévő keresésre is érvényes).
+- Az egyszerre keresett webhelyek száma állítható (1–32, alapértelmezés: 6; a változás a folyamatban lévő keresésre is érvényes).
 - A keresendő csoportok a keresési képernyőn választhatók ki.
 - Az eredmények megjeleníthetők **oldal szerint** vagy **cím szerint összevonva**.
-- A keresések a munkamenet alatt a memóriában maradnak; egy keresés megismétlésekor az eredmények azonnal megjelennek. Az utolsó 30 keresés listázva van (soha nem kerülnek lemezre).
+- Egy keresés megismétlésekor az eredmények azonnal megjelennek. Az utolsó 30 keresés a keresőképernyőn listázva van; egyikre kattintva visszatérhet a találataihoz. A **Keresések megjegyzése** beállítással (Beállítások → Adatvédelem és biztonság, alapértelmezésben bekapcsolva) az utolsó 20 befejezett keresés és találatai az alkalmazás bezárása után is megmaradnak; a kikapcsolás vagy a „Törlés” törli őket.
+- **Vissza a találatokhoz:** a találatokból megnyitott oldalon az eszköztáron megjelenik a „↩ Találatok” gomb, és az első oldalán az `Alt+←` is oda tér vissza: a találatok, a szűrők és a görgetési pozíció úgy, ahogy hagyta.
+- Középső kattintással vagy `Ctrl`+kattintással egy találat új lapon nyílik meg, a találatok pedig ön előtt maradnak.
 - A keresés bármikor leállítható.
 - **Ami épp megy:** az üres keresőmező kijelölve felajánlja az oldalon megnyitott film vagy sorozat címét: az Enter megkeresi a többi oldalon, a gépelés lecseréli.
 - **Szűrők:** az évtartomány a TMDB-találatokra és azokra a webhelyes találatokra vonatkozik, amelyek címében szerepel évszám (az évszám nélküli találatok láthatók maradnak); a típus (film / sorozat) és a műfaj a TMDB-találatokat szűri.
@@ -274,11 +287,34 @@ A billentyűzet és a headset médiabillentyűi is működnek, akkor is, ha az A
 - **Kép a képben:** natív PiP az oldal fő videójához; ha a webhely nem engedi, a minilejátszóra vált.
 - **Minilejátszó:** az ablak a képernyő egyik sarkába zsugorodik és felül marad; a visszaállításhoz nyomja meg újra.
 - **Billentyűzetes vezérlés:** ugrás, hangerő, sebesség és lejátszás/szünet a fő videóhoz (lásd [Videólejátszó](#videólejátszó)).
+- **Hangerő-erősítés:** 100%-on a `Ctrl+↑` tovább megy 125%, 150%… egészen 300%-ig a Web Audio segítségével; a `Ctrl+↓` először az erősítést veszi vissza. Azokat a lejátszókat, amelyek más címről, erre vonatkozó engedély (CORS) nélkül streamelnek, békén hagyja, mert az erősítés elnémítaná őket; ezt egy értesítés jelzi.
+- **Hangerő-kiegyenlítés:** Beállítások → Lejátszás → Hangerő kiegyenlítése (vagy `Ctrl+Shift+N`) egy kompresszoron vezeti át a videót: a halk párbeszéd hangosabb, a robbanások halkabbak. Alapértelmezésben ki van kapcsolva.
 - **Intrók átugrása:** a webhely saját „Intro átugrása” (összefoglaló, stáblista) gombjára automatikusan rákattint; a `Ctrl+.` kézzel 85 másodpercet ugrik előre. A beállításokban kikapcsolható.
 - **Felugró ablakok bezárása:** a webhely által magától megnyitott ablakokat (üdvözlés, Discord / Telegram, új domain, reklámblokkoló-figyelmeztetések) a saját bezáró gombjukkal zárja be; az Ön által megnyitott ablakokhoz, a lejátszóhoz és a keresőmezőkhöz nem nyúl, kifelé vezető linkre soha nem kattint. A beállításokban kikapcsolható. A `Ctrl+Shift+X` (a parancspalettán is) kézzel bezárja az elöl lévő felugró ablakot, azt is, amelyhez az automatikus ellenőrzés nem nyúl; ha a bezáró gombja nem csinál semmit, elrejti. A videó fölé helyezett réteget (reklám vagy közlemény a lejátszó felett) is a saját bezáró gombjával zárja be; a lejátszó saját vezérlőihez sosem nyúl.
 - **Médiabillentyűk:** lejátszás/szünet, következő és előző a billentyűzeten vagy a headseten (lásd [Videólejátszó](#videólejátszó)).
-- **Következő rész automatikusan:** 15 másodperccel a vége előtt az oldalon és a lejátszó keretein belül „következő epizód” hivatkozást keres; ezt egy 10 másodperces visszaszámlálás után követi, amely megszakítható vagy átugorható („Lejátszás most”). A beállításokban kikapcsolható.
+- **Következő rész automatikusan:** a vége felé az oldalon és a lejátszó keretein belül „következő epizód” hivatkozást keres; ezt egy 10 másodperces visszaszámlálás után követi, amely megszakítható vagy átugorható („Lejátszás most”). Epizódoldalakon a visszaszámlálás a stáblista alatt indul: alapértelmezésben 60 másodperccel a vége előtt (Beállítások → Lejátszás → Visszaszámlálás a következő részig: legvégén, 30, 60, 90 vagy 120 másodperc); a többi videó az utolsó 15 másodpercet várja. Ha az oldalon nincs hivatkozás a következő részre, annak címét a jelenlegiből találja ki (epizódszám + 1), és csak akkor ajánlja fel, ha a webhely válaszol rá. Ha a stáblista alatt kilép, a rész akkor is megnézettnek számít. A beállításokban kikapcsolható.
 - **Elalvási időzítő:** 15, 30, 45, 60, 90 vagy 120 perc, vagy „Amikor ez a videó véget ér”; a „+10 perc” meghosszabbítja. Egy perccel előtte értesítés érkezik. Lejártakor a videó szünetel és kilép a teljes képernyőből, vagy az alkalmazás bezárul (beállítás). A következő rész automatikus lejátszása szünetel, amíg az időzítő a videó végére vár, és a lejárta után 5 percig.
+
+### Lapok
+- A `Ctrl+T` vagy a ＋ új lapot nyit az aktuális webhellyel; egy keresési találatra, könyvtárelemre vagy sorozatra középső kattintással vagy `Ctrl`+kattintással az új lapon nyílik meg. Legfeljebb 10 lap.
+- Ha több lap van, az eszköztár alatt megjelenik egy lapsáv: kattintással válthat, középső kattintással vagy a ✕-szel bezárhat (`Ctrl+W`), a `Ctrl+Tab` / `Ctrl+Shift+Tab` kombinációval lépkedhet köztük. Egyetlen lappal az ablak a korábbi módon néz ki.
+- Egy lap elhagyásakor a videója szünetel. Minden más (folytatás, előzmények, felirat, következő rész, intró átugrása) az elöl lévő lapot követi.
+- Minden lap csak a saját webhelyének domainjeire lép.
+
+### allstreams:// hivatkozások
+- A 🔖 mentés menüben van **AllStreams-link másolása**: `allstreams://open?url=…`. Egy AllStreamset futtató számítógépen böngészőben vagy csevegésben megnyitva az oldalt új lapon jeleníti meg.
+- Továbbá `allstreams://search?q=…` (keresés minden webhelyen) és `allstreams://film?title=…&year=…&type=movie|tv&id=<TMDB id>` („hol nézhető”).
+- Csak a listában szereplő webhelyek oldalai nyílnak meg; a szülői felügyelet által elrejtett webhely nem.
+
+### Hálózat
+- **Biztonságos DNS:** Beállítások → Hálózat → Biztonságos DNS (DNS HTTPS-en keresztül): Cloudflare, Google, Quad9, AdGuard (a reklámdomaineket is letiltja) vagy saját DNS-over-HTTPS cím. A webhelyek címeit így titkosítva kérdezi le, ami megkerüli az internetszolgáltató DNS-tiltását. Egyszerre az egész alkalmazásra érvényes.
+- **Proxy:** `scheme://host:port` http, https, socks4 vagy socks5 sémával (például Tor: `socks5://127.0.0.1:9050`). Ezen megy a webhelyek, a keresés, a webhely-ellenőrzés, a TMDB és a frissítések forgalma. Üres = közvetlen kapcsolat.
+
+### Animelista szinkronizálása
+- Beállítások → Keresés és szolgáltatások → Animelista szinkronizálása: kapcsolja össze az AniListet és / vagy a MyAnimeListet. Ha egy, az **Anime** csoportba tartozó webhelyen egy részt végignéz (vagy a stáblista alatt továbblép a következőre), az a listáján megnézettként jelölődik: a haladás csak előre mozdul, a befejezett sorozathoz nem nyúl, az utolsó rész pedig befejezettnek jelöli.
+- A sorozatot szigorúan cím és évad alapján párosítja; ha a párosítás nem biztos, semmit nem változtat.
+- Mindkét szolgáltatáshoz API-ügyfélazonosító (client ID) kell: AniList: anilist.co/settings/developer (átirányítási URL `https://anilist.co/api/v2/oauth/pin`), MyAnimeList: myanimelist.net/apiconfig (típus „other”, átirányítási URL `http://localhost/allstreams`). A bejelentkezés az alkalmazás egy kis ablakában történik.
+- A tokenek ezen a számítógépen maradnak (`accounts.json`, ahol lehet, a rendszer kulcstartójával titkosítva), és nem részei a biztonsági mentéseknek és a szinkronfájlnak.
 
 ### Profilok
 - Minden profilnak saját kedvencei, könyvtára, előzményei, beállításai és **külön böngészési munkamenete** (sütik, webhely-bejelentkezések) van.
@@ -399,7 +435,7 @@ Minden adat a felhasználói adatmappában található (a fejlesztői és a csom
 | Windows | `%APPDATA%\allstreams\` |
 | macOS | `~/Library/Application Support/allstreams/` |
 
-Profilonkénti fájlok: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`.
+Profilonkénti fájlok: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (megjegyzett keresések), `accounts.json` (AniList / MyAnimeList bejelentkezés, soha nem szinkronizálódik és nem kerül biztonsági mentésbe).
 Globális fájlok: `profiles.json` (profilok és szülői felügyeleti PIN-hash-eik), `site-list.json` (a GitHubról letöltött webhelylista), `site-health.json`, `site-overrides.json` (költözött webhelyek domainjei), `search-templates.json` (keresési sablon gyorsítótár), `sync.json` (ennek a számítógépnek a szinkronizálási mappája), `analytics-id.json`.
 Az alapértelmezett profil magát a mappát használja; a többi profil a `profiles/<id>/` mappában található.
 
@@ -417,7 +453,8 @@ Az alapértelmezett profil magát a mappát használja; a többi profil a `profi
 - A **hibajelentések** ugyanazzal a hozzájárulással kerülnek elküldésre: a nem kezelt hibák és az összeomlott folyamatok `app_error` eseményként mennek el a hiba típusával, a fájlútvonalaktól, címektől, e-mail-címektől és azonosítóktól megtisztított első sorával, azzal, hogy az alkalmazás kódjában hol történt, valamint a verzióval és a platformmal. Ugyanaz a hiba futásonként egyszer kerül elküldésre, futásonként legfeljebb 10.
 - Az analitikai kérések saját munkamenetet használnak, elkülönítve a webhelyeket védő hirdetésblokkolótól.
 - **TMDB** (csak saját kulccsal): a keresett szöveg, a követett sorozatok neve (az új epizódok kereséséhez) és a megtekintett cím (a hivatalos szolgáltatásokhoz) a TMDB-hez kerül, mint bármely TMDB-alkalmazásnál.
-- URL-eket és keresett szöveget **soha** nem küld az analitikának. A keresési előzmények soha nem kerülnek lemezre; a megtekintési előzmények és a statisztika ezen a számítógépen maradnak, és a beállításokban kikapcsolhatók.
+- URL-eket és keresett szöveget **soha** nem küld az analitikának. A megjegyzett keresések, a megtekintési előzmények és a statisztika ezen a számítógépen maradnak, és a beállításokban kikapcsolhatók.
+- **AniList / MyAnimeList** (csak az összekapcsolásuk után): az anime sorozat neve és a befejezett rész az adott szolgáltatáshoz kerül, hogy frissüljön a listája.
 
 ---
 

@@ -35,6 +35,7 @@ Construido sobre Electron; funciona en Linux, Windows y macOS. La lista de sitio
 | 🎞️ **Descubrir** | Películas y series en tendencia, populares, nuevas y mejor valoradas de TMDB, además de sugerencias basadas en lo que has visto. |
 | 🔎 **Buscar en todos los sitios** | Busca una película o serie en cientos de sitios a la vez; los resultados se muestran por sitio o agrupados por título, con filtros de año, tipo y género. |
 | 📍 **Dónde ver** | Elige una coincidencia de TMDB y ve en directo qué sitios tienen esa película, incluidas otras versiones y secuelas, además de los servicios de streaming oficiales que la ofrecen en tu país. |
+| 🗂️ **Pestañas** | Mantén varios sitios o películas abiertos a la vez; clic central o `Ctrl`+clic en un resultado para abrirlo en una pestaña nueva. |
 | ⌨️ **Paleta de comandos** | `Ctrl+P` encuentra cualquier sitio, película guardada, lista, entrada del historial, perfil o comando escribiendo unas pocas letras. |
 | ⏯️ **Sigue donde lo dejaste** | Se registra cada película/episodio que ves; la posición del vídeo se guarda cada 5 segundos y se restaura al volver a abrir la página. |
 | 📚 **Biblioteca** | Lista de Ver más tarde, listas de reproducción con elementos de distintos sitios, las series que sigues, historial de reproducción y estadísticas de visionado. |
@@ -44,7 +45,11 @@ Construido sobre Electron; funciona en Linux, Windows y macOS. La lista de sitio
 | ⏩ **Saltar intros** | Pulsa el botón «Saltar intro» del propio sitio; `Ctrl+.` salta 85 segundos a mano. |
 | ✕ **Cerrar ventanas emergentes** | Cierra las ventanas emergentes del sitio que se abren solas (bienvenida, Discord, nuevo dominio…); `Ctrl+Shift+X` cierra cualquier otra. |
 | 🎹 **Teclas multimedia** | Las teclas de reproducir/pausar, siguiente y anterior del teclado o los auriculares controlan el vídeo, incluso con la aplicación en segundo plano. |
-| ⏭️ **Siguiente episodio automático** | Cerca del final de un episodio, el siguiente empieza tras una cuenta atrás de 10 segundos. |
+| ⏭️ **Siguiente episodio automático** | Durante los créditos finales, el siguiente episodio empieza tras una cuenta atrás de 10 segundos; si la página no tiene botón de siguiente, se prueba la dirección del siguiente episodio. |
+| 🔊 **Amplificación e igualación del volumen** | `Ctrl+↑` por encima del 100 % amplifica los vídeos con poco volumen hasta el 300 %; la igualación sube los diálogos bajos y suaviza las escenas ruidosas. |
+| 🎌 **Sincronización de lista de anime** | Los episodios terminados en sitios de anime se marcan como vistos en AniList o MyAnimeList. |
+| 🌐 **DNS seguro y proxy** | DNS sobre HTTPS (Cloudflare, Google, Quad9, AdGuard o tu propio servidor) evita los bloqueos a nivel de DNS; un proxy HTTP / SOCKS puede llevar el tráfico de los sitios. |
+| 🔗 **Enlaces allstreams://** | Copia un enlace a cualquier página; al abrirlo en otro lugar, aparece en AllStreams en una pestaña nueva. |
 | 🌙 **Temporizador de apagado** | Pausa el vídeo (o sal de la aplicación) tras 15–120 minutos o cuando termine el vídeo actual. |
 | ⭐ **Favoritos** | Abre tus sitios favoritos con una sola tecla: `Ctrl+1…9`. |
 | 🖼️ **Imagen en imagen y minirreproductor** | Saca el vídeo a una ventana de imagen en imagen o reduce la aplicación a una pequeña ventana siempre visible. |
@@ -127,11 +132,14 @@ El menú de la aplicación está oculto, pero todos sus atajos funcionan. En mac
 
 | Atajo | Acción |
 |---|---|
-| `Alt + ←` | Atrás |
+| `Alt + ←` | Atrás (al inicio de una página abierta desde los resultados de búsqueda: vuelve a los resultados) |
 | `Alt + →` | Adelante |
 | `F5` | Recargar |
 | `Ctrl + PageUp` | Sitio anterior |
 | `Ctrl + PageDown` | Sitio siguiente |
+| `Ctrl + T` | Nueva pestaña (con el sitio actual) |
+| `Ctrl + W` | Cerrar pestaña |
+| `Ctrl + Tab` / `Ctrl + Shift + Tab` | Pestaña siguiente / anterior |
 | `F11` | Pantalla completa |
 | `F12` | Herramientas de desarrollo (DevTools; ocultas mientras el control parental está activo) |
 
@@ -157,6 +165,7 @@ El menú de la aplicación está oculto, pero todos sus atajos funcionan. En mac
 | `Ctrl + Shift + S` | Temporizador de apagado |
 | `Ctrl + Shift + U` | Subtítulos |
 | `Ctrl + Shift + X` | Cerrar la ventana emergente del frente |
+| `Ctrl + Shift + N` | Activar / desactivar la igualación del volumen |
 
 ### Reproductor de vídeo
 
@@ -165,7 +174,7 @@ Funcionan mientras el sitio tiene el foco, sobre el vídeo principal de la pági
 | Atajo | Acción |
 |---|---|
 | `Ctrl + →` / `Ctrl + ←` | Avanzar / retroceder 10 segundos |
-| `Ctrl + ↑` / `Ctrl + ↓` | Subir / bajar el volumen |
+| `Ctrl + ↑` / `Ctrl + ↓` | Subir / bajar el volumen; por encima del 100 % el volumen se amplifica hasta el 300 % |
 | `Ctrl + ]` / `Ctrl + [` | Más rápido / más lento (pasos de 0,25×) |
 | `Ctrl + \` | Velocidad normal |
 | `Ctrl + Space` | Reproducir / pausar |
@@ -188,7 +197,9 @@ También funcionan las teclas multimedia del teclado y los auriculares, incluso 
 |---|---|
 | `←` `→` `⟳` `⌂` | Atrás, adelante, recargar, página principal del sitio |
 | 🔍 Cuadro de búsqueda | Buscar en todos los sitios (la flecha desplegable muestra las búsquedas recientes) |
+| ↩ Resultados | Volver a los resultados de búsqueda (aparece en una página abierta desde ellos) |
 | `‹` selector de sitio `›` | Sitio anterior / lista de sitios / sitio siguiente |
+| ＋ | Nueva pestaña |
 | 📚 | Biblioteca |
 | 🔖 | Guardar esta página |
 | ⧉ | Imagen en imagen |
@@ -211,10 +222,12 @@ También funcionan las teclas multimedia del teclado y los auriculares, incluso 
 
 ### Búsqueda en varios sitios
 - Primero se buscan los favoritos y luego todos los demás sitios activados, empezando por los que mejor funcionan en este ordenador: con qué frecuencia respondió un sitio, si tuvo resultados y con qué rapidez, aprendido de búsquedas anteriores (las recientes cuentan más). Pasa el ratón sobre el nombre de un sitio para ver sus cifras.
-- El número de sitios buscados a la vez es configurable (1–24 o todos los sitios a la vez, 6 por defecto; el cambio se aplica también a la búsqueda en curso).
+- El número de sitios buscados a la vez es configurable (1–32, 6 por defecto; el cambio se aplica también a la búsqueda en curso).
 - Los grupos en los que buscar se pueden elegir en la pantalla de búsqueda.
 - Los resultados pueden mostrarse **por sitio** o **agrupados por título**.
-- Las búsquedas se mantienen en memoria durante la sesión; repetir una muestra los resultados al instante. Se listan las 30 últimas búsquedas (nunca se escriben en disco).
+- Repetir una búsqueda muestra sus resultados al instante. Las 30 últimas búsquedas se listan en la pantalla de búsqueda; haz clic en una para volver a sus resultados. Con **Recordar búsquedas** (Ajustes → Privacidad y seguridad, activado por defecto) las 20 últimas búsquedas terminadas y sus resultados se conservan al cerrar la aplicación; desactivarlo o «Borrar» las elimina.
+- **Volver a los resultados:** una página abierta desde los resultados muestra «↩ Resultados» en la barra de herramientas, y `Alt+←` en su primera página también vuelve allí: resultados, filtros y posición de desplazamiento tal como los dejaste.
+- Clic central o `Ctrl`+clic en un resultado para abrirlo en una pestaña nueva y mantener los resultados delante.
 - Una búsqueda puede detenerse en cualquier momento.
 - **Lo que se está viendo:** un cuadro de búsqueda vacío propone el nombre de la película o serie abierta en la página, seleccionado: Intro lo busca en los demás sitios y escribir lo reemplaza.
 - **Filtros:** un rango de años se aplica a las coincidencias de TMDB y a los resultados de sitios cuyo título incluye un año (los resultados sin año siguen visibles); el tipo (película / serie) y el género filtran las coincidencias de TMDB.
@@ -274,11 +287,34 @@ También funcionan las teclas multimedia del teclado y los auriculares, incluso 
 - **Imagen en imagen:** imagen en imagen nativa para el vídeo principal de la página; recurre al minirreproductor si el sitio lo impide.
 - **Minirreproductor:** la ventana se reduce a una esquina de la pantalla y permanece encima; pulsa de nuevo para restaurarla.
 - **Controles de teclado:** buscar, volumen, velocidad y reproducir/pausar para el vídeo principal (consulta [Reproductor de vídeo](#reproductor-de-vídeo)).
+- **Amplificación del volumen:** al 100 %, `Ctrl+↑` sigue a 125 %, 150 %… hasta 300 % mediante Web Audio; `Ctrl+↓` retira primero la amplificación. Los reproductores que transmiten desde otra dirección sin permiso para ello (CORS) no se tocan, ya que la amplificación los silenciaría; un aviso lo indica.
+- **Igualación del volumen:** Ajustes → Reproducción → Igualar el volumen (o `Ctrl+Shift+N`) pasa el vídeo por un compresor: diálogos bajos más fuertes, explosiones más suaves. Desactivada por defecto.
 - **Saltar intros:** el botón «Saltar intro» (resumen, créditos) del propio sitio se pulsa automáticamente; `Ctrl+.` salta 85 segundos a mano. Se puede desactivar en los ajustes.
 - **Cerrar ventanas emergentes:** las ventanas emergentes que un sitio abre por sí solo (bienvenida, Discord / Telegram, nuevo dominio, avisos del bloqueador de anuncios) se cierran con su propio botón de cierre; no se tocan las que abres tú, el reproductor ni los cuadros de búsqueda, y nunca se pulsan enlaces que llevan fuera. Se puede desactivar en los ajustes. `Ctrl+Shift+X` (también en la paleta de comandos) cierra a mano la ventana emergente del frente, incluso una que la comprobación automática deja en paz; si su botón de cierre no hace nada, se oculta. Una capa colocada sobre el vídeo (un anuncio o aviso encima del reproductor) también se cierra con su propio botón; los controles del reproductor nunca se tocan.
 - **Teclas multimedia:** reproducir/pausar, siguiente y anterior en el teclado o los auriculares (consulta [Reproductor de vídeo](#reproductor-de-vídeo)).
-- **Siguiente episodio automático:** 15 segundos antes del final se busca un enlace de «siguiente episodio» en la página y en los marcos de su reproductor; se sigue tras una cuenta atrás de 10 segundos que puede cancelarse u omitirse («Reproducir ahora»). Se puede desactivar en los ajustes.
+- **Siguiente episodio automático:** cerca del final se busca un enlace de «siguiente episodio» en la página y en los marcos de su reproductor; se sigue tras una cuenta atrás de 10 segundos que puede cancelarse u omitirse («Reproducir ahora»). En las páginas de episodios la cuenta atrás empieza durante los créditos finales: 60 segundos antes del final por defecto (Ajustes → Reproducción → Cuenta atrás del siguiente episodio: justo al final, 30, 60, 90 o 120 segundos); los demás vídeos esperan a los últimos 15 segundos. Si la página no tiene enlace al siguiente episodio, su dirección se deduce de la actual (número de episodio + 1) y solo se ofrece si el sitio responde a ella. Salir durante los créditos sigue contando el episodio como visto. Se puede desactivar en los ajustes.
 - **Temporizador de apagado:** 15, 30, 45, 60, 90 o 120 minutos, o «Cuando termine este vídeo»; «+10 min» lo amplía. Un minuto antes llega una notificación. Al terminar, el vídeo se pausa y se sale de la pantalla completa, o la aplicación se cierra (según el ajuste). El siguiente episodio automático queda en espera mientras el temporizador espera al final del vídeo y durante 5 minutos después de dispararse.
+
+### Pestañas
+- `Ctrl+T` o ＋ abre una pestaña nueva con el sitio actual; un clic central o `Ctrl`+clic en un resultado de búsqueda, un elemento de la biblioteca o una serie lo abre en una pestaña nueva. Hasta 10 pestañas.
+- Con más de una pestaña aparece una barra de pestañas bajo la barra de herramientas: clic para cambiar, clic central o ✕ para cerrar (`Ctrl+W`), `Ctrl+Tab` / `Ctrl+Shift+Tab` para moverse entre ellas. Con una sola pestaña la ventana se ve como antes.
+- Al salir de una pestaña se pausa su vídeo. Todo lo demás (seguir viendo, historial, subtítulos, siguiente episodio, saltar intro) sigue a la pestaña del frente.
+- Cada pestaña solo va a los dominios de su propio sitio.
+
+### Enlaces allstreams://
+- El menú de guardar 🔖 tiene **Copiar enlace de AllStreams**: `allstreams://open?url=…`. Abierto en un navegador o un chat en un ordenador con AllStreams, muestra la página en una pestaña nueva.
+- También `allstreams://search?q=…` (buscar en todos los sitios) y `allstreams://film?title=…&year=…&type=movie|tv&id=<TMDB id>` («dónde ver»).
+- Solo se abren páginas de sitios de la lista; un sitio oculto por el control parental no.
+
+### Red
+- **DNS seguro:** Ajustes → Red → DNS seguro (DNS sobre HTTPS): Cloudflare, Google, Quad9, AdGuard (también bloquea dominios de anuncios) o tu propia dirección DNS-over-HTTPS. Las direcciones de los sitios se consultan entonces cifradas, lo que evita el bloqueo DNS del proveedor de internet. Se aplica a toda la aplicación a la vez.
+- **Proxy:** `scheme://host:port` con http, https, socks4 o socks5 (por ejemplo Tor en `socks5://127.0.0.1:9050`). Lleva el tráfico de los sitios, la búsqueda, la comprobación de sitios, TMDB y las actualizaciones. Vacío = conexión directa.
+
+### Sincronización de lista de anime
+- Ajustes → Búsqueda y servicios → Sincronización de lista de anime: conecta AniList y / o MyAnimeList. Cuando un episodio en un sitio del grupo **Anime** se ve hasta el final (o se abandona durante los créditos para pasar al siguiente), se marca como visto en tu lista: el progreso solo avanza, una serie terminada no se toca y el último episodio la marca como completada.
+- La serie se empareja estrictamente por título y temporada; si la coincidencia no es segura, no se cambia nada.
+- Cada servicio necesita un ID de cliente de API: AniList en anilist.co/settings/developer (URL de redirección `https://anilist.co/api/v2/oauth/pin`), MyAnimeList en myanimelist.net/apiconfig (tipo «other», URL de redirección `http://localhost/allstreams`). El inicio de sesión se hace en una pequeña ventana de la aplicación.
+- Los tokens se quedan en este ordenador (`accounts.json`, cifrado con el llavero del sistema cuando está disponible) y no forman parte de las copias de seguridad ni del archivo de sincronización.
 
 ### Perfiles
 - Cada perfil tiene sus propios favoritos, biblioteca, historial, ajustes y una **sesión de navegador separada** (cookies, inicios de sesión en sitios).
@@ -399,7 +435,7 @@ Todos los datos se guardan en la carpeta de datos del usuario (compartida por la
 | Windows | `%APPDATA%\allstreams\` |
 | macOS | `~/Library/Application Support/allstreams/` |
 
-Archivos por perfil: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`.
+Archivos por perfil: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (búsquedas recordadas), `accounts.json` (inicio de sesión de AniList / MyAnimeList, nunca se sincroniza ni se copia).
 Archivos globales: `profiles.json` (perfiles y los hashes de PIN de su control parental), `site-list.json` (lista de sitios descargada de GitHub), `site-health.json`, `site-overrides.json` (dominios de sitios trasladados), `search-templates.json` (caché de plantillas de búsqueda), `sync.json` (carpeta de sincronización de este ordenador), `analytics-id.json`.
 El perfil predeterminado usa la propia carpeta; los demás perfiles se guardan en `profiles/<id>/`.
 
@@ -417,7 +453,8 @@ El perfil predeterminado usa la propia carpeta; los demás perfiles se guardan e
 - Los **informes de errores** se envían con el mismo consentimiento: los errores no capturados y los procesos que fallan se envían como eventos `app_error` con el tipo de error, su primera línea limpia de rutas de archivo, direcciones, correos electrónicos e identificadores, el punto del código de la aplicación donde ocurrió, la versión y la plataforma. El mismo error se envía una vez por ejecución, con un máximo de 10 por ejecución.
 - Las solicitudes de analítica usan su propia sesión, separada del bloqueador de anuncios que protege los sitios.
 - **TMDB** (solo con tu propia clave): el texto de búsqueda, los nombres de las series que sigues (para buscar episodios nuevos) y el título que estás viendo (para los servicios oficiales) se envían a TMDB, como en cualquier aplicación de TMDB.
-- Las URL y los textos de búsqueda **nunca** se envían a las estadísticas. El historial de búsqueda nunca se escribe en el disco; el historial de reproducción y las estadísticas permanecen en este ordenador y pueden desactivarse en los ajustes.
+- Las URL y los textos de búsqueda **nunca** se envían a las estadísticas. Las búsquedas recordadas, el historial de reproducción y las estadísticas permanecen en este ordenador y pueden desactivarse en los ajustes.
+- **AniList / MyAnimeList** (solo después de conectarlos): el nombre de la serie de anime y el episodio que terminaste se envían a ese servicio para actualizar tu lista.
 
 ---
 

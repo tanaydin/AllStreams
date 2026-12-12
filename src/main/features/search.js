@@ -1,9 +1,12 @@
 // Multi-site search: starts the search engine and streams results to the search panel.
-// Searches are remembered in memory while the app runs (not saved to disk): repeating a query
-// with the same scope shows the earlier results at once; the search screen lists recent searches.
+// Searches are remembered: repeating a query with the same scope shows the earlier results at
+// once, and the search screen lists recent searches. With settings.saveSearches (Privacy) the
+// finished ones are also kept in the profile's searches.json, so they survive a restart; turning
+// the setting off or "Clear" deletes the file.
 const { ipcMain } = require('electron');
 const { settings } = require('../settings');
-const { globalFile } = require('../store');
+const fs = require('fs');
+const { globalFile, dataFile, readJson, writeJson } = require('../store');
 const { sites, siteAllows, isUsable, favorites } = require('../catalog');
 const { ownWindows, antiPopupScript } = require('../security');
 const { createSearchEngine } = require('../services/search-engine');
@@ -16,6 +19,7 @@ const analytics = require('../analytics');
 const bus = require('../bus');
 
 const MAX_RECENT = 30;
+const MAX_SAVED = 20; // searches kept on disk
 
 function registerSearch({ ui, nav }) {
   const engine = createSearchEngine({
@@ -38,7 +42,42 @@ function registerSearch({ ui, nav }) {
     key: e.key, q: e.begin.q, at: e.at, done: e.done, stopped: e.stopped,
     total: e.begin.total, found: e.results.filter((r) => r.items.length).length,
   }));
+  // ---------- Saved searches (settings.saveSearches) ----------
+  const SAVE_FILE = 'searches.json';
+  let saveTimer = null;
+  const saveNow = () => {
+    clearTimeout(saveTimer);
+    if (settings.saveSearches === false) return;
+    const done = recent.filter((e) => e.done && e.begin).slice(0, MAX_SAVED)
+      .map(({ key, begin, results, tmdb, stopped, at }) => ({ key, begin, results, tmdb, stopped, at }));
+    writeJson(SAVE_FILE, { version: 1, searches: done });
+  };
+  const saveSoon = () => { clearTimeout(saveTimer); saveTimer = setTimeout(saveNow, 2000); };
+  const deleteSaved = () => { clearTimeout(saveTimer); try { fs.unlinkSync(dataFile(SAVE_FILE)); } catch { /* none */ } };
+  // Earlier runs' engine ids would clash with this run's: saved searches get negative ids
+  let savedId = 0;
+  const loadSaved = () => {
+    if (settings.saveSearches === false) return;
+    const data = readJson(SAVE_FILE, null);
+    const list = data && Array.isArray(data.searches) ? data.searches : [];
+    for (const e of list) {
+      if (!e || !e.begin || typeof e.begin.q !== 'string' || !Array.isArray(e.results) || recent.length >= MAX_RECENT) continue;
+      // Sites are referred to by their place in the list: drop results for places that no longer exist
+      const id = --savedId;
+      const results = e.results.filter((r) => r && sites[r.site] && Array.isArray(r.items)).map((r) => ({ ...r, id }));
+      recent.push({ key: String(e.key), begin: { ...e.begin, id }, results, tmdb: e.tmdb ? { ...e.tmdb, id } : null,
+        done: true, stopped: !!e.stopped, at: Number(e.at) || 0 });
+    }
+  };
+  loadSaved();
+  bus.on('setting', (key) => {
+    if (key !== 'saveSearches') return;
+    if (settings.saveSearches === false) deleteSaved(); else saveNow();
+  });
+  require('electron').app.on('before-quit', () => { if (saveTimer) saveNow(); });
+
   const broadcastRecent = () => {
+    saveSoon();
     const list = summary();
     toSearch('search-recent', list);
     ui.toToolbar('search-recent', list);
@@ -136,10 +175,10 @@ function registerSearch({ ui, nav }) {
   ipcMain.on('search-restore', (_e, key) => { const e = recent.find((x) => x.key === key); if (e) replay(e); });
   ipcMain.on('search-forget', (_e, key) => {
     if (key) { const i = recent.findIndex((x) => x.key === key && x !== live); if (i >= 0) recent.splice(i, 1); }
-    else recent.splice(0, recent.length, ...(live ? [live] : []));
+    else { recent.splice(0, recent.length, ...(live ? [live] : [])); deleteSaved(); }
     broadcastRecent();
   });
-  ipcMain.on('open-result', (_e, i, url) => nav.openSite(i, url));
+  ipcMain.on('open-result', (_e, i, url, opts) => nav.openSite(i, url, false, { newTab: !!(opts && opts.newTab), fromSearch: true }));
 
   // Search every site for one film and show its "where to watch" view (discover screen)
   function openFilm(film) {

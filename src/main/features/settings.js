@@ -5,8 +5,10 @@ const i18n = require('../i18n');
 const settingsStore = require('../settings');
 const { sites } = require('../catalog');
 const { setAdblock } = require('../security');
+const { DNS_MODES, cleanDohUrl, cleanProxy } = require('../services/network');
+const { CREDITS_LEADS } = require('../services/next-episode');
 
-const { settings, STARTUP_MODES } = settingsStore;
+const { settings, STARTUP_MODES, MAX_SEARCH_CONCURRENCY } = settingsStore;
 
 // Keep only known values, without duplicates
 const onlyValid = (list, valid) => [...new Set(list.filter((v) => valid.has(v)))];
@@ -35,8 +37,8 @@ function setSetting(key, value) {
       return;
     }
     case 'searchConcurrency':
-      // 1–64, or 0: every site at once
-      if (!Number.isInteger(value) || value < 0 || value > 64) return;
+      // 1–32 hidden search windows
+      if (!Number.isInteger(value) || value < 1 || value > MAX_SEARCH_CONCURRENCY) return;
       settings.searchConcurrency = value;
       bus.emit('search-concurrency', value);
       break;
@@ -84,6 +86,36 @@ function setSetting(key, value) {
     case 'autoNext':
       settings.autoNext = !!value;
       break;
+    case 'creditsLead':
+      if (!CREDITS_LEADS.includes(value)) return;
+      settings.creditsLead = value;
+      break;
+    case 'audioNormalize':
+      settings.audioNormalize = !!value;
+      bus.emit('menu');
+      break;
+    case 'dns':
+      if (!DNS_MODES.includes(value)) return;
+      settings.dns = value;
+      break;
+    case 'dnsUrl': {
+      // '' clears it; anything else must be an https address
+      const url = value === '' ? '' : cleanDohUrl(value);
+      if (url === null) return;
+      settings.dnsUrl = url;
+      break;
+    }
+    case 'proxy': {
+      const proxy = cleanProxy(value);
+      if (proxy === null) return;
+      settings.proxy = proxy;
+      break;
+    }
+    case 'anilistClientId':
+    case 'malClientId':
+      if (typeof value !== 'string' || !/^[\w-]{0,100}$/.test(value.trim())) return;
+      settings[key] = value.trim();
+      break;
     case 'legalProviders':
       settings.legalProviders = !!value;
       break;
@@ -92,6 +124,9 @@ function setSetting(key, value) {
       break;
     case 'saveHistory':
       settings.saveHistory = !!value;
+      break;
+    case 'saveSearches':
+      settings.saveSearches = !!value;
       break;
     case 'adblock':
       settings.adblock = !!value;
@@ -102,12 +137,15 @@ function setSetting(key, value) {
   }
   settingsStore.save();
   bus.emit('setting', key);
+  return true;
 }
 
 function registerSettings() {
   ipcMain.handle('i18n', () => i18n.payload());
   ipcMain.handle('settings', () => ({ settings, languages: i18n.languages, analyticsAvailable: require('../analytics').configured() }));
   ipcMain.on('set-setting', (_e, key, value) => setSetting(key, value));
+  // Same, answering whether the value was taken (text fields that can hold a wrong value)
+  ipcMain.handle('set-setting-checked', (_e, key, value) => ({ ok: setSetting(key, value) === true, value: settings[key] }));
 }
 
 module.exports = { registerSettings, setSetting };

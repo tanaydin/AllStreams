@@ -26,9 +26,7 @@ const fmtTime = (sec) => {
 };
 
 function registerHistory({ ui, nav, historyStore: history, statsStore: stats, seriesStore: series }) {
-  const { wc } = ui;
-
-  const findVideo = () => findVideoIn(wc);
+  const findVideo = () => findVideoIn(ui.wc);
 
   let pageKey = null;       // history URL of the page being watched
   let sample = null;        // { key, t } last playback position, for watch-time statistics
@@ -49,17 +47,17 @@ function registerHistory({ ui, nav, historyStore: history, statsStore: stats, se
     const prev = history.get(url);
     pendingResume = prev && prev.position > MIN_RESUME_SEC
       ? { url, pos: prev.position, until: Date.now() + RESUME_WINDOW_MS } : null;
-    history.touch({ url, title: wc.getTitle(), site: nav.current.name });
+    history.touch({ url, title: ui.wc.getTitle(), site: nav.current.name });
     bus.emit('library');
   };
-  wc.on('did-navigate', (_e, url) => recordVisit(url));
-  wc.on('did-navigate-in-page', (_e, url, isMainFrame) => { if (isMainFrame) recordVisit(url); });
-  wc.on('page-title-updated', (_e, title) => { if (pageKey) history.update(pageKey, { title }); });
-  wc.on('did-stop-loading', async () => {
+  ui.siteOn('did-navigate', (_e, url) => recordVisit(url));
+  ui.siteOn('did-navigate-in-page', (_e, url, isMainFrame) => { if (isMainFrame) recordVisit(url); });
+  ui.siteOn('page-title-updated', (_e, title) => { if (pageKey) history.update(pageKey, { title }); });
+  ui.siteOn('did-stop-loading', async () => {
     if (!pageKey) return;
-    const img = await wc.executeJavaScript(
+    const img = await ui.wc.executeJavaScript(
       "(document.querySelector('meta[property=\"og:image\"]') || {}).content || ''", true).catch(() => '');
-    history.update(pageKey, { title: wc.getTitle(), img });
+    history.update(pageKey, { title: ui.wc.getTitle(), img });
     trackSeries(img);
   });
 
@@ -68,7 +66,7 @@ function registerHistory({ ui, nav, historyStore: history, statsStore: stats, se
   const trackSeries = (img) => {
     const url = pageKey;
     if (!url) { episode = null; return; }
-    const title = wc.getTitle();
+    const title = ui.wc.getTitle();
     const ep = parseEpisode(url, title);
     if (!ep) { episode = null; return; }
     const name = seriesName(title, nav.current.name);
@@ -76,10 +74,10 @@ function registerHistory({ ui, nav, historyStore: history, statsStore: stats, se
     const key = series.keyOf(name, nav.current.name);
     if (episode && episode.url === url && episode.key === key) { if (img) series.setImage(key, img); return; }
     series.touch({ name, site: nav.current.name, ...ep, url, title, img });
-    episode = { url, key, ...ep };
+    episode = { url, key, name, ...ep };
     bus.emit('library');
   };
-  wc.on('page-title-updated', () => trackSeries());
+  ui.siteOn('page-title-updated', () => trackSeries());
 
   // Turning history off stops tracking the current page
   bus.on('setting', (key) => { if (key === 'saveHistory' && !settings.saveHistory) { pageKey = null; pendingResume = null; } });
@@ -90,10 +88,10 @@ function registerHistory({ ui, nav, historyStore: history, statsStore: stats, se
     if (played < COUNT_VIEW_SEC) return;
     countedKeys.add(key);
     viewed.delete(key);
-    const info = await wc.executeJavaScript(filmTitle.pageInfoScript, true).catch(() => null);
+    const info = await ui.wc.executeJavaScript(filmTitle.pageInfoScript, true).catch(() => null);
     const site = nav.current.name;
     const { name, year: titleYear } = filmTitle.splitYear(
-      filmTitle.cleanTitle((info && info.og) || wc.getTitle(), site));
+      filmTitle.cleanTitle((info && info.og) || ui.wc.getTitle(), site));
     if (!name) return;
     let year = titleYear || filmTitle.yearFromMeta(info || {});
     // Last resort: the user's own TMDB key, best match by name
@@ -110,6 +108,20 @@ function registerHistory({ ui, nav, historyStore: history, statsStore: stats, se
       site,
     });
   };
+
+  // A film / episode watched to the end (or left during the end credits for the next episode)
+  const markFinished = (key) => {
+    if (!key || finishedKeys.has(key)) return;
+    finishedKeys.add(key);
+    stats.addFinished();
+    if (episode && episode.url === key) {
+      series.markWatched(episode.key, episode.season, episode.episode);
+      bus.emit('library');
+      const site = nav.current;
+      bus.emit('episode-watched', { name: episode.name, site: site.name, group: site.group, season: episode.season, episode: episode.episode });
+    }
+  };
+  bus.on('page-finished', () => markFinished(pageKey));
 
   // Resume to the saved position if needed, otherwise save the current position
   let polling = false;
@@ -140,11 +152,7 @@ function registerHistory({ ui, nav, historyStore: history, statsStore: stats, se
         }
       }
       sample = { key, t: v.t };
-      if (v.d - v.t < 60 && !finishedKeys.has(key)) {
-        finishedKeys.add(key);
-        stats.addFinished();
-        if (episode && episode.url === key) { series.markWatched(episode.key, episode.season, episode.episode); bus.emit('library'); }
-      }
+      if (v.d - v.t < 60) markFinished(key);
     } finally { polling = false; }
   }, POLL_MS);
 

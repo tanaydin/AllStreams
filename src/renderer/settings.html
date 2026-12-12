@@ -12,6 +12,7 @@
     <a href="#sec-general" class="settings-link" data-section="sec-general"><span class="settings-icon" aria-hidden="true">⚙</span><span data-t="settingsGeneral"></span></a>
     <a href="#sec-playback" class="settings-link" data-section="sec-playback"><span class="settings-icon" aria-hidden="true">▶</span><span data-t="settingsPlayback"></span></a>
     <a href="#sec-services" class="settings-link" data-section="sec-services"><span class="settings-icon" aria-hidden="true">🔎</span><span data-t="settingsServices"></span></a>
+    <a href="#sec-network" class="settings-link" data-section="sec-network"><span class="settings-icon" aria-hidden="true">⇄</span><span data-t="settingsNetwork"></span></a>
     <a href="#sec-sites" class="settings-link" data-section="sec-sites"><span class="settings-icon" aria-hidden="true">🌐</span><span data-t="sites"></span></a>
     <a href="#sec-privacy" class="settings-link" data-section="sec-privacy"><span class="settings-icon" aria-hidden="true">🔒</span><span data-t="settingsPrivacy"></span></a>
     <a href="#sec-data" class="settings-link" data-section="sec-data"><span class="settings-icon" aria-hidden="true">☁</span><span data-t="settingsData"></span></a>
@@ -50,6 +51,14 @@
       <label class="setting-row">
         <span class="setting-text"><span class="setting-name" data-t="autoNext"></span><span class="desc" data-t="autoNextDesc"></span></span>
         <input type="checkbox" id="autoNext" class="switch">
+      </label>
+      <label class="setting-row">
+        <span class="setting-text"><span class="setting-name" data-t="creditsLead"></span><span class="desc" data-t="creditsLeadDesc"></span></span>
+        <select id="creditsLead"></select>
+      </label>
+      <label class="setting-row">
+        <span class="setting-text"><span class="setting-name" data-t="normalizeAudio"></span><span class="desc" data-t="normalizeAudioDesc"></span></span>
+        <input type="checkbox" id="audioNormalize" class="switch">
       </label>
       <label class="setting-row">
         <span class="setting-text"><span class="setting-name" data-t="autoSkipIntro"></span><span class="desc" data-t="autoSkipIntroDesc"></span></span>
@@ -93,6 +102,51 @@
         <span class="setting-text"><span class="setting-name" data-t="opensubtitlesKey"></span><span class="desc" data-t="opensubtitlesKeyDesc"></span></span>
         <input id="opensubtitlesKey" class="text-input" type="password" autocomplete="off" spellcheck="false">
       </label>
+      <div class="setting-row setting-stack">
+        <span class="setting-text"><span class="setting-name" data-t="animeSync"></span><span class="desc" data-t="animeSyncDesc"></span></span>
+        <div class="account-row" data-service="anilist">
+          <span class="account-name">AniList</span>
+          <input class="text-input account-client" autocomplete="off" spellcheck="false" data-t-placeholder="clientId">
+          <button class="btn-secondary account-btn"></button>
+          <span class="desc account-status"></span>
+        </div>
+        <span class="desc account-help" data-service="anilist" data-t="anilistClientDesc"></span>
+        <div class="account-row" data-service="mal">
+          <span class="account-name">MyAnimeList</span>
+          <input class="text-input account-client" autocomplete="off" spellcheck="false" data-t-placeholder="clientId">
+          <button class="btn-secondary account-btn"></button>
+          <span class="desc account-status"></span>
+        </div>
+        <span class="desc account-help" data-service="mal" data-t="malClientDesc"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="sec-network">
+    <h2 data-t="settingsNetwork"></h2>
+    <div class="card-body">
+      <div class="setting-row setting-stack">
+        <span class="setting-text"><span class="setting-name" data-t="dns"></span><span class="desc" data-t="dnsDesc"></span></span>
+        <div class="row-actions">
+          <select id="dns">
+            <option value="system" data-t="dnsSystem"></option>
+            <option value="cloudflare">Cloudflare</option>
+            <option value="google">Google</option>
+            <option value="quad9">Quad9</option>
+            <option value="adguard">AdGuard</option>
+            <option value="custom" data-t="dnsCustom"></option>
+          </select>
+          <input id="dnsUrl" class="text-input" autocomplete="off" spellcheck="false" placeholder="https://…/dns-query" hidden>
+          <span id="dnsStatus" class="desc" role="status"></span>
+        </div>
+      </div>
+      <label class="setting-row setting-stack">
+        <span class="setting-text"><span class="setting-name" data-t="proxy"></span><span class="desc" data-t="proxyDesc"></span></span>
+        <span class="row-actions">
+          <input id="proxy" class="text-input" autocomplete="off" spellcheck="false" placeholder="socks5://127.0.0.1:9050">
+          <span id="proxyStatus" class="desc" role="status"></span>
+        </span>
+      </label>
     </div>
   </section>
 
@@ -119,6 +173,10 @@
       <label class="setting-row">
         <span class="setting-text"><span class="setting-name" data-t="saveHistory"></span><span class="desc" data-t="saveHistoryDesc"></span></span>
         <input type="checkbox" id="saveHistory" class="switch">
+      </label>
+      <label class="setting-row">
+        <span class="setting-text"><span class="setting-name" data-t="saveSearches"></span><span class="desc" data-t="saveSearchesDesc"></span></span>
+        <input type="checkbox" id="saveSearches" class="switch">
       </label>
       <label class="setting-row" id="analyticsRow" hidden>
         <span class="setting-text"><span class="setting-name" data-t="analytics"></span><span class="desc" data-t="analyticsDesc"></span></span>

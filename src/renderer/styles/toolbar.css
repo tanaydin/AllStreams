@@ -1,6 +1,7 @@
 /* ==================== Toolbar (top bar of the main window). ==================== */
 
 .page-toolbar { height: 44px; overflow: hidden; user-select: none; }
+.page-toolbar.has-tabs { height: 74px; }
 
 .bar {
   display: flex;
@@ -135,3 +136,38 @@
 .sleep-left { font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
 /* The countdown and notices stay visible in the mini player */
 .mini-mode .bar > .next-ep:not([hidden]), .mini-mode .bar > .toast:not([hidden]) { display: flex !important; }
+
+/* ==================== Tab strip (more than one tab) ==================== */
+
+.tab-strip {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  height: 30px;
+  padding: 3px 8px 0;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  &::-webkit-scrollbar { display: none; }
+}
+.site-tab {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 1 220px;
+  min-width: 90px;
+  padding: 0 4px 0 10px;
+  border-radius: var(--radius) var(--radius) 0 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  cursor: default;
+  &:hover { background: var(--surface); }
+  &.active { background: var(--surface-hover); color: var(--text); box-shadow: inset 0 2px 0 var(--accent); }
+  &.loading .site-tab-name::before { content: '⟳ '; color: var(--accent); }
+}
+.site-tab-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.site-tab-close { height: 20px; width: 20px; padding: 0; font-size: 10px; border-radius: 50%; color: var(--text-faint); justify-content: center; }
+.site-tab-new { height: 24px; padding: 0 8px; color: var(--text-muted); align-self: center; }
+.mini-mode .tab-strip { display: none; }
+
+/* Back to the search results (page opened from them) */
+.to-results { color: var(--accent); font-size: 12px; font-weight: 600; white-space: nowrap; }

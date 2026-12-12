@@ -35,6 +35,7 @@ Postaveno na Electronu; běží na Linuxu, Windows a macOS. Seznam webů je sest
 | 🎞️ **Objevovat** | Trendy, oblíbené, nové a nejlépe hodnocené filmy a seriály z TMDB a k tomu tipy podle toho, co jste sledovali. |
 | 🔎 **Hledání na všech webech** | Vyhledá film nebo seriál na stovkách webů najednou; výsledky se zobrazují podle webu nebo sloučené podle názvu, s filtry roku, typu a žánru. |
 | 📍 **Kde sledovat** | Vyberte shodu z TMDB a živě uvidíte, které weby daný film mají, včetně jiných verzí a pokračování, a navíc oficiální streamovací služby, které ho nabízejí ve vaší zemi. |
+| 🗂️ **Karty** | Mějte otevřeno několik webů nebo filmů vedle sebe; prostředním kliknutím nebo `Ctrl`+kliknutím otevřete výsledek v nové kartě. |
 | ⌨️ **Paleta příkazů** | `Ctrl+P` najde libovolný web, uložený film, playlist, položku historie, profil nebo příkaz po napsání několika písmen. |
 | ⏯️ **Pokračujte tam, kde jste skončili** | Každý sledovaný film/díl se zaznamená, pozice videa se ukládá každých 5 sekund a po opětovném otevření stránky se obnoví. |
 | 📚 **Knihovna** | Seznam Přehrát později, playlisty s položkami z různých webů, seriály, které sledujete, historie sledování a statistiky sledování. |
@@ -44,7 +45,11 @@ Postaveno na Electronu; běží na Linuxu, Windows a macOS. Seznam webů je sest
 | ⏩ **Přeskakování úvodů** | Klikne na vlastní tlačítko webu „Přeskočit úvod“; `Ctrl+.` ručně přeskočí 85 sekund. |
 | ✕ **Zavírání vyskakovacích oken** | Zavírá vyskakovací okna webu, která se otevřou sama (uvítání, Discord, nová doména…); `Ctrl+Shift+X` zavře jakékoli jiné. |
 | 🎹 **Multimediální klávesy** | Klávesy přehrát/pozastavit, další a předchozí na klávesnici nebo sluchátkách ovládají video, i když je aplikace na pozadí. |
-| ⏭️ **Automaticky další díl** | Ke konci dílu se po 10sekundovém odpočtu spustí další. |
+| ⏭️ **Automaticky další díl** | Během závěrečných titulků se po 10sekundovém odpočtu spustí další díl; když stránka nemá tlačítko „další“, zkusí se adresa dalšího dílu. |
+| 🔊 **Zesílení a vyrovnání hlasitosti** | `Ctrl+↑` nad 100 % zesílí tichá videa až na 300 %; vyrovnání zesílí tiché dialogy a ztiší hlučné scény. |
+| 🎌 **Synchronizace seznamu anime** | Díly dokoukané na anime webech se na AniList nebo MyAnimeList označí jako zhlédnuté. |
+| 🌐 **Zabezpečené DNS a proxy** | DNS přes HTTPS (Cloudflare, Google, Quad9, AdGuard nebo vlastní server) obchází blokování na úrovni DNS; provoz webů může vést přes proxy HTTP / SOCKS. |
+| 🔗 **Odkazy allstreams://** | Zkopírujte odkaz na libovolnou stránku; otevřený jinde ji zobrazí v AllStreams v nové kartě. |
 | 🌙 **Časovač vypnutí** | Pozastaví video (nebo ukončí aplikaci) po 15–120 minutách nebo po skončení aktuálního videa. |
 | ⭐ **Oblíbené** | Oblíbené weby otevřete jedinou klávesou: `Ctrl+1…9`. |
 | 🖼️ **Obraz v obraze a miniaturní přehrávač** | Vysuňte video do okna obraz v obraze nebo zmenšete aplikaci do malého okna, které je vždy navrchu. |
@@ -127,11 +132,14 @@ Nabídka aplikace je skrytá, ale všechny její zkratky fungují. Na macOS pou�
 
 | Zkratka | Akce |
 |---|---|
-| `Alt + ←` | Zpět |
+| `Alt + ←` | Zpět (na začátku stránky otevřené z výsledků hledání: zpět na výsledky) |
 | `Alt + →` | Vpřed |
 | `F5` | Obnovit |
 | `Ctrl + PageUp` | Předchozí web |
 | `Ctrl + PageDown` | Další web |
+| `Ctrl + T` | Nová karta (s aktuálním webem) |
+| `Ctrl + W` | Zavřít kartu |
+| `Ctrl + Tab` / `Ctrl + Shift + Tab` | Další / předchozí karta |
 | `F11` | Celá obrazovka |
 | `F12` | Vývojářské nástroje (DevTools; skryté při zapnutém rodičovském zámku) |
 
@@ -157,6 +165,7 @@ Nabídka aplikace je skrytá, ale všechny její zkratky fungují. Na macOS pou�
 | `Ctrl + Shift + S` | Časovač vypnutí |
 | `Ctrl + Shift + U` | Titulky |
 | `Ctrl + Shift + X` | Zavřít vyskakovací okno v popředí |
+| `Ctrl + Shift + N` | Zapnout / vypnout vyrovnání hlasitosti |
 
 ### Videopřehrávač
 
@@ -165,7 +174,7 @@ Fungují, když má web fokus, pro hlavní video stránky (i uvnitř iframe):
 | Zkratka | Akce |
 |---|---|
 | `Ctrl + →` / `Ctrl + ←` | Přetočit vpřed / zpět o 10 sekund |
-| `Ctrl + ↑` / `Ctrl + ↓` | Zesílit / zeslabit hlasitost |
+| `Ctrl + ↑` / `Ctrl + ↓` | Zesílit / zeslabit hlasitost; nad 100 % se hlasitost zesiluje až na 300 % |
 | `Ctrl + ]` / `Ctrl + [` | Rychleji / pomaleji (po 0,25×) |
 | `Ctrl + \` | Normální rychlost |
 | `Ctrl + Space` | Přehrát / pozastavit |
@@ -188,7 +197,9 @@ Fungují i multimediální klávesy klávesnice a sluchátek, a to i když je Al
 |---|---|
 | `←` `→` `⟳` `⌂` | Zpět, vpřed, obnovit, domovská stránka webu |
 | 🔍 Vyhledávací pole | Hledat na všech webech (šipka rozbalovací nabídky zobrazí nedávná hledání) |
+| ↩ Výsledky | Zpět na výsledky hledání (zobrazí se na stránce otevřené z nich) |
 | `‹` výběr webu `›` | Předchozí web / seznam webů / další web |
+| ＋ | Nová karta |
 | 📚 | Knihovna |
 | 🔖 | Uložit tuto stránku |
 | ⧉ | Obraz v obraze |
@@ -211,10 +222,12 @@ Fungují i multimediální klávesy klávesnice a sluchátek, a to i když je Al
 
 ### Hledání na více webech
 - Nejprve se prohledají oblíbené, poté všechny ostatní povolené weby, přičemž ty, které na tomto počítači fungují nejlépe, jdou první: jak často web odpověděl, měl výsledky a jak rychle, naučeno z dřívějších hledání (nejvíce se počítají ta nedávná). Po najetí myší na název webu uvidíte jeho čísla.
-- Počet současně prohledávaných webů lze nastavit (1–24 nebo všechny weby najednou, výchozí 6; změna platí i pro probíhající hledání).
+- Počet současně prohledávaných webů lze nastavit (1–32, výchozí 6; změna platí i pro probíhající hledání).
 - Prohledávané skupiny lze vybrat na obrazovce hledání.
 - Výsledky lze zobrazit **podle webu** nebo **sloučené podle názvu**.
-- Hledání se po dobu relace uchovávají v paměti; opakované hledání zobrazí výsledky okamžitě. Zobrazuje se posledních 30 hledání (nikdy se neukládají na disk).
+- Opakované hledání zobrazí výsledky okamžitě. Posledních 30 hledání je uvedeno na obrazovce hledání; kliknutím na jedno se vrátíte k jeho výsledkům. Se zapnutým **Pamatovat si hledání** (Nastavení → Soukromí a zabezpečení, ve výchozím stavu zapnuto) zůstane posledních 20 dokončených hledání i s výsledky zachováno i po zavření aplikace; vypnutí volby nebo „Vymazat“ je smaže.
+- **Zpět na výsledky:** stránka otevřená z výsledků zobrazí na panelu nástrojů „↩ Výsledky“ a `Alt+←` na její první stránce se tam také vrátí: výsledky, filtry a pozice posuvníku tak, jak jste je opustili.
+- Prostředním kliknutím nebo `Ctrl`+kliknutím otevřete výsledek v nové kartě a výsledky zůstanou před vámi.
 - Hledání lze kdykoli zastavit.
 - **Co se právě hraje:** prázdné vyhledávací pole nabídne označený název filmu nebo seriálu otevřeného na stránce: Enter ho vyhledá na ostatních webech, psaní ho nahradí.
 - **Filtry:** rozsah let se uplatňuje na shody z TMDB a na výsledky webů, jejichž název obsahuje rok (výsledky bez roku zůstávají viditelné); typ (film / seriál) a žánr filtrují shody z TMDB.
@@ -274,11 +287,34 @@ Fungují i multimediální klávesy klávesnice a sluchátek, a to i když je Al
 - **Obraz v obraze:** nativní obraz v obraze pro hlavní video stránky; pokud to web odmítne, použije se miniaturní přehrávač.
 - **Miniaturní přehrávač:** okno se zmenší do rohu obrazovky a zůstane navrchu; dalším stisknutím se obnoví.
 - **Ovládání klávesnicí:** přetáčení, hlasitost, rychlost a přehrát/pozastavit pro hlavní video (viz [Videopřehrávač](#videopřehrávač)).
+- **Zesílení hlasitosti:** při 100 % pokračuje `Ctrl+↑` na 125 %, 150 %… až na 300 % pomocí Web Audio; `Ctrl+↓` nejdřív ubere zesílení. Přehrávačů, které streamují z jiné adresy bez povolení k tomu (CORS), se nedotýká, protože zesílení by je umlčelo; upozorní na to oznámení.
+- **Vyrovnání hlasitosti:** Nastavení → Přehrávání → Vyrovnat hlasitost (nebo `Ctrl+Shift+N`) pošle video přes kompresor: tiché dialogy hlasitěji, výbuchy tišeji. Ve výchozím stavu vypnuto.
 - **Přeskakování úvodů:** na vlastní tlačítko webu „Přeskočit úvod“ (rekapitulace, titulky) se klikne automaticky; `Ctrl+.` ručně přeskočí 85 sekund. Lze vypnout v nastavení.
 - **Zavírání vyskakovacích oken:** okna, která web otevře sám (uvítání, Discord / Telegram, nová doména, upozornění na blokování reklam), se zavřou jejich vlastním tlačítkem; okna otevřená vámi, přehrávač a vyhledávací pole zůstanou, odkazy vedoucí pryč se nikdy nekliknou. Lze vypnout v nastavení. `Ctrl+Shift+X` (také v paletě příkazů) ručně zavře vyskakovací okno v popředí, i takové, které automatická kontrola nechá být; pokud jeho zavírací tlačítko nic neudělá, okno se skryje. Vrstva umístěná přes video (reklama nebo oznámení nad přehrávačem) se také zavře vlastním tlačítkem; ovládacích prvků přehrávače se nic nedotkne.
 - **Multimediální klávesy:** přehrát/pozastavit, další a předchozí na klávesnici nebo sluchátkách (viz [Videopřehrávač](#videopřehrávač)).
-- **Automaticky další díl:** 15 sekund před koncem se na stránce a v rámcích jejího přehrávače hledá odkaz na „další díl“; otevře se po 10sekundovém odpočtu, který lze zrušit nebo přeskočit („Přehrát hned“). Lze vypnout v nastavení.
+- **Automaticky další díl:** ke konci se na stránce a v rámcích jejího přehrávače hledá odkaz na „další díl“; otevře se po 10sekundovém odpočtu, který lze zrušit nebo přeskočit („Přehrát hned“). Na stránkách dílů začne odpočet během závěrečných titulků: ve výchozím stavu 60 sekund před koncem (Nastavení → Přehrávání → Odpočet dalšího dílu: úplně na konci, 30, 60, 90 nebo 120 sekund); ostatní videa čekají na posledních 15 sekund. Když stránka nemá odkaz na další díl, odhadne se jeho adresa z aktuální (číslo dílu + 1) a nabídne se jen tehdy, když na ni web odpoví. I při odchodu během titulků se díl počítá jako zhlédnutý. Lze vypnout v nastavení.
 - **Časovač vypnutí:** 15, 30, 45, 60, 90 nebo 120 minut, nebo „Po skončení tohoto videa“; „+10 min“ ho prodlouží. Minutu předem přijde oznámení. Po uplynutí se video pozastaví a opustí se celá obrazovka, nebo se aplikace ukončí (nastavení). Automatické přehrání dalšího dílu je pozdrženo, dokud časovač čeká na konec videa, a 5 minut po jeho spuštění.
+
+### Karty
+- `Ctrl+T` nebo ＋ otevře novou kartu s aktuálním webem; prostřední kliknutí nebo `Ctrl`+kliknutí na výsledek hledání, položku knihovny nebo seriál jej otevře v nové kartě. Nejvýše 10 karet.
+- Při více než jedné kartě se pod panelem nástrojů objeví lišta karet: kliknutím přepnete, prostředním kliknutím nebo ✕ zavřete (`Ctrl+W`), `Ctrl+Tab` / `Ctrl+Shift+Tab` mezi nimi přecházíte. S jedinou kartou vypadá okno jako dřív.
+- Opuštěním karty se její video pozastaví. Vše ostatní (pokračovat ve sledování, historie, titulky, další díl, přeskočení intra) se řídí kartou v popředí.
+- Každá karta chodí jen na domény svého webu.
+
+### Odkazy allstreams://
+- Nabídka uložení 🔖 obsahuje **Kopírovat odkaz AllStreams**: `allstreams://open?url=…`. Otevřený v prohlížeči nebo chatu na počítači s AllStreams zobrazí stránku v nové kartě.
+- Dále `allstreams://search?q=…` (hledat na všech webech) a `allstreams://film?title=…&year=…&type=movie|tv&id=<TMDB id>` („kde sledovat“).
+- Otevřou se jen stránky webů ze seznamu; web skrytý rodičovským zámkem ne.
+
+### Síť
+- **Zabezpečené DNS:** Nastavení → Síť → Zabezpečené DNS (DNS přes HTTPS): Cloudflare, Google, Quad9, AdGuard (blokuje i reklamní domény) nebo vlastní adresa DNS-over-HTTPS. Adresy webů se pak vyhledávají šifrovaně, což obchází blokování DNS u poskytovatele internetu. Platí naráz pro celou aplikaci.
+- **Proxy:** `scheme://host:port` s http, https, socks4 nebo socks5 (například Tor na `socks5://127.0.0.1:9050`). Nese provoz webů, hledání, kontroly webů, TMDB a aktualizací. Prázdné = přímé připojení.
+
+### Synchronizace seznamu anime
+- Nastavení → Vyhledávání a služby → Synchronizace seznamu anime: připojte AniList a / nebo MyAnimeList. Když se díl na webu ze skupiny **Anime** dokouká do konce (nebo se během titulků opustí kvůli dalšímu), označí se ve vašem seznamu jako zhlédnutý: postup jde jen dopředu, dokončeného seriálu se nedotkne a poslední díl jej označí jako dokončený.
+- Seriál se páruje přísně podle názvu a řady; když shoda není jistá, nic se nezmění.
+- Každá služba potřebuje ID klienta API: AniList na anilist.co/settings/developer (adresa přesměrování `https://anilist.co/api/v2/oauth/pin`), MyAnimeList na myanimelist.net/apiconfig (typ „other“, adresa přesměrování `http://localhost/allstreams`). Přihlášení probíhá v malém okně aplikace.
+- Tokeny zůstávají v tomto počítači (`accounts.json`, kde je to možné, šifrovaný systémovou klíčenkou) a nejsou součástí záloh ani synchronizačního souboru.
 
 ### Profily
 - Každý profil má vlastní oblíbené, knihovnu, historii, nastavení a **samostatnou relaci prohlížeče** (cookies, přihlášení na webech).
@@ -399,7 +435,7 @@ Všechna data jsou ve složce uživatelských dat (sdílí ji vývojová i zabal
 | Windows | `%APPDATA%\allstreams\` |
 | macOS | `~/Library/Application Support/allstreams/` |
 
-Soubory pro každý profil: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`.
+Soubory pro každý profil: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (zapamatovaná hledání), `accounts.json` (přihlášení k AniList / MyAnimeList, nikdy se nesynchronizuje ani nezálohuje).
 Globální soubory: `profiles.json` (profily a hashe PIN jejich rodičovského zámku), `site-list.json` (seznam webů stažený z GitHubu), `site-health.json`, `site-overrides.json` (domény přesunutých webů), `search-templates.json` (mezipaměť šablon hledání), `sync.json` (složka synchronizace tohoto počítače), `analytics-id.json`.
 Výchozí profil používá samotnou složku; ostatní profily jsou v `profiles/<id>/`.
 
@@ -417,7 +453,8 @@ Výchozí profil používá samotnou složku; ostatní profily jsou v `profiles/
 - **Hlášení chyb** se řídí stejným souhlasem: neošetřené chyby a spadlé procesy se odesílají jako události `app_error` s typem chyby, jejím prvním řádkem očištěným od cest k souborům, adres, e-mailových adres a ID, místem v kódu aplikace, kde k chybě došlo, verzí a platformou. Stejná chyba se odešle jednou za běh, nejvýše 10 za běh.
 - Požadavky analytiky používají vlastní relaci, oddělenou od blokování reklam, které chrání weby.
 - **TMDB** (jen s vaším vlastním klíčem): hledaný text, názvy seriálů, které sledujete (kvůli novým dílům), a právě zobrazený titul (kvůli oficiálním službám) jdou do TMDB, jako u každé aplikace využívající TMDB.
-- Adresy URL a hledaný text se **nikdy** neodesílají do statistik. Historie vyhledávání se nikdy nezapisuje na disk; historie a statistiky sledování zůstávají v tomto počítači a lze je vypnout v nastavení.
+- Adresy URL a hledaný text se **nikdy** neodesílají do statistik. Zapamatovaná hledání, historie a statistiky sledování zůstávají v tomto počítači a lze je vypnout v nastavení.
+- **AniList / MyAnimeList** (jen po jejich připojení): název anime seriálu a díl, který jste dokoukali, se odešlou této službě kvůli aktualizaci vašeho seznamu.
 
 ---
 

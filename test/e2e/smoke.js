@@ -15,7 +15,8 @@ fs.writeFileSync(path.join(dataDir, 'sync.json'), JSON.stringify({ folder: syncD
 // A site check result with response times, shown next to the sites in settings
 fs.writeFileSync(path.join(dataDir, 'site-health.json'), JSON.stringify({ checkedAt: Date.now(), sites: { Catflix: { s: 'ok', ms: 420 }, Vumeto: { s: 'ok', ms: 4800 },
   SweetFox: { s: 'down' }, FlyStream: { s: 'moved', host: 'elsewhere.example', ms: 900 } } }));
-fs.writeFileSync(path.join(dataDir, 'settings.json'), JSON.stringify({ language: 'en', startup: 'first', adblock: false }));
+// creditsLead 15: the fake episode is 100 s long, the countdown must wait for its very end
+fs.writeFileSync(path.join(dataDir, 'settings.json'), JSON.stringify({ language: 'en', startup: 'first', adblock: false, creditsLead: 15 }));
 // One series being watched
 fs.writeFileSync(path.join(dataDir, 'series.json'), JSON.stringify([{ key: 'dark|Catflix', name: 'Dark', site: 'Catflix', img: '',
   season: 2, episode: 5, url: 'https://catflix.su/watch/dark-s02e05', title: 'Dark S02E05', watched: ['2x5'], updatedAt: Date.now() }]));
@@ -57,8 +58,10 @@ app.whenReady().then(async () => {
   }
   let code = 1;
   try {
-    await wait(5000);
-    const win = BrowserWindow.getAllWindows()[0];
+    // The ad blocker lists are downloaded before the window opens: that can take a while
+    await until(() => BrowserWindow.getAllWindows().some((w) => w.webContents.getURL().includes('/renderer/toolbar.html')), 60000);
+    await wait(3000);
+    const win = BrowserWindow.getAllWindows().find((w) => w.webContents.getURL().includes('/renderer/toolbar.html'));
     check('main window', win && !win.isDestroyed());
     const tb = win.webContents;
     const optionCount = await tb.executeJavaScript("document.querySelectorAll('#sites option').length");
@@ -129,6 +132,15 @@ app.whenReady().then(async () => {
     site.sendInputEvent({ type: 'keyDown', keyCode: ']', modifiers: ['control'] });
     await wait(800);
     check('Ctrl+] speeds up', (await site.executeJavaScript('document.getElementById("v").playbackRate')) === 1.25);
+    // Volume past 100%: Ctrl+Up at full volume boosts through Web Audio, Ctrl+Down takes it back
+    await site.executeJavaScript('document.getElementById("v").volume = 1');
+    site.sendInputEvent({ type: 'keyDown', keyCode: 'Up', modifiers: ['control'] });
+    await wait(800);
+    const boosted = await tb.executeJavaScript("document.getElementById('toast').textContent");
+    site.sendInputEvent({ type: 'keyDown', keyCode: 'Down', modifiers: ['control'] });
+    await wait(800);
+    const unboosted = await tb.executeJavaScript("document.getElementById('toast').textContent");
+    check('Ctrl+Up past 100% boosts the volume, Ctrl+Down takes it back', /125%/.test(boosted) && /100%/.test(unboosted), boosted + ' | ' + unboosted);
     // Switching to another screen pauses the playing video
     await site.executeJavaScript('document.getElementById("v").play()');
     await tb.executeJavaScript("api.togglePanel('library', true)");
@@ -389,6 +401,83 @@ app.whenReady().then(async () => {
       const gone = !names.some((n) => n.trim() === dropped.name);
       check('site list update applied without a restart', r.added === 1 && r.removed === 1 && shown && gone && curAfter === curBefore,
         `${JSON.stringify(r)} | new shown ${shown} | ${dropped.name} gone ${gone} | current ${curBefore} -> ${curAfter}`);
+    }
+    // Searches are kept on disk ("Remember searches", on by default) and come back after a restart
+    const saved = (() => { try { return JSON.parse(fs.readFileSync(path.join(dataDir, 'searches.json'), 'utf8')); } catch { return null; } })();
+    // A recent search is deleted with its ×
+    {
+      await tb.executeJavaScript("api.togglePanel('search', true)");
+      await wait(500);
+      const sp = page('search');
+      const before = await sp.executeJavaScript("document.querySelectorAll('#recentChips .chip').length");
+      await sp.executeJavaScript("document.querySelector('#recentChips .chip-del').click()");
+      await wait(600);
+      const after = await sp.executeJavaScript("document.querySelectorAll('#recentChips .chip').length");
+      check('× on a recent search deletes it', before > 0 && after === before - 1, `${before} -> ${after}`);
+      await tb.executeJavaScript("api.togglePanel('search', false)");
+      await tb.executeJavaScript("api.searchStart('dune')");
+      await wait(1500);
+      await tb.executeJavaScript("api.searchStop(); api.togglePanel('search', false)");
+      await wait(2500); // saved two seconds after a change
+    }
+    check('recent searches saved for the next start', !!saved && saved.searches.some((e) => e.begin.q === 'dune'), saved ? saved.searches.map((e) => e.begin.q).join() : 'no file');
+
+    // A page opened from the search results offers the way back to them
+    {
+      const catflix = require('../../src/main/catalog').byName('Catflix');
+      ipcMain.emit('open-result', {}, catflix, 'https://catflix.mov/movie/dune');
+      await wait(800);
+      const shown = await tb.executeJavaScript("!document.getElementById('toResults').hidden && !document.getElementById('back').disabled");
+      await tb.executeJavaScript("document.getElementById('toResults').click()");
+      await wait(800);
+      const back = await tb.executeJavaScript("document.getElementById('searchForm').classList.contains('on') && document.getElementById('toResults').hidden");
+      check('"Results" button returns from an opened result to the search results', shown && back, `${shown} | ${back}`);
+      await tb.executeJavaScript("api.togglePanel('search', false)");
+      await wait(300);
+    }
+
+    // Tabs: a second tab shows the tab strip, switching and closing work, one tab hides it again
+    {
+      const tabCount = () => tb.executeJavaScript("document.querySelectorAll('#tabStrip .site-tab').length");
+      await tb.executeJavaScript('api.tabNew()');
+      await wait(1000);
+      const twoTabs = await tabCount();
+      const strip = await tb.executeJavaScript("!document.getElementById('tabStrip').hidden && document.body.classList.contains('has-tabs')");
+      const first = win.contentView.children[0];
+      const second = win.contentView.children[1];
+      check('new tab: tab strip shown, site views moved below it', twoTabs === 2 && strip && first.getBounds().y === 74 && second.getVisible() && !first.getVisible(),
+        `${twoTabs} tabs | strip ${strip} | y ${first.getBounds().y}`);
+      await tb.executeJavaScript("document.querySelectorAll('#tabStrip .site-tab')[0].click()");
+      await wait(600);
+      check('clicking a tab switches to it', first.getVisible() && !second.getVisible());
+      await tb.executeJavaScript("document.querySelectorAll('#tabStrip .site-tab-close')[1].click()");
+      await wait(800);
+      check('closing the other tab leaves one, tab strip hidden', (await tabCount()) === 0 && first.getBounds().y === 44 && first.getVisible(), `y ${first.getBounds().y}`);
+
+      // allstreams:// links: a page of a known site opens in a new tab, other sites do not open
+      const deepLinks = require('../../src/main/features/deep-link');
+      deepLinks.receive('allstreams://open?url=' + encodeURIComponent('https://catflix.mov/movie/dune'));
+      await wait(1000);
+      const linked = win.contentView.children[1];
+      check('allstreams:// link opens the page in a new tab', (await tabCount()) === 2 && !!linked && linked.webContents.getURL().startsWith('https://catflix.mov/'),
+        linked ? linked.webContents.getURL() : 'no tab');
+      deepLinks.receive('allstreams://open?url=' + encodeURIComponent('https://unknown.example/x'));
+      await wait(600);
+      check('allstreams:// link to an unknown site is refused', (await tabCount()) === 2);
+      findItem(Menu.getApplicationMenu().items, 'CmdOrCtrl+W').click();
+      await wait(800);
+      check('Ctrl+W closes the active tab', (await tabCount()) === 0);
+    }
+
+    // Settings: an invalid proxy is refused, a valid one is taken and normalized
+    {
+      const { setSetting } = require('../../src/main/features/settings');
+      const { settings: st } = require('../../src/main/settings');
+      const bad = setSetting('proxy', '127.0.0.1:9050');
+      const good = setSetting('proxy', 'SOCKS5://127.0.0.1:9050');
+      const value = st.proxy;
+      setSetting('proxy', '');
+      check('proxy setting checked and normalized', bad !== true && good === true && value === 'socks5://127.0.0.1:9050' && st.proxy === '', value);
     }
     check('no script errors on local pages', errors.length === 0, errors.join(' | '));
     code = checks.every((c) => c.ok) ? 0 : 1;

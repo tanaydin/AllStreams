@@ -45,6 +45,15 @@ function offerNowPlaying(input) {
 }
 const fill = (s, vars) => (s || '').replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
 
+// Something that opens a page: a click opens it here; a middle click, Ctrl+click or Cmd+click in a
+// new tab. fn receives { newTab }.
+function onOpen(el, fn) {
+  el.addEventListener('click', (e) => fn({ newTab: e.ctrlKey || e.metaKey }));
+  el.addEventListener('auxclick', (e) => { if (e.button === 1) { e.preventDefault(); fn({ newTab: true }); } });
+  // A middle click would otherwise start autoscroll
+  el.addEventListener('mousedown', (e) => { if (e.button === 1) e.preventDefault(); });
+}
+
 // Dialog windows: the Close button and Esc close the window
 const wireDialogClose = () => {
   $('close').addEventListener('click', () => api.closeWindow());
@@ -75,7 +84,8 @@ function makeCard({ title, img, sub, position, duration, tip, onClick }) {
   const t = document.createElement('span'); t.className = 'result-title'; t.textContent = title;
   b.append(thumb, t);
   if (sub) { const s = document.createElement('span'); s.className = 'result-site'; s.textContent = sub; b.appendChild(s); }
-  if (onClick) b.addEventListener('click', onClick);
+  // Handlers that take { newTab } open pages: those also open in a new tab
+  if (onClick) { if (onClick.length) onOpen(b, onClick); else b.addEventListener('click', () => onClick()); }
   return b;
 }
 

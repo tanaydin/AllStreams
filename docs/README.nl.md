@@ -35,6 +35,7 @@ Gebouwd op Electron; draait op Linux, Windows en macOS. De sitelijst is samenges
 | 🎞️ **Ontdekken** | Trending, populaire, nieuwe en best beoordeelde films en series van TMDB, plus suggesties op basis van wat je hebt bekeken. |
 | 🔎 **Zoeken op alle sites** | Zoekt een film of serie op honderden sites tegelijk; resultaten worden per site getoond of per titel samengevoegd, met filters op jaar, type en genre. |
 | 📍 **Waar te kijken** | Kies een TMDB-treffer en zie live welke sites die film hebben, inclusief andere versies en vervolgen, plus de officiële streamingdiensten die hem in jouw land aanbieden. |
+| 🗂️ **Tabbladen** | Houd meerdere sites of films naast elkaar open; middelklik of `Ctrl`+klik op een resultaat om het in een nieuw tabblad te openen. |
 | ⌨️ **Opdrachtpalet** | `Ctrl+P` vindt elke site, bewaarde film, afspeellijst, geschiedenisitem, elk profiel of commando door een paar letters te typen. |
 | ⏯️ **Verder waar je gebleven was** | Elke film/aflevering die je bekijkt wordt vastgelegd; de videopositie wordt elke 5 seconden opgeslagen en hersteld wanneer de pagina opnieuw opent. |
 | 📚 **Bibliotheek** | Later kijken-lijst, afspeellijsten met items van verschillende sites, de series die je volgt, kijkgeschiedenis en kijkstatistieken. |
@@ -44,7 +45,11 @@ Gebouwd op Electron; draait op Linux, Windows en macOS. De sitelijst is samenges
 | ⏩ **Intro's overslaan** | Klikt op de eigen knop "Intro overslaan" van de site; `Ctrl+.` slaat handmatig 85 seconden over. |
 | ✕ **Pop-ups sluiten** | Sluit pop-ups van de site die vanzelf openen (welkom, Discord, nieuw domein…); `Ctrl+Shift+X` sluit elke andere. |
 | 🎹 **Mediatoetsen** | De toetsen afspelen/pauzeren, volgende en vorige op toetsenbord of headset bedienen de video, ook als de app op de achtergrond staat. |
-| ⏭️ **Volgende aflevering automatisch** | Vlak voor het einde van een aflevering start de volgende na een aftelling van 10 seconden. |
+| ⏭️ **Volgende aflevering automatisch** | Tijdens de aftiteling start de volgende aflevering na een aftelling van 10 seconden; heeft de pagina geen knop voor de volgende, dan wordt het adres van de volgende aflevering geprobeerd. |
+| 🔊 **Volumeversterking en -egalisatie** | `Ctrl+↑` voorbij 100% versterkt zachte video's tot 300%; egalisatie maakt zachte dialogen luider en luide scènes zachter. |
+| 🎌 **Animelijst synchroniseren** | Afleveringen die je op animesites uitkijkt, worden op AniList of MyAnimeList als bekeken gemarkeerd. |
+| 🌐 **Veilige DNS en proxy** | DNS via HTTPS (Cloudflare, Google, Quad9, AdGuard of je eigen server) omzeilt blokkades op DNS-niveau; een HTTP- / SOCKS-proxy kan het verkeer van de sites afhandelen. |
+| 🔗 **allstreams://-links** | Kopieer een link naar elke pagina; elders geopend, verschijnt die in AllStreams in een nieuw tabblad. |
 | 🌙 **Slaaptimer** | Pauzeer de video (of sluit af) na 15–120 minuten of wanneer de huidige video afloopt. |
 | ⭐ **Favorieten** | Open favoriete sites met één toets: `Ctrl+1…9`. |
 | 🖼️ **Beeld-in-beeld en minispeler** | Zet de video in een PiP-venster of verklein de app tot een klein venster dat altijd bovenaan blijft. |
@@ -127,11 +132,14 @@ Het applicatiemenu is verborgen, maar alle sneltoetsen werken. Gebruik op macOS 
 
 | Sneltoets | Actie |
 |---|---|
-| `Alt + ←` | Terug |
+| `Alt + ←` | Terug (aan het begin van een pagina die vanuit de zoekresultaten is geopend: terug naar de resultaten) |
 | `Alt + →` | Vooruit |
 | `F5` | Herladen |
 | `Ctrl + PageUp` | Vorige site |
 | `Ctrl + PageDown` | Volgende site |
+| `Ctrl + T` | Nieuw tabblad (met de huidige site) |
+| `Ctrl + W` | Tabblad sluiten |
+| `Ctrl + Tab` / `Ctrl + Shift + Tab` | Volgend / vorig tabblad |
 | `F11` | Volledig scherm |
 | `F12` | Ontwikkelaarshulpmiddelen (DevTools; verborgen zolang ouderlijk toezicht aan staat) |
 
@@ -157,6 +165,7 @@ Het applicatiemenu is verborgen, maar alle sneltoetsen werken. Gebruik op macOS 
 | `Ctrl + Shift + S` | Slaaptimer |
 | `Ctrl + Shift + U` | Ondertitels |
 | `Ctrl + Shift + X` | Voorste pop-up sluiten |
+| `Ctrl + Shift + N` | Volume-egalisatie aan / uit |
 
 ### Videospeler
 
@@ -165,7 +174,7 @@ Deze werken wanneer de site de focus heeft, op de hoofdvideo van de pagina (ook 
 | Sneltoets | Actie |
 |---|---|
 | `Ctrl + →` / `Ctrl + ←` | 10 seconden vooruit / terug |
-| `Ctrl + ↑` / `Ctrl + ↓` | Volume omhoog / omlaag |
+| `Ctrl + ↑` / `Ctrl + ↓` | Volume omhoog / omlaag; boven 100% wordt het volume tot 300% versterkt |
 | `Ctrl + ]` / `Ctrl + [` | Sneller / langzamer (stappen van 0,25×) |
 | `Ctrl + \` | Normale snelheid |
 | `Ctrl + Space` | Afspelen / pauzeren |
@@ -188,7 +197,9 @@ Ook de mediatoetsen van toetsenbord en headset werken, zelfs als AllStreams op d
 |---|---|
 | `←` `→` `⟳` `⌂` | Terug, vooruit, herladen, startpagina van de site |
 | 🔍 Zoekvak | Alle sites doorzoeken (de vervolgkeuzepijl toont recente zoekopdrachten) |
+| ↩ Resultaten | Terug naar de zoekresultaten (zichtbaar op een pagina die daaruit is geopend) |
 | `‹` sitekiezer `›` | Vorige site / sitelijst / volgende site |
+| ＋ | Nieuw tabblad |
 | 📚 | Bibliotheek |
 | 🔖 | Deze pagina bewaren |
 | ⧉ | Beeld-in-beeld |
@@ -211,10 +222,12 @@ Ook de mediatoetsen van toetsenbord en headset werken, zelfs als AllStreams op d
 
 ### Zoeken op meerdere sites
 - Favorieten worden eerst doorzocht, daarna alle andere ingeschakelde sites, met de sites die op deze computer het best werken voorop: hoe vaak een site antwoordde, resultaten had en hoe snel, geleerd uit eerdere zoekopdrachten (recente tellen het zwaarst). Beweeg over de naam van een site om de cijfers te zien.
-- Het aantal sites dat tegelijk wordt doorzocht is instelbaar (1–24 of alle sites tegelijk, standaard 6; een wijziging geldt ook voor de lopende zoekopdracht).
+- Het aantal sites dat tegelijk wordt doorzocht is instelbaar (1–32, standaard 6; een wijziging geldt ook voor de lopende zoekopdracht).
 - Op het zoekscherm kun je kiezen welke groepen worden doorzocht.
 - Resultaten kunnen **per site** of **per titel samengevoegd** worden getoond.
-- Zoekopdrachten blijven tijdens de sessie in het geheugen; bij herhaling verschijnen de resultaten direct. De laatste 30 zoekopdrachten worden getoond (nooit naar schijf geschreven).
+- Bij een herhaalde zoekopdracht verschijnen de resultaten direct. De laatste 30 zoekopdrachten staan op het zoekscherm; klik er een aan om terug te gaan naar de resultaten. Met **Zoekopdrachten onthouden** (Instellingen → Privacy & veiligheid, standaard aan) blijven de laatste 20 voltooide zoekopdrachten en hun resultaten bewaard nadat de app is gesloten; uitzetten of "Wissen" verwijdert ze.
+- **Terug naar de resultaten:** een pagina die vanuit de resultaten is geopend toont "↩ Resultaten" in de werkbalk, en `Alt+←` op de eerste pagina gaat er ook naar terug: resultaten, filters en scrollpositie zoals je ze achterliet.
+- Middelklik of `Ctrl`+klik op een resultaat om het in een nieuw tabblad te openen en de resultaten voor je te houden.
 - Een zoekopdracht kan op elk moment worden gestopt.
 - **Wat er speelt:** een leeg zoekvak stelt de naam van de film of serie op de pagina voor, geselecteerd: Enter zoekt ernaar op de andere sites, typen vervangt hem.
 - **Filters:** een jaarbereik geldt voor TMDB-treffers en voor siteresultaten met een jaar in de titel (resultaten zonder jaar blijven zichtbaar); type (film / serie) en genre filteren de TMDB-treffers.
@@ -274,11 +287,34 @@ Ook de mediatoetsen van toetsenbord en headset werken, zelfs als AllStreams op d
 - **Beeld-in-beeld:** native PiP voor de hoofdvideo van de pagina; valt terug op de minispeler als de site weigert.
 - **Minispeler:** het venster krimpt naar een hoek van het scherm en blijft bovenaan; druk opnieuw om te herstellen.
 - **Toetsenbordbediening:** spoelen, volume, snelheid en afspelen/pauzeren voor de hoofdvideo (zie [Videospeler](#videospeler)).
+- **Volumeversterking:** `Ctrl+↑` gaat bij 100% verder naar 125%, 150%… tot 300% via Web Audio; `Ctrl+↓` neemt eerst de versterking terug. Spelers die zonder toestemming hiervoor (CORS) vanaf een ander adres streamen, blijven ongemoeid, want versterking zou ze stil maken; een melding zegt dat.
+- **Volume-egalisatie:** Instellingen → Afspelen → Volume gelijktrekken (of `Ctrl+Shift+N`) stuurt de video door een compressor: zachte dialogen luider, explosies zachter. Standaard uit.
 - **Intro's overslaan:** de eigen knop "Intro overslaan" (samenvatting, aftiteling) van de site wordt automatisch aangeklikt; `Ctrl+.` slaat handmatig 85 seconden over. Kan in de instellingen worden uitgeschakeld.
 - **Pop-ups sluiten:** pop-ups die een site vanzelf opent (welkom, Discord / Telegram, nieuw domein, meldingen over adblockers) worden met hun eigen sluitknop gesloten; pop-ups die je zelf opent, de speler en zoekvakken blijven ongemoeid, en links naar buiten worden nooit aangeklikt. Uit te zetten in de instellingen. `Ctrl+Shift+X` (ook in het opdrachtpalet) sluit de voorste pop-up met de hand, ook een die de automatische controle met rust laat; als de sluitknop niets doet, wordt de pop-up verborgen. Een laag over de video (een advertentie of melding op de speler) wordt ook met de eigen sluitknop gesloten; de bediening van de speler wordt nooit aangeraakt.
 - **Mediatoetsen:** afspelen/pauzeren, volgende en vorige op toetsenbord of headset (zie [Videospeler](#videospeler)).
-- **Volgende aflevering automatisch:** 15 seconden voor het einde worden de pagina en de spelerframes doorzocht op een link naar de "volgende aflevering"; die wordt gevolgd na een aftelling van 10 seconden die je kunt annuleren of overslaan ("Nu afspelen"). Kan in de instellingen worden uitgeschakeld.
+- **Volgende aflevering automatisch:** tegen het einde worden de pagina en de spelerframes doorzocht op een link naar de "volgende aflevering"; die wordt gevolgd na een aftelling van 10 seconden die je kunt annuleren of overslaan ("Nu afspelen"). Op afleveringspagina's begint het aftellen tijdens de aftiteling: standaard 60 seconden voor het einde (Instellingen → Afspelen → Aftellen naar volgende aflevering: helemaal aan het einde, 30, 60, 90 of 120 seconden); andere video's wachten op de laatste 15 seconden. Heeft de pagina geen link naar de volgende aflevering, dan wordt het adres ervan afgeleid van het huidige (afleveringsnummer + 1) en alleen aangeboden als de site erop antwoordt. Wie tijdens de aftiteling weggaat, heeft de aflevering toch bekeken. Kan in de instellingen worden uitgeschakeld.
 - **Slaaptimer:** 15, 30, 45, 60, 90 of 120 minuten, of "Als deze video afloopt"; "+10 min" verlengt hem. Eén minuut van tevoren komt een melding. Als hij afloopt, pauzeert de video en wordt volledig scherm verlaten, of sluit de app af (instelling). Volgende aflevering automatisch wordt aangehouden zolang de timer op het einde van de video wacht en tot 5 minuten nadat hij is afgegaan.
+
+### Tabbladen
+- `Ctrl+T` of ＋ opent een nieuw tabblad met de huidige site; een middelklik of `Ctrl`+klik op een zoekresultaat, een bibliotheekitem of een serie opent het in een nieuw tabblad. Maximaal 10 tabbladen.
+- Met meer dan één tabblad verschijnt onder de werkbalk een tabbladstrook: klik om te wisselen, middelklik of ✕ om te sluiten (`Ctrl+W`), `Ctrl+Tab` / `Ctrl+Shift+Tab` om tussen ze te wisselen. Met één tabblad ziet het venster eruit zoals voorheen.
+- Wie een tabblad verlaat, pauzeert de video ervan. Al het andere (verder kijken, geschiedenis, ondertitels, volgende aflevering, intro overslaan) volgt het voorste tabblad.
+- Elk tabblad gaat alleen naar de domeinen van zijn eigen site.
+
+### allstreams://-links
+- Het 🔖-bewaarmenu heeft **AllStreams-link kopiëren**: `allstreams://open?url=…`. Geopend in een browser of chat op een computer met AllStreams, verschijnt de pagina in een nieuw tabblad.
+- Ook `allstreams://search?q=…` (alle sites doorzoeken) en `allstreams://film?title=…&year=…&type=movie|tv&id=<TMDB id>` ("waar te kijken").
+- Alleen pagina's van sites in de lijst gaan open; een site die door ouderlijk toezicht is verborgen niet.
+
+### Netwerk
+- **Veilige DNS:** Instellingen → Netwerk → Veilige DNS (DNS via HTTPS): Cloudflare, Google, Quad9, AdGuard (blokkeert ook advertentiedomeinen) of je eigen DNS-over-HTTPS-adres. Siteadressen worden dan versleuteld opgezocht, wat DNS-blokkades van de internetprovider omzeilt. Geldt meteen voor de hele app.
+- **Proxy:** `scheme://host:port` met http, https, socks4 of socks5 (bijvoorbeeld Tor op `socks5://127.0.0.1:9050`). Handelt het verkeer af van de sites, de zoekfunctie, de sitecontrole, TMDB en updates. Leeg = directe verbinding.
+
+### Animelijst synchroniseren
+- Instellingen → Zoeken & diensten → Animelijst synchroniseren: koppel AniList en / of MyAnimeList. Als een aflevering op een site uit de groep **Anime** tot het einde wordt bekeken (of tijdens de aftiteling wordt verlaten voor de volgende), wordt die op je lijst als bekeken gemarkeerd: de voortgang gaat alleen vooruit, een afgeronde serie blijft ongemoeid en de laatste aflevering markeert hem als voltooid.
+- De serie wordt strikt op titel en seizoen gekoppeld; is de koppeling niet zeker, dan wordt er niets veranderd.
+- Elke dienst heeft een API-client-ID nodig: AniList via anilist.co/settings/developer (redirect-URL `https://anilist.co/api/v2/oauth/pin`), MyAnimeList via myanimelist.net/apiconfig (type "other", redirect-URL `http://localhost/allstreams`). Inloggen gebeurt in een klein venster van de app.
+- Tokens blijven op deze computer (`accounts.json`, waar mogelijk versleuteld met de sleutelhanger van het systeem) en horen niet bij back-ups of het synchronisatiebestand.
 
 ### Profielen
 - Elk profiel heeft eigen favorieten, bibliotheek, geschiedenis, instellingen en een **aparte browsersessie** (cookies, site-aanmeldingen).
@@ -399,7 +435,7 @@ Alle gegevens staan in de map met gebruikersgegevens (ontwikkel- en verpakte bui
 | Windows | `%APPDATA%\allstreams\` |
 | macOS | `~/Library/Application Support/allstreams/` |
 
-Bestanden per profiel: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`.
+Bestanden per profiel: `settings.json`, `favorites.json`, `library.json`, `history.json`, `stats.json`, `series.json`, `searches.json` (onthouden zoekopdrachten), `accounts.json` (aanmelding bij AniList / MyAnimeList, nooit gesynchroniseerd of geback-upt).
 Globale bestanden: `profiles.json` (profielen en hun pincode-hashes voor ouderlijk toezicht), `site-list.json` (sitelijst gedownload van GitHub), `site-health.json`, `site-overrides.json` (verhuisde sitedomeinen), `search-templates.json` (cache van zoeksjablonen), `sync.json` (synchronisatiemap van deze computer), `analytics-id.json`.
 Het standaardprofiel gebruikt de map zelf; andere profielen staan in `profiles/<id>/`.
 
@@ -417,7 +453,8 @@ Het standaardprofiel gebruikt de map zelf; andere profielen staan in `profiles/<
 - **Foutrapporten** vallen onder dezelfde toestemming: niet-afgevangen fouten en gecrashte processen worden verstuurd als `app_error`-gebeurtenissen met het fouttype, de eerste regel ervan ontdaan van bestandspaden, adressen, e-mailadressen en ID's, de plek in de code van de app waar het gebeurde, de versie en het platform. Dezelfde fout wordt één keer per sessie verstuurd, maximaal 10 per sessie.
 - Analyticsverzoeken gebruiken een eigen sessie, los van de advertentieblokkering die de sites beschermt.
 - **TMDB** (alleen met je eigen sleutel): zoekteksten, de namen van de series die je volgt (om nieuwe afleveringen op te zoeken) en de bekeken titel (voor officiële diensten) gaan naar TMDB, zoals bij elke TMDB-app.
-- URL’s en zoekteksten worden **nooit** naar de statistieken verstuurd. De zoekgeschiedenis wordt nooit naar schijf geschreven; kijkgeschiedenis en statistieken blijven op deze computer en kunnen in de instellingen worden uitgezet.
+- URL’s en zoekteksten worden **nooit** naar de statistieken verstuurd. Onthouden zoekopdrachten, kijkgeschiedenis en statistieken blijven op deze computer en kunnen in de instellingen worden uitgezet.
+- **AniList / MyAnimeList** (alleen nadat je ze hebt gekoppeld): de naam van de animeserie en de aflevering die je hebt uitgekeken gaan naar die dienst, om je lijst bij te werken.
 
 ---
 

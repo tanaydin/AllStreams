@@ -28,7 +28,7 @@ const KEYS = {
 function osd(action, r, value) {
   switch (action) {
     case 'seek': return `${value > 0 ? '⏩' : '⏪'} ${fmt(r.t)} / ${fmt(r.d)}`;
-    case 'volume': return `🔊 ${Math.round(r.volume * 100)}%`;
+    case 'volume': return `🔊 ${Math.round(r.volume * 100)}%` + (r.boostFail ? ' · ' + t('volumeBoostFail') : '');
     case 'rate': case 'rateReset': return `⏱ ${r.rate}×`;
     default: return r.paused ? '⏸' : '▶';
   }
@@ -39,6 +39,8 @@ function registerPlayer({ ui }) {
   // do not, as they are meant for watching on
   // (running a search opens the search screen, so it pauses too)
   bus.on('site-hidden', () => { controlVideo(ui.wc, 'pause').catch(() => {}); });
+  // A tab left for another one stops playing too
+  bus.on('tab-left', (tab) => { controlVideo(tab.wc, 'pause').catch(() => {}); });
 
   // Native picture-in-picture; falls back to the mini player when the page refuses
   const pip = async () => {
@@ -51,7 +53,7 @@ function registerPlayer({ ui }) {
   ipcMain.on('mini', () => { analytics.track('mini_player'); ui.toggleMini(); });
 
   let lastTracked = 0;
-  ui.wc.on('before-input-event', (e, input) => {
+  ui.siteOn('before-input-event', (e, input) => {
     if (input.type !== 'keyDown' || !input.control || input.shift || input.alt || input.meta) return;
     const key = KEYS[input.key];
     if (!key) return;

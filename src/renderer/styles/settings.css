@@ -187,3 +187,15 @@ label.setting-row { cursor: pointer; }
   display: flex; flex-wrap: wrap; gap: 6px;
   .chip.on::before { content: '🔒 '; }
 }
+
+/* ==================== Settings: anime list accounts, network ==================== */
+
+.account-row {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  .account-name { width: 100px; font-weight: 600; }
+  .text-input { flex: 1; min-width: 160px; }
+  .account-status { white-space: nowrap; }
+}
+.account-help { margin-top: -4px; }
+.desc.error { color: #e5534b; }
+#dnsStatus, #proxyStatus { white-space: nowrap; }

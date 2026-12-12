@@ -26,8 +26,15 @@ function renderProgress() {
 // Search page: recent searches and the groups to search in.
 // Part of the search page; shares its globals (see state.js). Loaded before search.js.
 
-// ---------- Recent searches (kept in memory while the app runs) ----------
+// ---------- Recent searches (also kept after a restart with "Remember searches") ----------
 let recent = [];
+// When a search ran: the time today, the date and time on another day
+const whenText = (at) => {
+  const d = new Date(at), lang = document.documentElement.lang;
+  return d.toDateString() === new Date().toDateString()
+    ? d.toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' })
+    : d.toLocaleString(lang, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+};
 function renderRecent() {
   const box = $('recentChips');
   box.innerHTML = '';
@@ -35,8 +42,18 @@ function renderRecent() {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'chip' + (run && run.q && run.q.toLowerCase() === r.q.toLowerCase() && r.key === run.key ? ' on' : '');
-    b.textContent = r.q + (r.done ? ' · ' + r.found : ' …');
-    b.title = new Date(r.at).toLocaleTimeString(document.documentElement.lang) + ' · ' + (T.searchProgress || '')
+    b.classList.add('recent-chip');
+    const label = document.createElement('span');
+    label.textContent = r.q + (r.done ? ' · ' + r.found : ' …');
+    // × deletes the search (right / middle click still do too)
+    const del = document.createElement('span');
+    del.className = 'chip-del';
+    del.setAttribute('role', 'button');
+    del.textContent = '×';
+    del.title = T.remove || '';
+    del.addEventListener('click', (e) => { e.stopPropagation(); api.searchForget(r.key); });
+    b.append(label, del);
+    b.title = whenText(r.at) + ' · ' + (T.searchProgress || '')
       .replace('{done}', r.total).replace('{total}', r.total).replace('{found}', r.found);
     b.addEventListener('click', () => api.searchRestore(r.key));
     b.addEventListener('auxclick', (e) => { if (e.button === 1) api.searchForget(r.key); });
@@ -126,7 +143,7 @@ function renderTitles() {
       const cell = document.createElement('div');
       cell.className = 'result-cell';
       const sub = g.entries.length > 1 ? (T.onSites || '{n}').replace('{n}', g.entries.length) : sites[best.site].name;
-      const card = makeCard({ title: g.title, img: g.img, sub, tip: g.title + '\n' + best.it.url, onClick: () => api.openResult(best.site, best.it.url) });
+      const card = makeCard({ title: g.title, img: g.img, sub, tip: g.title + '\n' + best.it.url, onClick: (o) => api.openResult(best.site, best.it.url, o) });
       const add = document.createElement('button');
       add.className = 'result-add'; add.textContent = '＋';
       add.title = T.saveForLater + ' / ' + T.addToPlaylist;
@@ -142,7 +159,7 @@ function renderTitles() {
         const sp = speedTag(e.site);
         if (sp) c.append(' ', sp);
         c.title = e.it.title + '\n' + e.it.url;
-        c.addEventListener('click', () => api.openResult(e.site, e.it.url));
+        onOpen(c, (o) => api.openResult(e.site, e.it.url, o));
         chips.appendChild(c);
       }
       cell.append(card, add, chips);
@@ -182,7 +199,7 @@ function renderContinue() {
     row.innerHTML = '';
     for (const it of items) {
       row.appendChild(makeCard({ title: it.title || it.url, img: it.img, sub: it.site + ' · ' + fmtTime(it.position) + ' / ' + fmtTime(it.duration),
-        position: it.position, duration: it.duration, tip: it.title + '\n' + it.url, onClick: () => api.openItem(it) }));
+        position: it.position, duration: it.duration, tip: it.title + '\n' + it.url, onClick: (o) => api.openItem(it, undefined, o) }));
     }
     $('continueSection').hidden = run || !items.length;
   });
@@ -231,7 +248,7 @@ function addSiteCard(siteIdx, items) {
     title.className = 'result-title';
     title.textContent = it.title;
     b.append(thumb, title);
-    b.addEventListener('click', () => api.openResult(siteIdx, it.url));
+    onOpen(b, (o) => api.openResult(siteIdx, it.url, o));
     const add = document.createElement('button');
     add.className = 'result-add';
     add.textContent = '＋';
@@ -466,7 +483,7 @@ function renderWhere() {
       b.append(tag);
     }
     b.append(go);
-    b.addEventListener('click', () => api.openResult(site, it.url));
+    onOpen(b, (o) => api.openResult(site, it.url, o));
     list.appendChild(b);
   }
   const running = run.done < run.total;
@@ -502,7 +519,7 @@ api.onSearchBegin((p) => {
   run = { id: p.id, q: p.q, total: p.total, done: 0, found: 0, favs: new Set(p.favorites), favOrder: p.favorites, results: [], ms: {}, reliability: p.reliability || {} };
   run.key = (recent.find((r) => r.q === p.q) || {}).key;
   $('cachedNote').hidden = !p.cached;
-  if (p.cached) $('cachedText').textContent = (T.cachedResults || '{time}').replace('{time}', new Date(p.at).toLocaleTimeString(document.documentElement.lang, { hour: '2-digit', minute: '2-digit' }));
+  if (p.cached) $('cachedText').textContent = (T.cachedResults || '{time}').replace('{time}', whenText(p.at));
   reset(); setRunning(true); renderProgress();
   $('empty').hidden = false; $('hint').hidden = true;
   // Keep the "where to watch" view only for the film it was opened for

@@ -2,7 +2,7 @@
 
 A desktop browser for 480+ streaming sites that blocks popups, redirects and ads. Built with Electron for Linux, Windows and macOS.
 
-Multi-site search with filters and a "where to watch" view, TMDB discover, continue watching, library, series and playlists, subtitles, intro skipping, closing site pop-ups, new episode alerts, official services in your country, watchlist import from Letterboxd / IMDb / Trakt, media keys, watch statistics, command palette (`Ctrl+P`), auto next episode, sleep timer, picture-in-picture, profiles with parental lock, sync between computers through a cloud folder, in-app updates, dark / light themes and 26 languages.
+Tabs, multi-site search with filters and a "where to watch" view, TMDB discover, continue watching, library, series and playlists, subtitles, intro skipping, closing site pop-ups, new episode alerts, official services in your country, watchlist import from Letterboxd / IMDb / Trakt, media keys, watch statistics, command palette (`Ctrl+P`), auto next episode during the credits, volume boost and levelling, AniList / MyAnimeList sync, secure DNS and proxy, `allstreams://` links, sleep timer, picture-in-picture, profiles with parental lock, sync between computers through a cloud folder, in-app updates, dark / light themes and 26 languages.
 
 ![AllStreams](docs/screenshots/where-to-watch.png)
 

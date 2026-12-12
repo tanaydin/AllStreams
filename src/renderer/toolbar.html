@@ -14,6 +14,7 @@
     <button id="reload" data-t="reload" data-k="F5">⟳</button>
     <button id="home" data-t="home">⌂</button>
   </div>
+  <button id="toResults" class="to-results" data-t="backToResults" hidden></button>
   <div class="sep"></div>
   <form id="searchForm" class="bar-search" role="search">
     <span class="bar-search-icon" aria-hidden="true">🔍</span>
@@ -24,6 +25,7 @@
   <button id="prev" data-t="prevSite" data-k="Ctrl+PageUp">‹</button>
   <select id="sites" data-t="selectSite"></select>
   <button id="next" data-t="nextSite" data-k="Ctrl+PageDown">›</button>
+  <button id="newTab" class="icon-btn" data-t="tabNew" data-k="Ctrl+T">＋</button>
   <button id="library" class="icon-btn" data-t="library" data-k="Ctrl+L">📚</button>
   <button id="savePage" class="icon-btn" data-t="savePage" data-k="Ctrl+S">🔖</button>
   <button id="pip" class="icon-btn" data-t="pip" data-k="Ctrl+Shift+P">⧉</button>
@@ -48,6 +50,7 @@
   <div class="spin" id="spin"></div>
   <button id="gear" class="icon-btn" data-t="settings" data-k="Ctrl+,">⚙</button>
 </div>
+<div id="tabStrip" class="tab-strip" role="tablist" hidden></div>
 <script src="scripts/shared.js"></script>
 <script src="scripts/toolbar.js"></script>
 </body>

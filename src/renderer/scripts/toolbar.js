@@ -10,6 +10,9 @@ const groupName = (id) => T['group_' + id] || id;
 $('prev').addEventListener('click', () => api.siteStep(-1));
 $('next').addEventListener('click', () => api.siteStep(1));
 $('fav').addEventListener('click', () => api.toggleFavorite());
+$('newTab').addEventListener('click', () => api.tabNew());
+// A page opened from the search results: back to them (results, filters and scroll kept)
+$('toResults').addEventListener('click', () => api.togglePanel('search', true));
 $('gear').addEventListener('click', () => api.openSettings());
 // Always-visible search box: Enter searches every site and opens the results screen
 $('searchForm').addEventListener('submit', (e) => {
@@ -138,6 +141,9 @@ function applyI18n(p) {
   });
   document.querySelectorAll('[data-t-placeholder]').forEach((el) => { el.placeholder = T[el.dataset.tPlaceholder]; });
   $('nextGo').textContent = T.playNow;
+  $('toResults').textContent = '↩ ' + T.backToResults;
+  $('newTab').title = T.tabNew + ' (Ctrl+T)\n' + T.tabNewHint;
+  tabsKey = null;
   renderList(); renderFavs();
 }
 
@@ -147,9 +153,49 @@ const ready = Promise.all([api.sites(), api.i18n()]).then(([list, p]) => {
 api.onI18n((p) => ready.then(() => applyI18n(p)));
 // Settings changed which sites are enabled
 api.onSitesChanged(() => api.sites().then((list) => { siteList = list; renderList(); renderFavs(); }));
+// Tab strip under the toolbar: shown while there is more than one tab (the main process
+// leaves room for it). Middle click or × closes a tab.
+let tabsKey = null;
+function renderTabs(tabs) {
+  const key = JSON.stringify(tabs);
+  if (key === tabsKey) return;
+  tabsKey = key;
+  const box = $('tabStrip');
+  box.hidden = !tabs.length;
+  document.body.classList.toggle('has-tabs', tabs.length > 0);
+  box.innerHTML = '';
+  tabs.forEach((tab) => {
+    const b = document.createElement('div');
+    b.className = 'site-tab' + (tab.active ? ' active' : '') + (tab.loading ? ' loading' : '');
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', tab.active);
+    b.title = tab.title + '\n' + tab.site;
+    const name = document.createElement('span');
+    name.className = 'site-tab-name';
+    name.textContent = tab.title;
+    const close = document.createElement('button');
+    close.className = 'site-tab-close';
+    close.textContent = '✕';
+    close.title = T.tabClose + ' (Ctrl+W)';
+    close.addEventListener('click', (e) => { e.stopPropagation(); api.tabClose(tab.id); });
+    b.append(name, close);
+    b.addEventListener('click', () => api.tabSwitch(tab.id));
+    b.addEventListener('auxclick', (e) => { if (e.button === 1) api.tabClose(tab.id); });
+    b.addEventListener('mousedown', (e) => { if (e.button === 1) e.preventDefault(); });
+    box.appendChild(b);
+  });
+  const add = document.createElement('button');
+  add.className = 'site-tab-new';
+  add.textContent = '＋';
+  add.title = T.tabNew + ' (Ctrl+T)\n' + T.tabNewHint;
+  add.addEventListener('click', () => api.tabNew());
+  box.appendChild(add);
+}
+
 let favKey = null;
 api.onState((st) => ready.then(() => {
   document.body.classList.toggle('mini-mode', !!st.mini);
+  renderTabs(st.mini ? [] : st.tabs || []);
   cur = st.current;
   const key = st.favorites.join(',');
   if (key !== favKey) { favKey = key; favs = st.favorites; renderList(); renderFavs(); }
@@ -164,6 +210,7 @@ api.onState((st) => ready.then(() => {
   $('searchForm').classList.toggle('on', st.panel === 'search');
   $('library').classList.toggle('on', st.panel === 'library');
   $('savePage').disabled = !!st.panel;
+  $('toResults').hidden = !st.fromSearch || !!st.panel;
   $('plist').hidden = !st.playlist;
   if (st.playlist) $('plName').textContent = st.playlist.name + ' · ' + (st.playlist.index + 1) + '/' + st.playlist.length;
 }));
