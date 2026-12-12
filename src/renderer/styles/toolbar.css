@@ -20,10 +20,12 @@
   .tabs { flex: 1 1 0; min-width: 0; mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
   select option:disabled { color: var(--text-faint); }
   .plist { flex-shrink: 1; min-width: 0; }
+  /* The site counter gives way before anything overflows (fonts are wider on Windows) */
+  .count { flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 }
 [dir=rtl] .bar .tabs { mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent); }
 @media (max-width: 1250px) { .count, .bar .hint { display: none; } }
-@media (max-width: 1050px) { .bar .sep, .bar .nav #home { display: none; } }
+@media (max-width: 1050px) { .bar .sep, .bar .nav #home, .bar #newTab { display: none; } }
 .nav button { font-size: 16px; padding: 0 8px; }
 [dir=rtl] .nav { transform: scaleX(-1); }
 .sep { width: 1px; height: 22px; background: var(--border); margin: 0 4px; }
