@@ -34,13 +34,16 @@ Electron alapú; Linuxon, Windowson és macOS-en fut. A webhelylista a [fmhy.net
 | 🛡️ **Védelem a felugró ablakok és hirdetések ellen** | Az új ablakok/felugró ablakok, az idegen oldalakra történő átirányítások és a hirdetési/követő kérések blokkolva vannak. |
 | 🎞️ **Felfedezés** | Felkapott, népszerű, új és legjobbra értékelt filmek és sorozatok a TMDB-ből, valamint ajánlások a megnézettek alapján. |
 | 🔎 **Keresés minden webhelyen** | Egy filmet vagy sorozatot egyszerre több száz webhelyen keres; az eredmények oldalanként vagy cím szerint összevonva jelennek meg, év-, típus- és műfajszűrőkkel. |
-| 📍 **Hol nézhető** | Válasszon egy TMDB-találatot, és élőben láthatja, mely oldalakon érhető el az adott film, a más változatokat és folytatásokat is beleértve. |
+| 📍 **Hol nézhető** | Válasszon egy TMDB-találatot, és élőben láthatja, mely oldalakon érhető el az adott film, a más változatokat és folytatásokat is beleértve, valamint azokat a hivatalos streamingszolgáltatásokat, amelyek az Ön országában kínálják. |
 | ⌨️ **Parancspaletta** | A `Ctrl+P` néhány betű begépelésével megtalál bármely webhelyet, mentett filmet, lejátszási listát, előzménybejegyzést, profilt vagy parancsot. |
 | ⏯️ **Folytatás ott, ahol abbahagyta** | Minden megnézett film/epizód rögzítésre kerül, a videó pozíciója 5 másodpercenként mentődik, és az oldal újbóli megnyitásakor visszaáll. |
 | 📚 **Könyvtár** | Megnézem később lista, különböző oldalakról származó elemeket tartalmazó lejátszási listák, a követett sorozatok, megtekintési előzmények és megtekintési statisztika. |
+| 📥 **Watchlist importálása** | Hozza át a watchlistjét a Letterboxdról, az IMDb-ről vagy a Traktról (CSV), és derítse ki minden címről, hol nézhető. |
+| 🔔 **Új epizódok** | A követett sorozatokat a TMDB-n ellenőrzi; az új epizódot megjelöli a könyvtárban, és értesítéssel jelzi. |
 | 💬 **Feliratok** | Töltsön be egy helyi feliratfájlt, vagy keressen az OpenSubtitles-ön (saját kulccsal), és jelenítse meg bármely webhely videóján. |
 | ⏩ **Intrók átugrása** | Rákattint a webhely saját „Intro átugrása” gombjára; a `Ctrl+.` kézzel 85 másodpercet ugrik előre. |
-| ✕ **Felugró ablakok bezárása** | Bezárja a webhely magától megnyíló felugró ablakait (üdvözlés, Discord, új domain…). |
+| ✕ **Felugró ablakok bezárása** | Bezárja a webhely magától megnyíló felugró ablakait (üdvözlés, Discord, új domain…); a `Ctrl+Shift+X` bármely mást is bezár. |
+| 🎹 **Médiabillentyűk** | A billentyűzet vagy a headset lejátszás/szünet, következő és előző gombja vezérli a videót, akkor is, ha az alkalmazás a háttérben fut. |
 | ⏭️ **Következő rész automatikusan** | Egy epizód vége felé a következő egy 10 másodperces visszaszámlálás után elindul. |
 | 🌙 **Elalvási időzítő** | A videó szüneteltetése (vagy kilépés) 15–120 perc után, vagy amikor az aktuális videó véget ér. |
 | ⭐ **Kedvencek** | Kedvenc webhelyek megnyitása egyetlen billentyűvel: `Ctrl+1…9`. |
@@ -138,6 +141,7 @@ Az alkalmazás menüje rejtett, de minden billentyűparancsa működik. macOS-en
 | `Ctrl + Shift + M` | Minilejátszó |
 | `Ctrl + Shift + S` | Elalvási időzítő |
 | `Ctrl + Shift + U` | Feliratok |
+| `Ctrl + Shift + X` | Az elöl lévő felugró ablak bezárása |
 
 ### Videólejátszó
 
@@ -151,6 +155,8 @@ Ezek akkor működnek, amikor a webhely van fókuszban, az oldal fő videóján 
 | `Ctrl + \` | Normál sebesség |
 | `Ctrl + Space` | Lejátszás / szünet |
 | `Ctrl + .` | 85 másodperc átugrása (intro) |
+
+A billentyűzet és a headset médiabillentyűi is működnek, akkor is, ha az AllStreams a háttérben fut (amíg az oldalon van videó): **lejátszás/szünet**, **következő** (a lejátszási lista következő eleme, egyébként az oldal következő epizódja) és **előző** (a lejátszási lista előző eleme, egyébként 10 másodperc vissza).
 
 ### Ablakok
 
@@ -189,7 +195,7 @@ Ezek akkor működnek, amikor a webhely van fókuszban, az oldal fő videóján 
 - **Engedélyek:** csak a teljes képernyő és az egérmutató zárolása engedélyezett; az értesítések, a helymeghatározás, a kamera stb. elutasításra kerülnek.
 
 ### Keresés több webhelyen
-- Először a kedvencekben keres, majd sorban az összes többi engedélyezett webhelyen.
+- Először a kedvencekben keres, majd az összes többi engedélyezett webhelyen, elöl azokkal, amelyek ezen a számítógépen a legjobban működnek: milyen gyakran válaszolt egy webhely, volt-e találata és milyen gyorsan, a korábbi keresésekből tanulva (a legutóbbiak számítanak a legtöbbet). Vigye az egeret egy webhely neve fölé a számai megtekintéséhez.
 - Az egyszerre keresett webhelyek száma állítható (1–12, alapértelmezés: 6).
 - A keresendő csoportok a keresési képernyőn választhatók ki.
 - Az eredmények megjeleníthetők **oldal szerint** vagy **cím szerint összevonva**.
@@ -197,6 +203,7 @@ Ezek akkor működnek, amikor a webhely van fókuszban, az oldal fő videóján 
 - A keresés bármikor leállítható.
 - **Szűrők:** az évtartomány a TMDB-találatokra és azokra a webhelyes találatokra vonatkozik, amelyek címében szerepel évszám (az évszám nélküli találatok láthatók maradnak); a típus (film / sorozat) és a műfaj a TMDB-találatokat szűri.
 - **Hol nézhető:** kattintson egy TMDB-találatra az adott filmet kínáló webhelyek listájához, amely a keresés közben élőben frissül. Elöl a pontos egyezések (azonos cím, év ± 1), azon belül a kedvencek; utánuk a más évek (remake-ek, „más év” címkével) és a folytatások (a film címével kezdődő cím, „kapcsolódó” címkével).
+- **Hivatalos szolgáltatások:** a „Hol nézhető” nézet azokat a streamingszolgáltatásokat is felsorolja, amelyek az Ön országában kínálják a címet (előfizetés, ingyenes, reklámokkal, kölcsönzés, vásárlás), TMDB-hivatkozással. Az adatok a JustWatch-tól származnak a TMDB-n keresztül; az ország a rendszer területi beállításából jön. Saját TMDB-kulcs szükséges hozzá; a beállításokban kikapcsolható.
 - Bármely eredmény a menüjéből hozzáadható a Megnézem később listához vagy egy lejátszási listához.
 
 ### Felfedezés
@@ -205,6 +212,7 @@ Ezek akkor működnek, amikor a webhely van fókuszban, az oldal fő videóján 
 
 ### Sorozatok
 - Az epizódoldalakat felismeri (S02E05, „2. évad 5. rész”...), és a sorozat megjelenik a Könyvtár → Sorozatok alatt az utoljára megnézett epizóddal és a következőre mutató hivatkozással.
+- **Új epizódok:** TMDB-kulccsal a követett sorozatokat naponta néhányszor ellenőrzi. Ha az Ön által elértnél újabb epizód került adásba, a Könyvtár → Sorozatok alatt „Új” címkét kap, és egyszer értesítés jelenik meg. A beállításokban kikapcsolható.
 
 ### Feliratok
 - `Ctrl+Shift+U` vagy 💬: töltsön be egy helyi `.srt` / `.vtt` fájlt, vagy keressen az [OpenSubtitles](https://www.opensubtitles.com/consumers) oldalon saját API-kulccsal, és jelenítse meg az oldal videóján, akár iframe-en belül is. Az időzítés eltolható.
@@ -229,6 +237,7 @@ Ezek akkor működnek, amikor a webhely van fókuszban, az oldal fő videóján 
 - **Megnézem később:** mentett elemek.
 - **Előzmények:** minden meglátogatott tartalomoldal.
 - **Lejátszási listák:** bármely webhely elemei; létrehozás, átnevezés, törlés, átrendezés húzással. Lejátszási listából való lejátszás közben billentyűparancsokkal ugorhat az előző/következő elemre.
+- **Watchlist:** importálja a Letterboxd-, IMDb- vagy Trakt-watchlistje CSV-exportját (a cím és az év oszlopát olvassa be, a duplikátumokat kihagyja). Egy címre kattintva a „Hol nézhető” nézetben az összes webhelyen rákereshet.
 
 ### Webhelyek
 - **480+ webhely** csoportosítva: filmek és sorozatok, anime, rajzfilmek, ázsiai drámák, élő TV, élő sport, sportismétlések, klasszikusok, filmarchívumok, független filmek, közös nézés és még sok más.
@@ -248,7 +257,8 @@ Ezek akkor működnek, amikor a webhely van fókuszban, az oldal fő videóján 
 - **Minilejátszó:** az ablak a képernyő egyik sarkába zsugorodik és felül marad; a visszaállításhoz nyomja meg újra.
 - **Billentyűzetes vezérlés:** ugrás, hangerő, sebesség és lejátszás/szünet a fő videóhoz (lásd [Videólejátszó](#videólejátszó)).
 - **Intrók átugrása:** a webhely saját „Intro átugrása” (összefoglaló, stáblista) gombjára automatikusan rákattint; a `Ctrl+.` kézzel 85 másodpercet ugrik előre. A beállításokban kikapcsolható.
-- **Felugró ablakok bezárása:** a webhely által magától megnyitott ablakokat (üdvözlés, Discord / Telegram, új domain, reklámblokkoló-figyelmeztetések) a saját bezáró gombjukkal zárja be; az Ön által megnyitott ablakokhoz, a lejátszóhoz és a keresőmezőkhöz nem nyúl, kifelé vezető linkre soha nem kattint. A beállításokban kikapcsolható.
+- **Felugró ablakok bezárása:** a webhely által magától megnyitott ablakokat (üdvözlés, Discord / Telegram, új domain, reklámblokkoló-figyelmeztetések) a saját bezáró gombjukkal zárja be; az Ön által megnyitott ablakokhoz, a lejátszóhoz és a keresőmezőkhöz nem nyúl, kifelé vezető linkre soha nem kattint. A beállításokban kikapcsolható. A `Ctrl+Shift+X` (a parancspalettán is) kézzel bezárja az elöl lévő felugró ablakot, azt is, amelyhez az automatikus ellenőrzés nem nyúl; ha a bezáró gombja nem csinál semmit, elrejti.
+- **Médiabillentyűk:** lejátszás/szünet, következő és előző a billentyűzeten vagy a headseten (lásd [Videólejátszó](#videólejátszó)).
 - **Következő rész automatikusan:** 15 másodperccel a vége előtt az oldalon és a lejátszó keretein belül „következő epizód” hivatkozást keres; ezt egy 10 másodperces visszaszámlálás után követi, amely megszakítható vagy átugorható („Lejátszás most”). A beállításokban kikapcsolható.
 - **Elalvási időzítő:** 15, 30, 45, 60, 90 vagy 120 perc, vagy „Amikor ez a videó véget ér”; a „+10 perc” meghosszabbítja. Egy perccel előtte értesítés érkezik. Lejártakor a videó szünetel és kilép a teljes képernyőből, vagy az alkalmazás bezárul (beállítás). A következő rész automatikus lejátszása szünetel, amíg az időzítő a videó végére vár, és a lejárta után 5 percig.
 
@@ -291,6 +301,15 @@ macOS-en Homebrew-val:
 brew install --cask tanaydin/allstreams/allstreams
 ```
 
+Windowson Scoop-pal vagy wingettel:
+
+```powershell
+scoop bucket add allstreams https://github.com/tanaydin/scoop-allstreams
+scoop install allstreams
+
+winget install tanaydin.AllStreams
+```
+
 Linux AppImage:
 
 ```bash
@@ -313,7 +332,7 @@ A macOS-alkalmazás még nincs hitelesítve (notarizálva): ha a macOS azt jelzi
 
 ## Fejlesztés és buildelés
 
-Követelmények: Node.js 20+ és npm.
+Követelmények: Node.js 20+ és npm. Pull request küldése előtt olvassa el a [CONTRIBUTING.md](../CONTRIBUTING.md) fájlt.
 
 ```bash
 npm install          # install dependencies
@@ -336,7 +355,7 @@ npm run test:e2e     # end-to-end smoke test in Electron, network blocked, tempo
 
 Kijelző nélküli Linuxon a végponttól végpontig tartó tesztet így futtassa: `xvfb-run -a npm run test:e2e`.
 
-A GitHub Actions (`.github/workflows/build.yml`) mindkét tesztcsomagot lefuttatja, majd Linux-, Windows- és macOS-csomagokat készít. A `main` ágra történő push kiadást tesz közzé, ha a `package.json` fájlban szereplő verzióhoz még nincs `v<version>` címke (kiadáshoz emelje a verziószámot); egy `v*` címke push-olása szintén kiadást tesz közzé. A kiadási megjegyzések a „Release x.y.z” commit üzenetéből és az előző címke óta készült commitokból állnak össze (`scripts/release-notes.sh`), utána pedig a Homebrew tap is frissül.
+A GitHub Actions (`.github/workflows/build.yml`) mindkét tesztcsomagot lefuttatja, majd Linux-, Windows- és macOS-csomagokat készít. A `main` ágra történő push kiadást tesz közzé, ha a `package.json` fájlban szereplő verzióhoz még nincs `v<version>` címke (kiadáshoz emelje a verziószámot); egy `v*` címke push-olása szintén kiadást tesz közzé. A kiadási megjegyzések a „Release x.y.z” commit üzenetéből és az előző címke óta készült commitokból állnak össze (`scripts/release-notes.sh`), utána pedig a Homebrew tap, a Scoop bucket és a winget is frissül ([packaging/README.md](../packaging/README.md)).
 
 A `.github/workflows/sites.yml` futtatja a heti webhelylista-ellenőrzést (`node scripts/site-report.js`; a `--apply` kapcsolóval a lista helyben szerkeszthető). A macOS-aláírás és -hitelesítés az Apple-titkok beállítása után indul el: lásd [macos-signing.md](macos-signing.md).
 
@@ -379,7 +398,8 @@ Az alapértelmezett profil magát a mappát használja; a többi profil a `profi
 - **Ország:** a rendszer régióbeállításából (például `HU`), nem az IP-címből; a használati eseményekkel és hibajelentésekkel együtt küldjük, filmcímekkel soha.
 - A **hibajelentések** ugyanazzal a hozzájárulással kerülnek elküldésre: a nem kezelt hibák és az összeomlott folyamatok `app_error` eseményként mennek el a hiba típusával, a fájlútvonalaktól, címektől, e-mail-címektől és azonosítóktól megtisztított első sorával, azzal, hogy az alkalmazás kódjában hol történt, valamint a verzióval és a platformmal. Ugyanaz a hiba futásonként egyszer kerül elküldésre, futásonként legfeljebb 10.
 - Az analitikai kérések saját munkamenetet használnak, elkülönítve a webhelyeket védő hirdetésblokkolótól.
-- URL-eket és keresett szöveget **soha** nem küld. A keresési előzmények soha nem kerülnek lemezre; a megtekintési előzmények és a statisztika ezen a számítógépen maradnak, és a beállításokban kikapcsolhatók.
+- **TMDB** (csak saját kulccsal): a keresett szöveg, a követett sorozatok neve (az új epizódok kereséséhez) és a megtekintett cím (a hivatalos szolgáltatásokhoz) a TMDB-hez kerül, mint bármely TMDB-alkalmazásnál.
+- URL-eket és keresett szöveget **soha** nem küld az analitikának. A keresési előzmények soha nem kerülnek lemezre; a megtekintési előzmények és a statisztika ezen a számítógépen maradnak, és a beállításokban kikapcsolhatók.
 
 ---
 

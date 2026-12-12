@@ -11,6 +11,7 @@ const { settings, STARTUP_MODES } = settingsStore;
 // Keep only known values, without duplicates
 const onlyValid = (list, valid) => [...new Set(list.filter((v) => valid.has(v)))];
 
+let tmdbTimer = null; // a key typed in: check new episodes once typing stops
 function setSetting(key, value) {
   switch (key) {
     case 'language':
@@ -52,6 +53,12 @@ function setSetting(key, value) {
     case 'tmdbKey':
       if (typeof value !== 'string') return;
       settings.tmdbKey = value.trim().slice(0, 400);
+      clearTimeout(tmdbTimer);
+      if (settings.tmdbKey) tmdbTimer = setTimeout(() => bus.emit('settings-tmdb'), 3000);
+      break;
+    case 'newEpisodeAlerts':
+      settings.newEpisodeAlerts = !!value;
+      if (value) bus.emit('settings-tmdb');
       break;
     case 'analytics':
       settings.analytics = !!value;
@@ -74,6 +81,9 @@ function setSetting(key, value) {
       break;
     case 'autoNext':
       settings.autoNext = !!value;
+      break;
+    case 'legalProviders':
+      settings.legalProviders = !!value;
       break;
     case 'checkUpdates':
       settings.checkUpdates = !!value;

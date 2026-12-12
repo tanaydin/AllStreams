@@ -34,13 +34,16 @@ Zbudowana na Electron; działa w systemach Linux, Windows i macOS. Lista witryn 
 | 🛡️ **Ochrona przed wyskakującymi oknami i reklamami** | Nowe okna/wyskakujące okna, przekierowania do obcych witryn oraz żądania reklam i trackerów są blokowane. |
 | 🎞️ **Odkrywaj** | Filmy i seriale na czasie, popularne, nowe i najwyżej oceniane z TMDB oraz propozycje na podstawie tego, co oglądałeś. |
 | 🔎 **Wyszukiwanie we wszystkich witrynach** | Wyszukuje film lub serial na setkach witryn jednocześnie; wyniki są pokazywane według witryny lub łączone według tytułu, z filtrami roku, typu i gatunku. |
-| 📍 **Gdzie obejrzeć** | Wybierz dopasowanie z TMDB i zobacz na żywo, które witryny mają ten film, łącznie z innymi wersjami i kontynuacjami. |
+| 📍 **Gdzie obejrzeć** | Wybierz dopasowanie z TMDB i zobacz na żywo, które witryny mają ten film, łącznie z innymi wersjami i kontynuacjami, a także oficjalne serwisy streamingowe, które oferują go w Twoim kraju. |
 | ⌨️ **Paleta poleceń** | `Ctrl+P` znajduje dowolną witrynę, zapisany film, playlistę, wpis historii, profil lub polecenie po wpisaniu kilku liter. |
 | ⏯️ **Kontynuuj tam, gdzie skończyłeś** | Każdy obejrzany film/odcinek jest zapisywany, pozycja wideo jest zapamiętywana co 5 sekund i przywracana po ponownym otwarciu strony. |
 | 📚 **Biblioteka** | Lista Do obejrzenia później, playlisty z pozycjami z różnych witryn, obserwowane seriale, historia oglądania i statystyki oglądania. |
+| 📥 **Import watchlisty** | Przenieś swoją watchlistę z Letterboxd, IMDb lub Trakt (CSV) i sprawdź, gdzie obejrzeć każdy tytuł. |
+| 🔔 **Nowe odcinki** | Obserwowane seriale są sprawdzane w TMDB; nowy odcinek zostaje oznaczony w bibliotece i ogłoszony powiadomieniem. |
 | 💬 **Napisy** | Wczytaj lokalny plik z napisami lub wyszukaj je w OpenSubtitles (z własnym kluczem) i wyświetl na wideo dowolnej witryny. |
 | ⏩ **Pomijanie czołówek** | Klika przycisk „Pomiń czołówkę” samej witryny; `Ctrl+.` ręcznie przewija o 85 sekund. |
-| ✕ **Zamykanie wyskakujących okien** | Zamyka wyskakujące okna strony, które otwierają się same (powitanie, Discord, nowa domena…). |
+| ✕ **Zamykanie wyskakujących okien** | Zamyka wyskakujące okna strony, które otwierają się same (powitanie, Discord, nowa domena…); `Ctrl+Shift+X` zamyka każde inne. |
+| 🎹 **Klawisze multimedialne** | Klawisze odtwórz/wstrzymaj, następny i poprzedni na klawiaturze lub w słuchawkach sterują wideo, nawet gdy aplikacja działa w tle. |
 | ⏭️ **Automatycznie następny odcinek** | Pod koniec odcinka następny zaczyna się po 10-sekundowym odliczaniu. |
 | 🌙 **Wyłącznik czasowy** | Wstrzymuje wideo (lub zamyka aplikację) po 15–120 minutach lub po zakończeniu bieżącego filmu. |
 | ⭐ **Ulubione** | Otwieraj ulubione witryny jednym klawiszem: `Ctrl+1…9`. |
@@ -138,6 +141,7 @@ Menu aplikacji jest ukryte, ale wszystkie jego skróty działają. W macOS używ
 | `Ctrl + Shift + M` | Miniodtwarzacz |
 | `Ctrl + Shift + S` | Wyłącznik czasowy |
 | `Ctrl + Shift + U` | Napisy |
+| `Ctrl + Shift + X` | Zamknij wyskakujące okno na wierzchu |
 
 ### Odtwarzacz wideo
 
@@ -151,6 +155,8 @@ Działają, gdy witryna ma fokus, na głównym wideo strony (nawet w iframe):
 | `Ctrl + \` | Normalna prędkość |
 | `Ctrl + Space` | Odtwórz / wstrzymaj |
 | `Ctrl + .` | Pomiń 85 sekund (czołówka) |
+
+Działają też klawisze multimedialne klawiatury i słuchawek, nawet gdy AllStreams jest w tle (o ile strona ma wideo): **odtwórz/wstrzymaj**, **następny** (następna pozycja playlisty, w przeciwnym razie następny odcinek na stronie) i **poprzedni** (poprzednia pozycja playlisty, w przeciwnym razie 10 sekund wstecz).
 
 ### Okna
 
@@ -189,7 +195,7 @@ Działają, gdy witryna ma fokus, na głównym wideo strony (nawet w iframe):
 - **Uprawnienia:** dozwolone są tylko pełny ekran i blokada wskaźnika; powiadomienia, geolokalizacja, kamera itd. są odrzucane.
 
 ### Wyszukiwanie w wielu witrynach
-- Najpierw przeszukiwane są ulubione, a potem kolejno wszystkie inne włączone witryny.
+- Najpierw przeszukiwane są ulubione, a potem wszystkie inne włączone witryny, zaczynając od tych, które na tym komputerze działają najlepiej: jak często witryna odpowiadała, czy miała wyniki i jak szybko, na podstawie wcześniejszych wyszukiwań (najnowsze liczą się najbardziej). Najedź na nazwę witryny, aby zobaczyć jej liczby.
 - Liczbę witryn przeszukiwanych jednocześnie można ustawić (1–12, domyślnie 6).
 - Na ekranie wyszukiwania można wybrać grupy do przeszukania.
 - Wyniki mogą być pokazywane **według witryny** lub **łączone według tytułu**.
@@ -197,6 +203,7 @@ Działają, gdy witryna ma fokus, na głównym wideo strony (nawet w iframe):
 - Wyszukiwanie można zatrzymać w dowolnym momencie.
 - **Filtry:** zakres lat dotyczy dopasowań z TMDB i wyników z witryn, których tytuł zawiera rok (wyniki bez roku pozostają widoczne); typ (film / serial) i gatunek filtrują dopasowania z TMDB.
 - **Gdzie obejrzeć:** kliknij dopasowanie z TMDB, aby wyświetlić witryny, które mają ten film, aktualizowane na żywo podczas wyszukiwania. Najpierw dokładne dopasowania (ten sam tytuł, rok ± 1), z ulubionymi na początku; potem inne lata (remaki, oznaczone „inny rok”) i kontynuacje (tytuł zaczynający się od tytułu filmu, oznaczone „powiązane”).
+- **Oficjalne serwisy:** widok „Gdzie obejrzeć” pokazuje też serwisy streamingowe, które oferują tytuł w Twoim kraju (abonament, za darmo, z reklamami, wypożyczenie, zakup), z linkiem do TMDB. Dane pochodzą z JustWatch przez TMDB; kraj jest brany z ustawienia regionu w systemie. Wymaga własnego klucza TMDB; można wyłączyć w ustawieniach.
 - Każdy wynik można dodać z jego menu do listy Do obejrzenia później lub do playlisty.
 
 ### Odkrywaj
@@ -205,6 +212,7 @@ Działają, gdy witryna ma fokus, na głównym wideo strony (nawet w iframe):
 
 ### Seriale
 - Strony odcinków są rozpoznawane (S02E05, „sezon 2 odcinek 5”...), a serial pojawia się w Biblioteka → Seriale z ostatnio obejrzanym odcinkiem i linkiem do następnego.
+- **Nowe odcinki:** z kluczem TMDB obserwowane seriale są sprawdzane kilka razy dziennie. Gdy wyemitowano odcinek nowszy niż ten, do którego doszedłeś, zostaje oznaczony jako „Nowy” w Biblioteka → Seriale, a powiadomienie pojawia się jeden raz. Można wyłączyć w ustawieniach.
 
 ### Napisy
 - `Ctrl+Shift+U` lub 💬: wczytaj lokalny plik `.srt` / `.vtt` albo wyszukaj w [OpenSubtitles](https://www.opensubtitles.com/consumers) z własnym kluczem API i wyświetl napisy na wideo strony, nawet w iframe. Synchronizację czasu można przesunąć.
@@ -229,6 +237,7 @@ Działają, gdy witryna ma fokus, na głównym wideo strony (nawet w iframe):
 - **Do obejrzenia później:** zapisane pozycje.
 - **Historia:** każda odwiedzona strona z treścią.
 - **Playlisty:** pozycje z dowolnej witryny; tworzenie, zmiana nazwy, usuwanie, zmiana kolejności przeciąganiem. Podczas odtwarzania z playlisty skróty przenoszą do poprzedniej/następnej pozycji.
+- **Watchlista:** zaimportuj eksport CSV swojej watchlisty z Letterboxd, IMDb lub Trakt (odczytywane są kolumny tytułu i roku, duplikaty są pomijane). Kliknij tytuł, aby wyszukać go na wszystkich witrynach w widoku „Gdzie obejrzeć”.
 
 ### Witryny
 - **Ponad 480 witryn** pogrupowanych jako filmy i seriale, anime, kreskówki, dramy azjatyckie, telewizja na żywo, sport na żywo, powtórki sportowe, klasyka, archiwa filmowe, kino niezależne, wspólne oglądanie i inne.
@@ -248,7 +257,8 @@ Działają, gdy witryna ma fokus, na głównym wideo strony (nawet w iframe):
 - **Miniodtwarzacz:** okno zmniejsza się do rogu ekranu i pozostaje na wierzchu; naciśnij ponownie, aby przywrócić.
 - **Sterowanie klawiaturą:** przewijanie, głośność, prędkość i odtwarzanie/wstrzymanie głównego wideo (zobacz [Odtwarzacz wideo](#odtwarzacz-wideo)).
 - **Pomijanie czołówek:** przycisk „Pomiń czołówkę” (streszczenie, napisy końcowe) samej witryny jest klikany automatycznie; `Ctrl+.` ręcznie przewija o 85 sekund. Można to wyłączyć w ustawieniach.
-- **Zamykanie wyskakujących okien:** okna, które strona otwiera sama (powitanie, Discord / Telegram, nowa domena, komunikaty o blokerze reklam), są zamykane ich własnym przyciskiem zamknięcia; okna otwarte przez Ciebie, odtwarzacz i pola wyszukiwania pozostają nietknięte, a linki prowadzące na zewnątrz nigdy nie są klikane. Można wyłączyć w ustawieniach.
+- **Zamykanie wyskakujących okien:** okna, które strona otwiera sama (powitanie, Discord / Telegram, nowa domena, komunikaty o blokerze reklam), są zamykane ich własnym przyciskiem zamknięcia; okna otwarte przez Ciebie, odtwarzacz i pola wyszukiwania pozostają nietknięte, a linki prowadzące na zewnątrz nigdy nie są klikane. Można wyłączyć w ustawieniach. `Ctrl+Shift+X` (także w palecie poleceń) ręcznie zamyka wyskakujące okno na wierzchu, nawet takie, które automatyczne sprawdzanie zostawia w spokoju; jeśli jego przycisk zamknięcia nic nie robi, okno zostaje ukryte.
+- **Klawisze multimedialne:** odtwórz/wstrzymaj, następny i poprzedni na klawiaturze lub w słuchawkach (zobacz [Odtwarzacz wideo](#odtwarzacz-wideo)).
 - **Automatycznie następny odcinek:** 15 sekund przed końcem strona i ramki jej odtwarzacza są przeszukiwane pod kątem linku „następny odcinek”; przejście następuje po 10-sekundowym odliczaniu, które można anulować lub pominąć („Odtwórz teraz”). Można to wyłączyć w ustawieniach.
 - **Wyłącznik czasowy:** 15, 30, 45, 60, 90 lub 120 minut albo „Po zakończeniu tego filmu”; „+10 min” go przedłuża. Powiadomienie pojawia się minutę wcześniej. Po upływie czasu wideo jest wstrzymywane i opuszczany jest pełny ekran albo aplikacja się zamyka (ustawienie). Automatyczny następny odcinek jest wstrzymany, gdy wyłącznik czeka na koniec filmu, oraz przez 5 minut po jego zadziałaniu.
 
@@ -291,6 +301,15 @@ macOS z Homebrew:
 brew install --cask tanaydin/allstreams/allstreams
 ```
 
+Windows ze Scoop lub winget:
+
+```powershell
+scoop bucket add allstreams https://github.com/tanaydin/scoop-allstreams
+scoop install allstreams
+
+winget install tanaydin.AllStreams
+```
+
 Linux AppImage:
 
 ```bash
@@ -313,7 +332,7 @@ Aplikacja dla macOS nie jest jeszcze notaryzowana: jeśli macOS zgłasza, że je
 
 ## Rozwój i budowanie
 
-Wymagania: Node.js 20+ i npm.
+Wymagania: Node.js 20+ i npm. Przed wysłaniem pull requesta przeczytaj [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ```bash
 npm install          # install dependencies
@@ -336,7 +355,7 @@ npm run test:e2e     # end-to-end smoke test in Electron, network blocked, tempo
 
 Na Linuksie bez ekranu uruchom test end-to-end poleceniem `xvfb-run -a npm run test:e2e`.
 
-GitHub Actions (`.github/workflows/build.yml`) uruchamia oba zestawy testów, a następnie buduje pakiety dla Linuksa, Windows i macOS. Push do `main` publikuje wydanie, gdy wersja w `package.json` nie ma jeszcze tagu `v<wersja>` (podnieś wersję, aby wydać); wypchnięcie tagu `v*` również publikuje wydanie. Informacje o wydaniu pochodzą z komunikatu commita „Release x.y.z” i commitów od poprzedniego tagu (`scripts/release-notes.sh`), a następnie aktualizowany jest tap Homebrew.
+GitHub Actions (`.github/workflows/build.yml`) uruchamia oba zestawy testów, a następnie buduje pakiety dla Linuksa, Windows i macOS. Push do `main` publikuje wydanie, gdy wersja w `package.json` nie ma jeszcze tagu `v<wersja>` (podnieś wersję, aby wydać); wypchnięcie tagu `v*` również publikuje wydanie. Informacje o wydaniu pochodzą z komunikatu commita „Release x.y.z” i commitów od poprzedniego tagu (`scripts/release-notes.sh`), a następnie aktualizowane są tap Homebrew, bucket Scoop i winget ([packaging/README.md](../packaging/README.md)).
 
 `.github/workflows/sites.yml` uruchamia cotygodniowe sprawdzanie listy witryn (`node scripts/site-report.js`; dodaj `--apply`, aby edytować listę lokalnie). Podpisywanie i notaryzacja dla macOS zaczną działać po ustawieniu sekretów Apple: zobacz [macos-signing.md](macos-signing.md).
 
@@ -379,7 +398,8 @@ Profil domyślny używa samego folderu; pozostałe profile znajdują się w `pro
 - **Kraj:** pobierany z ustawienia regionu systemu (na przykład `PL`), nie z adresu IP; wysyłany ze zdarzeniami użycia i raportami błędów, nigdy z tytułami filmów.
 - **Raporty błędów** podlegają tej samej zgodzie: nieobsłużone błędy i awarie procesów są wysyłane jako zdarzenia `app_error` z typem błędu, jego pierwszym wierszem oczyszczonym ze ścieżek plików, adresów, adresów e-mail i identyfikatorów, miejscem w kodzie aplikacji, w którym wystąpił, wersją i platformą. Ten sam błąd jest wysyłany raz na uruchomienie, maksymalnie 10 na uruchomienie.
 - Żądania analityczne używają własnej sesji, oddzielnej od blokera reklam chroniącego witryny.
-- Adresy URL i wyszukiwane frazy **nigdy** nie są wysyłane. Historia wyszukiwania nigdy nie jest zapisywana na dysku; historia oglądania i statystyki pozostają na tym komputerze i można je wyłączyć w ustawieniach.
+- **TMDB** (tylko z własnym kluczem): wyszukiwany tekst, nazwy obserwowanych seriali (aby znaleźć nowe odcinki) i oglądany tytuł (dla oficjalnych serwisów) trafiają do TMDB, jak w każdej aplikacji korzystającej z TMDB.
+- Adresy URL i wyszukiwane frazy **nigdy** nie są wysyłane do statystyk. Historia wyszukiwania nigdy nie jest zapisywana na dysku; historia oglądania i statystyki pozostają na tym komputerze i można je wyłączyć w ustawieniach.
 
 ---
 

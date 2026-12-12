@@ -34,13 +34,16 @@ Xây dựng trên Electron; chạy trên Linux, Windows và macOS. Danh sách tr
 | 🛡️ **Chống cửa sổ bật lên và quảng cáo** | Chặn cửa sổ mới/bật lên, chuyển hướng sang trang khác và các yêu cầu quảng cáo/theo dõi. |
 | 🎞️ **Khám phá** | Phim lẻ và phim bộ thịnh hành, phổ biến, mới và được đánh giá cao từ TMDB, cùng các gợi ý dựa trên những gì bạn đã xem. |
 | 🔎 **Tìm trên mọi trang** | Tìm một phim lẻ hoặc phim bộ trên hàng trăm trang cùng lúc; kết quả hiển thị theo từng trang hoặc gộp theo tên phim, kèm bộ lọc năm, loại và thể loại. |
-| 📍 **Xem ở đâu** | Chọn một kết quả khớp từ TMDB và xem trực tiếp những trang nào có phim đó, kể cả các phiên bản khác và phần tiếp theo. |
+| 📍 **Xem ở đâu** | Chọn một kết quả khớp từ TMDB và xem trực tiếp những trang nào có phim đó, kể cả các phiên bản khác và phần tiếp theo, cùng các dịch vụ phát trực tuyến chính thức có phim đó tại quốc gia của bạn. |
 | ⌨️ **Bảng lệnh** | `Ctrl+P` tìm bất kỳ trang, phim đã lưu, danh sách phát, mục lịch sử, hồ sơ hoặc lệnh nào chỉ bằng vài chữ cái. |
 | ⏯️ **Xem tiếp từ chỗ đã dừng** | Mọi phim/tập bạn xem đều được ghi lại, vị trí video được lưu mỗi 5 giây và khôi phục khi mở lại trang. |
 | 📚 **Thư viện** | Danh sách Xem sau, danh sách phát chứa mục từ nhiều trang khác nhau, các phim bộ bạn đang theo dõi, lịch sử xem và thống kê xem. |
+| 📥 **Nhập danh sách muốn xem** | Đưa danh sách muốn xem (watchlist) từ Letterboxd, IMDb hoặc Trakt (CSV) vào và tìm nơi xem từng tựa phim. |
+| 🔔 **Tập mới** | Các phim bộ bạn theo dõi được kiểm tra trên TMDB; tập mới được gắn nhãn trong thư viện và báo cho bạn bằng thông báo. |
 | 💬 **Phụ đề** | Tải tệp phụ đề trên máy hoặc tìm trên OpenSubtitles (bằng khóa của riêng bạn) và hiển thị lên video của bất kỳ trang nào. |
 | ⏩ **Bỏ qua đoạn mở đầu** | Bấm nút "Bỏ qua mở đầu" của chính trang; `Ctrl+.` tua thủ công 85 giây. |
-| ✕ **Đóng cửa sổ bật lên** | Đóng các cửa sổ bật lên tự mở của trang (chào mừng, Discord, tên miền mới…). |
+| ✕ **Đóng cửa sổ bật lên** | Đóng các cửa sổ bật lên tự mở của trang (chào mừng, Discord, tên miền mới…); `Ctrl+Shift+X` đóng mọi cửa sổ khác. |
+| 🎹 **Phím đa phương tiện** | Các phím phát/tạm dừng, tiếp theo và trước đó trên bàn phím hoặc tai nghe điều khiển video, kể cả khi ứng dụng chạy nền. |
 | ⏭️ **Tự động phát tập tiếp theo** | Gần cuối một tập, tập tiếp theo sẽ bắt đầu sau 10 giây đếm ngược. |
 | 🌙 **Hẹn giờ ngủ** | Tạm dừng video (hoặc thoát) sau 15–120 phút hoặc khi video hiện tại kết thúc. |
 | ⭐ **Yêu thích** | Mở trang yêu thích chỉ bằng một phím: `Ctrl+1…9`. |
@@ -138,6 +141,7 @@ Menu ứng dụng bị ẩn nhưng mọi phím tắt của nó vẫn hoạt đ�
 | `Ctrl + Shift + M` | Trình phát mini |
 | `Ctrl + Shift + S` | Hẹn giờ ngủ |
 | `Ctrl + Shift + U` | Phụ đề |
+| `Ctrl + Shift + X` | Đóng cửa sổ bật lên phía trước |
 
 ### Trình phát video
 
@@ -151,6 +155,8 @@ Các phím này hoạt động khi trang đang được chọn, với video chí
 | `Ctrl + \` | Tốc độ bình thường |
 | `Ctrl + Space` | Phát / tạm dừng |
 | `Ctrl + .` | Tua 85 giây (mở đầu) |
+
+Các phím đa phương tiện của bàn phím và tai nghe cũng hoạt động, kể cả khi AllStreams chạy nền (miễn là trang có video): **phát/tạm dừng**, **tiếp theo** (mục tiếp theo trong danh sách phát, nếu không thì tập tiếp theo của trang) và **trước đó** (mục trước trong danh sách phát, nếu không thì lùi 10 giây).
 
 ### Cửa sổ
 
@@ -189,7 +195,7 @@ Các phím này hoạt động khi trang đang được chọn, với video chí
 - **Quyền:** chỉ cho phép toàn màn hình và khóa con trỏ; thông báo, vị trí, camera, v.v. đều bị từ chối.
 
 ### Tìm kiếm trên nhiều trang
-- Tìm trong các trang yêu thích trước, sau đó lần lượt đến mọi trang đang bật khác.
+- Tìm trong các trang yêu thích trước, sau đó đến mọi trang đang bật khác, ưu tiên những trang hoạt động tốt nhất trên máy tính này: mức độ thường xuyên trang phản hồi, có kết quả và nhanh đến đâu, học được từ các lần tìm trước (lần gần đây có trọng số lớn nhất). Di chuột lên tên trang để xem các con số của nó.
 - Có thể điều chỉnh số trang được tìm cùng lúc (1–12, mặc định 6).
 - Có thể chọn nhóm cần tìm trên màn hình tìm kiếm.
 - Kết quả có thể hiển thị **theo trang** hoặc **gộp theo tên phim**.
@@ -197,6 +203,7 @@ Các phím này hoạt động khi trang đang được chọn, với video chí
 - Có thể dừng tìm kiếm bất cứ lúc nào.
 - **Bộ lọc:** khoảng năm áp dụng cho các kết quả khớp từ TMDB và cho kết quả của trang có năm trong tên (kết quả không có năm vẫn hiển thị); loại (phim lẻ / phim bộ) và thể loại lọc các kết quả khớp từ TMDB.
 - **Xem ở đâu:** nhấp vào một kết quả khớp từ TMDB để liệt kê các trang có phim đó, cập nhật trực tiếp trong khi tìm kiếm. Kết quả khớp chính xác (cùng tên, năm ± 1) xếp đầu, trang yêu thích được ưu tiên; sau đó là các năm khác (bản làm lại, gắn nhãn "năm khác") và phần tiếp theo (tên bắt đầu bằng tên phim, gắn nhãn "liên quan").
+- **Dịch vụ chính thức:** chế độ xem "Xem ở đâu" cũng liệt kê các dịch vụ phát trực tuyến có tựa phim đó tại quốc gia của bạn (thuê bao, miễn phí, có quảng cáo, thuê, mua), kèm liên kết đến TMDB. Dữ liệu lấy từ JustWatch thông qua TMDB; quốc gia lấy từ cài đặt khu vực của hệ thống. Cần khóa TMDB của bạn; có thể tắt trong cài đặt.
 - Mọi kết quả đều có thể thêm vào Xem sau hoặc danh sách phát từ menu của nó.
 
 ### Khám phá
@@ -205,6 +212,7 @@ Các phím này hoạt động khi trang đang được chọn, với video chí
 
 ### Phim bộ
 - Các trang tập phim được nhận diện (S02E05, "season 2 episode 5"...) và phim bộ được liệt kê trong Thư viện → Phim bộ kèm tập đã xem gần nhất và liên kết đến tập tiếp theo.
+- **Tập mới:** khi có khóa TMDB, các phim bộ bạn theo dõi được kiểm tra vài lần mỗi ngày. Khi một tập mới hơn tập bạn đã xem tới được phát sóng, tập đó được gắn nhãn "Mới" trong Thư viện → Phim bộ và một thông báo được hiển thị một lần. Có thể tắt trong cài đặt.
 
 ### Phụ đề
 - `Ctrl+Shift+U` hoặc 💬: tải tệp `.srt` / `.vtt` trên máy, hoặc tìm trên [OpenSubtitles](https://www.opensubtitles.com/consumers) bằng khóa API của riêng bạn, rồi hiển thị lên video của trang, kể cả bên trong iframe. Có thể dịch chuyển thời gian.
@@ -229,6 +237,7 @@ Các phím này hoạt động khi trang đang được chọn, với video chí
 - **Xem sau:** các mục đã lưu.
 - **Lịch sử:** mọi trang nội dung đã truy cập.
 - **Danh sách phát:** mục từ bất kỳ trang nào; tạo, đổi tên, xóa, sắp xếp lại bằng kéo thả. Khi phát từ danh sách phát, chuyển đến mục trước/tiếp theo bằng phím tắt.
+- **Danh sách muốn xem:** nhập tệp CSV xuất từ watchlist Letterboxd, IMDb hoặc Trakt của bạn (đọc các cột tên và năm, bỏ qua mục trùng). Nhấp vào một tựa để tìm nó trên mọi trang trong chế độ xem "Xem ở đâu".
 
 ### Các trang
 - **Hơn 480 trang** được nhóm thành phim lẻ và phim bộ, anime, hoạt hình, phim truyền hình châu Á, TV trực tiếp, thể thao trực tiếp, phát lại thể thao, phim kinh điển, kho lưu trữ phim, phim độc lập, xem chung và nhiều hơn nữa.
@@ -248,7 +257,8 @@ Các phím này hoạt động khi trang đang được chọn, với video chí
 - **Trình phát mini:** cửa sổ thu nhỏ về một góc màn hình và luôn nằm trên cùng; nhấn lần nữa để khôi phục.
 - **Điều khiển bằng bàn phím:** tua, âm lượng, tốc độ và phát/tạm dừng cho video chính (xem [Trình phát video](#trình-phát-video)).
 - **Bỏ qua đoạn mở đầu:** nút "Bỏ qua mở đầu" (tóm tắt, đoạn kết) của chính trang được tự động bấm; `Ctrl+.` tua thủ công 85 giây. Có thể tắt trong cài đặt.
-- **Đóng cửa sổ bật lên:** các cửa sổ mà trang tự mở (chào mừng, Discord / Telegram, tên miền mới, thông báo về trình chặn quảng cáo) được đóng bằng chính nút đóng của chúng; cửa sổ do bạn mở, trình phát và ô tìm kiếm không bị động đến, và không bao giờ bấm vào liên kết dẫn ra ngoài. Có thể tắt trong cài đặt.
+- **Đóng cửa sổ bật lên:** các cửa sổ mà trang tự mở (chào mừng, Discord / Telegram, tên miền mới, thông báo về trình chặn quảng cáo) được đóng bằng chính nút đóng của chúng; cửa sổ do bạn mở, trình phát và ô tìm kiếm không bị động đến, và không bao giờ bấm vào liên kết dẫn ra ngoài. Có thể tắt trong cài đặt. `Ctrl+Shift+X` (cũng có trong bảng lệnh) đóng thủ công cửa sổ bật lên phía trước, kể cả cửa sổ mà kiểm tra tự động bỏ qua; nếu nút đóng của nó không có tác dụng, cửa sổ sẽ bị ẩn.
+- **Phím đa phương tiện:** phát/tạm dừng, tiếp theo và trước đó trên bàn phím hoặc tai nghe (xem [Trình phát video](#trình-phát-video)).
 - **Tự động phát tập tiếp theo:** 15 giây trước khi kết thúc, trang và các khung trình phát của nó được tìm liên kết "tập tiếp theo"; liên kết được mở sau 10 giây đếm ngược, có thể hủy hoặc bỏ qua ("Phát ngay"). Có thể tắt trong cài đặt.
 - **Hẹn giờ ngủ:** 15, 30, 45, 60, 90 hoặc 120 phút, hoặc "Khi video này kết thúc"; "+10 phút" để kéo dài. Thông báo xuất hiện một phút trước đó. Khi hết giờ, video tạm dừng và thoát toàn màn hình, hoặc ứng dụng thoát (tùy cài đặt). Tự động phát tập tiếp theo bị tạm giữ khi hẹn giờ đang chờ video kết thúc và trong 5 phút sau khi hẹn giờ kích hoạt.
 
@@ -291,6 +301,15 @@ macOS với Homebrew:
 brew install --cask tanaydin/allstreams/allstreams
 ```
 
+Windows với Scoop hoặc winget:
+
+```powershell
+scoop bucket add allstreams https://github.com/tanaydin/scoop-allstreams
+scoop install allstreams
+
+winget install tanaydin.AllStreams
+```
+
 Linux AppImage:
 
 ```bash
@@ -313,7 +332,7 @@ chmod +x AllStreams-*-linux-x86_64.AppImage
 
 ## Phát triển và đóng gói
 
-Yêu cầu: Node.js 20+ và npm.
+Yêu cầu: Node.js 20+ và npm. Xem [CONTRIBUTING.md](../CONTRIBUTING.md) trước khi gửi pull request.
 
 ```bash
 npm install          # install dependencies
@@ -336,7 +355,7 @@ npm run test:e2e     # end-to-end smoke test in Electron, network blocked, tempo
 
 Trên Linux không có màn hình, hãy chạy kiểm thử đầu cuối bằng `xvfb-run -a npm run test:e2e`.
 
-GitHub Actions (`.github/workflows/build.yml`) chạy cả hai bộ kiểm thử, sau đó dựng gói cho Linux, Windows và macOS. Push lên `main` sẽ phát hành một bản release khi phiên bản trong `package.json` chưa có thẻ `v<phiên bản>` (tăng phiên bản để phát hành); push một thẻ `v*` cũng phát hành một bản. Ghi chú phát hành được lấy từ thông điệp commit "Release x.y.z" và các commit kể từ thẻ trước (`scripts/release-notes.sh`), sau đó Homebrew tap được cập nhật.
+GitHub Actions (`.github/workflows/build.yml`) chạy cả hai bộ kiểm thử, sau đó dựng gói cho Linux, Windows và macOS. Push lên `main` sẽ phát hành một bản release khi phiên bản trong `package.json` chưa có thẻ `v<phiên bản>` (tăng phiên bản để phát hành); push một thẻ `v*` cũng phát hành một bản. Ghi chú phát hành được lấy từ thông điệp commit "Release x.y.z" và các commit kể từ thẻ trước (`scripts/release-notes.sh`), sau đó Homebrew tap, Scoop bucket và winget được cập nhật ([packaging/README.md](../packaging/README.md)).
 
 `.github/workflows/sites.yml` chạy đợt kiểm tra danh sách trang hằng tuần (`node scripts/site-report.js`; thêm `--apply` để sửa danh sách trên máy). Việc ký và notarize ứng dụng macOS sẽ bắt đầu khi các secret của Apple được thiết lập: xem [macos-signing.md](macos-signing.md).
 
@@ -379,7 +398,8 @@ Hồ sơ mặc định dùng chính thư mục này; các hồ sơ khác nằm t
 - **Quốc gia:** lấy từ cài đặt vùng của hệ thống (ví dụ `VN`), không lấy từ địa chỉ IP; được gửi cùng các sự kiện sử dụng và báo cáo lỗi, không bao giờ gửi cùng tên phim.
 - **Báo cáo lỗi** được gửi với cùng sự đồng ý đó: các lỗi không được xử lý và các tiến trình bị sập được gửi dưới dạng sự kiện `app_error` kèm loại lỗi, dòng đầu tiên của lỗi đã được xóa đường dẫn tệp, địa chỉ, địa chỉ e-mail và ID, vị trí xảy ra trong mã của ứng dụng, phiên bản và nền tảng. Cùng một lỗi chỉ được gửi một lần mỗi lần chạy, tối đa 10 lỗi mỗi lần chạy.
 - Các yêu cầu thống kê dùng phiên riêng, tách biệt với trình chặn quảng cáo bảo vệ các trang.
-- URL và nội dung tìm kiếm **không bao giờ** được gửi. Lịch sử tìm kiếm không bao giờ được ghi xuống đĩa; lịch sử xem và thống kê chỉ nằm trên máy tính này và có thể tắt trong phần cài đặt.
+- **TMDB** (chỉ khi dùng khóa của riêng bạn): nội dung tìm kiếm, tên các phim bộ bạn theo dõi (để tìm tập mới) và tựa phim đang xem (cho dịch vụ chính thức) được gửi đến TMDB, như với mọi ứng dụng TMDB.
+- URL và nội dung tìm kiếm **không bao giờ** được gửi đến phần thống kê. Lịch sử tìm kiếm không bao giờ được ghi xuống đĩa; lịch sử xem và thống kê chỉ nằm trên máy tính này và có thể tắt trong phần cài đặt.
 
 ---
 

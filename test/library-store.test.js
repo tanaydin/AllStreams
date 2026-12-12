@@ -54,5 +54,14 @@ test('data survives a reload', (t) => {
 test('a broken file starts empty instead of crashing', (t) => {
   const file = path.join(tempDir(t), 'library.json');
   fs.writeFileSync(file, '{not json');
-  assert.deepEqual(createLibrary(file).get(), { saved: [], playlists: [] });
+  assert.deepEqual(createLibrary(file).get(), { saved: [], playlists: [], watchlist: [] });
+});
+
+test('watchlist: imported titles are added once and can be removed', (t) => {
+  const lib = createLibrary(path.join(tempDir(t), 'library.json'));
+  assert.equal(lib.addWatchlist([{ title: 'Heat', year: '1995', type: 'movie' }, { title: 'Dark', year: '2017', type: 'tv' }]), 2);
+  assert.equal(lib.addWatchlist([{ title: 'heat', year: '1995' }, { title: 'Heat', year: '1986' }]), 1);
+  assert.equal(lib.get().watchlist.length, 3);
+  lib.removeWatchlist(lib.get().watchlist[0].id);
+  assert.deepEqual(lib.get().watchlist.map((x) => x.title + x.year), ['Dark2017', 'Heat1986']);
 });

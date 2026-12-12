@@ -6,7 +6,7 @@ const analytics = require('../analytics');
 
 const MAX_HISTORY = 80;
 
-function registerPalette({ ui, nav, historyStore, library, profiles, dialogs, sitesFeature, player, search, sleep }) {
+function registerPalette({ ui, nav, historyStore, library, profiles, dialogs, sitesFeature, player, search, sleep, popups }) {
   // id -> function, rebuilt with every item list
   let actions = new Map();
 
@@ -24,6 +24,7 @@ function registerPalette({ ui, nav, historyStore, library, profiles, dialogs, si
     cmd('pip', '⧉', () => player.pip(), 'Ctrl+Shift+P');
     cmd('subtitles', '💬', () => dialogs.openSubtitles(), 'Ctrl+Shift+U');
     cmd('miniPlayer', '▣', () => player.toggleMini(), 'Ctrl+Shift+M');
+    cmd('closePopup', '✕', () => popups.closeNow(), 'Ctrl+Shift+X');
     cmd('reload', '⟳', () => nav.command('reload'), 'F5');
     cmd('settings', '⚙', () => dialogs.openSettings(), 'Ctrl+,');
     cmd('about', 'ℹ', () => dialogs.openAbout(), 'F1');

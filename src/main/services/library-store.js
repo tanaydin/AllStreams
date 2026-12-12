@@ -1,5 +1,6 @@
-// User library: a "watch later" list plus named playlists.
+// User library: a "watch later" list, named playlists and a watchlist of titles.
 // Items can come from any site: { title, url, site, img, addedAt }.
+// Watchlist entries have no site yet: { id, title, year, type, addedAt } (imported from CSV).
 // Everything is persisted to a single JSON file.
 
 const fs = require('fs');
@@ -8,11 +9,12 @@ const crypto = require('crypto');
 const MAX_TITLE = 200;
 
 function createLibrary(file) {
-  let data = { saved: [], playlists: [] };
+  let data = { saved: [], playlists: [], watchlist: [] };
   try {
     const d = JSON.parse(fs.readFileSync(file, 'utf8'));
     if (Array.isArray(d.saved)) data.saved = d.saved;
     if (Array.isArray(d.playlists)) data.playlists = d.playlists;
+    if (Array.isArray(d.watchlist)) data.watchlist = d.watchlist;
   } catch { /* first run */ }
 
   const save = () => {
@@ -102,6 +104,24 @@ function createLibrary(file) {
       if (!p || from < 0 || to < 0 || from >= p.items.length || to >= p.items.length) return;
       const [it] = p.items.splice(from, 1);
       p.items.splice(to, 0, it);
+      save();
+    },
+    // Titles from an imported watchlist; returns how many were new
+    addWatchlist(items) {
+      const key = (x) => x.title.toLowerCase() + '|' + (x.year || '');
+      const have = new Set(data.watchlist.map(key));
+      let n = 0;
+      for (const it of items) {
+        if (have.has(key(it))) continue;
+        have.add(key(it));
+        data.watchlist.push({ id: crypto.randomUUID(), title: it.title, year: it.year || '', type: it.type || '', addedAt: Date.now() });
+        n++;
+      }
+      if (n) save();
+      return n;
+    },
+    removeWatchlist(id) {
+      data.watchlist = data.watchlist.filter((x) => x.id !== id);
       save();
     },
     playlist,

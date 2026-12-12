@@ -152,6 +152,18 @@ app.whenReady().then(async () => {
     };
     const flat = (items) => items.flatMap((it) => [it, ...(it.submenu ? flat(it.submenu.items) : [])]);
     check('menu: check for updates', flat(Menu.getApplicationMenu().items).some((it) => it.label === 'Check for updates…'));
+    // Ctrl+Shift+X closes the pop-up the automatic check left open (its × does nothing: hidden)
+    findItem(Menu.getApplicationMenu().items, 'CmdOrCtrl+Shift+X').click();
+    await wait(1500);
+    const forced = await site.executeJavaScript("(() => { const el = document.getElementById('search'); return !el || getComputedStyle(el).display === 'none'; })()");
+    check('Ctrl+Shift+X closes the remaining pop-up', forced === true);
+    // …but a fixed player layer (an iframe, no close button) is not a pop-up
+    await site.loadFile(path.join(__dirname, 'fixtures', 'player.html'));
+    await wait(500);
+    findItem(Menu.getApplicationMenu().items, 'CmdOrCtrl+Shift+X').click();
+    await wait(1500);
+    const player = await site.executeJavaScript("getComputedStyle(document.getElementById('theater')).display");
+    check('Ctrl+Shift+X leaves a fixed player layer alone', player === 'block', player);
     findItem(Menu.getApplicationMenu().items, 'CmdOrCtrl+P').click();
     await wait(800);
     const pal = page('palette');

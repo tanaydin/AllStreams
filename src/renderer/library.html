@@ -11,6 +11,7 @@
   <button class="lib-nav" data-list="continue">⏯ <span data-t="continueWatching"></span> <span class="lib-count" id="continueCount"></span></button>
   <button class="lib-nav" data-list="saved">🔖 <span data-t="savedFilms"></span> <span class="lib-count" id="savedCount"></span></button>
   <button class="lib-nav" data-list="history">🕘 <span data-t="history"></span> <span class="lib-count" id="historyCount"></span></button>
+  <button class="lib-nav" data-list="watchlist">🎬 <span data-t="watchlist"></span> <span class="lib-count" id="watchlistCount"></span></button>
   <button class="lib-nav" data-list="series">📺 <span data-t="series"></span> <span class="lib-count" id="seriesCount"></span></button>
   <button class="lib-nav" data-list="discover">🧭 <span data-t="discover"></span></button>
   <button class="lib-nav" data-list="stats">📊 <span data-t="stats"></span></button>
@@ -32,11 +33,16 @@
     <button id="delete" class="btn-secondary" data-t="deletePlaylist" hidden></button>
     <button id="clearHistory" class="btn-secondary" data-t="clearHistory" hidden></button>
     <button id="clearStats" class="btn-secondary" data-t="clearStats" hidden></button>
+    <button id="importWatchlist" class="btn-secondary" hidden>⤓ <span data-t="watchlistImport"></span></button>
   </header>
   <p id="empty" class="empty" data-t="libraryEmpty" hidden></p>
   <div id="grid" class="result-grid"></div>
   <div id="stats" class="stats" hidden></div>
   <div id="series" class="series-list" hidden></div>
+  <div id="watchlist" hidden>
+    <p class="desc" data-t="watchlistDesc"></p>
+    <div id="watchlistItems" class="where-list watchlist-list"></div>
+  </div>
   <section id="discover" class="discover" hidden>
     <div class="scope discover-controls">
       <span id="discoverTabs" class="scope-chips"></span>

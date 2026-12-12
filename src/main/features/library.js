@@ -4,10 +4,13 @@ const path = require('path');
 const { app, ipcMain, Menu, BrowserWindow, dialog } = require('electron');
 const analytics = require('../analytics');
 const playlistFile = require('../services/playlist-file');
+const { parseWatchlist } = require('../services/watchlist-file');
 const bus = require('../bus');
 const { t } = require('../i18n');
 const { dataFile } = require('../store');
 const { sites, siteOfItem } = require('../catalog');
+const { settings } = require('../settings');
+const { newEpisode } = require('../services/new-episodes');
 const { createLibrary } = require('../services/library-store');
 const { nextEpisodeUrl } = require('../services/episodes');
 
@@ -17,7 +20,7 @@ function registerLibrary({ ui, nav, historyStore, statsStore, seriesStore }) {
   let activePlaylist = null; // { id, index } while playing from a playlist
 
   // Series: add the guessed address of the next episode
-  const seriesList = () => seriesStore.list().map((s) => ({ ...s, nextUrl: nextEpisodeUrl(s.url) }));
+  const seriesList = () => seriesStore.list().map((s) => ({ ...s, nextUrl: nextEpisodeUrl(s.url), newEpisode: settings.newEpisodeAlerts === false ? null : newEpisode(s) }));
   const payload = () => ({ ...library.get(), history: historyStore.list(), series: seriesList(), currentUrl: wc.getURL() });
   const broadcast = () => { ui.toPanels('library', payload()); bus.emit('state'); };
   bus.on('library', broadcast);
@@ -130,6 +133,30 @@ function registerLibrary({ ui, nav, historyStore, statsStore, seriesStore }) {
     return { ok: true, id, name, count: parsed.items.length - parsed.pending, pending: parsed.pending, skipped: parsed.skipped };
   });
 
+  // ---------- Watchlists from Letterboxd, IMDb or Trakt (CSV) ----------
+  ipcMain.handle('watchlist-import', async (e) => {
+    const owner = BrowserWindow.fromWebContents(e.sender) || win;
+    const r = await dialog.showOpenDialog(owner, { title: t('watchlistImport'), properties: ['openFile'], filters: [{ name: 'CSV', extensions: ['csv'] }] });
+    if (r.canceled || !r.filePaths.length) return { ok: false };
+    let items;
+    try {
+      if (fs.statSync(r.filePaths[0]).size > 5 * 1024 * 1024) throw new Error('invalid');
+      items = parseWatchlist(fs.readFileSync(r.filePaths[0], 'utf8'));
+    } catch {
+      await dialog.showMessageBox(owner, { type: 'error', message: t('watchlistInvalid') });
+      return { ok: false };
+    }
+    const added = library.addWatchlist(items);
+    analytics.track('watchlist_import', { items: items.length, added });
+    broadcast();
+    return { ok: true, count: items.length, added };
+  });
+  // A watchlist title: search every site for it ("where to watch")
+  ipcMain.on('watchlist-open', (_e, id) => {
+    const it = library.get().watchlist.find((x) => x.id === id);
+    if (it) bus.emit('open-film', { title: it.title, year: it.year, type: it.type || 'movie' });
+  });
+
   ipcMain.handle('library-get', () => payload());
   ipcMain.handle('stats-get', () => statsStore.summary());
   ipcMain.on('stats-clear', () => { statsStore.clear(); broadcast(); });
@@ -148,6 +175,7 @@ function registerLibrary({ ui, nav, historyStore, statsStore, seriesStore }) {
       case 'removeHistory': historyStore.remove(String(a.url)); break;
       case 'clearHistory': historyStore.clear(); break;
       case 'removeSeries': seriesStore.remove(String(a.key)); break;
+      case 'removeWatchlist': library.removeWatchlist(String(a.id)); break;
       case 'retryPending': {
         const n = retryPending(a.id);
         ui.toPanel('library', 'toast', n ? t('playlistResolved').replace('{n}', n) : t('playlistStillPending'));

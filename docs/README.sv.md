@@ -34,13 +34,16 @@ Byggd på Electron; körs på Linux, Windows och macOS. Sajtlistan är sammanst�
 | 🛡️ **Skydd mot popup-fönster och annonser** | Nya fönster/popup-fönster, omdirigeringar till främmande sajter och annons-/spårningsförfrågningar blockeras. |
 | 🎞️ **Upptäck** | Trendande, populära, nya och högst betygsatta filmer och serier från TMDB, plus förslag utifrån det du har tittat på. |
 | 🔎 **Sök på alla sajter** | Söker efter en film eller serie på hundratals sajter samtidigt; resultaten visas per sajt eller sammanslagna per titel, med filter för år, typ och genre. |
-| 📍 **Var kan jag se den** | Välj en TMDB-träff och se live vilka sajter som har filmen, inklusive andra versioner och uppföljare. |
+| 📍 **Var kan jag se den** | Välj en TMDB-träff och se live vilka sajter som har filmen, inklusive andra versioner och uppföljare, plus de officiella streamingtjänsterna som har den i ditt land. |
 | ⌨️ **Kommandopalett** | `Ctrl+P` hittar valfri sajt, sparad film, spellista, historikpost, profil eller kommando när du skriver några bokstäver. |
 | ⏯️ **Fortsätt där du slutade** | Varje film/avsnitt du tittar på registreras, videopositionen sparas var 5:e sekund och återställs när sidan öppnas igen. |
 | 📚 **Bibliotek** | Titta senare-lista, spellistor med objekt från olika sajter, serierna du följer, tittarhistorik och tittarstatistik. |
+| 📥 **Importera watchlist** | Hämta din watchlist från Letterboxd, IMDb eller Trakt (CSV) och hitta var du kan se varje titel. |
+| 🔔 **Nya avsnitt** | Serierna du följer kontrolleras på TMDB; ett nytt avsnitt märks i biblioteket och meddelas med en avisering. |
 | 💬 **Undertexter** | Läs in en lokal undertextfil eller sök på OpenSubtitles (med din egen nyckel) och visa den över videon på vilken sajt som helst. |
 | ⏩ **Hoppa över intron** | Klickar på sajtens egen "Hoppa över intro"-knapp; `Ctrl+.` hoppar 85 sekunder för hand. |
-| ✕ **Stäng popupfönster** | Stänger webbplatsens popupfönster som öppnas av sig själva (välkommen, Discord, ny domän…). |
+| ✕ **Stäng popupfönster** | Stänger webbplatsens popupfönster som öppnas av sig själva (välkommen, Discord, ny domän…); `Ctrl+Shift+X` stänger alla andra. |
+| 🎹 **Medieknappar** | Knapparna spela/pausa, nästa och föregående på tangentbordet eller headsetet styr videon, även när appen är i bakgrunden. |
 | ⏭️ **Spela nästa avsnitt automatiskt** | Nära slutet av ett avsnitt startar nästa efter en nedräkning på 10 sekunder. |
 | 🌙 **Insomningstimer** | Pausa videon (eller avsluta) efter 15–120 minuter eller när den aktuella videon slutar. |
 | ⭐ **Favoriter** | Öppna favoritsajter med en enda tangent: `Ctrl+1…9`. |
@@ -138,6 +141,7 @@ Programmenyn är dold, men alla dess kortkommandon fungerar. På macOS används 
 | `Ctrl + Shift + M` | Minispelare |
 | `Ctrl + Shift + S` | Insomningstimer |
 | `Ctrl + Shift + U` | Undertexter |
+| `Ctrl + Shift + X` | Stäng det främsta popupfönstret |
 
 ### Videospelare
 
@@ -151,6 +155,8 @@ Dessa fungerar när sajten har fokus, på sidans huvudvideo (även inuti en ifra
 | `Ctrl + \` | Normal hastighet |
 | `Ctrl + Space` | Spela / pausa |
 | `Ctrl + .` | Hoppa 85 sekunder (intro) |
+
+Även tangentbordets och headsetets medieknappar fungerar, också när AllStreams är i bakgrunden (så länge sidan har en video): **spela/pausa**, **nästa** (nästa objekt i spellistan, annars sidans nästa avsnitt) och **föregående** (föregående objekt i spellistan, annars 10 sekunder bakåt).
 
 ### Fönster
 
@@ -189,7 +195,7 @@ Dessa fungerar när sajten har fokus, på sidans huvudvideo (även inuti en ifra
 - **Behörigheter:** endast helskärm och pekarlåsning tillåts; aviseringar, geolokalisering, kamera m.m. nekas.
 
 ### Sökning på flera sajter
-- Favoriter söks först, sedan alla andra aktiverade sajter i tur och ordning.
+- Favoriter söks först, sedan alla andra aktiverade sajter, de som fungerar bäst på den här datorn först: hur ofta en sajt svarade, hade resultat och hur snabbt, inlärt från tidigare sökningar (de senaste väger tyngst). Håll muspekaren över en sajts namn för att se dess siffror.
 - Antalet sajter som söks samtidigt är justerbart (1–12, standard 6).
 - Vilka grupper som ska sökas kan väljas på sökskärmen.
 - Resultaten kan visas **per sajt** eller **sammanslagna per titel**.
@@ -197,6 +203,7 @@ Dessa fungerar när sajten har fokus, på sidans huvudvideo (även inuti en ifra
 - En sökning kan stoppas när som helst.
 - **Filter:** ett årsintervall gäller TMDB-träffar och sajtresultat vars titel innehåller ett år (resultat utan år förblir synliga); typ (film / serie) och genre filtrerar TMDB-träffarna.
 - **Var kan jag se den:** klicka på en TMDB-träff för att lista sajterna som har filmen, uppdaterat live medan sökningen pågår. Exakta träffar (samma titel, år ± 1) kommer först, favoriter före; sedan andra år (nyinspelningar, märkta "annat år") och uppföljare (titel som börjar med filmens titel, märkta "relaterad").
+- **Officiella tjänster:** vyn "Var kan jag se den" listar också streamingtjänsterna som har titeln i ditt land (prenumeration, gratis, med reklam, hyra, köpa), med en länk till TMDB. Datan kommer från JustWatch via TMDB; landet hämtas från systemets regioninställning. Kräver din TMDB-nyckel; kan stängas av i inställningarna.
 - Varje resultat kan läggas till i Titta senare eller en spellista via dess meny.
 
 ### Upptäck
@@ -205,6 +212,7 @@ Dessa fungerar när sajten har fokus, på sidans huvudvideo (även inuti en ifra
 
 ### Serier
 - Avsnittssidor känns igen (S02E05, "säsong 2 avsnitt 5"...) och serien listas under Bibliotek → Serier med det senast sedda avsnittet och en länk till nästa.
+- **Nya avsnitt:** med en TMDB-nyckel kontrolleras serierna du följer några gånger om dagen. När ett nyare avsnitt än det du har kommit till har sänts märks det "Nytt" under Bibliotek → Serier och en avisering visas en gång. Kan stängas av i inställningarna.
 
 ### Undertexter
 - `Ctrl+Shift+U` eller 💬: läs in en lokal `.srt`- / `.vtt`-fil, eller sök på [OpenSubtitles](https://www.opensubtitles.com/consumers) med din egen API-nyckel, och visa den över sidans video, även inuti en iframe. Tidsinställningen kan förskjutas.
@@ -229,6 +237,7 @@ Dessa fungerar när sajten har fokus, på sidans huvudvideo (även inuti en ifra
 - **Titta senare:** sparade objekt.
 - **Historik:** varje besökt innehållssida.
 - **Spellistor:** objekt från valfri sajt; skapa, byt namn, ta bort, ändra ordning med dra och släpp. Vid uppspelning från en spellista hoppar du till föregående/nästa objekt med kortkommandon.
+- **Watchlist:** importera CSV-exporten av din watchlist från Letterboxd, IMDb eller Trakt (kolumnerna för titel och år läses, dubbletter hoppas över). Klicka på en titel för att söka efter den på alla sajter i vyn "Var kan jag se den".
 
 ### Sajter
 - **480+ sajter** grupperade som filmer och serier, anime, tecknat, asiatiska dramer, live-tv, livesport, sportrepriser, klassiker, filmarkiv, indie, tittarfester med mera.
@@ -248,7 +257,8 @@ Dessa fungerar när sajten har fokus, på sidans huvudvideo (även inuti en ifra
 - **Minispelare:** fönstret krymper till ett hörn av skärmen och ligger överst; tryck igen för att återställa.
 - **Tangentbordskontroller:** spolning, volym, hastighet och spela/pausa för huvudvideon (se [Videospelare](#videospelare)).
 - **Hoppa över intron:** sajtens egen "Hoppa över intro"-knapp (sammanfattning, eftertexter) klickas automatiskt; `Ctrl+.` hoppar 85 sekunder för hand. Kan stängas av i inställningarna.
-- **Stäng popupfönster:** popupfönster som en webbplats öppnar av sig själv (välkommen, Discord / Telegram, ny domän, meddelanden om annonsblockerare) stängs med sin egen stängknapp; fönster du öppnar själv, spelaren och sökrutor lämnas orörda, och länkar som leder bort klickas aldrig. Kan stängas av i inställningarna.
+- **Stäng popupfönster:** popupfönster som en webbplats öppnar av sig själv (välkommen, Discord / Telegram, ny domän, meddelanden om annonsblockerare) stängs med sin egen stängknapp; fönster du öppnar själv, spelaren och sökrutor lämnas orörda, och länkar som leder bort klickas aldrig. Kan stängas av i inställningarna. `Ctrl+Shift+X` (även i kommandopaletten) stänger det främsta popupfönstret för hand, även ett som den automatiska kontrollen lämnar orört; om dess stängknapp inte gör något döljs det.
+- **Medieknappar:** spela/pausa, nästa och föregående på tangentbordet eller headsetet (se [Videospelare](#videospelare)).
 - **Spela nästa avsnitt automatiskt:** 15 sekunder före slutet söks sidan och dess spelarramar igenom efter en länk till "nästa avsnitt"; den följs efter en nedräkning på 10 sekunder som kan avbrytas eller hoppas över ("Spela nu"). Kan stängas av i inställningarna.
 - **Insomningstimer:** 15, 30, 45, 60, 90 eller 120 minuter, eller "När den här videon slutar"; "+10 min" förlänger den. En avisering kommer en minut innan. När den löper ut pausas videon och helskärmsläget lämnas, eller så avslutas appen (inställning). Automatisk uppspelning av nästa avsnitt hålls tillbaka medan timern väntar på att videon ska ta slut och i 5 minuter efter att den har löst ut.
 
@@ -291,6 +301,15 @@ macOS med Homebrew:
 brew install --cask tanaydin/allstreams/allstreams
 ```
 
+Windows med Scoop eller winget:
+
+```powershell
+scoop bucket add allstreams https://github.com/tanaydin/scoop-allstreams
+scoop install allstreams
+
+winget install tanaydin.AllStreams
+```
+
 Linux AppImage:
 
 ```bash
@@ -313,7 +332,7 @@ macOS-appen är ännu inte notariserad: om macOS säger att den är skadad, kör
 
 ## Utveckling och bygge
 
-Krav: Node.js 20+ och npm.
+Krav: Node.js 20+ och npm. Läs [CONTRIBUTING.md](../CONTRIBUTING.md) innan du skickar en pull request.
 
 ```bash
 npm install          # install dependencies
@@ -336,7 +355,7 @@ npm run test:e2e     # end-to-end smoke test in Electron, network blocked, tempo
 
 På Linux utan skärm kör du end-to-end-testet med `xvfb-run -a npm run test:e2e`.
 
-GitHub Actions (`.github/workflows/build.yml`) kör båda testsviterna och bygger sedan paket för Linux, Windows och macOS. En push till `main` publicerar en release när versionen i `package.json` ännu saknar taggen `v<version>` (höj versionen för att släppa); en pushad `v*`-tagg publicerar också en. Versionsinformationen hämtas från commit-meddelandet "Release x.y.z" och commitarna sedan föregående tagg (`scripts/release-notes.sh`), och Homebrew-tappen uppdateras efteråt.
+GitHub Actions (`.github/workflows/build.yml`) kör båda testsviterna och bygger sedan paket för Linux, Windows och macOS. En push till `main` publicerar en release när versionen i `package.json` ännu saknar taggen `v<version>` (höj versionen för att släppa); en pushad `v*`-tagg publicerar också en. Versionsinformationen hämtas från commit-meddelandet "Release x.y.z" och commitarna sedan föregående tagg (`scripts/release-notes.sh`), och Homebrew-tappen, Scoop-bucketen och winget uppdateras efteråt ([packaging/README.md](../packaging/README.md)).
 
 `.github/workflows/sites.yml` kör veckokontrollen av sajtlistan (`node scripts/site-report.js`; lägg till `--apply` för att redigera listan lokalt). Signering och notarisering för macOS startar när Apple-hemligheterna har angetts: se [macos-signing.md](macos-signing.md).
 
@@ -379,7 +398,8 @@ Standardprofilen använder själva mappen; andra profiler finns i `profiles/<id>
 - **Land:** hämtas från systemets regioninställning (till exempel `SE`), inte från IP-adressen; skickas med användningshändelserna och felrapporterna, aldrig med filmtitlar.
 - **Felrapporter** omfattas av samma samtycke: ohanterade fel och processer som kraschat skickas som `app_error`-händelser med feltypen, dess första rad rensad från filsökvägar, adresser, e-postadresser och id:n, var i appens kod det hände, versionen och plattformen. Samma fel skickas en gång per körning, högst 10 per körning.
 - Statistikförfrågningarna använder en egen session, skild från annonsblockeraren som skyddar sajterna.
-- URL:er och söktext skickas **aldrig**. Sökhistoriken skrivs aldrig till disk; tittarhistorik och statistik stannar på den här datorn och kan stängas av i inställningarna.
+- **TMDB** (bara med din egen nyckel): söktext, namnen på serierna du följer (för att hitta nya avsnitt) och titeln som visas (för officiella tjänster) går till TMDB, som med vilken TMDB-app som helst.
+- URL:er och söktext skickas **aldrig** till statistiken. Sökhistoriken skrivs aldrig till disk; tittarhistorik och statistik stannar på den här datorn och kan stängas av i inställningarna.
 
 ---
 

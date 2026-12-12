@@ -34,13 +34,16 @@ Construit pe Electron; rulează pe Linux, Windows și macOS. Lista de site-uri e
 | 🛡️ **Protecție împotriva pop-up-urilor și reclamelor** | Ferestrele noi/pop-up-urile, redirecționările către site-uri străine și cererile de reclame/trackere sunt blocate. |
 | 🎞️ **Descoperă** | Filme și seriale în tendințe, populare, noi și cele mai apreciate din TMDB, plus sugestii pe baza a ceea ce ai vizionat. |
 | 🔎 **Căutare pe toate site-urile** | Caută un film sau un serial pe sute de site-uri deodată; rezultatele sunt afișate pe site sau grupate după titlu, cu filtre de an, tip și gen. |
-| 📍 **Unde se poate viziona** | Alege o potrivire TMDB și vezi în timp real ce site-uri au filmul, inclusiv alte versiuni și continuări. |
+| 📍 **Unde se poate viziona** | Alege o potrivire TMDB și vezi în timp real ce site-uri au filmul, inclusiv alte versiuni și continuări, plus serviciile oficiale de streaming care îl oferă în țara ta. |
 | ⌨️ **Paletă de comenzi** | `Ctrl+P` găsește orice site, film salvat, playlist, intrare din istoric, profil sau comandă tastând câteva litere. |
 | ⏯️ **Continuă de unde ai rămas** | Fiecare film/episod vizionat este înregistrat, poziția video este salvată la fiecare 5 secunde și restaurată când pagina se redeschide. |
 | 📚 **Bibliotecă** | Lista De vizionat mai târziu, playlisturi cu elemente de pe site-uri diferite, serialele pe care le urmărești, istoricul vizionărilor și statisticile de vizionare. |
+| 📥 **Import watchlist** | Adu-ți watchlistul din Letterboxd, IMDb sau Trakt (CSV) și află unde poți viziona fiecare titlu. |
+| 🔔 **Episoade noi** | Serialele pe care le urmărești sunt verificate pe TMDB; un episod nou este marcat în bibliotecă și anunțat printr-o notificare. |
 | 💬 **Subtitrări** | Încarcă un fișier de subtitrare local sau caută pe OpenSubtitles (cu propria cheie) și afișează-l peste videoclipul oricărui site. |
 | ⏩ **Sari peste intro** | Apasă butonul „Sari peste intro” al site-ului; `Ctrl+.` sare manual 85 de secunde. |
-| ✕ **Închiderea ferestrelor pop-up** | Închide ferestrele pop-up ale site-ului care se deschid singure (bun venit, Discord, domeniu nou…). |
+| ✕ **Închiderea ferestrelor pop-up** | Închide ferestrele pop-up ale site-ului care se deschid singure (bun venit, Discord, domeniu nou…); `Ctrl+Shift+X` o închide pe oricare alta. |
+| 🎹 **Taste media** | Tastele redare/pauză, următorul și anteriorul de pe tastatură sau căști controlează videoclipul, chiar și cu aplicația în fundal. |
 | ⏭️ **Episodul următor automat** | Aproape de finalul unui episod, următorul pornește după o numărătoare inversă de 10 secunde. |
 | 🌙 **Temporizator de oprire** | Pune videoclipul pe pauză (sau închide aplicația) după 15–120 de minute sau când se termină videoclipul curent. |
 | ⭐ **Favorite** | Deschide site-urile favorite cu o singură tastă: `Ctrl+1…9`. |
@@ -138,6 +141,7 @@ Meniul aplicației este ascuns, dar toate comenzile sale rapide funcționează. 
 | `Ctrl + Shift + M` | Mini player |
 | `Ctrl + Shift + S` | Temporizator de oprire |
 | `Ctrl + Shift + U` | Subtitrări |
+| `Ctrl + Shift + X` | Închide fereastra pop-up din față |
 
 ### Player video
 
@@ -151,6 +155,8 @@ Acestea funcționează cât timp site-ul are focusul, pe videoclipul principal a
 | `Ctrl + \` | Viteză normală |
 | `Ctrl + Space` | Redare / pauză |
 | `Ctrl + .` | Sari 85 de secunde (intro) |
+
+Funcționează și tastele media ale tastaturii și căștilor, chiar și când AllStreams este în fundal (cât timp pagina are un videoclip): **redare/pauză**, **următorul** (următorul element din playlist, altfel următorul episod al paginii) și **anteriorul** (elementul anterior din playlist, altfel 10 secunde înapoi).
 
 ### Ferestre
 
@@ -189,7 +195,7 @@ Acestea funcționează cât timp site-ul are focusul, pe videoclipul principal a
 - **Permisiuni:** sunt permise doar ecranul complet și blocarea cursorului; notificările, geolocalizarea, camera etc. sunt refuzate.
 
 ### Căutare pe mai multe site-uri
-- Favoritele sunt căutate primele, apoi toate celelalte site-uri activate, în ordine.
+- Favoritele sunt căutate primele, apoi toate celelalte site-uri activate, începând cu cele care funcționează cel mai bine pe acest computer: cât de des a răspuns un site, dacă a avut rezultate și cât de repede, învățat din căutările anterioare (cele recente contează cel mai mult). Ține cursorul pe numele unui site pentru a-i vedea cifrele.
 - Numărul de site-uri căutate simultan este reglabil (1–12, implicit 6).
 - Grupurile de căutat pot fi alese din ecranul de căutare.
 - Rezultatele pot fi afișate **după site** sau **grupate după titlu**.
@@ -197,6 +203,7 @@ Acestea funcționează cât timp site-ul are focusul, pe videoclipul principal a
 - O căutare poate fi oprită oricând.
 - **Filtre:** intervalul de ani se aplică potrivirilor TMDB și rezultatelor de pe site-uri al căror titlu conține un an (rezultatele fără an rămân vizibile); tipul (film / serial) și genul filtrează potrivirile TMDB.
 - **Unde se poate viziona:** dă clic pe o potrivire TMDB pentru a lista site-urile care au acel film, actualizate în timp real în timp ce căutarea rulează. Potrivirile exacte (același titlu, anul ± 1) vin primele, cu favoritele înainte; apoi alți ani (refaceri, etichetate „alt an”) și continuările (titlul începe cu titlul filmului, etichetate „înrudit”).
+- **Servicii oficiale:** vizualizarea „Unde se poate viziona” listează și serviciile de streaming care oferă titlul în țara ta (abonament, gratuit, cu reclame, închiriere, cumpărare), cu un link către TMDB. Datele vin de la JustWatch prin TMDB; țara provine din setarea de regiune a sistemului. Necesită propria cheie TMDB; se poate dezactiva din setări.
 - Orice rezultat poate fi adăugat din meniul său la De vizionat mai târziu sau într-un playlist.
 
 ### Descoperă
@@ -205,6 +212,7 @@ Acestea funcționează cât timp site-ul are focusul, pe videoclipul principal a
 
 ### Seriale
 - Paginile de episoade sunt recunoscute (S02E05, „sezonul 2 episodul 5”...), iar serialul apare în Bibliotecă → Seriale cu ultimul episod vizionat și un link către următorul.
+- **Episoade noi:** cu o cheie TMDB, serialele pe care le urmărești sunt verificate de câteva ori pe zi. Când a fost difuzat un episod mai nou decât cel la care ai ajuns, este etichetat „Nou” în Bibliotecă → Seriale și se afișează o singură dată o notificare. Se poate dezactiva din setări.
 
 ### Subtitrări
 - `Ctrl+Shift+U` sau 💬: încarcă un fișier local `.srt` / `.vtt` sau caută pe [OpenSubtitles](https://www.opensubtitles.com/consumers) cu propria cheie API și afișează subtitrarea peste videoclipul paginii, chiar și într-un iframe. Sincronizarea în timp poate fi decalată.
@@ -229,6 +237,7 @@ Acestea funcționează cât timp site-ul are focusul, pe videoclipul principal a
 - **De vizionat mai târziu:** elemente salvate.
 - **Istoric:** fiecare pagină de conținut vizitată.
 - **Playlisturi:** elemente de pe orice site; creează, redenumește, șterge, reordonează prin glisare și plasare. În timpul redării dintr-un playlist, treci la elementul anterior/următor cu comenzi rapide.
+- **Watchlist:** importă exportul CSV al watchlistului tău din Letterboxd, IMDb sau Trakt (se citesc coloanele titlu și an, duplicatele sunt omise). Dă clic pe un titlu pentru a-l căuta pe toate site-urile în vizualizarea „Unde se poate viziona”.
 
 ### Site-uri
 - **Peste 480 de site-uri** grupate în filme și seriale, anime, desene animate, drame asiatice, TV live, sport live, reluări sportive, clasice, arhive de filme, indie, vizionări în grup și altele.
@@ -248,7 +257,8 @@ Acestea funcționează cât timp site-ul are focusul, pe videoclipul principal a
 - **Mini player:** fereastra se micșorează într-un colț al ecranului și rămâne deasupra; apasă din nou pentru a o restaura.
 - **Controale de la tastatură:** derulare, volum, viteză și redare/pauză pentru videoclipul principal (vezi [Player video](#player-video)).
 - **Sari peste intro:** butonul „Sari peste intro” (rezumat, generic) al site-ului este apăsat automat; `Ctrl+.` sare manual 85 de secunde. Poate fi dezactivat din setări.
-- **Închiderea ferestrelor pop-up:** ferestrele pe care un site le deschide singur (bun venit, Discord / Telegram, domeniu nou, avertismente despre blocarea reclamelor) sunt închise cu propriul buton de închidere; cele deschise de tine, playerul și casetele de căutare nu sunt atinse, iar linkurile spre exterior nu sunt apăsate niciodată. Se poate dezactiva din setări.
+- **Închiderea ferestrelor pop-up:** ferestrele pe care un site le deschide singur (bun venit, Discord / Telegram, domeniu nou, avertismente despre blocarea reclamelor) sunt închise cu propriul buton de închidere; cele deschise de tine, playerul și casetele de căutare nu sunt atinse, iar linkurile spre exterior nu sunt apăsate niciodată. Se poate dezactiva din setări. `Ctrl+Shift+X` (și din paleta de comenzi) închide manual fereastra pop-up din față, chiar și pe una pe care verificarea automată o lasă în pace; dacă butonul ei de închidere nu face nimic, este ascunsă.
+- **Taste media:** redare/pauză, următorul și anteriorul pe tastatură sau căști (vezi [Player video](#player-video)).
 - **Episodul următor automat:** cu 15 secunde înainte de final, pagina și cadrele playerului sunt căutate pentru un link „episodul următor”; acesta este urmat după o numărătoare inversă de 10 secunde, care poate fi anulată sau sărită („Redă acum”). Poate fi dezactivat din setări.
 - **Temporizator de oprire:** 15, 30, 45, 60, 90 sau 120 de minute, sau „Când se termină acest video”; „+10 min” îl prelungește. O notificare apare cu un minut înainte. La final, videoclipul se pune pe pauză și se iese din ecranul complet, sau aplicația se închide (setare). Episodul următor automat este suspendat cât timp temporizatorul așteaptă finalul videoclipului și timp de 5 minute după declanșare.
 
@@ -291,6 +301,15 @@ macOS cu Homebrew:
 brew install --cask tanaydin/allstreams/allstreams
 ```
 
+Windows cu Scoop sau winget:
+
+```powershell
+scoop bucket add allstreams https://github.com/tanaydin/scoop-allstreams
+scoop install allstreams
+
+winget install tanaydin.AllStreams
+```
+
 Linux AppImage:
 
 ```bash
@@ -313,7 +332,7 @@ Aplicația pentru macOS nu este încă notarizată: dacă macOS spune că este d
 
 ## Dezvoltare și compilare
 
-Cerințe: Node.js 20+ și npm.
+Cerințe: Node.js 20+ și npm. Citește [CONTRIBUTING.md](../CONTRIBUTING.md) înainte de a trimite un pull request.
 
 ```bash
 npm install          # install dependencies
@@ -336,7 +355,7 @@ npm run test:e2e     # end-to-end smoke test in Electron, network blocked, tempo
 
 Pe Linux fără ecran, rulează testul end-to-end cu `xvfb-run -a npm run test:e2e`.
 
-GitHub Actions (`.github/workflows/build.yml`) rulează ambele suite de teste, apoi compilează pachetele pentru Linux, Windows și macOS. Un push pe `main` publică un release atunci când versiunea din `package.json` nu are încă o etichetă `v<version>` (crește versiunea pentru a lansa); un push al unei etichete `v*` publică, de asemenea, un release. Notele de versiune provin din mesajul commitului „Release x.y.z” și din commiturile de după eticheta anterioară (`scripts/release-notes.sh`), iar apoi tap-ul Homebrew este actualizat.
+GitHub Actions (`.github/workflows/build.yml`) rulează ambele suite de teste, apoi compilează pachetele pentru Linux, Windows și macOS. Un push pe `main` publică un release atunci când versiunea din `package.json` nu are încă o etichetă `v<version>` (crește versiunea pentru a lansa); un push al unei etichete `v*` publică, de asemenea, un release. Notele de versiune provin din mesajul commitului „Release x.y.z” și din commiturile de după eticheta anterioară (`scripts/release-notes.sh`), iar apoi sunt actualizate tap-ul Homebrew, bucket-ul Scoop și winget ([packaging/README.md](../packaging/README.md)).
 
 `.github/workflows/sites.yml` rulează verificarea săptămânală a listei de site-uri (`node scripts/site-report.js`; adaugă `--apply` pentru a modifica lista local). Semnarea și notarizarea pentru macOS pornesc odată ce secretele Apple sunt setate: vezi [macos-signing.md](macos-signing.md).
 
@@ -379,7 +398,8 @@ Profilul implicit folosește folderul însuși; celelalte profiluri se află în
 - **Țara:** preluată din setarea de regiune a sistemului (de exemplu `RO`), nu din adresa IP; trimisă cu evenimentele de utilizare și rapoartele de erori, niciodată cu titlurile filmelor.
 - **Rapoartele de erori** se trimit cu același consimțământ: erorile neprinse și procesele care s-au oprit brusc sunt trimise ca evenimente `app_error` cu tipul erorii, prima ei linie curățată de căi de fișiere, adrese, adrese de e-mail și ID-uri, locul din codul aplicației unde a apărut, versiunea și platforma. Aceeași eroare este trimisă o singură dată pe rulare, cel mult 10 pe rulare.
 - Cererile de analiză folosesc o sesiune proprie, separată de blocarea reclamelor care protejează site-urile.
-- URL-urile și textul căutărilor **nu** sunt trimise niciodată. Istoricul căutărilor nu este scris niciodată pe disc; istoricul și statisticile vizionărilor rămân pe acest computer și pot fi dezactivate din setări.
+- **TMDB** (doar cu propria cheie): textul căutat, numele serialelor pe care le urmărești (pentru a găsi episoade noi) și titlul vizualizat (pentru serviciile oficiale) ajung la TMDB, ca în orice aplicație TMDB.
+- URL-urile și textul căutărilor **nu** sunt trimise niciodată către statistici. Istoricul căutărilor nu este scris niciodată pe disc; istoricul și statisticile vizionărilor rămân pe acest computer și pot fi dezactivate din setări.
 
 ---
 

@@ -34,13 +34,16 @@ Built on Electron; runs on Linux, Windows and macOS. The site list is compiled f
 | 🛡️ **Popup and ad protection** | New windows/popups, redirects to foreign sites and ad/tracker requests are blocked. |
 | 🎞️ **Discover** | Trending, popular, new and top-rated films and series from TMDB, plus suggestions based on what you watched. |
 | 🔎 **Search every site** | Searches a film or series on hundreds of sites at once; results are shown per site or merged by title, with year, type and genre filters. |
-| 📍 **Where to watch** | Pick a TMDB match and see live which sites have that film, other versions and sequels included. |
+| 📍 **Where to watch** | Pick a TMDB match and see live which sites have that film, other versions and sequels included, plus the official streaming services that carry it in your country. |
 | ⌨️ **Command palette** | `Ctrl+P` finds any site, saved film, playlist, history entry, profile or command by typing a few letters. |
 | ⏯️ **Continue where you left off** | Every film/episode you watch is recorded, the video position is saved every 5 seconds and restored when the page reopens. |
 | 📚 **Library** | Watch later list, playlists with items from different sites, the series you follow, watch history and watch statistics. |
+| 📥 **Watchlist import** | Bring your watchlist from Letterboxd, IMDb or Trakt (CSV) and find where to watch each title. |
+| 🔔 **New episodes** | The series you follow are checked on TMDB; a new episode is tagged in the library and announced with a notification. |
 | 💬 **Subtitles** | Load a local subtitle file or search OpenSubtitles (with your own key) and show it over any site's video. |
 | ⏩ **Skip intros** | Clicks the site's own "Skip intro" button; `Ctrl+.` skips 85 seconds by hand. |
-| ✕ **Close pop-ups** | Closes the site's own pop-ups that open by themselves (welcome, Discord, new domain…). |
+| ✕ **Close pop-ups** | Closes the site's own pop-ups that open by themselves (welcome, Discord, new domain…); `Ctrl+Shift+X` closes any other one. |
+| 🎹 **Media keys** | Play / pause, next and previous keys on the keyboard or headset control the video, even with the app in the background. |
 | ⏭️ **Auto next episode** | Near the end of an episode the next one starts after a 10-second countdown. |
 | 🌙 **Sleep timer** | Pause the video (or quit) after 15–120 minutes or when the current video ends. |
 | ⭐ **Favorites** | Open favorite sites with a single key: `Ctrl+1…9`. |
@@ -138,6 +141,7 @@ The application menu is hidden, but all of its shortcuts work. On macOS use `Cmd
 | `Ctrl + Shift + M` | Mini player |
 | `Ctrl + Shift + S` | Sleep timer |
 | `Ctrl + Shift + U` | Subtitles |
+| `Ctrl + Shift + X` | Close the pop-up in front |
 
 ### Video player
 
@@ -151,6 +155,8 @@ These work while the site has focus, on the page's main video (even inside an if
 | `Ctrl + \` | Normal speed |
 | `Ctrl + Space` | Play / pause |
 | `Ctrl + .` | Skip 85 seconds (intro) |
+
+The keyboard's and headset's media keys work too, also while AllStreams is in the background (as long as the page has a video): **play / pause**, **next** (next playlist item, otherwise the page's next episode) and **previous** (previous playlist item, otherwise 10 seconds back).
 
 ### Windows
 
@@ -189,7 +195,7 @@ These work while the site has focus, on the page's main video (even inside an if
 - **Permissions:** only fullscreen and pointer lock are allowed; notifications, geolocation, camera etc. are denied.
 
 ### Multi-site search
-- Favorites are searched first, then every other enabled site in order.
+- Favorites are searched first, then every other enabled site, the ones that work best on this computer first: how often a site answered, had results and how fast, learned from earlier searches (recent ones count most). Hover a site's name to see its numbers.
 - Number of sites searched at the same time is adjustable (1–12, default 6).
 - Groups to search can be chosen on the search screen.
 - Results can be shown **by site** or **merged by title**.
@@ -197,6 +203,7 @@ These work while the site has focus, on the page's main video (even inside an if
 - A search can be stopped at any time.
 - **Filters:** a year range applies to TMDB matches and to site results whose title has a year (results without a year stay visible); type (film / series) and genre filter the TMDB matches.
 - **Where to watch:** click a TMDB match to list the sites that have that film, updated live while the search runs. Exact matches (same title, year ± 1) come first, favorites ahead; then other years (remakes, tagged "other year") and sequels (title starting with the film's title, tagged "related").
+- **Official services:** the "where to watch" view also lists the streaming services that carry the title in your country (subscription, free, with ads, rent, buy), with a link to TMDB. The data comes from JustWatch through TMDB; the country comes from the system's region setting. Needs your TMDB key; can be turned off in settings.
 - Any result can be added to Watch later or a playlist from its menu.
 
 ### Discover
@@ -205,6 +212,7 @@ These work while the site has focus, on the page's main video (even inside an if
 
 ### Series
 - Episode pages are recognised (S02E05, "season 2 episode 5"...) and the series is listed under Library → Series with the last episode watched and a link to the next one.
+- **New episodes:** with a TMDB key, the series you follow are checked a few times a day. When an episode newer than the one you reached has aired, it is tagged "New" in Library → Series and a notification is shown once. Can be turned off in settings.
 
 ### Subtitles
 - `Ctrl+Shift+U` or 💬: load a local `.srt` / `.vtt` file, or search [OpenSubtitles](https://www.opensubtitles.com/consumers) with your own API key, and show it over the page's video, even inside an iframe. Timing can be shifted.
@@ -229,6 +237,7 @@ These work while the site has focus, on the page's main video (even inside an if
 - **Watch later:** saved items.
 - **History:** every visited content page.
 - **Playlists:** items from any site; create, rename, delete, reorder with drag and drop. While playing from a playlist, jump to the previous/next item with shortcuts.
+- **Watchlist:** import the CSV export of your Letterboxd, IMDb or Trakt watchlist (the title and year columns are read, duplicates skipped). Click a title to search every site for it in the "where to watch" view.
 
 ### Sites
 - **480+ sites** grouped as movies & series, anime, cartoons, Asian dramas, live TV, live sports, sports replays, classics, film archives, indie, watch parties and more.
@@ -248,7 +257,8 @@ These work while the site has focus, on the page's main video (even inside an if
 - **Mini player:** the window shrinks to a corner of the screen and stays on top; press again to restore.
 - **Keyboard controls:** seek, volume, speed and play/pause for the main video (see [Video player](#video-player)).
 - **Skip intros:** the site's own "Skip intro" (recap, credits) button is clicked automatically; `Ctrl+.` skips 85 seconds by hand. Can be turned off in settings.
-- **Close pop-ups:** pop-ups that a site opens by itself (welcome, Discord / Telegram, new domain, ad blocker notices) are closed with their own close button; pop-ups you open, the player and search boxes are left alone, and links that lead away are never clicked. Can be turned off in settings.
+- **Close pop-ups:** pop-ups that a site opens by itself (welcome, Discord / Telegram, new domain, ad blocker notices) are closed with their own close button; pop-ups you open, the player and search boxes are left alone, and links that lead away are never clicked. Can be turned off in settings. `Ctrl+Shift+X` (also in the command palette) closes the pop-up in front by hand, even one the automatic check leaves alone; if its close button does nothing it is hidden.
+- **Media keys:** play / pause, next and previous on the keyboard or headset (see [Video player](#video-player)).
 - **Auto next episode:** 15 seconds before the end, the page and its player frames are searched for a "next episode" link; it is followed after a 10-second countdown that can be cancelled or skipped ("Play now"). Can be turned off in settings.
 - **Sleep timer:** 15, 30, 45, 60, 90 or 120 minutes, or "when this video ends"; "+10 min" extends it. A notification comes one minute before. When it ends the video pauses and fullscreen is left, or the app quits (setting). Auto next episode is held while the timer waits for the video end and for 5 minutes after it fires.
 
@@ -291,6 +301,15 @@ macOS with Homebrew:
 brew install --cask tanaydin/allstreams/allstreams
 ```
 
+Windows with Scoop or winget:
+
+```powershell
+scoop bucket add allstreams https://github.com/tanaydin/scoop-allstreams
+scoop install allstreams
+
+winget install tanaydin.AllStreams
+```
+
 Linux AppImage:
 
 ```bash
@@ -313,7 +332,7 @@ The macOS app is not notarized yet: if macOS says it is damaged, run `xattr -dr 
 
 ## Development and building
 
-Requirements: Node.js 20+ and npm.
+Requirements: Node.js 20+ and npm. See [CONTRIBUTING.md](../CONTRIBUTING.md) before sending a pull request.
 
 ```bash
 npm install          # install dependencies
@@ -336,7 +355,7 @@ npm run test:e2e     # end-to-end smoke test in Electron, network blocked, tempo
 
 On Linux without a display, run the end-to-end test with `xvfb-run -a npm run test:e2e`.
 
-GitHub Actions (`.github/workflows/build.yml`) runs both test suites, then builds Linux, Windows and macOS packages. Pushing to `main` publishes a release when the version in `package.json` has no `v<version>` tag yet (bump the version to release); pushing a `v*` tag also publishes one. The release notes come from the "Release x.y.z" commit message and the commits since the previous tag (`scripts/release-notes.sh`), and the Homebrew tap is updated afterwards.
+GitHub Actions (`.github/workflows/build.yml`) runs both test suites, then builds Linux, Windows and macOS packages. Pushing to `main` publishes a release when the version in `package.json` has no `v<version>` tag yet (bump the version to release); pushing a `v*` tag also publishes one. The release notes come from the "Release x.y.z" commit message and the commits since the previous tag (`scripts/release-notes.sh`), and the Homebrew tap, the Scoop bucket and winget are updated afterwards ([packaging/README.md](../packaging/README.md)).
 
 `.github/workflows/sites.yml` runs the weekly site list check (`node scripts/site-report.js`; add `--apply` to edit the list locally). macOS signing and notarization start once the Apple secrets are set: see [macos-signing.md](macos-signing.md).
 
@@ -379,7 +398,8 @@ The default profile uses the folder itself; other profiles live in `profiles/<id
 - **Country:** taken from the system's region setting (for example `TR`), not from the IP address; sent with the usage events and error reports, never with film titles.
 - **Error reports** go with the same consent: uncaught errors and crashed processes are sent as `app_error` events with the error type, its first line cleaned of file paths, addresses, e-mail addresses and ids, where in the app's code it happened, the version and the platform. The same error is sent once per run, at most 10 per run.
 - Analytics requests use their own session, apart from the ad blocker that protects the sites.
-- URLs and search text are **never** sent. Search history is never written to disk; watch history and statistics stay on this computer and can be turned off in settings.
+- **TMDB** (only with your own key): search text, the names of the series you follow (to look up new episodes) and the title being viewed (for official services) go to TMDB, as with any TMDB app.
+- URLs and search text are **never** sent to the statistics. Search history is never written to disk; watch history and statistics stay on this computer and can be turned off in settings.
 
 ---
 

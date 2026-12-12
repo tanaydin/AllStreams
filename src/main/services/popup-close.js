@@ -21,7 +21,10 @@ const NEVER = /discord|telegram|instagram|twitter|reddit|whatsapp|facebook|youtu
 
 const INPUT_QUIET_MS = 4000;
 
-const closePopupScript = `(() => {
+// force: the user asked (Ctrl+Shift+X): no quiet time or announcement check, the pop-up in the
+// middle of the screen first, hidden at once when it has no close button
+const popupScript = (force = false) => `(() => {
+  const FORCE = ${force ? 'true' : 'false'};
   const NOTICE = ${NOTICE_TEXT}, CLOSE_ATTR = ${CLOSE_ATTR}, CLOSE_TEXT = ${CLOSE_TEXT};
   const DISMISS = ${DISMISS_TEXT}, NEVER = ${NEVER};
   // Remember the user's last click / key press in this frame
@@ -31,7 +34,7 @@ const closePopupScript = `(() => {
     const mark = (e) => { if (e.isTrusted) window.__asLastInput = Date.now(); };
     for (const ev of ['pointerdown', 'mousedown', 'keydown', 'touchstart']) addEventListener(ev, mark, true);
   }
-  if (Date.now() - window.__asLastInput < ${INPUT_QUIET_MS}) return null;
+  if (!FORCE && Date.now() - window.__asLastInput < ${INPUT_QUIET_MS}) return null;
 
   const vw = innerWidth, vh = innerHeight;
   const visible = (el) => {
@@ -45,13 +48,17 @@ const closePopupScript = `(() => {
   const textOf = (el) => (el.innerText || el.textContent || '').replace(/\\s+/g, ' ').trim();
 
   // Candidates: dialogs by role / name, and the fixed layer in the middle of the screen
-  const set = new Set(document.querySelectorAll('[role="dialog"], [role="alertdialog"], [aria-modal="true"], dialog[open], ' +
-    '[class*="modal" i], [class*="popup" i], [id*="modal" i], [id*="popup" i]'));
+  const center = [];
   for (const el of document.elementsFromPoint(vw / 2, vh / 2)) {
     for (let n = el; n && n !== document.body && n !== document.documentElement; n = n.parentElement) {
-      if (getComputedStyle(n).position === 'fixed') { set.add(n); break; }
+      if (getComputedStyle(n).position === 'fixed') { center.push(n); break; }
     }
   }
+  const named = document.querySelectorAll('[role="dialog"], [role="alertdialog"], [aria-modal="true"], dialog[open], ' +
+    '[class*="modal" i], [class*="popup" i], [id*="modal" i], [id*="popup" i]');
+  // The top-most layer in the middle of the screen comes first when the user asked
+  const set = new Set(FORCE ? [...center, ...named] : [...named, ...center]);
+  const namedSet = new Set(named);
   // A pop-up floats above the page: it, or a parent, is position: fixed
   const floating = (el) => {
     for (let n = el; n && n !== document.body; n = n.parentElement) if (getComputedStyle(n).position === 'fixed') return true;
@@ -59,16 +66,16 @@ const closePopupScript = `(() => {
   };
   for (const box of set) {
     if (box === document.body || box === document.documentElement) continue;
-    if (box.dataset.asPopupDone === '3' || !visible(box) || !floating(box)) continue;
+    if ((!FORCE && box.dataset.asPopupDone === '3') || !visible(box) || !floating(box)) continue;
     const r = box.getBoundingClientRect();
     if (r.width < 160 || r.height < 80) continue;
     // Not a pop-up: a page-wide layout element, the player, a form the user is filling in
     if (box.querySelector('video') || box.matches('video')) continue;
-    if (box.querySelector('input[type="password"], input[type="search"], [role="combobox"], [role="searchbox"]')) continue;
+    if (!FORCE && box.querySelector('input[type="password"], input[type="search"], [role="combobox"], [role="searchbox"]')) continue;
     if (r.width >= vw * 0.98 && r.height >= vh * 0.98 && box.children.length > 3 && textOf(box).length > 1500) continue;
     const text = textOf(box).slice(0, 1500);
     if (!text) continue;
-    const notice = NOTICE.test(text);
+    const notice = FORCE || NOTICE.test(text);
     const controls = [...box.querySelectorAll('button, a, [role="button"], [class*="close" i], [aria-label]')].filter(visible);
     const safe = (el) => {
       const t = textOf(el).slice(0, 60), a = attrs(el);
@@ -80,18 +87,40 @@ const closePopupScript = `(() => {
     };
     let target = controls.find((el) => safe(el) && (CLOSE_ATTR.test(attrs(el)) || CLOSE_TEXT.test(textOf(el))));
     if (!target && notice) target = controls.find((el) => safe(el) && DISMISS.test(textOf(el)));
+    // Asked by the user, but still only real pop-ups: a close / dismiss control, a dialog or
+    // modal mark, or announcement text. A layer holding a frame (often the player) without a
+    // close control is left alone.
+    if (FORCE && !target && (box.querySelector('iframe') || (!namedSet.has(box) && !NOTICE.test(text)))) continue;
+    const esc = () => {
+      (document.activeElement || document.body).dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', keyCode: 27, bubbles: true }));
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', keyCode: 27, bubbles: true }));
+    };
+    // Asked by the user: close button and Esc, and if it is still there a moment later, hide it
+    if (FORCE) {
+      if (target) target.click();
+      esc();
+      return new Promise((done) => setTimeout(() => {
+        if (box.isConnected && visible(box)) hide(box);
+        done(text.slice(0, 40) || '✕');
+      }, 400));
+    }
     const step = Number(box.dataset.asPopupDone || 0);
     box.dataset.asPopupDone = String(step + 1);
     if (target && step === 0) { target.click(); return text.slice(0, 40); }
     if (!notice) continue;
     if (step <= 1) {
       // Esc closes most dialog libraries
-      (document.activeElement || document.body).dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', keyCode: 27, bubbles: true }));
-      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', keyCode: 27, bubbles: true }));
+      esc();
       if (step === 1) return text.slice(0, 40);
       continue;
     }
-    // Still open: hide it, its dark backdrop and the scroll lock
+    hide(box);
+    return text.slice(0, 40);
+  }
+  return null;
+
+  // Still open: hide it, its dark backdrop and the scroll lock
+  function hide(box) {
     let layer = box;
     for (let n = box; n && n !== document.body; n = n.parentElement) if (getComputedStyle(n).position === 'fixed') layer = n;
     layer.style.setProperty('display', 'none', 'important');
@@ -102,9 +131,9 @@ const closePopupScript = `(() => {
       if (b.width >= vw * 0.9 && b.height >= vh * 0.9 && !textOf(el) && !el.querySelector('video, iframe, img')) el.style.setProperty('display', 'none', 'important');
     }
     for (const el of [document.documentElement, document.body]) { el.style.overflow = ''; el.style.pointerEvents = ''; }
-    return text.slice(0, 40);
   }
-  return null;
 })()`;
 
-module.exports = { closePopupScript, NOTICE_TEXT, CLOSE_ATTR, CLOSE_TEXT, DISMISS_TEXT, NEVER };
+const closePopupScript = popupScript(false);
+
+module.exports = { popupScript, closePopupScript, NOTICE_TEXT, CLOSE_ATTR, CLOSE_TEXT, DISMISS_TEXT, NEVER };

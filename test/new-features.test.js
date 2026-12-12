@@ -1,0 +1,76 @@
+// Watchlist CSV import, new-episode detection, site reliability scores, TMDB providers.
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const { parseCsv, parseWatchlist } = require('../src/main/services/watchlist-file');
+const { reached, newEpisode } = require('../src/main/services/new-episodes');
+const { createSiteScores, scoreOf, PRIOR } = require('../src/main/services/site-scores');
+const { mapProviders } = require('../src/main/services/tmdb');
+
+test('CSV: quotes, commas and line ends', () => {
+  assert.deepStrictEqual(parseCsv('a,b\r\n"x, y","say ""hi"""\n'), [['a', 'b'], ['x, y', 'say "hi"']]);
+  assert.deepStrictEqual(parseCsv('a\n"multi\nline"'), [['a'], ['multi\nline']]);
+});
+
+test('watchlist: Letterboxd export', () => {
+  const csv = 'Date,Name,Year,Letterboxd URI\n2024-01-02,Dune: Part Two,2024,https://boxd.it/x\n2024-01-03,"Paris, Texas",1984,https://boxd.it/y\n';
+  assert.deepStrictEqual(parseWatchlist(csv), [
+    { title: 'Dune: Part Two', year: '2024', type: '' },
+    { title: 'Paris, Texas', year: '1984', type: '' },
+  ]);
+});
+
+test('watchlist: IMDb export with title types, BOM and duplicates', () => {
+  const csv = '﻿Const,Created,Title,Original Title,Title Type,Year\n'
+    + 'tt1,2024-01-01,Dark,Dark,TV Series,2017\ntt2,2024-01-01,Heat,Heat,Movie,1995\ntt2,2024-01-01,Heat,Heat,Movie,1995\n';
+  assert.deepStrictEqual(parseWatchlist(csv), [
+    { title: 'Dark', year: '2017', type: 'tv' },
+    { title: 'Heat', year: '1995', type: 'movie' },
+  ]);
+});
+
+test('watchlist: year from a release date; files without titles are refused', () => {
+  assert.deepStrictEqual(parseWatchlist('title,release date,type\nAlien,1979-05-25,movie\n'), [{ title: 'Alien', year: '1979', type: 'movie' }]);
+  assert.throws(() => parseWatchlist('foo,bar\n1,2\n'), /invalid/);
+  assert.throws(() => parseWatchlist('Name\n'), /invalid/);
+});
+
+test('new episode: only aired episodes ahead of the user, at most a season ahead', () => {
+  const base = { season: 2, episode: 3, watched: ['2x4'] };
+  assert.deepStrictEqual(reached(base), { season: 2, episode: 4 });
+  assert.deepStrictEqual(newEpisode({ ...base, latest: { season: 2, episode: 5, air: '2026-01-01' } }, '2026-02-01'), { season: 2, episode: 5, air: '2026-01-01' });
+  assert.strictEqual(newEpisode({ ...base, latest: { season: 2, episode: 4, air: '2026-01-01' } }, '2026-02-01'), null);
+  assert.strictEqual(newEpisode({ ...base, latest: { season: 2, episode: 5, air: '2026-03-01' } }, '2026-02-01'), null); // not aired
+  assert.ok(newEpisode({ ...base, latest: { season: 3, episode: 1, air: '' } }, '2026-02-01'));
+  assert.strictEqual(newEpisode({ ...base, latest: { season: 5, episode: 1, air: '' } }, '2026-02-01'), null); // left long ago
+  assert.strictEqual(newEpisode({ ...base, latest: null }), null);
+});
+
+test('site scores: reliable, fast sites score higher and are saved', () => {
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'as-scores-')), 's.json');
+  let now = 1000;
+  const s = createSiteScores(file, () => now);
+  assert.strictEqual(s.score('A'), scoreOf(PRIOR));
+  assert.strictEqual(s.info('A'), null);
+  for (let i = 0; i < 6; i++) { s.record('A', { ok: true, found: true, ms: 2000 }); s.record('B', { ok: false, found: false, ms: 25000 }); }
+  assert.ok(s.score('A') > scoreOf(PRIOR) && scoreOf(PRIOR) > s.score('B'));
+  assert.strictEqual(s.info('A').n, 6);
+  s.flush();
+  assert.strictEqual(createSiteScores(file, () => now).info('A').n, 6);
+  now += 91 * 864e5; // not searched for 90+ days: forgotten
+  assert.strictEqual(createSiteScores(file, () => now).info('A'), null);
+});
+
+test('TMDB providers: one country, sorted, safe link', () => {
+  const results = { TR: { link: 'https://www.themoviedb.org/movie/1/watch?locale=TR',
+    flatrate: [{ provider_name: 'B', logo_path: '/b.png', display_priority: 2 }, { provider_name: 'A', logo_path: '/a.png', display_priority: 1 }] },
+  US: { link: 'javascript:alert(1)', rent: [{ provider_name: 'C', display_priority: 1 }] } };
+  const tr = mapProviders(results, 'TR');
+  assert.deepStrictEqual(tr.flatrate.map((x) => x.name), ['A', 'B']);
+  assert.match(tr.flatrate[0].logo, /^https:\/\/image\.tmdb\.org\/t\/p\/w92\/a\.png$/);
+  assert.strictEqual(mapProviders(results, 'US').link, '');
+  assert.strictEqual(mapProviders(results, 'DE'), null);
+  assert.strictEqual(mapProviders({ DE: { link: '' } }, 'DE'), null);
+});

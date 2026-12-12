@@ -242,6 +242,8 @@ Promise.all([api.getSettings(), api.i18n(), api.sites()]).then(([{ settings, lan
   $('checkUpdates').checked = settings.checkUpdates !== false;
   $('autoSkipIntro').checked = settings.autoSkipIntro !== false;
   $('autoClosePopups').checked = settings.autoClosePopups !== false;
+  $('legalProviders').checked = settings.legalProviders !== false;
+  $('newEpisodeAlerts').checked = settings.newEpisodeAlerts !== false;
   $('sleepAction').value = settings.sleepAction || 'pause';
   $('tmdbKey').value = settings.tmdbKey || '';
   $('opensubtitlesKey').value = settings.opensubtitlesKey || '';
@@ -275,6 +277,7 @@ $('searchConcurrency').addEventListener('change', (e) => api.setSetting('searchC
 $('sleepAction').addEventListener('change', (e) => api.setSetting('sleepAction', e.target.value));
 $('autoSkipIntro').addEventListener('change', (e) => api.setSetting('autoSkipIntro', e.target.checked));
 $('autoClosePopups').addEventListener('change', (e) => api.setSetting('autoClosePopups', e.target.checked));
+for (const id of ['legalProviders', 'newEpisodeAlerts']) $(id).addEventListener('change', (e) => api.setSetting(id, e.target.checked));
 $('autoNext').addEventListener('change', (e) => api.setSetting('autoNext', e.target.checked));
 $('checkUpdates').addEventListener('change', (e) => api.setSetting('checkUpdates', e.target.checked));
 

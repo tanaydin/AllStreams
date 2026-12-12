@@ -34,13 +34,16 @@ Dibangun di atas Electron; berjalan di Linux, Windows, dan macOS. Daftar situs d
 | 🛡️ **Perlindungan popup dan iklan** | Jendela baru/popup, pengalihan ke situs asing, dan permintaan iklan/pelacak diblokir. |
 | 🎞️ **Jelajahi** | Film dan serial yang sedang tren, populer, baru, dan berating tertinggi dari TMDB, ditambah saran berdasarkan apa yang Anda tonton. |
 | 🔎 **Cari di semua situs** | Mencari film atau serial di ratusan situs sekaligus; hasil ditampilkan per situs atau digabung per judul, dengan filter tahun, jenis, dan genre. |
-| 📍 **Tonton di mana** | Pilih kecocokan TMDB dan lihat secara langsung situs mana yang memiliki film itu, termasuk versi lain dan sekuelnya. |
+| 📍 **Tonton di mana** | Pilih kecocokan TMDB dan lihat secara langsung situs mana yang memiliki film itu, termasuk versi lain dan sekuelnya, ditambah layanan streaming resmi yang menyediakannya di negara Anda. |
 | ⌨️ **Palet perintah** | `Ctrl+P` menemukan situs, film tersimpan, daftar putar, entri riwayat, profil, atau perintah apa pun dengan mengetik beberapa huruf. |
 | ⏯️ **Lanjutkan dari terakhir kali** | Setiap film/episode yang Anda tonton dicatat, posisi video disimpan setiap 5 detik dan dipulihkan saat halaman dibuka kembali. |
 | 📚 **Pustaka** | Daftar Tonton nanti, daftar putar berisi item dari berbagai situs, serial yang Anda ikuti, riwayat tontonan, dan statistik tontonan. |
+| 📥 **Impor watchlist** | Bawa watchlist Anda dari Letterboxd, IMDb, atau Trakt (CSV) dan temukan di mana setiap judul bisa ditonton. |
+| 🔔 **Episode baru** | Serial yang Anda ikuti diperiksa di TMDB; episode baru ditandai di pustaka dan diumumkan dengan notifikasi. |
 | 💬 **Subtitle** | Muat file subtitle lokal atau cari di OpenSubtitles (dengan kunci Anda sendiri) dan tampilkan di atas video situs mana pun. |
 | ⏩ **Lewati intro** | Menekan tombol "Lewati intro" milik situs; `Ctrl+.` melompat 85 detik secara manual. |
-| ✕ **Tutup pop-up** | Menutup pop-up situs yang terbuka sendiri (sambutan, Discord, domain baru…). |
+| ✕ **Tutup pop-up** | Menutup pop-up situs yang terbuka sendiri (sambutan, Discord, domain baru…); `Ctrl+Shift+X` menutup pop-up lainnya. |
+| 🎹 **Tombol media** | Tombol putar/jeda, berikutnya, dan sebelumnya di keyboard atau headset mengendalikan video, bahkan saat aplikasi berjalan di latar belakang. |
 | ⏭️ **Putar episode berikutnya otomatis** | Menjelang akhir episode, episode berikutnya dimulai setelah hitungan mundur 10 detik. |
 | 🌙 **Pengatur waktu tidur** | Jeda video (atau tutup aplikasi) setelah 15–120 menit atau saat video yang diputar selesai. |
 | ⭐ **Favorit** | Buka situs favorit dengan satu tombol: `Ctrl+1…9`. |
@@ -138,6 +141,7 @@ Menu aplikasi disembunyikan, tetapi semua pintasannya berfungsi. Di macOS gunaka
 | `Ctrl + Shift + M` | Pemutar mini |
 | `Ctrl + Shift + S` | Pengatur waktu tidur |
 | `Ctrl + Shift + U` | Subtitle |
+| `Ctrl + Shift + X` | Tutup pop-up paling depan |
 
 ### Pemutar video
 
@@ -151,6 +155,8 @@ Pintasan ini berfungsi saat situs sedang fokus, pada video utama halaman (bahkan
 | `Ctrl + \` | Kecepatan normal |
 | `Ctrl + Space` | Putar / jeda |
 | `Ctrl + .` | Lompat 85 detik (intro) |
+
+Tombol media keyboard dan headset juga berfungsi, bahkan saat AllStreams berada di latar belakang (selama halaman memiliki video): **putar/jeda**, **berikutnya** (item daftar putar berikutnya, jika tidak ada maka episode berikutnya di halaman) dan **sebelumnya** (item daftar putar sebelumnya, jika tidak ada maka mundur 10 detik).
 
 ### Jendela
 
@@ -189,7 +195,7 @@ Pintasan ini berfungsi saat situs sedang fokus, pada video utama halaman (bahkan
 - **Izin:** hanya layar penuh dan kunci penunjuk yang diizinkan; notifikasi, geolokasi, kamera, dll. ditolak.
 
 ### Pencarian multi-situs
-- Favorit dicari lebih dulu, lalu setiap situs aktif lainnya secara berurutan.
+- Favorit dicari lebih dulu, lalu setiap situs aktif lainnya, dimulai dari yang paling baik kinerjanya di komputer ini: seberapa sering situs merespons, memberikan hasil, dan seberapa cepat, dipelajari dari pencarian sebelumnya (yang terbaru paling diperhitungkan). Arahkan kursor ke nama situs untuk melihat angkanya.
 - Jumlah situs yang dicari bersamaan dapat diatur (1–12, bawaan 6).
 - Grup yang dicari dapat dipilih di layar pencarian.
 - Hasil dapat ditampilkan **per situs** atau **digabung per judul**.
@@ -197,6 +203,7 @@ Pintasan ini berfungsi saat situs sedang fokus, pada video utama halaman (bahkan
 - Pencarian dapat dihentikan kapan saja.
 - **Filter:** rentang tahun berlaku untuk kecocokan TMDB dan hasil situs yang judulnya memuat tahun (hasil tanpa tahun tetap terlihat); jenis (film / serial) dan genre menyaring kecocokan TMDB.
 - **Tonton di mana:** klik kecocokan TMDB untuk menampilkan situs yang memiliki film itu, diperbarui secara langsung selama pencarian berjalan. Kecocokan persis (judul sama, tahun ± 1) muncul lebih dulu, favorit di depan; lalu tahun lain (remake, ditandai "tahun lain") dan sekuel (judul yang diawali judul film, ditandai "terkait").
+- **Layanan resmi:** tampilan "Tonton di mana" juga menampilkan layanan streaming yang menyediakan judul itu di negara Anda (langganan, gratis, dengan iklan, sewa, beli), dengan tautan ke TMDB. Datanya berasal dari JustWatch melalui TMDB; negaranya diambil dari pengaturan wilayah sistem. Memerlukan kunci TMDB Anda; dapat dimatikan di pengaturan.
 - Setiap hasil dapat ditambahkan ke Tonton nanti atau daftar putar dari menunya.
 
 ### Jelajahi
@@ -205,6 +212,7 @@ Pintasan ini berfungsi saat situs sedang fokus, pada video utama halaman (bahkan
 
 ### Serial
 - Halaman episode dikenali (S02E05, "season 2 episode 5"...) dan serialnya dicantumkan di Pustaka → Serial beserta episode terakhir yang ditonton dan tautan ke episode berikutnya.
+- **Episode baru:** dengan kunci TMDB, serial yang Anda ikuti diperiksa beberapa kali sehari. Jika episode yang lebih baru dari yang sudah Anda capai telah tayang, episode itu ditandai "Baru" di Pustaka → Serial dan notifikasi ditampilkan sekali. Dapat dimatikan di pengaturan.
 
 ### Subtitle
 - `Ctrl+Shift+U` atau 💬: muat file `.srt` / `.vtt` lokal, atau cari di [OpenSubtitles](https://www.opensubtitles.com/consumers) dengan kunci API Anda sendiri, lalu tampilkan di atas video halaman, bahkan di dalam iframe. Waktunya dapat digeser.
@@ -229,6 +237,7 @@ Pintasan ini berfungsi saat situs sedang fokus, pada video utama halaman (bahkan
 - **Tonton nanti:** item yang disimpan.
 - **Riwayat:** setiap halaman konten yang dikunjungi.
 - **Daftar putar:** item dari situs mana pun; buat, ganti nama, hapus, atur ulang dengan seret dan lepas. Saat memutar dari daftar putar, lompat ke item sebelumnya/berikutnya dengan pintasan.
+- **Watchlist:** impor ekspor CSV watchlist Letterboxd, IMDb, atau Trakt Anda (kolom judul dan tahun dibaca, duplikat dilewati). Klik sebuah judul untuk mencarinya di semua situs dalam tampilan "Tonton di mana".
 
 ### Situs
 - **480+ situs** dikelompokkan sebagai film & serial, anime, kartun, drama Asia, TV langsung, olahraga langsung, siaran ulang olahraga, klasik, arsip film, indie, nonton bareng, dan lainnya.
@@ -248,7 +257,8 @@ Pintasan ini berfungsi saat situs sedang fokus, pada video utama halaman (bahkan
 - **Pemutar mini:** jendela mengecil ke sudut layar dan tetap di atas; tekan lagi untuk memulihkan.
 - **Kontrol keyboard:** lompat, volume, kecepatan, dan putar/jeda untuk video utama (lihat [Pemutar video](#pemutar-video)).
 - **Lewati intro:** tombol "Lewati intro" (rekap, kredit) milik situs diklik secara otomatis; `Ctrl+.` melompat 85 detik secara manual. Dapat dimatikan di pengaturan.
-- **Tutup pop-up:** pop-up yang dibuka situs dengan sendirinya (sambutan, Discord / Telegram, domain baru, pemberitahuan pemblokir iklan) ditutup dengan tombol tutupnya sendiri; pop-up yang Anda buka, pemutar, dan kotak pencarian tidak disentuh, dan tautan yang mengarah ke luar tidak pernah diklik. Dapat dimatikan di pengaturan.
+- **Tutup pop-up:** pop-up yang dibuka situs dengan sendirinya (sambutan, Discord / Telegram, domain baru, pemberitahuan pemblokir iklan) ditutup dengan tombol tutupnya sendiri; pop-up yang Anda buka, pemutar, dan kotak pencarian tidak disentuh, dan tautan yang mengarah ke luar tidak pernah diklik. Dapat dimatikan di pengaturan. `Ctrl+Shift+X` (juga di palet perintah) menutup pop-up paling depan secara manual, termasuk yang dibiarkan oleh pemeriksaan otomatis; jika tombol tutupnya tidak berfungsi, pop-up itu disembunyikan.
+- **Tombol media:** putar/jeda, berikutnya, dan sebelumnya di keyboard atau headset (lihat [Pemutar video](#pemutar-video)).
 - **Putar episode berikutnya otomatis:** 15 detik sebelum akhir, halaman dan frame pemutarnya dicari tautan "episode berikutnya"; tautan itu diikuti setelah hitungan mundur 10 detik yang dapat dibatalkan atau dilewati ("Putar sekarang"). Dapat dimatikan di pengaturan.
 - **Pengatur waktu tidur:** 15, 30, 45, 60, 90, atau 120 menit, atau "Saat video ini selesai"; "+10 mnt" memperpanjangnya. Notifikasi muncul satu menit sebelumnya. Saat selesai, video dijeda dan layar penuh ditinggalkan, atau aplikasi ditutup (pengaturan). Putar episode berikutnya otomatis ditahan selama pengatur waktu menunggu akhir video dan selama 5 menit setelah berbunyi.
 
@@ -291,6 +301,15 @@ macOS dengan Homebrew:
 brew install --cask tanaydin/allstreams/allstreams
 ```
 
+Windows dengan Scoop atau winget:
+
+```powershell
+scoop bucket add allstreams https://github.com/tanaydin/scoop-allstreams
+scoop install allstreams
+
+winget install tanaydin.AllStreams
+```
+
 AppImage Linux:
 
 ```bash
@@ -313,7 +332,7 @@ Aplikasi macOS belum dinotarisasi: jika macOS mengatakan aplikasi rusak, jalanka
 
 ## Pengembangan dan build
 
-Persyaratan: Node.js 20+ dan npm.
+Persyaratan: Node.js 20+ dan npm. Baca [CONTRIBUTING.md](../CONTRIBUTING.md) sebelum mengirim pull request.
 
 ```bash
 npm install          # install dependencies
@@ -336,7 +355,7 @@ npm run test:e2e     # end-to-end smoke test in Electron, network blocked, tempo
 
 Di Linux tanpa layar, jalankan pengujian end-to-end dengan `xvfb-run -a npm run test:e2e`.
 
-GitHub Actions (`.github/workflows/build.yml`) menjalankan kedua rangkaian pengujian, lalu membangun paket Linux, Windows, dan macOS. Push ke `main` menerbitkan rilis jika versi di `package.json` belum memiliki tag `v<versi>` (naikkan versi untuk merilis); push tag `v*` juga menerbitkan rilis. Catatan rilis diambil dari pesan commit "Release x.y.z" dan commit sejak tag sebelumnya (`scripts/release-notes.sh`), lalu Homebrew tap diperbarui.
+GitHub Actions (`.github/workflows/build.yml`) menjalankan kedua rangkaian pengujian, lalu membangun paket Linux, Windows, dan macOS. Push ke `main` menerbitkan rilis jika versi di `package.json` belum memiliki tag `v<versi>` (naikkan versi untuk merilis); push tag `v*` juga menerbitkan rilis. Catatan rilis diambil dari pesan commit "Release x.y.z" dan commit sejak tag sebelumnya (`scripts/release-notes.sh`), lalu Homebrew tap, Scoop bucket, dan winget diperbarui ([packaging/README.md](../packaging/README.md)).
 
 `.github/workflows/sites.yml` menjalankan pemeriksaan mingguan daftar situs (`node scripts/site-report.js`; tambahkan `--apply` untuk mengubah daftar secara lokal). Penandatanganan dan notarisasi macOS dimulai begitu secret Apple diatur: lihat [macos-signing.md](macos-signing.md).
 
@@ -379,7 +398,8 @@ Profil bawaan menggunakan folder itu sendiri; profil lain berada di `profiles/<i
 - **Negara:** diambil dari pengaturan wilayah sistem (misalnya `ID`), bukan dari alamat IP; dikirim bersama peristiwa penggunaan dan laporan galat, tidak pernah bersama judul film.
 - **Laporan kesalahan** dikirim dengan persetujuan yang sama: kesalahan yang tidak tertangani dan proses yang mogok dikirim sebagai peristiwa `app_error` dengan jenis kesalahan, baris pertamanya yang sudah dibersihkan dari path file, alamat, alamat e-mail, dan ID, lokasi terjadinya di kode aplikasi, versi, dan platform. Kesalahan yang sama dikirim sekali per jalannya aplikasi, paling banyak 10 per jalannya aplikasi.
 - Permintaan analitik menggunakan sesinya sendiri, terpisah dari pemblokir iklan yang melindungi situs.
-- URL dan teks pencarian **tidak pernah** dikirim. Riwayat pencarian tidak pernah ditulis ke disk; riwayat tontonan dan statistik tetap di komputer ini dan dapat dimatikan di pengaturan.
+- **TMDB** (hanya dengan kunci Anda sendiri): teks pencarian, nama serial yang Anda ikuti (untuk mencari episode baru), dan judul yang sedang dilihat (untuk layanan resmi) dikirim ke TMDB, seperti pada aplikasi TMDB mana pun.
+- URL dan teks pencarian **tidak pernah** dikirim ke statistik. Riwayat pencarian tidak pernah ditulis ke disk; riwayat tontonan dan statistik tetap di komputer ini dan dapat dimatikan di pengaturan.
 
 ---
 

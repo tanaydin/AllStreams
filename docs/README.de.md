@@ -34,13 +34,16 @@ Basiert auf Electron; läuft unter Linux, Windows und macOS. Die Website-Liste w
 | 🛡️ **Schutz vor Popups und Werbung** | Neue Fenster/Popups, Weiterleitungen auf fremde Websites sowie Werbe- und Tracker-Anfragen werden blockiert. |
 | 🎞️ **Entdecken** | Angesagte, beliebte, neue und bestbewertete Filme und Serien von TMDB, dazu Vorschläge auf Basis dessen, was du gesehen hast. |
 | 🔎 **Alle Websites durchsuchen** | Sucht einen Film oder eine Serie gleichzeitig auf Hunderten Websites; Ergebnisse werden pro Website oder nach Titel zusammengefasst angezeigt, mit Filtern für Jahr, Typ und Genre. |
-| 📍 **Wo ansehen** | Wähle einen TMDB-Treffer und sieh live, welche Websites diesen Film haben, inklusive anderer Fassungen und Fortsetzungen. |
+| 📍 **Wo ansehen** | Wähle einen TMDB-Treffer und sieh live, welche Websites diesen Film haben, inklusive anderer Fassungen und Fortsetzungen, dazu die offiziellen Streamingdienste, die ihn in deinem Land anbieten. |
 | ⌨️ **Befehlspalette** | `Ctrl+P` findet jede Website, jeden gespeicherten Film, jede Playlist, jeden Verlaufseintrag, jedes Profil und jeden Befehl, wenn du ein paar Buchstaben tippst. |
 | ⏯️ **Dort weiterschauen, wo du aufgehört hast** | Jeder angesehene Film und jede Folge wird erfasst; die Videoposition wird alle 5 Sekunden gespeichert und beim erneuten Öffnen der Seite wiederhergestellt. |
 | 📚 **Bibliothek** | „Später ansehen“-Liste, Playlists mit Einträgen von verschiedenen Websites, die Serien, denen du folgst, Wiedergabeverlauf und Wiedergabestatistiken. |
+| 📥 **Watchlist-Import** | Hol deine Watchlist von Letterboxd, IMDb oder Trakt (CSV) und finde heraus, wo du jeden Titel ansehen kannst. |
+| 🔔 **Neue Folgen** | Die Serien, denen du folgst, werden auf TMDB geprüft; eine neue Folge wird in der Bibliothek markiert und mit einer Benachrichtigung angekündigt. |
 | 💬 **Untertitel** | Eine lokale Untertiteldatei laden oder OpenSubtitles durchsuchen (mit deinem eigenen Schlüssel) und sie über dem Video jeder Website anzeigen. |
 | ⏩ **Intros überspringen** | Klickt den „Intro überspringen“-Knopf der Website; `Ctrl+.` springt von Hand 85 Sekunden vor. |
-| ✕ **Pop-ups schließen** | Schließt Pop-ups der Website, die sich von selbst öffnen (Willkommen, Discord, neue Domain…). |
+| ✕ **Pop-ups schließen** | Schließt Pop-ups der Website, die sich von selbst öffnen (Willkommen, Discord, neue Domain…); `Ctrl+Shift+X` schließt jedes andere. |
+| 🎹 **Medientasten** | Wiedergabe/Pause-, Weiter- und Zurück-Tasten auf Tastatur oder Headset steuern das Video, auch wenn die App im Hintergrund ist. |
 | ⏭️ **Nächste Folge automatisch** | Kurz vor dem Ende einer Folge startet die nächste nach einem 10-Sekunden-Countdown. |
 | 🌙 **Schlaftimer** | Das Video nach 15–120 Minuten oder am Ende des aktuellen Videos pausieren (oder die App beenden). |
 | ⭐ **Favoriten** | Lieblingsseiten mit einer einzigen Taste öffnen: `Ctrl+1…9`. |
@@ -138,6 +141,7 @@ Das Anwendungsmenü ist ausgeblendet, aber alle seine Tastenkürzel funktioniere
 | `Ctrl + Shift + M` | Mini-Player |
 | `Ctrl + Shift + S` | Schlaftimer |
 | `Ctrl + Shift + U` | Untertitel |
+| `Ctrl + Shift + X` | Vorderstes Pop-up schließen |
 
 ### Videoplayer
 
@@ -151,6 +155,8 @@ Diese funktionieren, solange die Website den Fokus hat, für das Hauptvideo der 
 | `Ctrl + \` | Normale Geschwindigkeit |
 | `Ctrl + Space` | Wiedergabe / Pause |
 | `Ctrl + .` | 85 Sekunden überspringen (Intro) |
+
+Auch die Medientasten von Tastatur und Headset funktionieren, selbst wenn AllStreams im Hintergrund ist (solange die Seite ein Video hat): **Wiedergabe/Pause**, **Weiter** (nächster Playlist-Eintrag, sonst die nächste Folge der Seite) und **Zurück** (vorheriger Playlist-Eintrag, sonst 10 Sekunden zurück).
 
 ### Fenster
 
@@ -189,7 +195,7 @@ Diese funktionieren, solange die Website den Fokus hat, für das Hauptvideo der 
 - **Berechtigungen:** Nur Vollbild und Zeigersperre sind erlaubt; Benachrichtigungen, Standort, Kamera usw. werden abgelehnt.
 
 ### Suche über mehrere Websites
-- Zuerst werden die Favoriten durchsucht, danach der Reihe nach alle anderen aktivierten Websites.
+- Zuerst werden die Favoriten durchsucht, danach alle anderen aktivierten Websites, die auf diesem Computer am besten funktionierenden zuerst: wie oft eine Website geantwortet hat, Ergebnisse hatte und wie schnell, gelernt aus früheren Suchen (neuere zählen am meisten). Fahre mit der Maus über den Namen einer Website, um ihre Werte zu sehen.
 - Die Anzahl gleichzeitig durchsuchter Websites ist einstellbar (1–12, Standard 6).
 - Die zu durchsuchenden Gruppen können im Suchbildschirm gewählt werden.
 - Ergebnisse können **nach Website** oder **nach Titel zusammengefasst** angezeigt werden.
@@ -197,6 +203,7 @@ Diese funktionieren, solange die Website den Fokus hat, für das Hauptvideo der 
 - Eine Suche kann jederzeit angehalten werden.
 - **Filter:** Ein Jahresbereich gilt für TMDB-Treffer und für Website-Ergebnisse mit Jahr im Titel (Ergebnisse ohne Jahr bleiben sichtbar); Typ (Film / Serie) und Genre filtern die TMDB-Treffer.
 - **Wo ansehen:** Klicke auf einen TMDB-Treffer, um die Websites aufzulisten, die diesen Film haben, live aktualisiert während der Suche. Exakte Treffer (gleicher Titel, Jahr ± 1) kommen zuerst, Favoriten voran; danach andere Jahre (Neuverfilmungen, markiert mit „anderes Jahr“) und Fortsetzungen (Titel beginnt mit dem Filmtitel, markiert mit „verwandt“).
+- **Offizielle Dienste:** Die Ansicht „Wo ansehen“ listet auch die Streamingdienste auf, die den Titel in deinem Land anbieten (Abo, kostenlos, mit Werbung, Leihen, Kaufen), mit einem Link zu TMDB. Die Daten stammen von JustWatch über TMDB; das Land kommt aus der Regionseinstellung des Systems. Benötigt deinen TMDB-Schlüssel; in den Einstellungen abschaltbar.
 - Jedes Ergebnis kann über sein Menü zu „Später ansehen“ oder einer Playlist hinzugefügt werden.
 
 ### Entdecken
@@ -205,6 +212,7 @@ Diese funktionieren, solange die Website den Fokus hat, für das Hauptvideo der 
 
 ### Serien
 - Folgenseiten werden erkannt (S02E05, „Staffel 2 Folge 5“…) und die Serie erscheint unter Bibliothek → Serien mit der zuletzt gesehenen Folge und einem Link zur nächsten.
+- **Neue Folgen:** Mit einem TMDB-Schlüssel werden die Serien, denen du folgst, einige Male am Tag geprüft. Wurde eine neuere Folge als die, bei der du bist, ausgestrahlt, wird sie unter Bibliothek → Serien mit „Neu“ markiert und einmalig eine Benachrichtigung angezeigt. In den Einstellungen abschaltbar.
 
 ### Untertitel
 - `Ctrl+Shift+U` oder 💬: eine lokale `.srt`- / `.vtt`-Datei laden oder [OpenSubtitles](https://www.opensubtitles.com/consumers) mit deinem eigenen API-Schlüssel durchsuchen und die Untertitel über dem Video der Seite anzeigen, auch in einem iframe. Das Timing lässt sich verschieben.
@@ -229,6 +237,7 @@ Diese funktionieren, solange die Website den Fokus hat, für das Hauptvideo der 
 - **Später ansehen:** gespeicherte Einträge.
 - **Verlauf:** jede besuchte Inhaltsseite.
 - **Playlists:** Einträge von beliebigen Websites; erstellen, umbenennen, löschen, per Drag & Drop neu anordnen. Bei der Wiedergabe aus einer Playlist springst du mit Tastenkürzeln zum vorherigen/nächsten Eintrag.
+- **Watchlist:** Importiere den CSV-Export deiner Watchlist von Letterboxd, IMDb oder Trakt (die Spalten für Titel und Jahr werden gelesen, Duplikate übersprungen). Klicke auf einen Titel, um in der Ansicht „Wo ansehen“ alle Websites danach zu durchsuchen.
 
 ### Websites
 - **Über 480 Websites**, gruppiert nach Filme & Serien, Anime, Zeichentrick, Asiatische Dramen, Live-TV, Live-Sport, Sport-Wiederholungen, Klassiker, Filmarchive, Indie, Watch-Partys und mehr.
@@ -248,7 +257,8 @@ Diese funktionieren, solange die Website den Fokus hat, für das Hauptvideo der 
 - **Mini-Player:** Das Fenster schrumpft in eine Bildschirmecke und bleibt im Vordergrund; erneut drücken zum Wiederherstellen.
 - **Tastatursteuerung:** Spulen, Lautstärke, Geschwindigkeit und Wiedergabe/Pause für das Hauptvideo (siehe [Videoplayer](#videoplayer)).
 - **Intros überspringen:** Der eigene „Intro überspringen“-Knopf der Website (auch Rückblick, Abspann) wird automatisch geklickt; `Ctrl+.` springt von Hand 85 Sekunden vor. Lässt sich in den Einstellungen ausschalten.
-- **Pop-ups schließen:** Pop-ups, die eine Website von selbst öffnet (Willkommen, Discord / Telegram, neue Domain, Hinweise zum Werbeblocker), werden mit ihrem eigenen Schließen-Knopf geschlossen; selbst geöffnete Fenster, der Player und Suchfelder bleiben unberührt, und Links nach außen werden nie angeklickt. In den Einstellungen abschaltbar.
+- **Pop-ups schließen:** Pop-ups, die eine Website von selbst öffnet (Willkommen, Discord / Telegram, neue Domain, Hinweise zum Werbeblocker), werden mit ihrem eigenen Schließen-Knopf geschlossen; selbst geöffnete Fenster, der Player und Suchfelder bleiben unberührt, und Links nach außen werden nie angeklickt. In den Einstellungen abschaltbar. `Ctrl+Shift+X` (auch in der Befehlspalette) schließt das vorderste Pop-up von Hand, auch eines, das die automatische Prüfung in Ruhe lässt; bewirkt sein Schließen-Knopf nichts, wird es ausgeblendet.
+- **Medientasten:** Wiedergabe/Pause, Weiter und Zurück auf Tastatur oder Headset (siehe [Videoplayer](#videoplayer)).
 - **Nächste Folge automatisch:** 15 Sekunden vor dem Ende werden die Seite und ihre Player-Frames nach einem Link „nächste Folge“ durchsucht; ihm wird nach einem 10-Sekunden-Countdown gefolgt, der abgebrochen oder übersprungen werden kann („Jetzt abspielen“). Kann in den Einstellungen deaktiviert werden.
 - **Schlaftimer:** 15, 30, 45, 60, 90 oder 120 Minuten oder „Wenn dieses Video endet“; „+10 Min.“ verlängert ihn. Eine Minute vorher kommt eine Benachrichtigung. Am Ende wird das Video pausiert und der Vollbildmodus verlassen oder die App beendet (Einstellung). Die automatische nächste Folge wird zurückgehalten, solange der Timer auf das Videoende wartet, und noch 5 Minuten nach seinem Auslösen.
 
@@ -291,6 +301,15 @@ macOS mit Homebrew:
 brew install --cask tanaydin/allstreams/allstreams
 ```
 
+Windows mit Scoop oder winget:
+
+```powershell
+scoop bucket add allstreams https://github.com/tanaydin/scoop-allstreams
+scoop install allstreams
+
+winget install tanaydin.AllStreams
+```
+
 Linux-AppImage:
 
 ```bash
@@ -313,7 +332,7 @@ Die macOS-App ist noch nicht notarisiert: Meldet macOS, sie sei beschädigt, fü
 
 ## Entwicklung und Build
 
-Voraussetzungen: Node.js 20+ und npm.
+Voraussetzungen: Node.js 20+ und npm. Lies vor einem Pull Request die [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ```bash
 npm install          # install dependencies
@@ -336,7 +355,7 @@ npm run test:e2e     # end-to-end smoke test in Electron, network blocked, tempo
 
 Unter Linux ohne Display den End-to-End-Test mit `xvfb-run -a npm run test:e2e` ausführen.
 
-GitHub Actions (`.github/workflows/build.yml`) führt beide Testsuiten aus und baut dann Pakete für Linux, Windows und macOS. Ein Push auf `main` veröffentlicht ein Release, wenn es für die Version in `package.json` noch kein Tag `v<version>` gibt (für ein Release die Version erhöhen); auch ein gepushtes `v*`-Tag veröffentlicht eines. Die Versionshinweise entstehen aus der Commit-Nachricht „Release x.y.z“ und den Commits seit dem vorherigen Tag (`scripts/release-notes.sh`), danach wird der Homebrew-Tap aktualisiert.
+GitHub Actions (`.github/workflows/build.yml`) führt beide Testsuiten aus und baut dann Pakete für Linux, Windows und macOS. Ein Push auf `main` veröffentlicht ein Release, wenn es für die Version in `package.json` noch kein Tag `v<version>` gibt (für ein Release die Version erhöhen); auch ein gepushtes `v*`-Tag veröffentlicht eines. Die Versionshinweise entstehen aus der Commit-Nachricht „Release x.y.z“ und den Commits seit dem vorherigen Tag (`scripts/release-notes.sh`), danach werden der Homebrew-Tap, der Scoop-Bucket und winget aktualisiert ([packaging/README.md](../packaging/README.md)).
 
 `.github/workflows/sites.yml` führt die wöchentliche Prüfung der Website-Liste aus (`node scripts/site-report.js`; mit `--apply` wird die Liste lokal bearbeitet). Signierung und Notarisierung für macOS beginnen, sobald die Apple-Secrets gesetzt sind: siehe [macos-signing.md](macos-signing.md).
 
@@ -379,7 +398,8 @@ Das Standardprofil verwendet den Ordner selbst; andere Profile liegen in `profil
 - **Land:** aus der Regionseinstellung des Systems (zum Beispiel `DE`), nicht aus der IP-Adresse; wird mit den Nutzungsereignissen und Fehlerberichten gesendet, nie mit Filmtiteln.
 - **Fehlerberichte** werden mit derselben Zustimmung gesendet: Nicht abgefangene Fehler und abgestürzte Prozesse werden als `app_error`-Ereignisse gesendet, mit dem Fehlertyp, seiner ersten Zeile (bereinigt um Dateipfade, Adressen, E-Mail-Adressen und IDs), der Stelle im Code der App, an der er auftrat, der Version und der Plattform. Derselbe Fehler wird einmal pro Programmlauf gesendet, höchstens 10 pro Lauf.
 - Analyse-Anfragen nutzen eine eigene Sitzung, getrennt vom Werbeblocker, der die Websites schützt.
-- URLs und Suchtexte werden **nie** gesendet. Der Suchverlauf wird nie auf die Festplatte geschrieben; Wiedergabeverlauf und Statistiken bleiben auf diesem Computer und können in den Einstellungen deaktiviert werden.
+- **TMDB** (nur mit deinem eigenen Schlüssel): Suchtexte, die Namen der Serien, denen du folgst (um neue Folgen zu finden), und der angesehene Titel (für offizielle Dienste) gehen an TMDB, wie bei jeder TMDB-App.
+- URLs und Suchtexte werden **nie** an die Statistik gesendet. Der Suchverlauf wird nie auf die Festplatte geschrieben; Wiedergabeverlauf und Statistiken bleiben auf diesem Computer und können in den Einstellungen deaktiviert werden.
 
 ---
 

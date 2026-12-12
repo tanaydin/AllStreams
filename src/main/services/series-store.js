@@ -1,5 +1,6 @@
 // Series being watched, per profile (series.json): last episode, watched episodes, next guess.
-// Entry: { key, name, site, img, season, episode, url, title, watched: ['1x5', …], updatedAt }
+// Entry: { key, name, site, img, season, episode, url, title, watched: ['1x5', …], updatedAt,
+//          tmdbId, latest: { season, episode, air }, notified: '2x5' }  (the last three: new-episodes.js)
 const fs = require('fs');
 
 const MAX_SERIES = 200;
@@ -43,6 +44,16 @@ function createSeries(file) {
       e.watched.push(epKey(season, episode));
       save();
     },
+    // Newest aired episode found on TMDB (new-episodes.js)
+    setLatest(key, { tmdbId, latest }) {
+      const e = find(key);
+      if (!e) return;
+      e.tmdbId = tmdbId;
+      e.latest = latest || null;
+      e.checkedAt = Date.now();
+      save();
+    },
+    setNotified(key, ep) { const e = find(key); if (e) { e.notified = ep; save(); } },
     remove(key) { list = list.filter((x) => x.key !== key); save(); },
     clear() { list = []; save(); },
     flush,

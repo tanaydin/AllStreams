@@ -130,6 +130,26 @@ jobs:
             dist/latest*.yml
           if-no-files-found: error
 
+  # The end-to-end test on Windows and macOS (Linux runs it in the build job). It does not hold
+  # back the release: a failure here shows a platform problem without blocking the other systems.
+  e2e:
+    needs: check
+    if: needs.check.outputs.build == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: End-to-end test
+        run: npm run test:e2e
+
   # Publishes once, after every platform built, so a failed build never leaves a partial release.
   release:
     needs: [check, build]
@@ -198,3 +218,60 @@ jobs:
           if git diff --cached --quiet; then echo "Cask already up to date"; exit 0; fi
           git commit -m "AllStreams ${version}"
           git push
+
+  # Updates the Scoop bucket (github.com/tanaydin/scoop-allstreams):
+  #   scoop bucket add allstreams https://github.com/tanaydin/scoop-allstreams
+  #   scoop install allstreams
+  # Needs the SCOOP_BUCKET_TOKEN secret (a token that can push to the bucket); skipped without it.
+  scoop:
+    needs: [check, release]
+    if: needs.check.outputs.release == 'true'
+    runs-on: ubuntu-latest
+    env:
+      BUCKET_TOKEN: ${{ secrets.SCOOP_BUCKET_TOKEN }}
+      TAG: ${{ needs.check.outputs.tag }}
+    steps:
+      - if: env.BUCKET_TOKEN == ''
+        run: echo "::warning::SCOOP_BUCKET_TOKEN is not set; the Scoop bucket was not updated"
+      - if: env.BUCKET_TOKEN != ''
+        uses: actions/checkout@v4
+      - if: env.BUCKET_TOKEN != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: allstreams-windows-latest
+          path: dist
+      - if: env.BUCKET_TOKEN != ''
+        name: Update the manifest
+        run: |
+          version="${TAG#v}"
+          git clone --depth 1 "https://x-access-token:${BUCKET_TOKEN}@github.com/tanaydin/scoop-allstreams.git" bucket
+          mkdir -p bucket/bucket
+          node packaging/scoop/render-manifest.js "$version" "dist/AllStreams-${version}-win-setup-x64.exe" "dist/AllStreams-${version}-win-setup-arm64.exe" > bucket/bucket/allstreams.json
+          cd bucket
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bucket/allstreams.json
+          if git diff --cached --quiet; then echo "Manifest already up to date"; exit 0; fi
+          git commit -m "allstreams: Update to version ${version}"
+          git push
+
+  # Opens a pull request on microsoft/winget-pkgs for the new version (winget install AllStreams).
+  # Needs the WINGET_TOKEN secret (a classic token with public_repo, for the fork of winget-pkgs
+  # under the same account) and the package already in winget-pkgs: the first version is sent
+  # by hand (packaging/README.md). Skipped without the token.
+  winget:
+    needs: [check, release]
+    if: needs.check.outputs.release == 'true'
+    runs-on: windows-latest
+    env:
+      WINGET_TOKEN: ${{ secrets.WINGET_TOKEN }}
+    steps:
+      - if: env.WINGET_TOKEN == ''
+        run: echo "::warning::WINGET_TOKEN is not set; no winget pull request was opened"
+      - if: env.WINGET_TOKEN != ''
+        uses: vedantmgoyal9/winget-releaser@v2
+        with:
+          identifier: tanaydin.AllStreams
+          release-tag: ${{ needs.check.outputs.tag }}
+          installers-regex: '-win-setup-(x64|arm64)\.exe$'
+          token: ${{ secrets.WINGET_TOKEN }}

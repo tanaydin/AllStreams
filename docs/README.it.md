@@ -34,13 +34,16 @@ Basato su Electron; funziona su Linux, Windows e macOS. L'elenco dei siti è com
 | 🛡️ **Protezione da popup e pubblicità** | Nuove finestre/popup, reindirizzamenti verso siti esterni e richieste pubblicitarie/di tracciamento vengono bloccati. |
 | 🎞️ **Scopri** | Film e serie di tendenza, popolari, nuovi e più votati da TMDB, più suggerimenti basati su ciò che hai guardato. |
 | 🔎 **Cerca su tutti i siti** | Cerca un film o una serie su centinaia di siti contemporaneamente; i risultati sono mostrati per sito o uniti per titolo, con filtri per anno, tipo e genere. |
-| 📍 **Dove guardarlo** | Scegli una corrispondenza TMDB e vedi in tempo reale quali siti hanno quel film, incluse altre versioni e seguiti. |
+| 📍 **Dove guardarlo** | Scegli una corrispondenza TMDB e vedi in tempo reale quali siti hanno quel film, incluse altre versioni e seguiti, oltre ai servizi di streaming ufficiali che lo offrono nel tuo paese. |
 | ⌨️ **Tavolozza comandi** | `Ctrl+P` trova qualsiasi sito, film salvato, playlist, voce della cronologia, profilo o comando digitando poche lettere. |
 | ⏯️ **Riprendi da dove avevi interrotto** | Ogni film/episodio guardato viene registrato, la posizione del video è salvata ogni 5 secondi e ripristinata alla riapertura della pagina. |
 | 📚 **Libreria** | Lista Guarda più tardi, playlist con elementi da siti diversi, le serie che segui, cronologia di visione e statistiche di visione. |
+| 📥 **Importazione watchlist** | Porta la tua watchlist da Letterboxd, IMDb o Trakt (CSV) e scopri dove guardare ogni titolo. |
+| 🔔 **Nuovi episodi** | Le serie che segui vengono controllate su TMDB; un nuovo episodio viene segnalato nella libreria e annunciato con una notifica. |
 | 💬 **Sottotitoli** | Carica un file di sottotitoli locale o cerca su OpenSubtitles (con la tua chiave) e mostrali sopra il video di qualsiasi sito. |
 | ⏩ **Salta le intro** | Clicca il pulsante «Salta intro» del sito stesso; `Ctrl+.` salta 85 secondi a mano. |
-| ✕ **Chiusura dei popup** | Chiude i popup del sito che si aprono da soli (benvenuto, Discord, nuovo dominio…). |
+| ✕ **Chiusura dei popup** | Chiude i popup del sito che si aprono da soli (benvenuto, Discord, nuovo dominio…); `Ctrl+Shift+X` chiude qualsiasi altro. |
+| 🎹 **Tasti multimediali** | I tasti riproduci/pausa, successivo e precedente della tastiera o delle cuffie controllano il video, anche con l'app in background. |
 | ⏭️ **Episodio successivo automatico** | Verso la fine di un episodio il successivo parte dopo un conto alla rovescia di 10 secondi. |
 | 🌙 **Timer di spegnimento** | Mette in pausa il video (o chiude l'app) dopo 15–120 minuti o alla fine del video corrente. |
 | ⭐ **Preferiti** | Apri i siti preferiti con un solo tasto: `Ctrl+1…9`. |
@@ -138,6 +141,7 @@ Il menu dell'applicazione è nascosto, ma tutte le sue scorciatoie funzionano. S
 | `Ctrl + Shift + M` | Mini lettore |
 | `Ctrl + Shift + S` | Timer di spegnimento |
 | `Ctrl + Shift + U` | Sottotitoli |
+| `Ctrl + Shift + X` | Chiudi il popup in primo piano |
 
 ### Lettore video
 
@@ -151,6 +155,8 @@ Funzionano quando il sito ha il focus, sul video principale della pagina (anche 
 | `Ctrl + \` | Velocità normale |
 | `Ctrl + Space` | Riproduci / pausa |
 | `Ctrl + .` | Salta 85 secondi (intro) |
+
+Funzionano anche i tasti multimediali della tastiera e delle cuffie, anche quando AllStreams è in background (purché la pagina abbia un video): **riproduci/pausa**, **successivo** (elemento successivo della playlist, altrimenti l'episodio successivo della pagina) e **precedente** (elemento precedente della playlist, altrimenti 10 secondi indietro).
 
 ### Finestre
 
@@ -189,7 +195,7 @@ Funzionano quando il sito ha il focus, sul video principale della pagina (anche 
 - **Permessi:** sono consentiti solo schermo intero e blocco del puntatore; notifiche, geolocalizzazione, fotocamera ecc. vengono negati.
 
 ### Ricerca su più siti
-- Vengono cercati prima i preferiti, poi tutti gli altri siti abilitati in ordine.
+- Vengono cercati prima i preferiti, poi tutti gli altri siti abilitati, a partire da quelli che funzionano meglio su questo computer: quanto spesso un sito ha risposto, ha avuto risultati e quanto velocemente, appreso dalle ricerche precedenti (quelle recenti contano di più). Passa il mouse sul nome di un sito per vederne i numeri.
 - Il numero di siti cercati contemporaneamente è regolabile (1–12, predefinito 6).
 - I gruppi in cui cercare possono essere scelti nella schermata di ricerca.
 - I risultati possono essere mostrati **per sito** o **uniti per titolo**.
@@ -197,6 +203,7 @@ Funzionano quando il sito ha il focus, sul video principale della pagina (anche 
 - Una ricerca può essere interrotta in qualsiasi momento.
 - **Filtri:** un intervallo di anni si applica alle corrispondenze TMDB e ai risultati dei siti il cui titolo contiene un anno (i risultati senza anno restano visibili); tipo (film / serie) e genere filtrano le corrispondenze TMDB.
 - **Dove guardarlo:** fai clic su una corrispondenza TMDB per elencare i siti che hanno quel film, aggiornati in tempo reale mentre la ricerca è in corso. Prima le corrispondenze esatte (stesso titolo, anno ± 1), con i preferiti in testa; poi altri anni (remake, etichettati "altro anno") e seguiti (titolo che inizia con il titolo del film, etichettati "correlato").
+- **Servizi ufficiali:** la vista «Dove guardarlo» elenca anche i servizi di streaming che offrono il titolo nel tuo paese (abbonamento, gratis, con pubblicità, noleggio, acquisto), con un link a TMDB. I dati provengono da JustWatch tramite TMDB; il paese viene dall'impostazione della regione del sistema. Richiede la tua chiave TMDB; si può disattivare nelle impostazioni.
 - Qualsiasi risultato può essere aggiunto a Guarda più tardi o a una playlist dal suo menu.
 
 ### Scopri
@@ -205,6 +212,7 @@ Funzionano quando il sito ha il focus, sul video principale della pagina (anche 
 
 ### Serie
 - Le pagine degli episodi vengono riconosciute (S02E05, «stagione 2 episodio 5»…) e la serie compare in Libreria → Serie con l'ultimo episodio visto e un link al successivo.
+- **Nuovi episodi:** con una chiave TMDB, le serie che segui vengono controllate alcune volte al giorno. Quando è uscito un episodio più recente di quello a cui sei arrivato, viene etichettato «Nuovo» in Libreria → Serie e viene mostrata una notifica una sola volta. Si può disattivare nelle impostazioni.
 
 ### Sottotitoli
 - `Ctrl+Shift+U` o 💬: carica un file `.srt` / `.vtt` locale, oppure cerca su [OpenSubtitles](https://www.opensubtitles.com/consumers) con la tua chiave API, e mostralo sopra il video della pagina, anche dentro un iframe. La sincronizzazione può essere spostata.
@@ -229,6 +237,7 @@ Funzionano quando il sito ha il focus, sul video principale della pagina (anche 
 - **Guarda più tardi:** elementi salvati.
 - **Cronologia:** ogni pagina di contenuto visitata.
 - **Playlist:** elementi da qualsiasi sito; crea, rinomina, elimina, riordina con il trascinamento. Durante la riproduzione da una playlist, passa all'elemento precedente/successivo con le scorciatoie.
+- **Watchlist:** importa l'esportazione CSV della tua watchlist di Letterboxd, IMDb o Trakt (vengono lette le colonne titolo e anno, i duplicati vengono saltati). Fai clic su un titolo per cercarlo su tutti i siti nella vista «Dove guardarlo».
 
 ### Siti
 - **Oltre 480 siti** raggruppati in film e serie, anime, cartoni animati, drama asiatici, TV in diretta, sport in diretta, replay sportivi, classici, archivi cinematografici, indipendenti, watch party e altro.
@@ -248,7 +257,8 @@ Funzionano quando il sito ha il focus, sul video principale della pagina (anche 
 - **Mini lettore:** la finestra si riduce in un angolo dello schermo e resta in primo piano; premi di nuovo per ripristinarla.
 - **Controlli da tastiera:** avanzamento, volume, velocità e riproduci/pausa per il video principale (vedi [Lettore video](#lettore-video)).
 - **Salta le intro:** il pulsante «Salta intro» (riassunto, titoli di coda) del sito stesso viene cliccato automaticamente; `Ctrl+.` salta 85 secondi a mano. Si può disattivare nelle impostazioni.
-- **Chiusura dei popup:** i popup che un sito apre da solo (benvenuto, Discord / Telegram, nuovo dominio, avvisi sul blocco degli annunci) vengono chiusi con il loro pulsante di chiusura; quelli aperti da te, il lettore e le caselle di ricerca non vengono toccati e i link verso l'esterno non vengono mai cliccati. Si può disattivare nelle impostazioni.
+- **Chiusura dei popup:** i popup che un sito apre da solo (benvenuto, Discord / Telegram, nuovo dominio, avvisi sul blocco degli annunci) vengono chiusi con il loro pulsante di chiusura; quelli aperti da te, il lettore e le caselle di ricerca non vengono toccati e i link verso l'esterno non vengono mai cliccati. Si può disattivare nelle impostazioni. `Ctrl+Shift+X` (anche nella tavolozza comandi) chiude a mano il popup in primo piano, anche uno che il controllo automatico lascia stare; se il suo pulsante di chiusura non fa nulla, viene nascosto.
+- **Tasti multimediali:** riproduci/pausa, successivo e precedente sulla tastiera o sulle cuffie (vedi [Lettore video](#lettore-video)).
 - **Episodio successivo automatico:** 15 secondi prima della fine, la pagina e i frame del suo lettore vengono analizzati alla ricerca di un link "episodio successivo"; viene seguito dopo un conto alla rovescia di 10 secondi che può essere annullato o saltato ("Riproduci ora"). Può essere disattivato nelle impostazioni.
 - **Timer di spegnimento:** 15, 30, 45, 60, 90 o 120 minuti, oppure "Alla fine di questo video"; "+10 min" lo prolunga. Una notifica arriva un minuto prima. Allo scadere il video viene messo in pausa e si esce dallo schermo intero, oppure l'app si chiude (impostazione). L'episodio successivo automatico viene sospeso mentre il timer attende la fine del video e per 5 minuti dopo lo scadere.
 
@@ -291,6 +301,15 @@ macOS con Homebrew:
 brew install --cask tanaydin/allstreams/allstreams
 ```
 
+Windows con Scoop o winget:
+
+```powershell
+scoop bucket add allstreams https://github.com/tanaydin/scoop-allstreams
+scoop install allstreams
+
+winget install tanaydin.AllStreams
+```
+
 AppImage per Linux:
 
 ```bash
@@ -313,7 +332,7 @@ L'app per macOS non è ancora notarizzata: se macOS dice che è danneggiata, ese
 
 ## Sviluppo e compilazione
 
-Requisiti: Node.js 20+ e npm.
+Requisiti: Node.js 20+ e npm. Leggi [CONTRIBUTING.md](../CONTRIBUTING.md) prima di inviare una pull request.
 
 ```bash
 npm install          # install dependencies
@@ -336,7 +355,7 @@ npm run test:e2e     # end-to-end smoke test in Electron, network blocked, tempo
 
 Su Linux senza display, esegui il test end-to-end con `xvfb-run -a npm run test:e2e`.
 
-GitHub Actions (`.github/workflows/build.yml`) esegue entrambe le suite di test, poi compila i pacchetti per Linux, Windows e macOS. Un push su `main` pubblica una release quando la versione in `package.json` non ha ancora il tag `v<versione>` (aumenta la versione per pubblicare); anche il push di un tag `v*` ne pubblica una. Le note di rilascio vengono dal messaggio del commit «Release x.y.z» e dai commit successivi al tag precedente (`scripts/release-notes.sh`), dopodiché il tap Homebrew viene aggiornato.
+GitHub Actions (`.github/workflows/build.yml`) esegue entrambe le suite di test, poi compila i pacchetti per Linux, Windows e macOS. Un push su `main` pubblica una release quando la versione in `package.json` non ha ancora il tag `v<versione>` (aumenta la versione per pubblicare); anche il push di un tag `v*` ne pubblica una. Le note di rilascio vengono dal messaggio del commit «Release x.y.z» e dai commit successivi al tag precedente (`scripts/release-notes.sh`), dopodiché vengono aggiornati il tap Homebrew, il bucket Scoop e winget ([packaging/README.md](../packaging/README.md)).
 
 `.github/workflows/sites.yml` esegue il controllo settimanale dell'elenco dei siti (`node scripts/site-report.js`; aggiungi `--apply` per modificare l'elenco in locale). La firma e la notarizzazione per macOS partono non appena i secret Apple sono impostati: vedi [macos-signing.md](macos-signing.md).
 
@@ -379,7 +398,8 @@ Il profilo predefinito usa la cartella stessa; gli altri profili si trovano in `
 - **Paese:** preso dall'impostazione della regione del sistema (per esempio `IT`), non dall'indirizzo IP; inviato con gli eventi di utilizzo e le segnalazioni di errore, mai con i titoli dei film.
 - I **rapporti sugli errori** vengono inviati con lo stesso consenso: gli errori non gestiti e i processi andati in crash vengono inviati come eventi `app_error` con il tipo di errore, la sua prima riga ripulita da percorsi di file, indirizzi, indirizzi e-mail e identificativi, il punto del codice dell'app in cui si è verificato, la versione e la piattaforma. Lo stesso errore viene inviato una volta per esecuzione, al massimo 10 per esecuzione.
 - Le richieste di statistiche usano una sessione propria, separata dal blocco pubblicità che protegge i siti.
-- URL e testi di ricerca non vengono **mai** inviati. La cronologia delle ricerche non viene mai scritta su disco; la cronologia di visione e le statistiche restano su questo computer e possono essere disattivate nelle impostazioni.
+- **TMDB** (solo con la tua chiave): il testo di ricerca, i nomi delle serie che segui (per cercare nuovi episodi) e il titolo visualizzato (per i servizi ufficiali) vanno a TMDB, come con qualsiasi app TMDB.
+- URL e testi di ricerca non vengono **mai** inviati alle statistiche. La cronologia delle ricerche non viene mai scritta su disco; la cronologia di visione e le statistiche restano su questo computer e possono essere disattivate nelle impostazioni.
 
 ---
 

@@ -99,6 +99,18 @@
 }
 .where-title { margin: 0 0 4px; font-size: 20px; }
 .where-overview { max-width: 760px; margin-top: 8px; line-height: 1.45; }
+.watchlist-title { color: var(--text); }
+.where-legal { max-width: 760px; margin-bottom: 16px; }
+.where-legal-row {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;
+  & .desc { min-width: 120px; }
+}
+.provider {
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px 3px 3px;
+  border: 1px solid var(--border); border-radius: 8px; font-size: 12px;
+  & img { width: 26px; height: 26px; border-radius: 6px; }
+}
+.where-legal-note { font-size: 11px; }
 .where-list { display: flex; flex-direction: column; gap: 6px; max-width: 760px; }
 .where-row {
   display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; background: var(--surface); color: var(--text); text-align: start;

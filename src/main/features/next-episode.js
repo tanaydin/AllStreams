@@ -67,6 +67,18 @@ function registerNextEpisode({ ui, nav, sleep }) {
 
   ipcMain.on('next-episode-go', go);
   ipcMain.on('next-episode-cancel', cancel);
+
+  // Media key "next": skip the countdown, or look for the next episode link right away.
+  // Returns false when the page has none.
+  const playNow = async () => {
+    if (pending) { await go(); return true; }
+    const next = await findNext();
+    if (!next) return false;
+    pending = { frame: next.frame, text: next.text, timer: null };
+    await go();
+    return true;
+  };
+  return { playNow };
 }
 
 module.exports = { registerNextEpisode };

@@ -94,4 +94,4 @@ async function trackUnlinked(name, params = {}) {
 // Turned off: drop everything not yet sent
 function onDisabled() { queue = []; clearTimeout(timer); timer = null; }
 
-module.exports = { configured, enabled, track, trackUnlinked, flush, onDisabled, countryOf };
+module.exports = { configured, enabled, track, trackUnlinked, flush, onDisabled, countryOf, getCountry };

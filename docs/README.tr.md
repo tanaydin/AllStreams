@@ -34,13 +34,16 @@ Electron tabanlıdır; Linux, Windows ve macOS'ta çalışır. Site listesi [fmh
 | 🛡️ **Popup ve reklam koruması** | Yeni pencere/popup açma, yabancı sitelere yönlendirme ve reklam/izleyici istekleri engellenir. |
 | 🎞️ **Keşfet** | TMDB'den trend, popüler, yeni ve en beğenilen filmler ve diziler; ayrıca izlediklerine göre öneriler. |
 | 🔎 **Tüm sitelerde arama** | Bir film veya diziyi aynı anda yüzlerce sitede arar; sonuçlar site site ya da başlığa göre gruplanmış gösterilir; yıl, tür ve kategori filtreleri vardır. |
-| 📍 **Nerede izlenir** | Bir TMDB eşleşmesi seç, o filmin hangi sitelerde olduğunu canlı gör; diğer sürümler ve devam filmleri dahil. |
+| 📍 **Nerede izlenir** | Bir TMDB eşleşmesi seç, o filmin hangi sitelerde olduğunu canlı gör; diğer sürümler ve devam filmleri dahil; ayrıca filmi ülkende sunan resmî yayın servisleri de listelenir. |
 | ⌨️ **Komut paleti** | `Ctrl+P` ile birkaç harf yazarak herhangi bir siteyi, kayıtlı filmi, oynatma listesini, geçmiş kaydını, profili veya komutu bul. |
 | ⏯️ **Kaldığın yerden devam** | İzlenen her film/bölüm kaydedilir, video konumu 5 saniyede bir saklanır ve sayfa açılınca otomatik geri sarılır. |
 | 📚 **Kütüphane** | “Sonra izle” listesi, farklı sitelerden öğeler içeren oynatma listeleri, takip ettiğin diziler, izleme geçmişi ve izleme istatistikleri. |
+| 📥 **İzleme listesi içe aktarma** | Letterboxd, IMDb veya Trakt izleme listeni (CSV) getir, her yapımı nerede izleyebileceğini bul. |
+| 🔔 **Yeni bölümler** | Takip ettiğin diziler TMDB'de kontrol edilir; yeni bölüm kütüphanede etiketlenir ve bildirimle duyurulur. |
 | 💬 **Alt yazı** | Yerel bir alt yazı dosyası yükle ya da OpenSubtitles'ta ara (kendi anahtarınla) ve herhangi bir sitenin videosunun üzerinde göster. |
 | ⏩ **İntro atlama** | Sitenin kendi “İntroyu atla” düğmesine basar; `Ctrl+.` ile elle 85 saniye atlanır. |
-| ✕ **Açılır pencereleri kapatma** | Sitenin kendiliğinden açılan pencerelerini kapatır (hoş geldin, Discord, yeni adres…). |
+| ✕ **Açılır pencereleri kapatma** | Sitenin kendiliğinden açılan pencerelerini kapatır (hoş geldin, Discord, yeni adres…); diğerlerini `Ctrl+Shift+X` kapatır. |
+| 🎹 **Medya tuşları** | Klavyedeki veya kulaklıktaki oynat/duraklat, sonraki ve önceki tuşları videoyu kontrol eder; uygulama arka plandayken bile. |
 | ⏭️ **Otomatik sonraki bölüm** | Bölüm sona yaklaşınca sonraki bölüm 10 saniyelik geri sayımdan sonra başlar. |
 | 🌙 **Uyku zamanlayıcı** | 15–120 dakika sonra ya da geçerli video bitince videoyu duraklat (veya uygulamayı kapat). |
 | ⭐ **Favoriler** | Favori siteler `Ctrl+1…9` ile tek tuşla açılır. |
@@ -138,6 +141,7 @@ Uygulama menüsü gizlidir ama tüm kısayolları çalışır. macOS'ta `Ctrl` y
 | `Ctrl + Shift + M` | Mini oynatıcı |
 | `Ctrl + Shift + S` | Uyku zamanlayıcı |
 | `Ctrl + Shift + U` | Alt yazı |
+| `Ctrl + Shift + X` | Öndeki açılır pencereyi kapat |
 
 ### Video oynatıcı
 
@@ -151,6 +155,8 @@ Site odaktayken sayfanın ana videosunda (iframe içinde olsa bile) çalışır:
 | `Ctrl + \` | Normal hız |
 | `Ctrl + Space` | Oynat / duraklat |
 | `Ctrl + .` | 85 saniye atla (intro) |
+
+Klavyenin ve kulaklığın medya tuşları da çalışır, AllStreams arka plandayken bile (sayfada video olduğu sürece): **oynat/duraklat**, **sonraki** (oynatma listesindeki sonraki öğe, yoksa sayfanın sonraki bölümü) ve **önceki** (oynatma listesindeki önceki öğe, yoksa 10 saniye geri).
 
 ### Pencereler
 
@@ -189,7 +195,7 @@ Site odaktayken sayfanın ana videosunda (iframe içinde olsa bile) çalışır:
 - **İzinler:** Yalnızca tam ekran ve imleç kilidi izinlidir; bildirim, konum, kamera vb. reddedilir.
 
 ### Çoklu site araması
-- Favoriler önce, ardından diğer etkin siteler sırayla aranır.
+- Favoriler önce, ardından diğer etkin siteler aranır; bu bilgisayarda en iyi çalışanlar önce gelir: bir sitenin ne sıklıkla yanıt verdiği, sonuç bulup bulmadığı ve ne kadar hızlı olduğu önceki aramalardan öğrenilir (son aramalar daha ağır basar). Bir sitenin sayılarını görmek için fareyi adının üzerine getir.
 - Aynı anda aranan site sayısı ayarlanabilir (1–12, varsayılan 6).
 - Hangi grupların aranacağı arama ekranından seçilebilir.
 - Sonuçlar **siteye göre** veya **başlığa göre birleştirilmiş** gösterilebilir.
@@ -197,6 +203,7 @@ Site odaktayken sayfanın ana videosunda (iframe içinde olsa bile) çalışır:
 - Arama istendiği an durdurulabilir.
 - **Filtreler:** yıl aralığı TMDB eşleşmelerine ve başlığında yıl bulunan site sonuçlarına uygulanır (yılı olmayan sonuçlar görünür kalır); tür (film / dizi) ve kategori TMDB eşleşmelerini filtreler.
 - **Nerede izlenir:** bir TMDB eşleşmesine tıklayınca o filmi barındıran siteler listelenir ve arama sürerken canlı güncellenir. Önce tam eşleşmeler (aynı başlık, yıl ± 1) gelir, favoriler başta; ardından başka yıllar (yeniden çevrimler, “başka yıl” etiketli) ve devam filmleri (başlığı filmin adıyla başlayanlar, “ilgili” etiketli).
+- **Resmî servisler:** “Nerede izlenir” görünümü, yapımı ülkende sunan yayın servislerini de listeler (abonelik, ücretsiz, reklamlı, kiralama, satın alma) ve TMDB bağlantısı verir. Veriler TMDB üzerinden JustWatch'tan gelir; ülke, sistemin bölge ayarından alınır. TMDB anahtarın gerekir; ayarlardan kapatılabilir.
 - Sonuçlarda sağ tık / menü ile öğe doğrudan Sonra izle veya bir oynatma listesine eklenebilir.
 
 ### Keşfet
@@ -205,6 +212,7 @@ Site odaktayken sayfanın ana videosunda (iframe içinde olsa bile) çalışır:
 
 ### Diziler
 - Bölüm sayfaları tanınır (S02E05, “2. sezon 5. bölüm”...) ve dizi, izlenen son bölüm ve sonraki bölümün bağlantısıyla birlikte Kütüphane → Diziler altında listelenir.
+- **Yeni bölümler:** TMDB anahtarı varsa takip ettiğin diziler günde birkaç kez kontrol edilir. Kaldığın bölümden daha yeni bir bölüm yayınlandığında Kütüphane → Diziler altında “Yeni” olarak etiketlenir ve bir kez bildirim gösterilir. Ayarlardan kapatılabilir.
 
 ### Alt yazı
 - `Ctrl+Shift+U` veya 💬: yerel bir `.srt` / `.vtt` dosyası yükle ya da kendi API anahtarınla [OpenSubtitles](https://www.opensubtitles.com/consumers)'ta ara ve alt yazıyı, iframe içinde olsa bile sayfadaki videonun üzerinde göster. Zamanlama kaydırılabilir.
@@ -229,6 +237,7 @@ Site odaktayken sayfanın ana videosunda (iframe içinde olsa bile) çalışır:
 - **Sonra izle:** Kaydedilen içerikler.
 - **Geçmiş:** Tüm ziyaret edilen içerik sayfaları.
 - **Oynatma listeleri:** Farklı sitelerden öğeler; oluşturma, yeniden adlandırma, silme, sürükle-bırak ile sıralama. Listeden oynatırken önceki/sonraki öğeye kısayolla geçilir.
+- **İzleme listesi:** Letterboxd, IMDb veya Trakt izleme listenin CSV dışa aktarımını içe aktar (başlık ve yıl sütunları okunur, tekrar edenler atlanır). Bir başlığa tıklayınca “Nerede izlenir” görünümünde tüm sitelerde aranır.
 
 ### Siteler
 - Film & dizi, anime, çizgi film, Asya dizileri, canlı TV, canlı spor, spor tekrarları, klasikler, film arşivleri, bağımsız yapımlar, izleme partileri ve daha fazlası olmak üzere gruplanmış **480+ site**.
@@ -248,7 +257,8 @@ Site odaktayken sayfanın ana videosunda (iframe içinde olsa bile) çalışır:
 - **Mini oynatıcı:** Pencere küçülüp ekranın köşesinde her zaman üstte kalır; tekrar basınca eski boyutuna döner.
 - **Klavye kontrolleri:** ana video için sarma, ses, hız ve oynat/duraklat (bkz. [Video oynatıcı](#video-oynatıcı)).
 - **İntro atlama:** sitenin kendi “İntroyu atla” (özet, jenerik) düğmesine otomatik basılır; `Ctrl+.` ile elle 85 saniye atlanır. Ayarlardan kapatılabilir.
-- **Açılır pencereleri kapatma:** sitenin kendiliğinden açtığı pencereler (hoş geldin, Discord / Telegram, yeni adres, reklam engelleyici uyarıları) kendi kapatma düğmesiyle kapatılır; sizin açtığınız pencerelere, oynatıcıya ve arama kutularına dokunulmaz, dışarı götüren bağlantılara asla tıklanmaz. Ayarlardan kapatılabilir.
+- **Açılır pencereleri kapatma:** sitenin kendiliğinden açtığı pencereler (hoş geldin, Discord / Telegram, yeni adres, reklam engelleyici uyarıları) kendi kapatma düğmesiyle kapatılır; sizin açtığınız pencerelere, oynatıcıya ve arama kutularına dokunulmaz, dışarı götüren bağlantılara asla tıklanmaz. Ayarlardan kapatılabilir. `Ctrl+Shift+X` (komut paletinde de var) öndeki açılır pencereyi elle kapatır, otomatik kontrolün dokunmadığı bir pencere olsa bile; kapatma düğmesi işe yaramazsa pencere gizlenir.
+- **Medya tuşları:** klavyede veya kulaklıkta oynat/duraklat, sonraki ve önceki (bkz. [Video oynatıcı](#video-oynatıcı)).
 - **Otomatik sonraki bölüm:** bitişe 15 saniye kala sayfa ve oynatıcı çerçevelerinde “sonraki bölüm” bağlantısı aranır; iptal edilebilen veya atlanabilen (“Şimdi oynat”) 10 saniyelik geri sayımdan sonra bu bağlantıya gidilir. Ayarlardan kapatılabilir.
 - **Uyku zamanlayıcı:** 15, 30, 45, 60, 90 veya 120 dakika ya da “Bu video bitince”; “+10 dk” süreyi uzatır. Bitmeden bir dakika önce bildirim gelir. Süre dolunca video duraklatılır ve tam ekrandan çıkılır ya da uygulama kapanır (ayar). Zamanlayıcı video sonunu beklerken ve tetiklendikten sonraki 5 dakika boyunca otomatik sonraki bölüm bekletilir.
 
@@ -291,6 +301,15 @@ Homebrew ile macOS:
 brew install --cask tanaydin/allstreams/allstreams
 ```
 
+Scoop veya winget ile Windows:
+
+```powershell
+scoop bucket add allstreams https://github.com/tanaydin/scoop-allstreams
+scoop install allstreams
+
+winget install tanaydin.AllStreams
+```
+
 Linux AppImage:
 
 ```bash
@@ -313,7 +332,7 @@ macOS uygulaması henüz noter onaylı (notarized) değil: macOS uygulamanın ha
 
 ## Geliştirme ve derleme
 
-Gereksinim: Node.js 20+ ve npm.
+Gereksinim: Node.js 20+ ve npm. Pull request göndermeden önce [CONTRIBUTING.md](../CONTRIBUTING.md) dosyasına göz atın.
 
 ```bash
 npm install          # bağımlılıkları kur
@@ -336,7 +355,7 @@ npm run test:e2e     # Electron'da uçtan uca duman testi, ağ engelli, geçici 
 
 Ekranı olmayan Linux'ta uçtan uca testi `xvfb-run -a npm run test:e2e` ile çalıştırın.
 
-GitHub Actions (`.github/workflows/build.yml`) iki test grubunu da çalıştırır, ardından Linux, Windows ve macOS paketlerini derler. `main` dalına push edildiğinde, `package.json` içindeki sürümün `v<sürüm>` etiketi henüz yoksa bir sürüm (release) yayımlanır (yayımlamak için sürümü artırın); bir `v*` etiketi push etmek de sürüm yayımlar. Sürüm notları “Release x.y.z” commit mesajından ve önceki etiketten bu yana yapılan commit'lerden (`scripts/release-notes.sh`) oluşturulur, ardından Homebrew tap'i güncellenir.
+GitHub Actions (`.github/workflows/build.yml`) iki test grubunu da çalıştırır, ardından Linux, Windows ve macOS paketlerini derler. `main` dalına push edildiğinde, `package.json` içindeki sürümün `v<sürüm>` etiketi henüz yoksa bir sürüm (release) yayımlanır (yayımlamak için sürümü artırın); bir `v*` etiketi push etmek de sürüm yayımlar. Sürüm notları “Release x.y.z” commit mesajından ve önceki etiketten bu yana yapılan commit'lerden (`scripts/release-notes.sh`) oluşturulur, ardından Homebrew tap'i, Scoop bucket'ı ve winget güncellenir ([packaging/README.md](../packaging/README.md)).
 
 `.github/workflows/sites.yml` haftalık site listesi kontrolünü çalıştırır (`node scripts/site-report.js`; listeyi yerelde düzenlemek için `--apply` ekleyin). macOS imzalama ve noter onayı (notarization), Apple gizli değişkenleri tanımlandığında başlar: bkz. [macos-signing.md](macos-signing.md).
 
@@ -379,7 +398,8 @@ Varsayılan profil klasörün kendisini kullanır; diğer profiller `profiles/<i
 - **Ülke:** IP adresinden değil, sistemin bölge ayarından alınır (örneğin `TR`); kullanım olayları ve hata raporlarıyla gönderilir, film adlarıyla asla gönderilmez.
 - **Hata raporları** aynı onayla gönderilir: yakalanmamış hatalar ve çöken süreçler `app_error` olayları olarak gönderilir; içerikleri hata türü, dosya yollarından, adreslerden, e-posta adreslerinden ve kimliklerden arındırılmış ilk satırı, hatanın uygulama kodunda nerede oluştuğu, sürüm ve platformdur. Aynı hata her çalıştırmada bir kez gönderilir, çalıştırma başına en fazla 10 hata.
 - Analitik istekleri, siteleri koruyan reklam engelleyiciden ayrı, kendi oturumunu kullanır.
-- URL'ler ve arama metni **asla** gönderilmez. Arama geçmişi diske yazılmaz; izleme geçmişi ve istatistikler bu bilgisayarda kalır ve ayarlardan kapatılabilir.
+- **TMDB** (yalnızca kendi anahtarınla): arama metni, takip ettiğin dizilerin adları (yeni bölümleri bulmak için) ve görüntülenen yapımın adı (resmî servisler için) her TMDB uygulamasında olduğu gibi TMDB'ye gider.
+- URL'ler ve arama metni istatistiklere **asla** gönderilmez. Arama geçmişi diske yazılmaz; izleme geçmişi ve istatistikler bu bilgisayarda kalır ve ayarlardan kapatılabilir.
 
 ---
 

@@ -14,6 +14,9 @@ const path = require('path');
 app.setPath('userData', process.env.ALLSTREAMS_USER_DATA || path.join(app.getPath('appData'), 'allstreams'));
 // One running copy per data folder: opening the app again brings the existing window forward
 if (!app.requestSingleInstanceLock()) app.exit(0);
+// The media keys are handled by AllStreams (features/media-keys.js), not by the page's own
+// media session: otherwise one key press would toggle the video twice
+app.commandLine.appendSwitch('disable-features', 'HardwareMediaKeyHandling');
 // Windows shows notifications (sleep timer, intro skip) only for an app with this id
 if (process.platform === 'win32') app.setAppUserModelId('app.allstreams.browser');
 // Anonymous error reports (only with the user's consent to usage statistics)
@@ -47,6 +50,8 @@ const { registerPalette } = require('./features/palette');
 const { registerSleepTimer } = require('./features/sleep-timer');
 const { registerIntroSkip } = require('./features/intro-skip');
 const { registerPopupClose } = require('./features/popup-close');
+const { registerMediaKeys } = require('./features/media-keys');
+const { registerNewEpisodes } = require('./features/new-episodes');
 const { registerDiscover } = require('./features/discover');
 const { registerLock } = require('./features/lock');
 const { registerUpdates } = require('./features/updates');
@@ -120,13 +125,15 @@ async function start() {
   registerSync(ctx);
   const sleep = registerSleepTimer(ctx);
   registerIntroSkip(ctx);
-  registerPopupClose(ctx);
+  const popups = registerPopupClose(ctx);
   registerSubtitles(ctx);
   registerDiscover({ ...ctx, search });
+  registerNewEpisodes(ctx);
   const updates = registerUpdates(ctx);
   registerSiteList(ctx);
-  registerNextEpisode({ ...ctx, sleep });
-  const palette = registerPalette({ ...ctx, library, profiles, dialogs, sitesFeature, player, search, sleep });
+  const nextEpisode = registerNextEpisode({ ...ctx, sleep });
+  registerMediaKeys({ ...ctx, library, nextEpisode });
+  const palette = registerPalette({ ...ctx, library, profiles, dialogs, sitesFeature, player, search, sleep, popups });
   const setTitle = () => ui.win.setTitle(store.getProfiles().list.length > 1 ? 'AllStreams · ' + profiles.activeName() : 'AllStreams');
   ui.win.on('page-title-updated', (e) => e.preventDefault());
   setTitle();
@@ -146,7 +153,7 @@ async function start() {
   ['did-navigate', 'did-navigate-in-page', 'did-start-loading', 'did-stop-loading'].forEach((ev) => wc.on(ev, sendState));
   win.webContents.on('did-finish-load', sendState);
 
-  const rebuildMenu = () => buildMenu({ ui, nav, sitesFeature, library, dialogs, player, palette, sleep, updates });
+  const rebuildMenu = () => buildMenu({ ui, nav, sitesFeature, library, dialogs, player, palette, sleep, updates, popups });
   bus.on('state', sendState);
   bus.on('menu', rebuildMenu);
   // Language and theme travel together in the i18n payload

@@ -3,7 +3,9 @@ const { settings } = require('../settings');
 const { t } = require('../i18n');
 const analytics = require('../analytics');
 const { inFrames } = require('../services/video');
-const { closePopupScript } = require('../services/popup-close');
+const { closePopupScript, popupScript } = require('../services/popup-close');
+
+const forceScript = popupScript(true);
 
 const POLL_MS = 1500;
 
@@ -20,6 +22,14 @@ function registerPopupClose({ ui, nav }) {
       analytics.track('popup_close', { site: nav.current.name });
     } finally { busy = false; }
   }, POLL_MS);
+
+  // Ctrl+Shift+X: close the pop-up in front now, even one the automatic check leaves alone
+  const closeNow = async () => {
+    const hit = await inFrames(ui.wc, forceScript, (r) => !!r, true);
+    ui.toToolbar('toast', hit ? '✕ ' + t('popupClosed') : t('noPopup'));
+    if (hit) analytics.track('popup_close', { site: nav.current.name, by: 'hand' });
+  };
+  return { closeNow };
 }
 
 module.exports = { registerPopupClose };

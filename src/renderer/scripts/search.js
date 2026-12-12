@@ -200,7 +200,7 @@ function addSiteCard(siteIdx, items) {
   const name = document.createElement('button');
   name.className = 'site-name';
   name.textContent = (fav ? '★ ' : '') + sites[siteIdx].name;
-  name.title = sites[siteIdx].url;
+  name.title = sites[siteIdx].url + (reliabilityText(siteIdx) ? '\n' + reliabilityText(siteIdx) : '');
   name.addEventListener('click', () => api.openSite(siteIdx));
   const group = document.createElement('span');
   group.className = 'site-group';
@@ -248,12 +248,18 @@ function addSiteCard(siteIdx, items) {
   card.append(head, grid);
   card.hidden = !grid.querySelector('.result-cell:not([hidden])');
 
-  // Keep favorites in favorite order; other sites in arrival order
-  if (fav) {
-    card.dataset.order = run.favOrder.indexOf(siteIdx);
-    const after = [...list.children].find((c) => Number(c.dataset.order) > Number(card.dataset.order));
-    list.insertBefore(card, after || null);
-  } else list.appendChild(card);
+  // Keep favorites in favorite order; other sites by how well they work on this computer
+  card.dataset.order = fav ? run.favOrder.indexOf(siteIdx) : -reliabilityOf(siteIdx);
+  const after = [...list.children].find((c) => Number(c.dataset.order) > Number(card.dataset.order));
+  list.insertBefore(card, after || null);
+}
+
+// 0..1 from earlier searches (unknown sites in the middle)
+const reliabilityOf = (site) => { const r = run && run.reliability && run.reliability[site]; return r ? r.score : 0.6; };
+// "Works 92% of the time · 3.1 s on average · 14 searches"
+function reliabilityText(site) {
+  const r = run && run.reliability && run.reliability[site];
+  return r ? fill(T.siteReliability || '{ok}% · {ms} · {n}', { ok: r.ok, ms: fmtMs(r.ms), n: r.n }) : '';
 }
 
 // ==================== filters.js ====================
@@ -352,17 +358,59 @@ function showWhere(m) {
   $('wherePoster').hidden = !m.poster;
   if (m.poster) $('wherePoster').src = m.poster;
   $('whereSection').hidden = false;
+  renderLegal(m);
   $('tmdbSection').hidden = true;
   renderWhere();
 }
 function closeWhere() {
   where = null;
+  $('whereLegal').hidden = true;
   document.body.classList.remove('where-mode');
   $('whereSection').hidden = true;
   renderTmdb();
   setView(viewMode);
 }
 $('whereBack').addEventListener('click', closeWhere);
+
+// Official services for the film in the user's country (TMDB / JustWatch); hidden when none
+let legalLink = '';
+function renderLegal(m) {
+  $('whereLegal').hidden = true;
+  if (!m.id) return;
+  api.tmdbProviders(m.type, m.id).then((p) => {
+    if (!p || where !== m) return;
+    const rows = $('whereLegalRows');
+    rows.innerHTML = '';
+    for (const kind of ['flatrate', 'free', 'ads', 'rent', 'buy']) {
+      if (!p[kind].length) continue;
+      const row = document.createElement('div');
+      row.className = 'where-legal-row';
+      const label = document.createElement('span');
+      label.className = 'desc';
+      label.textContent = T['legal_' + kind] || kind;
+      row.appendChild(label);
+      for (const x of p[kind]) {
+        const chip = document.createElement('span');
+        chip.className = 'provider';
+        if (x.logo) {
+          const img = document.createElement('img');
+          img.src = x.logo; img.alt = ''; img.referrerPolicy = 'no-referrer';
+          img.addEventListener('error', () => img.remove());
+          chip.appendChild(img);
+        }
+        chip.append(x.name);
+        row.appendChild(chip);
+      }
+      rows.appendChild(row);
+    }
+    $('whereLegalTitle').textContent = fill(T.legalProvidersIn || '{country}', { country: countryName(p.country) });
+    legalLink = p.link;
+    $('whereLegalMore').hidden = !p.link;
+    $('whereLegal').hidden = false;
+  });
+}
+const countryName = (cc) => { try { return new Intl.DisplayNames([document.documentElement.lang], { type: 'region' }).of(cc); } catch { return cc; } };
+$('whereLegalMore').addEventListener('click', () => { if (legalLink) api.openTmdbLink(legalLink); });
 // Opened from the discover screen: show this film's view when its search begins
 api.onWhereFilm((film) => { whereNext = film; });
 
@@ -379,14 +427,14 @@ function renderWhere() {
   const speed = (s) => run.ms[s] || 1e9;
   const hits = [...bySite.entries()].sort((a, b) => b[1].score - a[1].score
     || (run.favs.has(b[0]) - run.favs.has(a[0])) || favRank(a[0]) - favRank(b[0])
-    || qRank(b[1].it) - qRank(a[1].it) || speed(a[0]) - speed(b[0]));
+    || qRank(b[1].it) - qRank(a[1].it) || reliabilityOf(b[0]) - reliabilityOf(a[0]) || speed(a[0]) - speed(b[0]));
   const list = $('whereList');
   list.innerHTML = '';
   for (const [site, { it, score }] of hits) {
     const fav = run.favs.has(site);
     const b = document.createElement('button');
     b.className = 'where-row' + (fav ? ' fav' : '');
-    b.title = it.url;
+    b.title = it.url + (reliabilityText(site) ? '\n' + reliabilityText(site) : '');
     const name = document.createElement('span');
     name.className = 'where-site';
     name.textContent = (fav ? '★ ' : '') + sites[site].name;
@@ -441,7 +489,7 @@ document.addEventListener('keydown', (e) => {
 
 api.onSearchBegin((p) => {
   $('q').value = p.q;
-  run = { id: p.id, q: p.q, total: p.total, done: 0, found: 0, favs: new Set(p.favorites), favOrder: p.favorites, results: [], ms: {} };
+  run = { id: p.id, q: p.q, total: p.total, done: 0, found: 0, favs: new Set(p.favorites), favOrder: p.favorites, results: [], ms: {}, reliability: p.reliability || {} };
   run.key = (recent.find((r) => r.q === p.q) || {}).key;
   $('cachedNote').hidden = !p.cached;
   if (p.cached) $('cachedText').textContent = (T.cachedResults || '{time}').replace('{time}', new Date(p.at).toLocaleTimeString(document.documentElement.lang, { hour: '2-digit', minute: '2-digit' }));

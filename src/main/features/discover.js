@@ -1,12 +1,12 @@
 // TMDB discover screen (in the library) and "For you" recommendations from the watch history.
 // Needs the user's TMDB key; without one the page shows how to add it.
-const { ipcMain } = require('electron');
+const { ipcMain, shell } = require('electron');
 const { settings } = require('../settings');
 const analytics = require('../analytics');
 const filmTitle = require('../services/film-title');
 const { seriesName, parseEpisode } = require('../services/episodes');
 const { titleKey } = require('../../renderer/scripts/shared');
-const { searchTmdb, tmdbList, tmdbRecommendations, tmdbGenreLists } = require('../services/tmdb');
+const { searchTmdb, tmdbList, tmdbRecommendations, tmdbGenreLists, tmdbProviders } = require('../services/tmdb');
 const { pickSeeds, bestMatch, mergeRecommendations } = require('../services/recommendations');
 
 const LISTS = ['trending', 'popular', 'new', 'top'];
@@ -66,11 +66,33 @@ function registerDiscover({ ui, historyStore, seriesStore, search }) {
     if (!key()) return { movie: {}, tv: {} };
     return tmdbGenreLists(key(), lang()).catch(() => ({ movie: {}, tv: {} }));
   });
+  // Official services in the user's country for the "where to watch" view. The country comes
+  // from the system's region setting; US when the system gives none.
+  const providerCache = new Map();
+  ipcMain.handle('tmdb-providers', async (_e, kind, id) => {
+    if (!key() || !Number(id) || settings.legalProviders === false) return null;
+    const country = analytics.getCountry() || 'US';
+    const k = `${kind}:${id}:${country}`;
+    if (providerCache.has(k)) return providerCache.get(k);
+    // Only answers are kept: after a failure (offline, timeout, wrong key) the next open retries
+    try {
+      const p = await tmdbProviders(kind, id, country, key());
+      const out = p && { ...p, country };
+      providerCache.set(k, out);
+      return out;
+    } catch { return null; }
+  });
+  // "More on TMDB": the only outside address this view opens, in the system browser
+  ipcMain.on('open-tmdb-link', (_e, url) => {
+    if (/^https:\/\/www\.themoviedb\.org\/[^\s]*$/.test(String(url))) { analytics.track('legal_providers_open'); shell.openExternal(url); }
+  });
+
   // A discover card: search every site for it and show "where to watch"
   ipcMain.on('discover-open', (_e, item) => {
     if (!item || !item.title) return;
     analytics.track('discover_open', { type: item.type === 'tv' ? 'tv' : 'movie' });
     search.openFilm({
+      id: Number(item.id) || 0,
       title: String(item.title).slice(0, 100), original: String(item.original || '').slice(0, 100),
       year: String(item.year || '').slice(0, 4), type: item.type === 'tv' ? 'tv' : 'movie',
       rating: Number(item.rating) || null, overview: String(item.overview || '').slice(0, 1000),

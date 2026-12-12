@@ -34,13 +34,16 @@ Gebouwd op Electron; draait op Linux, Windows en macOS. De sitelijst is samenges
 | 🛡️ **Bescherming tegen pop-ups en advertenties** | Nieuwe vensters/pop-ups, doorverwijzingen naar vreemde sites en advertentie-/trackerverzoeken worden geblokkeerd. |
 | 🎞️ **Ontdekken** | Trending, populaire, nieuwe en best beoordeelde films en series van TMDB, plus suggesties op basis van wat je hebt bekeken. |
 | 🔎 **Zoeken op alle sites** | Zoekt een film of serie op honderden sites tegelijk; resultaten worden per site getoond of per titel samengevoegd, met filters op jaar, type en genre. |
-| 📍 **Waar te kijken** | Kies een TMDB-treffer en zie live welke sites die film hebben, inclusief andere versies en vervolgen. |
+| 📍 **Waar te kijken** | Kies een TMDB-treffer en zie live welke sites die film hebben, inclusief andere versies en vervolgen, plus de officiële streamingdiensten die hem in jouw land aanbieden. |
 | ⌨️ **Opdrachtpalet** | `Ctrl+P` vindt elke site, bewaarde film, afspeellijst, geschiedenisitem, elk profiel of commando door een paar letters te typen. |
 | ⏯️ **Verder waar je gebleven was** | Elke film/aflevering die je bekijkt wordt vastgelegd; de videopositie wordt elke 5 seconden opgeslagen en hersteld wanneer de pagina opnieuw opent. |
 | 📚 **Bibliotheek** | Later kijken-lijst, afspeellijsten met items van verschillende sites, de series die je volgt, kijkgeschiedenis en kijkstatistieken. |
+| 📥 **Watchlist importeren** | Haal je watchlist op uit Letterboxd, IMDb of Trakt (CSV) en vind waar je elke titel kunt kijken. |
+| 🔔 **Nieuwe afleveringen** | De series die je volgt worden op TMDB gecontroleerd; een nieuwe aflevering wordt in de bibliotheek gemarkeerd en met een melding aangekondigd. |
 | 💬 **Ondertitels** | Laad een lokaal ondertitelbestand of zoek op OpenSubtitles (met je eigen sleutel) en toon het over de video van elke site. |
 | ⏩ **Intro's overslaan** | Klikt op de eigen knop "Intro overslaan" van de site; `Ctrl+.` slaat handmatig 85 seconden over. |
-| ✕ **Pop-ups sluiten** | Sluit pop-ups van de site die vanzelf openen (welkom, Discord, nieuw domein…). |
+| ✕ **Pop-ups sluiten** | Sluit pop-ups van de site die vanzelf openen (welkom, Discord, nieuw domein…); `Ctrl+Shift+X` sluit elke andere. |
+| 🎹 **Mediatoetsen** | De toetsen afspelen/pauzeren, volgende en vorige op toetsenbord of headset bedienen de video, ook als de app op de achtergrond staat. |
 | ⏭️ **Volgende aflevering automatisch** | Vlak voor het einde van een aflevering start de volgende na een aftelling van 10 seconden. |
 | 🌙 **Slaaptimer** | Pauzeer de video (of sluit af) na 15–120 minuten of wanneer de huidige video afloopt. |
 | ⭐ **Favorieten** | Open favoriete sites met één toets: `Ctrl+1…9`. |
@@ -138,6 +141,7 @@ Het applicatiemenu is verborgen, maar alle sneltoetsen werken. Gebruik op macOS 
 | `Ctrl + Shift + M` | Minispeler |
 | `Ctrl + Shift + S` | Slaaptimer |
 | `Ctrl + Shift + U` | Ondertitels |
+| `Ctrl + Shift + X` | Voorste pop-up sluiten |
 
 ### Videospeler
 
@@ -151,6 +155,8 @@ Deze werken wanneer de site de focus heeft, op de hoofdvideo van de pagina (ook 
 | `Ctrl + \` | Normale snelheid |
 | `Ctrl + Space` | Afspelen / pauzeren |
 | `Ctrl + .` | 85 seconden overslaan (intro) |
+
+Ook de mediatoetsen van toetsenbord en headset werken, zelfs als AllStreams op de achtergrond staat (zolang de pagina een video heeft): **afspelen/pauzeren**, **volgende** (volgend item in de afspeellijst, anders de volgende aflevering van de pagina) en **vorige** (vorig item in de afspeellijst, anders 10 seconden terug).
 
 ### Vensters
 
@@ -189,7 +195,7 @@ Deze werken wanneer de site de focus heeft, op de hoofdvideo van de pagina (ook 
 - **Machtigingen:** alleen volledig scherm en aanwijzervergrendeling zijn toegestaan; meldingen, locatie, camera enz. worden geweigerd.
 
 ### Zoeken op meerdere sites
-- Favorieten worden eerst doorzocht, daarna alle andere ingeschakelde sites op volgorde.
+- Favorieten worden eerst doorzocht, daarna alle andere ingeschakelde sites, met de sites die op deze computer het best werken voorop: hoe vaak een site antwoordde, resultaten had en hoe snel, geleerd uit eerdere zoekopdrachten (recente tellen het zwaarst). Beweeg over de naam van een site om de cijfers te zien.
 - Het aantal sites dat tegelijk wordt doorzocht is instelbaar (1–12, standaard 6).
 - Op het zoekscherm kun je kiezen welke groepen worden doorzocht.
 - Resultaten kunnen **per site** of **per titel samengevoegd** worden getoond.
@@ -197,6 +203,7 @@ Deze werken wanneer de site de focus heeft, op de hoofdvideo van de pagina (ook 
 - Een zoekopdracht kan op elk moment worden gestopt.
 - **Filters:** een jaarbereik geldt voor TMDB-treffers en voor siteresultaten met een jaar in de titel (resultaten zonder jaar blijven zichtbaar); type (film / serie) en genre filteren de TMDB-treffers.
 - **Waar te kijken:** klik op een TMDB-treffer om de sites te tonen die die film hebben, live bijgewerkt terwijl het zoeken loopt. Exacte treffers (zelfde titel, jaar ± 1) komen eerst, favorieten vooraan; daarna andere jaren (remakes, gemarkeerd als "ander jaar") en vervolgen (titel die begint met de titel van de film, gemarkeerd als "verwant").
+- **Officiële diensten:** de weergave "Waar te kijken" toont ook de streamingdiensten die de titel in jouw land aanbieden (abonnement, gratis, met advertenties, huren, kopen), met een link naar TMDB. De gegevens komen van JustWatch via TMDB; het land komt uit de regio-instelling van het systeem. Vereist je TMDB-sleutel; uit te zetten in de instellingen.
 - Elk resultaat kan via het menu aan Later kijken of een afspeellijst worden toegevoegd.
 
 ### Ontdekken
@@ -205,6 +212,7 @@ Deze werken wanneer de site de focus heeft, op de hoofdvideo van de pagina (ook 
 
 ### Series
 - Afleveringspagina's worden herkend (S02E05, "seizoen 2 aflevering 5"...) en de serie verschijnt onder Bibliotheek → Series met de laatst bekeken aflevering en een link naar de volgende.
+- **Nieuwe afleveringen:** met een TMDB-sleutel worden de series die je volgt een paar keer per dag gecontroleerd. Is er een nieuwere aflevering uitgezonden dan die waar je bent, dan krijgt die het label "Nieuw" in Bibliotheek → Series en verschijnt er eenmalig een melding. Uit te zetten in de instellingen.
 
 ### Ondertitels
 - `Ctrl+Shift+U` of 💬: laad een lokaal `.srt`- / `.vtt`-bestand, of zoek op [OpenSubtitles](https://www.opensubtitles.com/consumers) met je eigen API-sleutel, en toon het over de video van de pagina, ook binnen een iframe. De timing kan worden verschoven.
@@ -229,6 +237,7 @@ Deze werken wanneer de site de focus heeft, op de hoofdvideo van de pagina (ook 
 - **Later kijken:** bewaarde items.
 - **Geschiedenis:** elke bezochte inhoudspagina.
 - **Afspeellijsten:** items van elke site; aanmaken, hernoemen, verwijderen, herschikken met slepen en neerzetten. Tijdens het afspelen vanuit een afspeellijst spring je met sneltoetsen naar het vorige/volgende item.
+- **Watchlist:** importeer de CSV-export van je Letterboxd-, IMDb- of Trakt-watchlist (de kolommen titel en jaar worden gelezen, dubbele items overgeslagen). Klik op een titel om er op alle sites naar te zoeken in de weergave "Waar te kijken".
 
 ### Sites
 - **480+ sites**, gegroepeerd als films en series, anime, tekenfilms, Aziatische drama's, live-tv, live sport, sportherhalingen, klassiekers, filmarchieven, indie, samen kijken en meer.
@@ -248,7 +257,8 @@ Deze werken wanneer de site de focus heeft, op de hoofdvideo van de pagina (ook 
 - **Minispeler:** het venster krimpt naar een hoek van het scherm en blijft bovenaan; druk opnieuw om te herstellen.
 - **Toetsenbordbediening:** spoelen, volume, snelheid en afspelen/pauzeren voor de hoofdvideo (zie [Videospeler](#videospeler)).
 - **Intro's overslaan:** de eigen knop "Intro overslaan" (samenvatting, aftiteling) van de site wordt automatisch aangeklikt; `Ctrl+.` slaat handmatig 85 seconden over. Kan in de instellingen worden uitgeschakeld.
-- **Pop-ups sluiten:** pop-ups die een site vanzelf opent (welkom, Discord / Telegram, nieuw domein, meldingen over adblockers) worden met hun eigen sluitknop gesloten; pop-ups die je zelf opent, de speler en zoekvakken blijven ongemoeid, en links naar buiten worden nooit aangeklikt. Uit te zetten in de instellingen.
+- **Pop-ups sluiten:** pop-ups die een site vanzelf opent (welkom, Discord / Telegram, nieuw domein, meldingen over adblockers) worden met hun eigen sluitknop gesloten; pop-ups die je zelf opent, de speler en zoekvakken blijven ongemoeid, en links naar buiten worden nooit aangeklikt. Uit te zetten in de instellingen. `Ctrl+Shift+X` (ook in het opdrachtpalet) sluit de voorste pop-up met de hand, ook een die de automatische controle met rust laat; als de sluitknop niets doet, wordt de pop-up verborgen.
+- **Mediatoetsen:** afspelen/pauzeren, volgende en vorige op toetsenbord of headset (zie [Videospeler](#videospeler)).
 - **Volgende aflevering automatisch:** 15 seconden voor het einde worden de pagina en de spelerframes doorzocht op een link naar de "volgende aflevering"; die wordt gevolgd na een aftelling van 10 seconden die je kunt annuleren of overslaan ("Nu afspelen"). Kan in de instellingen worden uitgeschakeld.
 - **Slaaptimer:** 15, 30, 45, 60, 90 of 120 minuten, of "Als deze video afloopt"; "+10 min" verlengt hem. Eén minuut van tevoren komt een melding. Als hij afloopt, pauzeert de video en wordt volledig scherm verlaten, of sluit de app af (instelling). Volgende aflevering automatisch wordt aangehouden zolang de timer op het einde van de video wacht en tot 5 minuten nadat hij is afgegaan.
 
@@ -291,6 +301,15 @@ macOS met Homebrew:
 brew install --cask tanaydin/allstreams/allstreams
 ```
 
+Windows met Scoop of winget:
+
+```powershell
+scoop bucket add allstreams https://github.com/tanaydin/scoop-allstreams
+scoop install allstreams
+
+winget install tanaydin.AllStreams
+```
+
 Linux AppImage:
 
 ```bash
@@ -313,7 +332,7 @@ De macOS-app is nog niet genotariseerd: als macOS meldt dat hij beschadigd is, v
 
 ## Ontwikkelen en bouwen
 
-Vereisten: Node.js 20+ en npm.
+Vereisten: Node.js 20+ en npm. Lees [CONTRIBUTING.md](../CONTRIBUTING.md) voordat je een pull request stuurt.
 
 ```bash
 npm install          # install dependencies
@@ -336,7 +355,7 @@ npm run test:e2e     # end-to-end smoke test in Electron, network blocked, tempo
 
 Voer op Linux zonder beeldscherm de end-to-endtest uit met `xvfb-run -a npm run test:e2e`.
 
-GitHub Actions (`.github/workflows/build.yml`) draait beide testsuites en bouwt daarna pakketten voor Linux, Windows en macOS. Een push naar `main` publiceert een release wanneer de versie in `package.json` nog geen tag `v<versie>` heeft (verhoog de versie om uit te brengen); een gepushte `v*`-tag publiceert er ook een. De release-opmerkingen komen uit het commitbericht "Release x.y.z" en de commits sinds de vorige tag (`scripts/release-notes.sh`), en daarna wordt de Homebrew-tap bijgewerkt.
+GitHub Actions (`.github/workflows/build.yml`) draait beide testsuites en bouwt daarna pakketten voor Linux, Windows en macOS. Een push naar `main` publiceert een release wanneer de versie in `package.json` nog geen tag `v<versie>` heeft (verhoog de versie om uit te brengen); een gepushte `v*`-tag publiceert er ook een. De release-opmerkingen komen uit het commitbericht "Release x.y.z" en de commits sinds de vorige tag (`scripts/release-notes.sh`), en daarna worden de Homebrew-tap, de Scoop-bucket en winget bijgewerkt ([packaging/README.md](../packaging/README.md)).
 
 `.github/workflows/sites.yml` voert de wekelijkse controle van de sitelijst uit (`node scripts/site-report.js`; voeg `--apply` toe om de lijst lokaal te bewerken). Ondertekening en notarisatie voor macOS starten zodra de Apple-secrets zijn ingesteld: zie [macos-signing.md](macos-signing.md).
 
@@ -379,7 +398,8 @@ Het standaardprofiel gebruikt de map zelf; andere profielen staan in `profiles/<
 - **Land:** uit de regio-instelling van het systeem (bijvoorbeeld `NL`), niet uit het IP-adres; verstuurd met de gebruiksgebeurtenissen en foutrapporten, nooit met filmtitels.
 - **Foutrapporten** vallen onder dezelfde toestemming: niet-afgevangen fouten en gecrashte processen worden verstuurd als `app_error`-gebeurtenissen met het fouttype, de eerste regel ervan ontdaan van bestandspaden, adressen, e-mailadressen en ID's, de plek in de code van de app waar het gebeurde, de versie en het platform. Dezelfde fout wordt één keer per sessie verstuurd, maximaal 10 per sessie.
 - Analyticsverzoeken gebruiken een eigen sessie, los van de advertentieblokkering die de sites beschermt.
-- URL’s en zoekteksten worden **nooit** verstuurd. De zoekgeschiedenis wordt nooit naar schijf geschreven; kijkgeschiedenis en statistieken blijven op deze computer en kunnen in de instellingen worden uitgezet.
+- **TMDB** (alleen met je eigen sleutel): zoekteksten, de namen van de series die je volgt (om nieuwe afleveringen op te zoeken) en de bekeken titel (voor officiële diensten) gaan naar TMDB, zoals bij elke TMDB-app.
+- URL’s en zoekteksten worden **nooit** naar de statistieken verstuurd. De zoekgeschiedenis wordt nooit naar schijf geschreven; kijkgeschiedenis en statistieken blijven op deze computer en kunnen in de instellingen worden uitgezet.
 
 ---
 

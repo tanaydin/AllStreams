@@ -2,7 +2,7 @@
 
 A desktop browser for 480+ streaming sites that blocks popups, redirects and ads. Built with Electron for Linux, Windows and macOS.
 
-Multi-site search with filters and a "where to watch" view, TMDB discover, continue watching, library, series and playlists, subtitles, intro skipping, closing site pop-ups, watch statistics, command palette (`Ctrl+P`), auto next episode, sleep timer, picture-in-picture, profiles with parental lock, sync between computers through a cloud folder, in-app updates, dark / light themes and 26 languages.
+Multi-site search with filters and a "where to watch" view, TMDB discover, continue watching, library, series and playlists, subtitles, intro skipping, closing site pop-ups, new episode alerts, official services in your country, watchlist import from Letterboxd / IMDb / Trakt, media keys, watch statistics, command palette (`Ctrl+P`), auto next episode, sleep timer, picture-in-picture, profiles with parental lock, sync between computers through a cloud folder, in-app updates, dark / light themes and 26 languages.
 
 ![AllStreams](docs/screenshots/where-to-watch.png)
 
@@ -30,6 +30,14 @@ Download the package for your system from the [latest release](https://github.co
 
 ```bash
 brew install --cask tanaydin/allstreams/allstreams
+```
+
+Windows with Scoop or winget:
+
+```powershell
+scoop bucket add allstreams https://github.com/tanaydin/scoop-allstreams
+scoop install allstreams
+winget install tanaydin.AllStreams
 ```
 
 The app checks for new versions and shows what changed; the Windows installer and the Linux AppImage update themselves. The site list updates on every platform without a new version, and a weekly check keeps it in step with [fmhy.net/video](https://fmhy.net/video).

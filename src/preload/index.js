@@ -92,6 +92,8 @@ contextBridge.exposeInMainWorld('api', {
   discoverList: (opts) => ipcRenderer.invoke('discover-list', opts),
   discoverGenres: () => ipcRenderer.invoke('discover-genres'),
   discoverOpen: (item) => ipcRenderer.send('discover-open', item),
+  tmdbProviders: (kind, id) => ipcRenderer.invoke('tmdb-providers', kind, id),
+  openTmdbLink: (url) => ipcRenderer.send('open-tmdb-link', url),
   onWhereFilm: (cb) => ipcRenderer.on('where-film', (_e, film) => cb(film)),
   // Sleep timer
   sleepMenu: () => ipcRenderer.send('sleep-menu'),
@@ -115,4 +117,6 @@ contextBridge.exposeInMainWorld('api', {
   statsGet: () => ipcRenderer.invoke('stats-get'),
   statsClear: () => ipcRenderer.send('stats-clear'),
   libraryAction: (action, args) => ipcRenderer.send('library-action', action, args),
+  watchlistImport: () => ipcRenderer.invoke('watchlist-import'),
+  watchlistOpen: (id) => ipcRenderer.send('watchlist-open', id),
 });

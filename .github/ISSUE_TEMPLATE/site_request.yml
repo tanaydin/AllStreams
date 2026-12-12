@@ -1,0 +1,67 @@
+name: Site list
+description: Suggest a new site, or report a dead, moved or misgrouped one.
+labels: [site-list]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The site list (`src/data/sites.js`) follows [fmhy.net/video](https://fmhy.net/video) and is checked
+        automatically every week: sites FMHY adds, moves or drops usually arrive through that check's pull
+        request. Sites FMHY does not list are flagged in the weekly report for a person to review.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Add a new site
+        - Site is dead
+        - Site has moved to a new address
+        - Site is in the wrong group
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Site name
+    validations:
+      required: true
+  - type: textarea
+    id: addresses
+    attributes:
+      label: Address(es)
+      description: The site's address, its mirrors, and for a moved site the old and the new address.
+      placeholder: |
+        https://example.site/
+        mirror: example-mirror.to
+    validations:
+      required: true
+  - type: dropdown
+    id: group
+    attributes:
+      label: Group
+      description: For a new site, or the group a misgrouped site belongs in.
+      options:
+        - movies (Movies & Series)
+        - moviesMulti (Movies & Series · Multi-source)
+        - moviesSingle (Movies & Series · Single-source)
+        - moviesPStream (Movies & Series · P-Stream)
+        - tvShows (TV Shows)
+        - anime (Anime)
+        - cartoons (Cartoons)
+        - asianDramas (Asian Dramas)
+        - freeOfficial (Free & Official (with ads))
+        - videoPlatforms (Video Platforms)
+        - indie (Indie & Niche)
+        - watchParties (Watch Parties & Channels)
+        - classics (Classics)
+        - filmArchives (Film Archives)
+        - liveTv (Live TV)
+        - liveSports (Live Sports)
+        - sportsReplays (Sports Replays)
+        - other (Other)
+        - Not sure
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Anything else, such as the FMHY section that lists the site.

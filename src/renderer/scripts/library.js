@@ -44,6 +44,14 @@ function renderSeries() {
     btn('▶ ' + T.seriesContinue, done ? 'btn-secondary' : 'btn-primary', () => api.openItem({ url: s.url, site: s.site, title: s.title }), s.url);
     if (s.nextUrl) btn('⏭ ' + T.seriesNext, done ? 'btn-primary' : 'btn-secondary', () => api.openItem({ url: s.nextUrl, site: s.site, title: s.name }), s.nextUrl);
     btn('✕', 'btn-secondary series-remove', () => api.libraryAction('removeSeries', { key: s.key }), T.remove);
+    if (s.newEpisode) {
+      const tag = document.createElement('span');
+      tag.className = 'series-new';
+      tag.textContent = fill(T.newEpisodeTag || 'S{s} E{e}', { s: s.newEpisode.season, e: s.newEpisode.episode });
+      // air is a date without a time ("2026-12-10"): shown as that day in every time zone
+      if (s.newEpisode.air) tag.title = new Date(s.newEpisode.air + 'T00:00:00Z').toLocaleDateString(document.documentElement.lang, { timeZone: 'UTC' });
+      name.append(' ', tag);
+    }
     body.append(name, at, meta, actions);
     card.append(thumb, body);
     box.appendChild(card);
@@ -177,16 +185,59 @@ function renderStats() {
 }
 $('clearStats').addEventListener('click', () => api.statsClear());
 
+// ==================== watchlist.js ====================
+// Library → Watchlist: titles imported from Letterboxd, IMDb or Trakt. A title has no site yet:
+// opening it searches every site for it ("where to watch").
+
+function renderWatchlist() {
+  const box = $('watchlistItems');
+  box.innerHTML = '';
+  for (const it of data.watchlist || []) {
+    const b = document.createElement('button');
+    b.className = 'where-row';
+    const name = document.createElement('span');
+    name.className = 'where-result watchlist-title';
+    name.textContent = it.title + (it.year ? ' (' + it.year + ')' : '');
+    const kind = document.createElement('span');
+    kind.className = 'where-tag';
+    kind.textContent = it.type === 'tv' ? T.tvShow : it.type === 'movie' ? T.movie : '';
+    const del = document.createElement('span');
+    del.className = 'icon-btn';
+    del.textContent = '✕';
+    del.title = T.remove;
+    del.addEventListener('click', (e) => { e.stopPropagation(); api.libraryAction('removeWatchlist', { id: it.id }); });
+    const go = document.createElement('span');
+    go.className = 'where-go';
+    go.textContent = '🔍';
+    b.append(name, kind, go, del);
+    if (!kind.textContent) kind.remove();
+    b.title = T.watchlistOpen || '';
+    b.addEventListener('click', () => api.watchlistOpen(it.id));
+    box.appendChild(b);
+  }
+  $('empty').textContent = T.watchlistEmpty;
+  $('empty').hidden = (data.watchlist || []).length > 0;
+}
+$('importWatchlist').addEventListener('click', async () => {
+  const r = await api.watchlistImport();
+  if (!r.ok) return;
+  const st = $('importStatus');
+  st.textContent = fill(T.watchlistImported || '{added}/{n}', { added: r.added, n: r.count });
+  st.hidden = false;
+  setTimeout(() => { st.hidden = true; }, 8000);
+});
+
 // ==================== library.js ====================
 // Library screen: watch later, history (with resume info) and playlists.
 // Talks to the main process only through window.api (see src/preload/index.js).
 
-let T = {}, data = { saved: [], playlists: [], history: [], series: [] }, view = 'continue', shownView = null; // 'continue', 'saved', 'history' or a playlist id
-const FIXED = ['continue', 'saved', 'history', 'series', 'discover', 'stats'];
-const PAGES = { stats: 'stats', series: 'series', discover: 'discover' }; // views with their own container
+let T = {}, data = { saved: [], playlists: [], history: [], series: [], watchlist: [] }, view = 'continue', shownView = null; // 'continue', 'saved', 'history' or a playlist id
+const FIXED = ['continue', 'saved', 'history', 'watchlist', 'series', 'discover', 'stats'];
+const PAGES = { stats: 'stats', series: 'series', discover: 'discover', watchlist: 'watchlist' }; // views with their own container
 
 const currentList = () => view === 'stats' ? { name: T.stats, items: [] }
   : view === 'series' ? { name: T.series, items: [] }
+  : view === 'watchlist' ? { name: T.watchlist, items: [] }
   : view === 'discover' ? { name: T.discover, items: [] }
   : view === 'continue' ? { name: T.continueWatching, items: inProgress(data.history) }
   : view === 'saved' ? { name: T.savedFilms, items: data.saved }
@@ -199,6 +250,7 @@ function render() {
   $('savedCount').textContent = data.saved.length || '';
   $('historyCount').textContent = (data.history || []).length || '';
   $('seriesCount').textContent = (data.series || []).length || '';
+  $('watchlistCount').textContent = (data.watchlist || []).length || '';
   // Sidebar
   const nav = $('playlistNav');
   nav.innerHTML = '';
@@ -227,12 +279,14 @@ function render() {
   $('retryPending').textContent = '↻ ' + (T.playlistRetryAll || '{n}').replace('{n}', pendingCount);
   $('playAll').hidden = !isPl || !list.items.length;
   $('clearStats').hidden = view !== 'stats';
+  $('importWatchlist').hidden = view !== 'watchlist';
   for (const id of Object.values(PAGES)) $(id).hidden = view !== id;
   $('grid').hidden = !!PAGES[view];
   $('empty').textContent = T.libraryEmpty;
   $('empty').hidden = list.items.length > 0 || !!PAGES[view];
   if (view === 'stats') renderStats();
   if (view === 'series') renderSeries();
+  if (view === 'watchlist') renderWatchlist();
   if (view === 'discover' && view !== shownView) loadDiscover();
   shownView = view;
 

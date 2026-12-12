@@ -8,8 +8,10 @@ const { sites, siteAllows, isUsable, favorites } = require('../catalog');
 const { ownWindows, antiPopupScript } = require('../security');
 const { createSearchEngine } = require('../services/search-engine');
 const { searchTmdb, tmdbGenres } = require('../services/tmdb');
+const { createSiteScores } = require('../services/site-scores');
 
 const analytics = require('../analytics');
+const bus = require('../bus');
 
 const MAX_RECENT = 30;
 
@@ -19,8 +21,11 @@ function registerSearch({ ui, nav }) {
     cacheFile: globalFile('search-templates.json'),
   });
   const toSearch = (ch, payload) => ui.toPanel('search', ch, payload);
+  // What each site did in earlier searches on this computer: reliable sites are searched and
+  // listed first
+  const scores = createSiteScores(globalFile('site-scores.json'));
   // Destroy the hidden search windows when the app quits
-  require('electron').app.on('before-quit', () => engine.stop());
+  require('electron').app.on('before-quit', () => { engine.stop(); scores.flush(); });
 
   // ---------- Session memory ----------
   // { key, begin, results[], tmdb, done, stopped, at } newest first
@@ -62,9 +67,11 @@ function registerSearch({ ui, nav }) {
     if (!q) return;
     // Only the groups chosen on the search screen (empty = every group)
     const inScope = (i) => !settings.searchGroups.length || settings.searchGroups.includes(sites[i].group);
-    // Favorites first (in favorite order), then every other enabled site in list order
+    // Favorites first (in favorite order), then every other enabled site, the ones that work
+    // best on this computer first
     const favIdx = favorites.indexes().filter((i) => inScope(i) && isUsable(sites[i]));
-    const order = [...favIdx, ...sites.map((_s, i) => i).filter((i) => !favIdx.includes(i) && isUsable(sites[i]) && inScope(i))];
+    const rest = sites.map((_s, i) => i).filter((i) => !favIdx.includes(i) && isUsable(sites[i]) && inScope(i));
+    const order = [...favIdx, ...rest.sort((a, b) => scores.score(sites[b].name) - scores.score(sites[a].name))];
     if (!order.length) return;
 
     const key = keyOf(q, order);
@@ -76,10 +83,15 @@ function registerSearch({ ui, nav }) {
     const entry = { key, begin: null, results: [], tmdb: null, done: false, stopped: false, at: Date.now() };
     live = entry;
     const id = engine.start(q, order,
-      (r) => { entry.results.push(r); toSearch('search-result', r); },
+      (r) => {
+        if (r.status !== 'stopped') scores.record(sites[r.site].name, { ok: r.status === 'ok', found: r.items.length > 0, ms: r.ms });
+        entry.results.push(r); toSearch('search-result', r);
+      },
       (d) => { entry.done = true; if (live === entry) live = null; toSearch('search-done', d); broadcastRecent(); },
       settings.searchConcurrency);
-    entry.begin = { id, q, total: order.length, favorites: favIdx };
+    const reliability = {};
+    for (const i of order) { const x = scores.info(sites[i].name); if (x) reliability[i] = x; }
+    entry.begin = { id, q, total: order.length, favorites: favIdx, reliability };
     remember(entry);
     toSearch('search-begin', entry.begin);
     ui.toToolbar('search-begin', entry.begin); // keeps the toolbar box in sync
@@ -118,6 +130,8 @@ function registerSearch({ ui, nav }) {
     runSearch(film.title, false);
     ui.showPanel('search');
   }
+
+  bus.on('open-film', openFilm);
 
   return { run: (q) => runSearch(q, false), openFilm };
 }

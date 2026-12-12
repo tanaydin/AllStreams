@@ -68,6 +68,40 @@ async function tmdbRecommendations(kind, id, key, language) {
   return (j.results || []).filter((x) => !x.adult).map((x) => mapItem(x, kind));
 }
 
+// Official services that carry a title in one country (data by JustWatch, through TMDB):
+// { link, flatrate: [{ name, logo }], free, ads, rent, buy } or null when none is known
+const LOGO = 'https://image.tmdb.org/t/p/w92';
+function mapProviders(results, country) {
+  const r = results && results[country];
+  if (!r) return null;
+  const list = (a) => (Array.isArray(a) ? a : [])
+    .sort((x, y) => (x.display_priority || 0) - (y.display_priority || 0))
+    .slice(0, 8)
+    .map((p) => ({ name: String(p.provider_name || ''), logo: p.logo_path ? LOGO + p.logo_path : '' }));
+  const out = { link: /^https:\/\/www\.themoviedb\.org\//.test(r.link || '') ? r.link : '',
+    flatrate: list(r.flatrate), free: list(r.free), ads: list(r.ads), rent: list(r.rent), buy: list(r.buy) };
+  return out.flatrate.length || out.free.length || out.ads.length || out.rent.length || out.buy.length ? out : null;
+}
+async function tmdbProviders(kind, id, country, key) {
+  const j = await tmdbGet(`/${kind === 'tv' ? 'tv' : 'movie'}/${Number(id)}/watch/providers`, {}, key);
+  return mapProviders(j.results, country);
+}
+
+// The TV show for a series name and its newest aired episode:
+// { id, latest: { season, episode, air } | null } or null when TMDB has no such show
+async function tmdbLatestEpisode(name, key, knownId) {
+  let id = Number(knownId) || 0;
+  if (!id) {
+    const j = await tmdbGet('/search/tv', { query: name, include_adult: 'false' }, key);
+    const best = (j.results || []).find((x) => !x.adult);
+    if (!best) return null;
+    id = best.id;
+  }
+  const show = await tmdbGet(`/tv/${id}`, {}, key);
+  const ep = show.last_episode_to_air;
+  return { id, latest: ep ? { season: ep.season_number, episode: ep.episode_number, air: String(ep.air_date || '') } : null };
+}
+
 async function searchTmdb(query, key, language) {
   const v3 = isV3(key);
   const u = new URL('https://api.themoviedb.org/3/search/multi');
@@ -118,4 +152,4 @@ async function tmdbGenreLists(key, language) {
   return out;
 }
 
-module.exports = { searchTmdb, tmdbGenres, tmdbList, discoverParams, tmdbRecommendations, tmdbGenreLists, mapItem };
+module.exports = { searchTmdb, tmdbGenres, tmdbList, discoverParams, tmdbRecommendations, tmdbGenreLists, mapItem, mapProviders, tmdbProviders, tmdbLatestEpisode };

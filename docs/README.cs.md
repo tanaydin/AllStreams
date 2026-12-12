@@ -34,13 +34,16 @@ Postaveno na Electronu; běží na Linuxu, Windows a macOS. Seznam webů je sest
 | 🛡️ **Ochrana před vyskakovacími okny a reklamami** | Nová okna/vyskakovací okna, přesměrování na cizí weby a požadavky reklam a sledovačů jsou blokovány. |
 | 🎞️ **Objevovat** | Trendy, oblíbené, nové a nejlépe hodnocené filmy a seriály z TMDB a k tomu tipy podle toho, co jste sledovali. |
 | 🔎 **Hledání na všech webech** | Vyhledá film nebo seriál na stovkách webů najednou; výsledky se zobrazují podle webu nebo sloučené podle názvu, s filtry roku, typu a žánru. |
-| 📍 **Kde sledovat** | Vyberte shodu z TMDB a živě uvidíte, které weby daný film mají, včetně jiných verzí a pokračování. |
+| 📍 **Kde sledovat** | Vyberte shodu z TMDB a živě uvidíte, které weby daný film mají, včetně jiných verzí a pokračování, a navíc oficiální streamovací služby, které ho nabízejí ve vaší zemi. |
 | ⌨️ **Paleta příkazů** | `Ctrl+P` najde libovolný web, uložený film, playlist, položku historie, profil nebo příkaz po napsání několika písmen. |
 | ⏯️ **Pokračujte tam, kde jste skončili** | Každý sledovaný film/díl se zaznamená, pozice videa se ukládá každých 5 sekund a po opětovném otevření stránky se obnoví. |
 | 📚 **Knihovna** | Seznam Přehrát později, playlisty s položkami z různých webů, seriály, které sledujete, historie sledování a statistiky sledování. |
+| 📥 **Import watchlistu** | Přeneste si watchlist z Letterboxd, IMDb nebo Trakt (CSV) a zjistěte, kde se dá každý titul sledovat. |
+| 🔔 **Nové díly** | Seriály, které sledujete, se kontrolují na TMDB; nový díl se v knihovně označí a ohlásí oznámením. |
 | 💬 **Titulky** | Načtěte místní soubor s titulky nebo je vyhledejte na OpenSubtitles (s vlastním klíčem) a zobrazte je přes video libovolného webu. |
 | ⏩ **Přeskakování úvodů** | Klikne na vlastní tlačítko webu „Přeskočit úvod“; `Ctrl+.` ručně přeskočí 85 sekund. |
-| ✕ **Zavírání vyskakovacích oken** | Zavírá vyskakovací okna webu, která se otevřou sama (uvítání, Discord, nová doména…). |
+| ✕ **Zavírání vyskakovacích oken** | Zavírá vyskakovací okna webu, která se otevřou sama (uvítání, Discord, nová doména…); `Ctrl+Shift+X` zavře jakékoli jiné. |
+| 🎹 **Multimediální klávesy** | Klávesy přehrát/pozastavit, další a předchozí na klávesnici nebo sluchátkách ovládají video, i když je aplikace na pozadí. |
 | ⏭️ **Automaticky další díl** | Ke konci dílu se po 10sekundovém odpočtu spustí další. |
 | 🌙 **Časovač vypnutí** | Pozastaví video (nebo ukončí aplikaci) po 15–120 minutách nebo po skončení aktuálního videa. |
 | ⭐ **Oblíbené** | Oblíbené weby otevřete jedinou klávesou: `Ctrl+1…9`. |
@@ -138,6 +141,7 @@ Nabídka aplikace je skrytá, ale všechny její zkratky fungují. Na macOS pou�
 | `Ctrl + Shift + M` | Miniaturní přehrávač |
 | `Ctrl + Shift + S` | Časovač vypnutí |
 | `Ctrl + Shift + U` | Titulky |
+| `Ctrl + Shift + X` | Zavřít vyskakovací okno v popředí |
 
 ### Videopřehrávač
 
@@ -151,6 +155,8 @@ Fungují, když má web fokus, pro hlavní video stránky (i uvnitř iframe):
 | `Ctrl + \` | Normální rychlost |
 | `Ctrl + Space` | Přehrát / pozastavit |
 | `Ctrl + .` | Přeskočit 85 sekund (úvod) |
+
+Fungují i multimediální klávesy klávesnice a sluchátek, a to i když je AllStreams na pozadí (pokud stránka obsahuje video): **přehrát/pozastavit**, **další** (další položka playlistu, jinak další díl na stránce) a **předchozí** (předchozí položka playlistu, jinak o 10 sekund zpět).
 
 ### Okna
 
@@ -189,7 +195,7 @@ Fungují, když má web fokus, pro hlavní video stránky (i uvnitř iframe):
 - **Oprávnění:** povolena je jen celá obrazovka a uzamčení ukazatele; oznámení, poloha, kamera atd. jsou odmítnuty.
 
 ### Hledání na více webech
-- Nejprve se prohledají oblíbené, poté postupně všechny ostatní povolené weby.
+- Nejprve se prohledají oblíbené, poté všechny ostatní povolené weby, přičemž ty, které na tomto počítači fungují nejlépe, jdou první: jak často web odpověděl, měl výsledky a jak rychle, naučeno z dřívějších hledání (nejvíce se počítají ta nedávná). Po najetí myší na název webu uvidíte jeho čísla.
 - Počet současně prohledávaných webů lze nastavit (1–12, výchozí 6).
 - Prohledávané skupiny lze vybrat na obrazovce hledání.
 - Výsledky lze zobrazit **podle webu** nebo **sloučené podle názvu**.
@@ -197,6 +203,7 @@ Fungují, když má web fokus, pro hlavní video stránky (i uvnitř iframe):
 - Hledání lze kdykoli zastavit.
 - **Filtry:** rozsah let se uplatňuje na shody z TMDB a na výsledky webů, jejichž název obsahuje rok (výsledky bez roku zůstávají viditelné); typ (film / seriál) a žánr filtrují shody z TMDB.
 - **Kde sledovat:** kliknutím na shodu z TMDB zobrazíte weby, které daný film mají, živě aktualizované během hledání. Nejprve jsou přesné shody (stejný název, rok ± 1), oblíbené na začátku; poté jiné roky (remaky, označené „jiný rok“) a pokračování (název začínající názvem filmu, označené „související“).
+- **Oficiální služby:** zobrazení „Kde sledovat“ uvádí také streamovací služby, které titul nabízejí ve vaší zemi (předplatné, zdarma, s reklamami, půjčení, koupě), s odkazem na TMDB. Data pocházejí z JustWatch přes TMDB; země se bere z regionálního nastavení systému. Vyžaduje váš klíč TMDB; lze vypnout v nastavení.
 - Každý výsledek lze z jeho nabídky přidat do Přehrát později nebo do playlistu.
 
 ### Objevovat
@@ -205,6 +212,7 @@ Fungují, když má web fokus, pro hlavní video stránky (i uvnitř iframe):
 
 ### Seriály
 - Stránky dílů se rozpoznají (S02E05, „řada 2 díl 5“...) a seriál se objeví v Knihovna → Seriály s posledním zhlédnutým dílem a odkazem na další.
+- **Nové díly:** s klíčem TMDB se seriály, které sledujete, kontrolují několikrát denně. Když vyjde díl novější než ten, ke kterému jste došli, označí se v Knihovna → Seriály jako „Nový“ a jednou se zobrazí oznámení. Lze vypnout v nastavení.
 
 ### Titulky
 - `Ctrl+Shift+U` nebo 💬: načtěte místní soubor `.srt` / `.vtt`, nebo vyhledejte na [OpenSubtitles](https://www.opensubtitles.com/consumers) s vlastním klíčem API, a zobrazte titulky přes video stránky, i uvnitř iframe. Časování lze posunout.
@@ -229,6 +237,7 @@ Fungují, když má web fokus, pro hlavní video stránky (i uvnitř iframe):
 - **Přehrát později:** uložené položky.
 - **Historie:** každá navštívená stránka s obsahem.
 - **Playlisty:** položky z libovolného webu; vytváření, přejmenování, mazání, změna pořadí přetažením. Při přehrávání z playlistu přeskočíte na předchozí/další položku zkratkami.
+- **Watchlist:** importujte CSV export svého watchlistu z Letterboxd, IMDb nebo Trakt (načtou se sloupce s názvem a rokem, duplicity se přeskočí). Kliknutím na titul ho vyhledáte na všech webech v zobrazení „Kde sledovat“.
 
 ### Weby
 - **Přes 480 webů** seskupených do kategorií filmy a seriály, anime, kreslené filmy, asijská dramata, živá TV, živý sport, sportovní záznamy, klasika, filmové archivy, nezávislá tvorba, společné sledování a další.
@@ -248,7 +257,8 @@ Fungují, když má web fokus, pro hlavní video stránky (i uvnitř iframe):
 - **Miniaturní přehrávač:** okno se zmenší do rohu obrazovky a zůstane navrchu; dalším stisknutím se obnoví.
 - **Ovládání klávesnicí:** přetáčení, hlasitost, rychlost a přehrát/pozastavit pro hlavní video (viz [Videopřehrávač](#videopřehrávač)).
 - **Přeskakování úvodů:** na vlastní tlačítko webu „Přeskočit úvod“ (rekapitulace, titulky) se klikne automaticky; `Ctrl+.` ručně přeskočí 85 sekund. Lze vypnout v nastavení.
-- **Zavírání vyskakovacích oken:** okna, která web otevře sám (uvítání, Discord / Telegram, nová doména, upozornění na blokování reklam), se zavřou jejich vlastním tlačítkem; okna otevřená vámi, přehrávač a vyhledávací pole zůstanou, odkazy vedoucí pryč se nikdy nekliknou. Lze vypnout v nastavení.
+- **Zavírání vyskakovacích oken:** okna, která web otevře sám (uvítání, Discord / Telegram, nová doména, upozornění na blokování reklam), se zavřou jejich vlastním tlačítkem; okna otevřená vámi, přehrávač a vyhledávací pole zůstanou, odkazy vedoucí pryč se nikdy nekliknou. Lze vypnout v nastavení. `Ctrl+Shift+X` (také v paletě příkazů) ručně zavře vyskakovací okno v popředí, i takové, které automatická kontrola nechá být; pokud jeho zavírací tlačítko nic neudělá, okno se skryje.
+- **Multimediální klávesy:** přehrát/pozastavit, další a předchozí na klávesnici nebo sluchátkách (viz [Videopřehrávač](#videopřehrávač)).
 - **Automaticky další díl:** 15 sekund před koncem se na stránce a v rámcích jejího přehrávače hledá odkaz na „další díl“; otevře se po 10sekundovém odpočtu, který lze zrušit nebo přeskočit („Přehrát hned“). Lze vypnout v nastavení.
 - **Časovač vypnutí:** 15, 30, 45, 60, 90 nebo 120 minut, nebo „Po skončení tohoto videa“; „+10 min“ ho prodlouží. Minutu předem přijde oznámení. Po uplynutí se video pozastaví a opustí se celá obrazovka, nebo se aplikace ukončí (nastavení). Automatické přehrání dalšího dílu je pozdrženo, dokud časovač čeká na konec videa, a 5 minut po jeho spuštění.
 
@@ -291,6 +301,15 @@ macOS s Homebrew:
 brew install --cask tanaydin/allstreams/allstreams
 ```
 
+Windows se Scoop nebo winget:
+
+```powershell
+scoop bucket add allstreams https://github.com/tanaydin/scoop-allstreams
+scoop install allstreams
+
+winget install tanaydin.AllStreams
+```
+
 Linux AppImage:
 
 ```bash
@@ -313,7 +332,7 @@ Aplikace pro macOS zatím není notarizovaná: pokud macOS hlásí, že je pošk
 
 ## Vývoj a sestavení
 
-Požadavky: Node.js 20+ a npm.
+Požadavky: Node.js 20+ a npm. Před odesláním pull requestu si přečtěte [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ```bash
 npm install          # install dependencies
@@ -336,7 +355,7 @@ npm run test:e2e     # end-to-end smoke test in Electron, network blocked, tempo
 
 Na Linuxu bez displeje spusťte end-to-end test pomocí `xvfb-run -a npm run test:e2e`.
 
-GitHub Actions (`.github/workflows/build.yml`) spustí obě sady testů a poté sestaví balíčky pro Linux, Windows a macOS. Push do `main` zveřejní release, pokud verze v `package.json` ještě nemá tag `v<verze>` (pro vydání zvyšte verzi); release zveřejní i pushnutý tag `v*`. Poznámky k vydání vznikají ze zprávy commitu „Release x.y.z“ a z commitů od předchozího tagu (`scripts/release-notes.sh`) a poté se aktualizuje Homebrew tap.
+GitHub Actions (`.github/workflows/build.yml`) spustí obě sady testů a poté sestaví balíčky pro Linux, Windows a macOS. Push do `main` zveřejní release, pokud verze v `package.json` ještě nemá tag `v<verze>` (pro vydání zvyšte verzi); release zveřejní i pushnutý tag `v*`. Poznámky k vydání vznikají ze zprávy commitu „Release x.y.z“ a z commitů od předchozího tagu (`scripts/release-notes.sh`) a poté se aktualizují Homebrew tap, Scoop bucket a winget ([packaging/README.md](../packaging/README.md)).
 
 `.github/workflows/sites.yml` spouští týdenní kontrolu seznamu webů (`node scripts/site-report.js`; přidejte `--apply` pro úpravu seznamu lokálně). Podepisování a notarizace pro macOS se spustí, jakmile budou nastaveny secrets od Apple: viz [macos-signing.md](macos-signing.md).
 
@@ -379,7 +398,8 @@ Výchozí profil používá samotnou složku; ostatní profily jsou v `profiles/
 - **Země:** převzatá z nastavení oblasti systému (například `CZ`), ne z IP adresy; odesílá se s událostmi používání a hlášeními chyb, nikdy s názvy filmů.
 - **Hlášení chyb** se řídí stejným souhlasem: neošetřené chyby a spadlé procesy se odesílají jako události `app_error` s typem chyby, jejím prvním řádkem očištěným od cest k souborům, adres, e-mailových adres a ID, místem v kódu aplikace, kde k chybě došlo, verzí a platformou. Stejná chyba se odešle jednou za běh, nejvýše 10 za běh.
 - Požadavky analytiky používají vlastní relaci, oddělenou od blokování reklam, které chrání weby.
-- Adresy URL a hledaný text se **nikdy** neodesílají. Historie vyhledávání se nikdy nezapisuje na disk; historie a statistiky sledování zůstávají v tomto počítači a lze je vypnout v nastavení.
+- **TMDB** (jen s vaším vlastním klíčem): hledaný text, názvy seriálů, které sledujete (kvůli novým dílům), a právě zobrazený titul (kvůli oficiálním službám) jdou do TMDB, jako u každé aplikace využívající TMDB.
+- Adresy URL a hledaný text se **nikdy** neodesílají do statistik. Historie vyhledávání se nikdy nezapisuje na disk; historie a statistiky sledování zůstávají v tomto počítači a lze je vypnout v nastavení.
 
 ---
 
