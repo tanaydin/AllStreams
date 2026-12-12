@@ -201,6 +201,7 @@ The keyboard's and headset's media keys work too, also while AllStreams is in th
 - Results can be shown **by site** or **merged by title**.
 - Searches are kept in memory for the session; repeating one shows results instantly. The last 30 searches are listed (never written to disk).
 - A search can be stopped at any time.
+- **What's playing:** an empty search box offers the name of the film or series open on the site page, selected: Enter looks it up on the other sites, typing replaces it.
 - **Filters:** a year range applies to TMDB matches and to site results whose title has a year (results without a year stay visible); type (film / series) and genre filter the TMDB matches.
 - **Where to watch:** click a TMDB match to list the sites that have that film, updated live while the search runs. Exact matches (same title, year ± 1) come first, favorites ahead; then other years (remakes, tagged "other year") and sequels (title starting with the film's title, tagged "related").
 - **Official services:** the "where to watch" view also lists the streaming services that carry the title in your country (subscription, free, with ads, rent, buy), with a link to TMDB. The data comes from JustWatch through TMDB; the country comes from the system's region setting. Needs your TMDB key; can be turned off in settings.

@@ -201,6 +201,7 @@ A billentyűzet és a headset médiabillentyűi is működnek, akkor is, ha az A
 - Az eredmények megjeleníthetők **oldal szerint** vagy **cím szerint összevonva**.
 - A keresések a munkamenet alatt a memóriában maradnak; egy keresés megismétlésekor az eredmények azonnal megjelennek. Az utolsó 30 keresés listázva van (soha nem kerülnek lemezre).
 - A keresés bármikor leállítható.
+- **Ami épp megy:** az üres keresőmező kijelölve felajánlja az oldalon megnyitott film vagy sorozat címét: az Enter megkeresi a többi oldalon, a gépelés lecseréli.
 - **Szűrők:** az évtartomány a TMDB-találatokra és azokra a webhelyes találatokra vonatkozik, amelyek címében szerepel évszám (az évszám nélküli találatok láthatók maradnak); a típus (film / sorozat) és a műfaj a TMDB-találatokat szűri.
 - **Hol nézhető:** kattintson egy TMDB-találatra az adott filmet kínáló webhelyek listájához, amely a keresés közben élőben frissül. Elöl a pontos egyezések (azonos cím, év ± 1), azon belül a kedvencek; utánuk a más évek (remake-ek, „más év” címkével) és a folytatások (a film címével kezdődő cím, „kapcsolódó” címkével).
 - **Hivatalos szolgáltatások:** a „Hol nézhető” nézet azokat a streamingszolgáltatásokat is felsorolja, amelyek az Ön országában kínálják a címet (előfizetés, ingyenes, reklámokkal, kölcsönzés, vásárlás), TMDB-hivatkozással. Az adatok a JustWatch-tól származnak a TMDB-n keresztül; az ország a rendszer területi beállításából jön. Saját TMDB-kulcs szükséges hozzá; a beállításokban kikapcsolható.

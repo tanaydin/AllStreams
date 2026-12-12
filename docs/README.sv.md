@@ -201,6 +201,7 @@ Dessa fungerar när sajten har fokus, på sidans huvudvideo (även inuti en ifra
 - Resultaten kan visas **per sajt** eller **sammanslagna per titel**.
 - Sökningar hålls i minnet under sessionen; en upprepad sökning visar resultaten direkt. De senaste 30 sökningarna listas (skrivs aldrig till disk).
 - En sökning kan stoppas när som helst.
+- **Det som spelas:** en tom sökruta föreslår namnet på filmen eller serien som är öppen på sidan, markerat: Enter söker efter den på de andra sajterna, att skriva ersätter det.
 - **Filter:** ett årsintervall gäller TMDB-träffar och sajtresultat vars titel innehåller ett år (resultat utan år förblir synliga); typ (film / serie) och genre filtrerar TMDB-träffarna.
 - **Var kan jag se den:** klicka på en TMDB-träff för att lista sajterna som har filmen, uppdaterat live medan sökningen pågår. Exakta träffar (samma titel, år ± 1) kommer först, favoriter före; sedan andra år (nyinspelningar, märkta "annat år") och uppföljare (titel som börjar med filmens titel, märkta "relaterad").
 - **Officiella tjänster:** vyn "Var kan jag se den" listar också streamingtjänsterna som har titeln i ditt land (prenumeration, gratis, med reklam, hyra, köpa), med en länk till TMDB. Datan kommer från JustWatch via TMDB; landet hämtas från systemets regioninställning. Kräver din TMDB-nyckel; kan stängas av i inställningarna.

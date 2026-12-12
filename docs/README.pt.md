@@ -201,6 +201,7 @@ As teclas de mídia do teclado e do fone de ouvido também funcionam, inclusive 
 - Os resultados podem ser exibidos **por site** ou **agrupados por título**.
 - As pesquisas ficam na memória durante a sessão; repetir uma mostra os resultados instantaneamente. As últimas 30 pesquisas são listadas (nunca gravadas em disco).
 - Uma pesquisa pode ser interrompida a qualquer momento.
+- **O que está passando:** uma caixa de pesquisa vazia sugere o nome do filme ou série aberto na página, selecionado: Enter o procura nos outros sites e digitar o substitui.
 - **Filtros:** um intervalo de anos se aplica às correspondências do TMDB e aos resultados dos sites cujo título tem um ano (resultados sem ano continuam visíveis); tipo (filme / série) e gênero filtram as correspondências do TMDB.
 - **Onde assistir:** clique em uma correspondência do TMDB para listar os sites que têm esse filme, atualizados ao vivo enquanto a pesquisa é executada. Correspondências exatas (mesmo título, ano ± 1) vêm primeiro, com os favoritos à frente; depois outros anos (refilmagens, marcadas como "outro ano") e continuações (título que começa com o título do filme, marcadas como "relacionado").
 - **Serviços oficiais:** a tela "Onde assistir" também lista os serviços de streaming que oferecem o título no seu país (assinatura, grátis, com anúncios, aluguel, compra), com um link para o TMDB. Os dados vêm do JustWatch por meio do TMDB; o país vem da configuração de região do sistema. Requer sua chave do TMDB; pode ser desativado nas configurações.

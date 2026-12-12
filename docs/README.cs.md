@@ -201,6 +201,7 @@ Fungují i multimediální klávesy klávesnice a sluchátek, a to i když je Al
 - Výsledky lze zobrazit **podle webu** nebo **sloučené podle názvu**.
 - Hledání se po dobu relace uchovávají v paměti; opakované hledání zobrazí výsledky okamžitě. Zobrazuje se posledních 30 hledání (nikdy se neukládají na disk).
 - Hledání lze kdykoli zastavit.
+- **Co se právě hraje:** prázdné vyhledávací pole nabídne označený název filmu nebo seriálu otevřeného na stránce: Enter ho vyhledá na ostatních webech, psaní ho nahradí.
 - **Filtry:** rozsah let se uplatňuje na shody z TMDB a na výsledky webů, jejichž název obsahuje rok (výsledky bez roku zůstávají viditelné); typ (film / seriál) a žánr filtrují shody z TMDB.
 - **Kde sledovat:** kliknutím na shodu z TMDB zobrazíte weby, které daný film mají, živě aktualizované během hledání. Nejprve jsou přesné shody (stejný název, rok ± 1), oblíbené na začátku; poté jiné roky (remaky, označené „jiný rok“) a pokračování (název začínající názvem filmu, označené „související“).
 - **Oficiální služby:** zobrazení „Kde sledovat“ uvádí také streamovací služby, které titul nabízejí ve vaší zemi (předplatné, zdarma, s reklamami, půjčení, koupě), s odkazem na TMDB. Data pocházejí z JustWatch přes TMDB; země se bere z regionálního nastavení systému. Vyžaduje váš klíč TMDB; lze vypnout v nastavení.

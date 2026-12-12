@@ -201,6 +201,7 @@ Tombol media keyboard dan headset juga berfungsi, bahkan saat AllStreams berada 
 - Hasil dapat ditampilkan **per situs** atau **digabung per judul**.
 - Pencarian disimpan di memori selama sesi; mengulanginya menampilkan hasil secara instan. 30 pencarian terakhir ditampilkan (tidak pernah ditulis ke disk).
 - Pencarian dapat dihentikan kapan saja.
+- **Yang sedang diputar:** kotak pencarian kosong menawarkan nama film atau serial yang terbuka di halaman, dalam keadaan terpilih: Enter mencarinya di situs lain, mengetik akan menggantinya.
 - **Filter:** rentang tahun berlaku untuk kecocokan TMDB dan hasil situs yang judulnya memuat tahun (hasil tanpa tahun tetap terlihat); jenis (film / serial) dan genre menyaring kecocokan TMDB.
 - **Tonton di mana:** klik kecocokan TMDB untuk menampilkan situs yang memiliki film itu, diperbarui secara langsung selama pencarian berjalan. Kecocokan persis (judul sama, tahun ± 1) muncul lebih dulu, favorit di depan; lalu tahun lain (remake, ditandai "tahun lain") dan sekuel (judul yang diawali judul film, ditandai "terkait").
 - **Layanan resmi:** tampilan "Tonton di mana" juga menampilkan layanan streaming yang menyediakan judul itu di negara Anda (langganan, gratis, dengan iklan, sewa, beli), dengan tautan ke TMDB. Datanya berasal dari JustWatch melalui TMDB; negaranya diambil dari pengaturan wilayah sistem. Memerlukan kunci TMDB Anda; dapat dimatikan di pengaturan.

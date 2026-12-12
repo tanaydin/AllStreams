@@ -201,6 +201,7 @@ Klavyenin ve kulaklığın medya tuşları da çalışır, AllStreams arka pland
 - Sonuçlar **siteye göre** veya **başlığa göre birleştirilmiş** gösterilebilir.
 - Aramalar oturum boyunca hafızada tutulur; aynı arama tekrarlanınca sonuçlar anında gösterilir. Son 30 arama listelenir (diske yazılmaz).
 - Arama istendiği an durdurulabilir.
+- **Şu an izlenen:** boş arama kutusu, site sayfasında açık olan film ya da dizinin adını seçili olarak önerir: Enter onu diğer sitelerde arar, yazmaya başlamak onu siler.
 - **Filtreler:** yıl aralığı TMDB eşleşmelerine ve başlığında yıl bulunan site sonuçlarına uygulanır (yılı olmayan sonuçlar görünür kalır); tür (film / dizi) ve kategori TMDB eşleşmelerini filtreler.
 - **Nerede izlenir:** bir TMDB eşleşmesine tıklayınca o filmi barındıran siteler listelenir ve arama sürerken canlı güncellenir. Önce tam eşleşmeler (aynı başlık, yıl ± 1) gelir, favoriler başta; ardından başka yıllar (yeniden çevrimler, “başka yıl” etiketli) ve devam filmleri (başlığı filmin adıyla başlayanlar, “ilgili” etiketli).
 - **Resmî servisler:** “Nerede izlenir” görünümü, yapımı ülkende sunan yayın servislerini de listeler (abonelik, ücretsiz, reklamlı, kiralama, satın alma) ve TMDB bağlantısı verir. Veriler TMDB üzerinden JustWatch'tan gelir; ülke, sistemin bölge ayarından alınır. TMDB anahtarın gerekir; ayarlardan kapatılabilir.

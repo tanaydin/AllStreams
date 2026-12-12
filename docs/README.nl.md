@@ -201,6 +201,7 @@ Ook de mediatoetsen van toetsenbord en headset werken, zelfs als AllStreams op d
 - Resultaten kunnen **per site** of **per titel samengevoegd** worden getoond.
 - Zoekopdrachten blijven tijdens de sessie in het geheugen; bij herhaling verschijnen de resultaten direct. De laatste 30 zoekopdrachten worden getoond (nooit naar schijf geschreven).
 - Een zoekopdracht kan op elk moment worden gestopt.
+- **Wat er speelt:** een leeg zoekvak stelt de naam van de film of serie op de pagina voor, geselecteerd: Enter zoekt ernaar op de andere sites, typen vervangt hem.
 - **Filters:** een jaarbereik geldt voor TMDB-treffers en voor siteresultaten met een jaar in de titel (resultaten zonder jaar blijven zichtbaar); type (film / serie) en genre filteren de TMDB-treffers.
 - **Waar te kijken:** klik op een TMDB-treffer om de sites te tonen die die film hebben, live bijgewerkt terwijl het zoeken loopt. Exacte treffers (zelfde titel, jaar ± 1) komen eerst, favorieten vooraan; daarna andere jaren (remakes, gemarkeerd als "ander jaar") en vervolgen (titel die begint met de titel van de film, gemarkeerd als "verwant").
 - **Officiële diensten:** de weergave "Waar te kijken" toont ook de streamingdiensten die de titel in jouw land aanbieden (abonnement, gratis, met advertenties, huren, kopen), met een link naar TMDB. De gegevens komen van JustWatch via TMDB; het land komt uit de regio-instelling van het systeem. Vereist je TMDB-sleutel; uit te zetten in de instellingen.

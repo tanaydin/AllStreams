@@ -201,6 +201,7 @@ Các phím đa phương tiện của bàn phím và tai nghe cũng hoạt độn
 - Kết quả có thể hiển thị **theo trang** hoặc **gộp theo tên phim**.
 - Các lượt tìm được giữ trong bộ nhớ trong suốt phiên; tìm lại sẽ hiện kết quả ngay lập tức. 30 lượt tìm gần nhất được liệt kê (không bao giờ ghi ra đĩa).
 - Có thể dừng tìm kiếm bất cứ lúc nào.
+- **Đang phát:** ô tìm kiếm trống sẽ gợi ý tên phim hoặc phim bộ đang mở trên trang, được chọn sẵn: Enter tìm nó trên các trang khác, gõ phím sẽ thay thế nó.
 - **Bộ lọc:** khoảng năm áp dụng cho các kết quả khớp từ TMDB và cho kết quả của trang có năm trong tên (kết quả không có năm vẫn hiển thị); loại (phim lẻ / phim bộ) và thể loại lọc các kết quả khớp từ TMDB.
 - **Xem ở đâu:** nhấp vào một kết quả khớp từ TMDB để liệt kê các trang có phim đó, cập nhật trực tiếp trong khi tìm kiếm. Kết quả khớp chính xác (cùng tên, năm ± 1) xếp đầu, trang yêu thích được ưu tiên; sau đó là các năm khác (bản làm lại, gắn nhãn "năm khác") và phần tiếp theo (tên bắt đầu bằng tên phim, gắn nhãn "liên quan").
 - **Dịch vụ chính thức:** chế độ xem "Xem ở đâu" cũng liệt kê các dịch vụ phát trực tuyến có tựa phim đó tại quốc gia của bạn (thuê bao, miễn phí, có quảng cáo, thuê, mua), kèm liên kết đến TMDB. Dữ liệu lấy từ JustWatch thông qua TMDB; quốc gia lấy từ cài đặt khu vực của hệ thống. Cần khóa TMDB của bạn; có thể tắt trong cài đặt.

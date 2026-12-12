@@ -201,6 +201,7 @@ Auch die Medientasten von Tastatur und Headset funktionieren, selbst wenn AllStr
 - Ergebnisse können **nach Website** oder **nach Titel zusammengefasst** angezeigt werden.
 - Suchen werden für die Sitzung im Speicher gehalten; eine wiederholte Suche zeigt die Ergebnisse sofort. Die letzten 30 Suchen werden aufgelistet (nie auf die Festplatte geschrieben).
 - Eine Suche kann jederzeit angehalten werden.
+- **Was gerade läuft:** Ein leeres Suchfeld schlägt den Namen des Films oder der Serie auf der Seite vor, markiert: Enter sucht danach auf den anderen Seiten, Tippen ersetzt ihn.
 - **Filter:** Ein Jahresbereich gilt für TMDB-Treffer und für Website-Ergebnisse mit Jahr im Titel (Ergebnisse ohne Jahr bleiben sichtbar); Typ (Film / Serie) und Genre filtern die TMDB-Treffer.
 - **Wo ansehen:** Klicke auf einen TMDB-Treffer, um die Websites aufzulisten, die diesen Film haben, live aktualisiert während der Suche. Exakte Treffer (gleicher Titel, Jahr ± 1) kommen zuerst, Favoriten voran; danach andere Jahre (Neuverfilmungen, markiert mit „anderes Jahr“) und Fortsetzungen (Titel beginnt mit dem Filmtitel, markiert mit „verwandt“).
 - **Offizielle Dienste:** Die Ansicht „Wo ansehen“ listet auch die Streamingdienste auf, die den Titel in deinem Land anbieten (Abo, kostenlos, mit Werbung, Leihen, Kaufen), mit einem Link zu TMDB. Die Daten stammen von JustWatch über TMDB; das Land kommt aus der Regionseinstellung des Systems. Benötigt deinen TMDB-Schlüssel; in den Einstellungen abschaltbar.

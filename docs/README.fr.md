@@ -201,6 +201,7 @@ Les touches multimédia du clavier et du casque fonctionnent aussi, même quand 
 - Les résultats peuvent être affichés **par site** ou **regroupés par titre**.
 - Les recherches sont conservées en mémoire pendant la session ; en répéter une affiche les résultats instantanément. Les 30 dernières recherches sont listées (jamais écrites sur le disque).
 - Une recherche peut être arrêtée à tout moment.
+- **En cours de lecture :** un champ de recherche vide propose le nom du film ou de la série ouvert sur la page, sélectionné : Entrée le cherche sur les autres sites, taper le remplace.
 - **Filtres :** une plage d'années s'applique aux correspondances TMDB et aux résultats des sites dont le titre contient une année (les résultats sans année restent visibles) ; le type (film / série) et le genre filtrent les correspondances TMDB.
 - **Où regarder :** cliquez sur une correspondance TMDB pour lister les sites qui proposent ce film, mis à jour en direct pendant la recherche. Les correspondances exactes (même titre, année ± 1) viennent en premier, favoris en tête ; puis les autres années (remakes, marqués « autre année ») et les suites (titre commençant par celui du film, marqués « lié »).
 - **Services officiels :** la vue « Où regarder » liste aussi les services de streaming qui proposent le titre dans votre pays (abonnement, gratuit, avec publicités, location, achat), avec un lien vers TMDB. Les données viennent de JustWatch via TMDB ; le pays provient du réglage de région du système. Nécessite votre clé TMDB ; désactivable dans les paramètres.

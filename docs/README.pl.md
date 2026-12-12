@@ -201,6 +201,7 @@ Działają też klawisze multimedialne klawiatury i słuchawek, nawet gdy AllStr
 - Wyniki mogą być pokazywane **według witryny** lub **łączone według tytułu**.
 - Wyszukiwania są przechowywane w pamięci przez czas sesji; powtórzenie wyszukiwania od razu pokazuje wyniki. Wyświetlanych jest ostatnich 30 wyszukiwań (nigdy nie są zapisywane na dysku).
 - Wyszukiwanie można zatrzymać w dowolnym momencie.
+- **Co jest oglądane:** puste pole wyszukiwania podpowiada zaznaczoną nazwę filmu lub serialu otwartego na stronie: Enter szuka go na innych stronach, pisanie go zastępuje.
 - **Filtry:** zakres lat dotyczy dopasowań z TMDB i wyników z witryn, których tytuł zawiera rok (wyniki bez roku pozostają widoczne); typ (film / serial) i gatunek filtrują dopasowania z TMDB.
 - **Gdzie obejrzeć:** kliknij dopasowanie z TMDB, aby wyświetlić witryny, które mają ten film, aktualizowane na żywo podczas wyszukiwania. Najpierw dokładne dopasowania (ten sam tytuł, rok ± 1), z ulubionymi na początku; potem inne lata (remaki, oznaczone „inny rok”) i kontynuacje (tytuł zaczynający się od tytułu filmu, oznaczone „powiązane”).
 - **Oficjalne serwisy:** widok „Gdzie obejrzeć” pokazuje też serwisy streamingowe, które oferują tytuł w Twoim kraju (abonament, za darmo, z reklamami, wypożyczenie, zakup), z linkiem do TMDB. Dane pochodzą z JustWatch przez TMDB; kraj jest brany z ustawienia regionu w systemie. Wymaga własnego klucza TMDB; można wyłączyć w ustawieniach.

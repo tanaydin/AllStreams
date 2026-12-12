@@ -201,6 +201,7 @@ Funcționează și tastele media ale tastaturii și căștilor, chiar și când 
 - Rezultatele pot fi afișate **după site** sau **grupate după titlu**.
 - Căutările sunt păstrate în memorie pe durata sesiunii; repetarea uneia afișează rezultatele instantaneu. Sunt listate ultimele 30 de căutări (niciodată scrise pe disc).
 - O căutare poate fi oprită oricând.
+- **Ce rulează acum:** o casetă de căutare goală propune, selectat, numele filmului sau serialului deschis pe pagină: Enter îl caută pe celelalte site-uri, tastarea îl înlocuiește.
 - **Filtre:** intervalul de ani se aplică potrivirilor TMDB și rezultatelor de pe site-uri al căror titlu conține un an (rezultatele fără an rămân vizibile); tipul (film / serial) și genul filtrează potrivirile TMDB.
 - **Unde se poate viziona:** dă clic pe o potrivire TMDB pentru a lista site-urile care au acel film, actualizate în timp real în timp ce căutarea rulează. Potrivirile exacte (același titlu, anul ± 1) vin primele, cu favoritele înainte; apoi alți ani (refaceri, etichetate „alt an”) și continuările (titlul începe cu titlul filmului, etichetate „înrudit”).
 - **Servicii oficiale:** vizualizarea „Unde se poate viziona” listează și serviciile de streaming care oferă titlul în țara ta (abonament, gratuit, cu reclame, închiriere, cumpărare), cu un link către TMDB. Datele vin de la JustWatch prin TMDB; țara provine din setarea de regiune a sistemului. Necesită propria cheie TMDB; se poate dezactiva din setări.
