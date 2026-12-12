@@ -244,6 +244,7 @@
   "legalProvidersIn": "Layanan resmi di {country}",
   "legalProvidersSource": "Data: JustWatch, melalui TMDB.",
   "legalProvidersMore": "Selengkapnya di TMDB ↗",
+  "legalProviderOpen": "{name} — buka di TMDB",
   "legal_flatrate": "Langganan",
   "legal_free": "Gratis",
   "legal_ads": "Gratis dengan iklan",

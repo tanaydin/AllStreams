@@ -244,6 +244,7 @@
   "legalProvidersIn": "{country}的正版平台",
   "legalProvidersSource": "数据：JustWatch，经由 TMDB。",
   "legalProvidersMore": "在 TMDB 查看更多 ↗",
+  "legalProviderOpen": "{name} — 在 TMDB 上打开",
   "legal_flatrate": "订阅",
   "legal_free": "免费",
   "legal_ads": "免费(含广告)",

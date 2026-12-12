@@ -244,6 +244,7 @@
   "legalProvidersIn": "Επίσημες υπηρεσίες: {country}",
   "legalProvidersSource": "Δεδομένα: JustWatch, μέσω TMDB.",
   "legalProvidersMore": "Περισσότερα στο TMDB ↗",
+  "legalProviderOpen": "{name} — άνοιγμα στο TMDB",
   "legal_flatrate": "Συνδρομή",
   "legal_free": "Δωρεάν",
   "legal_ads": "Δωρεάν με διαφημίσεις",

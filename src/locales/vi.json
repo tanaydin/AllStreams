@@ -244,6 +244,7 @@
   "legalProvidersIn": "Dịch vụ chính thức tại {country}",
   "legalProvidersSource": "Dữ liệu: JustWatch, qua TMDB.",
   "legalProvidersMore": "Xem thêm trên TMDB ↗",
+  "legalProviderOpen": "{name} — mở trên TMDB",
   "legal_flatrate": "Gói thuê bao",
   "legal_free": "Miễn phí",
   "legal_ads": "Miễn phí có quảng cáo",

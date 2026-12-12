@@ -388,18 +388,26 @@ function renderLegal(m) {
       const label = document.createElement('span');
       label.className = 'desc';
       label.textContent = T['legal_' + kind] || kind;
-      row.appendChild(label);
+      // One line per kind: logos only (name on hover), scrolling sideways if they still do not fit
+      const list = document.createElement('span');
+      list.className = 'provider-list';
+      row.append(label, list);
       for (const x of p[kind]) {
-        const chip = document.createElement('span');
+        // TMDB gives one link per title and country (its "where to watch" page, which links to
+        // each service); every service opens it
+        const chip = document.createElement(p.link ? 'button' : 'span');
         chip.className = 'provider';
+        chip.title = p.link ? fill(T.legalProviderOpen || '{name}', { name: x.name }) : x.name;
+        if (p.link) { chip.type = 'button'; chip.addEventListener('click', () => api.openTmdbLink(p.link)); }
         if (x.logo) {
+          chip.classList.add('logo-only');
           const img = document.createElement('img');
-          img.src = x.logo; img.alt = ''; img.referrerPolicy = 'no-referrer';
-          img.addEventListener('error', () => img.remove());
+          img.src = x.logo; img.alt = x.name; img.referrerPolicy = 'no-referrer';
+          // No logo after all: show the name instead
+          img.addEventListener('error', () => { img.remove(); chip.classList.remove('logo-only'); chip.append(x.name); });
           chip.appendChild(img);
-        }
-        chip.append(x.name);
-        row.appendChild(chip);
+        } else chip.append(x.name);
+        list.appendChild(chip);
       }
       rows.appendChild(row);
     }

@@ -244,6 +244,7 @@
   "legalProvidersIn": "Официальные сервисы: {country}",
   "legalProvidersSource": "Данные: JustWatch, через TMDB.",
   "legalProvidersMore": "Подробнее на TMDB ↗",
+  "legalProviderOpen": "{name} — открыть на TMDB",
   "legal_flatrate": "Подписка",
   "legal_free": "Бесплатно",
   "legal_ads": "Бесплатно с рекламой",
