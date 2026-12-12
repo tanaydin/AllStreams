@@ -28,7 +28,7 @@ jobs:
       release: ${{ steps.decide.outputs.release }}
       tag: ${{ steps.decide.outputs.tag }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - id: decide
         shell: bash
         run: |
@@ -64,8 +64,8 @@ jobs:
             cmd: npx electron-builder --mac --publish never
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -117,7 +117,7 @@ jobs:
           fi
           unset MAC_CERT_P12_BASE64 MAC_CERT_PASSWORD
           eval "$cmd"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: allstreams-${{ matrix.os }}
           path: |
@@ -142,8 +142,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -158,17 +158,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # Full history: the notes list the commits since the previous tag
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
       # Shown on the release page and in the app's update prompt
       - name: Write release notes
         run: scripts/release-notes.sh "${{ needs.check.outputs.tag }}" "$GITHUB_SHA" | tee release-notes.md
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           path: dist
           merge-multiple: true
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ needs.check.outputs.tag }}
           target_commitish: ${{ github.sha }}
@@ -199,9 +199,9 @@ jobs:
       - if: env.TAP_TOKEN == ''
         run: echo "::warning::HOMEBREW_TAP_TOKEN is not set; the Homebrew tap was not updated"
       - if: env.TAP_TOKEN != ''
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - if: env.TAP_TOKEN != ''
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           name: allstreams-macos-latest
           path: dist
@@ -235,9 +235,9 @@ jobs:
       - if: env.BUCKET_TOKEN == ''
         run: echo "::warning::SCOOP_BUCKET_TOKEN is not set; the Scoop bucket was not updated"
       - if: env.BUCKET_TOKEN != ''
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - if: env.BUCKET_TOKEN != ''
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           name: allstreams-windows-latest
           path: dist
