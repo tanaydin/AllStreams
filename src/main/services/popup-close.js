@@ -8,6 +8,9 @@
 // It is closed with its own close button (×, "Close"…); an announcement-like pop-up may also be
 // dismissed with "Start exploring" / "Got it" / "Not now"…, then with Esc, and last by hiding it.
 // Links that lead away ("Join Discord", "Instagram") and sign-up / download buttons are never clicked.
+//
+// Layers on top of a playing video (an ad or notice placed over the player) are closed too, but
+// only with their own close button: the player's own controls are never touched.
 
 // Announcement-like text
 const NOTICE_TEXT = /\b(welcome|discord|telegram|instagram|twitter|reddit|whatsapp|announcement|notice|new (domain|address|url|link|site)|bookmark|mirror|ad\s*-?block(er)?|ads?\s*blocker|disable (your )?(ad|ads)|whitelist|donat(e|ion)|support us|subscribe|newsletter|vpn|install (our|the) app|download (our|the) app|join (us|our))\b|hoş geldin|duyuru|willkommen|bienvenue|bienvenido|benvenuto|bem-vindo|добро пожаловать/i;
@@ -16,6 +19,8 @@ const CLOSE_ATTR = /(^|[\s_-])(close|dismiss)([\s_-]|$)|btn-?close|close-?(btn|b
 const CLOSE_TEXT = /^(×|✕|✖|✗|x|close|dismiss|kapat|schließen|fermer|cerrar|chiudi|fechar|закрыть)$/i;
 // Dismiss buttons of an announcement
 const DISMISS_TEXT = /^(start exploring|explore|continue( to (the )?(site|website))?|got it!?|ok(ay)?!?|no,? thanks|maybe later|not now|later|i understand|understood|enter( (the )?site)?|go to (the )?site|let'?s go|skip|tamam|anladım|daha sonra|devam( et)?|weiter|später|plus tard|compris|más tarde|entendido|più tardi|capito|mais tarde|entendi|понятно|позже)$/i;
+// The player's own controls and layers (captions, quality, full screen…): never closed
+const PLAYER_UI = /caption|subtitle|(^|[\s_-])cc([\s_-]|$)|quality|setting|fullscreen|full-screen|volume|mute|pip|picture-in-picture|playback|speed|chapter|scrubber|progress|seek|control-?bar|controls?([\s_-]|$)|vjs-|jw-|plyr|shaka|spinner|loading|poster/i;
 // Never click these
 const NEVER = /discord|telegram|instagram|twitter|reddit|whatsapp|facebook|youtube|join|subscribe|sign\s*(in|up)|log\s*in|register|download|install|donate|allow|accept all|premium|buy|upgrade/i;
 
@@ -26,7 +31,7 @@ const INPUT_QUIET_MS = 4000;
 const popupScript = (force = false) => `(() => {
   const FORCE = ${force ? 'true' : 'false'};
   const NOTICE = ${NOTICE_TEXT}, CLOSE_ATTR = ${CLOSE_ATTR}, CLOSE_TEXT = ${CLOSE_TEXT};
-  const DISMISS = ${DISMISS_TEXT}, NEVER = ${NEVER};
+  const DISMISS = ${DISMISS_TEXT}, NEVER = ${NEVER}, PLAYER_UI = ${PLAYER_UI};
   // Remember the user's last click / key press in this frame
   if (!window.__asInputWatch) {
     window.__asInputWatch = true;
@@ -46,6 +51,16 @@ const popupScript = (force = false) => `(() => {
     el.getAttribute('aria-label'), el.getAttribute('title'), el.getAttribute('data-testid'), el.getAttribute('data-dismiss'),
     el.getAttribute('data-bs-dismiss')].filter(Boolean).join(' ');
   const textOf = (el) => (el.innerText || el.textContent || '').replace(/\\s+/g, ' ').trim();
+
+  // Safe to click: no link away, no sign-up / download / social button
+  const safe = (el) => {
+    const t = textOf(el).slice(0, 60), a = attrs(el);
+    if (NEVER.test(t) || (NEVER.test(a) && !CLOSE_ATTR.test(a))) return false;
+    const link = el.closest('a[href]');
+    if (link && !/^(#|javascript:)/i.test(link.getAttribute('href') || '') && link.target !== '' && link.target !== '_self') return false;
+    if (link && link.host && link.host !== location.host) return false;
+    return true;
+  };
 
   // Candidates: dialogs by role / name, and the fixed layer in the middle of the screen
   const center = [];
@@ -77,14 +92,6 @@ const popupScript = (force = false) => `(() => {
     if (!text) continue;
     const notice = FORCE || NOTICE.test(text);
     const controls = [...box.querySelectorAll('button, a, [role="button"], [class*="close" i], [aria-label]')].filter(visible);
-    const safe = (el) => {
-      const t = textOf(el).slice(0, 60), a = attrs(el);
-      if (NEVER.test(t) || (NEVER.test(a) && !CLOSE_ATTR.test(a))) return false;
-      const link = el.closest('a[href]');
-      if (link && !/^(#|javascript:)/i.test(link.getAttribute('href') || '') && link.target !== '' && link.target !== '_self') return false;
-      if (link && link.host && link.host !== location.host) return false;
-      return true;
-    };
     let target = controls.find((el) => safe(el) && (CLOSE_ATTR.test(attrs(el)) || CLOSE_TEXT.test(textOf(el))));
     if (!target && notice) target = controls.find((el) => safe(el) && DISMISS.test(textOf(el)));
     // Asked by the user, but still only real pop-ups: a close / dismiss control, a dialog or
@@ -117,6 +124,38 @@ const popupScript = (force = false) => `(() => {
     hide(box);
     return text.slice(0, 40);
   }
+
+  // A layer on top of the video (or of the player frame, seen from the page around it): closed
+  // with its own close button when it has one; anything that is the player's own UI is left alone
+  const players = [...document.querySelectorAll('video, iframe')].filter((v) => {
+    if (!visible(v)) return false;
+    const b = v.getBoundingClientRect();
+    return b.width >= 280 && b.height >= 158;
+  });
+  for (const v of players) {
+    const b = v.getBoundingClientRect();
+    for (const [fx, fy] of [[0.5, 0.5], [0.3, 0.35], [0.7, 0.35], [0.3, 0.65], [0.7, 0.65]]) {
+      const x = b.left + b.width * fx, y = b.top + b.height * fy;
+      if (x < 0 || y < 0 || x >= vw || y >= vh) continue;
+      const top = document.elementFromPoint(x, y);
+      if (!top || top === v || top.contains(v)) continue;
+      // The whole covering layer: up to the last parent that does not hold the video
+      let layer = top;
+      while (layer.parentElement && layer.parentElement !== document.body && !layer.parentElement.contains(v)) layer = layer.parentElement;
+      if (layer.contains(v) || (!FORCE && layer.dataset.asOverlayDone)) continue;
+      const lr = layer.getBoundingClientRect();
+      if (lr.width < 120 || lr.height < 60 || PLAYER_UI.test(attrs(layer))) continue;
+      const ltext = textOf(layer).slice(0, 600);
+      const controls = [...layer.querySelectorAll('button, a, [role="button"], [class*="close" i], [aria-label]')]
+        .filter((el) => visible(el) && safe(el) && !PLAYER_UI.test(attrs(el)));
+      let target = controls.find((el) => CLOSE_ATTR.test(attrs(el)) || CLOSE_TEXT.test(textOf(el)));
+      if (!target && NOTICE.test(ltext)) target = controls.find((el) => DISMISS.test(textOf(el)));
+      if (!target) continue;
+      layer.dataset.asOverlayDone = '1';
+      target.click();
+      return ltext.slice(0, 40) || '✕';
+    }
+  }
   return null;
 
   // Still open: hide it, its dark backdrop and the scroll lock
@@ -136,4 +175,4 @@ const popupScript = (force = false) => `(() => {
 
 const closePopupScript = popupScript(false);
 
-module.exports = { popupScript, closePopupScript, NOTICE_TEXT, CLOSE_ATTR, CLOSE_TEXT, DISMISS_TEXT, NEVER };
+module.exports = { popupScript, closePopupScript, NOTICE_TEXT, CLOSE_ATTR, CLOSE_TEXT, DISMISS_TEXT, NEVER, PLAYER_UI };

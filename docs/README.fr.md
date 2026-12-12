@@ -56,7 +56,7 @@ Basé sur Electron ; fonctionne sous Linux, Windows et macOS. La liste des sites
 | 🌍 **26 langues** | 26 langues d'interface ; la langue du système est détectée automatiquement. |
 | ☁️ **Synchronisation** | Gardez les mêmes favoris, bibliothèque, historique et paramètres sur vos ordinateurs grâce à un dossier synchronisé par Dropbox, iCloud Drive, OneDrive ou Syncthing. |
 | 💾 **Sauvegarde** | Exportez / restaurez les données du profil dans un seul fichier JSON. |
-| 🔄 **Mises à jour** | L'application cherche les nouvelles versions sur GitHub et montre ce qui a changé ; l'installateur Windows et l'AppImage Linux se mettent à jour d'eux-mêmes. La liste des sites se met à jour sans nouvelle version. |
+| 🔄 **Mises à jour** | L’application vérifie les nouvelles versions sur GitHub, montre ce qui a changé et, avec votre accord, se met à jour dans l’application. La liste des sites se met à jour sans nouvelle version. |
 
 ---
 
@@ -275,7 +275,7 @@ Les touches multimédia du clavier et du casque fonctionnent aussi, même quand 
 - **Mini-lecteur :** la fenêtre se réduit dans un coin de l'écran et reste au premier plan ; appuyez de nouveau pour la restaurer.
 - **Commandes clavier :** avance/recul, volume, vitesse et lecture/pause pour la vidéo principale (voir [Lecteur vidéo](#lecteur-vidéo)).
 - **Passer les intros :** le bouton « Passer l'intro » (récap, générique) du site lui-même est cliqué automatiquement ; `Ctrl+.` avance de 85 secondes à la main. Peut être désactivé dans les paramètres.
-- **Fermeture des fenêtres surgissantes:** les fenêtres qu'un site ouvre de lui-même (bienvenue, Discord / Telegram, nouveau domaine, avertissements de bloqueur de publicités) sont fermées avec leur propre bouton de fermeture ; celles que vous ouvrez, le lecteur et les champs de recherche ne sont pas touchés, et les liens vers l'extérieur ne sont jamais cliqués. Désactivable dans les paramètres. `Ctrl+Shift+X` (aussi dans la palette de commandes) ferme à la main la fenêtre surgissante au premier plan, même celle que la vérification automatique laisse tranquille ; si son bouton de fermeture ne fait rien, elle est masquée.
+- **Fermeture des fenêtres surgissantes:** les fenêtres qu'un site ouvre de lui-même (bienvenue, Discord / Telegram, nouveau domaine, avertissements de bloqueur de publicités) sont fermées avec leur propre bouton de fermeture ; celles que vous ouvrez, le lecteur et les champs de recherche ne sont pas touchés, et les liens vers l'extérieur ne sont jamais cliqués. Désactivable dans les paramètres. `Ctrl+Shift+X` (aussi dans la palette de commandes) ferme à la main la fenêtre surgissante au premier plan, même celle que la vérification automatique laisse tranquille ; si son bouton de fermeture ne fait rien, elle est masquée. Une couche placée sur la vidéo (publicité ou annonce sur le lecteur) est aussi fermée avec son propre bouton de fermeture ; les commandes du lecteur ne sont jamais touchées.
 - **Touches multimédia :** lecture/pause, suivant et précédent sur le clavier ou le casque (voir [Lecteur vidéo](#lecteur-vidéo)).
 - **Épisode suivant automatique :** 15 secondes avant la fin, la page et les cadres de son lecteur sont parcourus à la recherche d'un lien « épisode suivant » ; il est suivi après un compte à rebours de 10 secondes qui peut être annulé ou passé (« Lire maintenant »). Peut être désactivé dans les paramètres.
 - **Minuteur de veille :** 15, 30, 45, 60, 90 ou 120 minutes, ou « À la fin de cette vidéo » ; « +10 min » le prolonge. Une notification arrive une minute avant. À l'échéance, la vidéo se met en pause et le plein écran est quitté, ou l'application se ferme (paramètre). L'épisode suivant automatique est suspendu tant que le minuteur attend la fin de la vidéo et pendant 5 minutes après son déclenchement.
@@ -343,7 +343,7 @@ L'application macOS n'est pas encore notarisée : si macOS indique qu'elle est e
 
 - Au démarrage puis une fois par jour, l'application demande à GitHub la dernière version (désactivable dans Paramètres → Mises à jour ; « Rechercher des mises à jour » à cet endroit, dans À propos et dans le menu vérifie immédiatement). La fenêtre affiche les notes de version et propose Télécharger / Plus tard / Ignorer cette version.
 - **L'installateur Windows et l'AppImage Linux** téléchargent la mise à jour en arrière-plan et l'installent au redémarrage.
-- **macOS, le `.deb` et le `.exe` portable** ouvrent la page de la version ; avec Homebrew, exécutez `brew upgrade --cask allstreams`.
+- **macOS, le `.deb` et le `.exe` portable** se mettent aussi à jour dans l’application : le nouveau paquet est téléchargé ; l’app macOS et le `.exe` sont remplacés à la fermeture puis relancés, le `.deb` est installé après la demande de mot de passe du système. Si ce n’est pas possible (par exemple dossier de l’app non modifiable), la page de la version s’ouvre ; avec Homebrew, lancez `brew upgrade --cask allstreams`.
 - La **liste des sites** se met à jour sur toutes les plateformes sans nouvelle version (voir [Sites](#sites)).
 
 ---
@@ -375,7 +375,7 @@ Sous Linux sans écran, lancez le test de bout en bout avec `xvfb-run -a npm run
 
 GitHub Actions (`.github/workflows/build.yml`) exécute les deux suites de tests, puis compile les paquets Linux, Windows et macOS. Un push sur `main` publie une release lorsque la version de `package.json` n'a pas encore d'étiquette `v<version>` (augmentez la version pour publier) ; pousser une étiquette `v*` en publie aussi une. Les notes de version proviennent du message du commit « Release x.y.z » et des commits depuis l'étiquette précédente (`scripts/release-notes.sh`), puis le tap Homebrew, le bucket Scoop et winget sont mis à jour ([packaging/README.md](../packaging/README.md)).
 
-`.github/workflows/sites.yml` exécute la vérification hebdomadaire de la liste des sites (`node scripts/site-report.js` ; ajoutez `--apply` pour modifier la liste en local). La signature et la notarisation macOS démarrent dès que les secrets Apple sont définis : voir [macos-signing.md](macos-signing.md).
+`.github/workflows/sites.yml` exécute la vérification hebdomadaire de la liste des sites (`node scripts/site-report.js` ; ajoutez `--apply` pour modifier la liste en local).
 
 ### Variables d'environnement
 

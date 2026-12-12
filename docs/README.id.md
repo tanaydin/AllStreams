@@ -56,7 +56,7 @@ Dibangun di atas Electron; berjalan di Linux, Windows, dan macOS. Daftar situs d
 | 🌍 **26 bahasa** | 26 bahasa antarmuka; bahasa sistem terdeteksi secara otomatis. |
 | ☁️ **Sinkronisasi** | Jaga favorit, pustaka, riwayat, dan pengaturan tetap sama di komputer Anda melalui folder yang disinkronkan oleh Dropbox, iCloud Drive, OneDrive, atau Syncthing. |
 | 💾 **Cadangan** | Ekspor / pulihkan data profil sebagai satu file JSON. |
-| 🔄 **Pembaruan** | Aplikasi memeriksa versi baru di GitHub dan menampilkan apa yang berubah; penginstal Windows dan AppImage Linux memperbarui dirinya sendiri. Daftar situs diperbarui tanpa versi baru. |
+| 🔄 **Pembaruan** | Aplikasi memeriksa versi baru di GitHub, menampilkan perubahannya, dan setelah Anda setuju memperbarui dirinya di dalam aplikasi. Daftar situs diperbarui tanpa versi baru. |
 
 ---
 
@@ -275,7 +275,7 @@ Tombol media keyboard dan headset juga berfungsi, bahkan saat AllStreams berada 
 - **Pemutar mini:** jendela mengecil ke sudut layar dan tetap di atas; tekan lagi untuk memulihkan.
 - **Kontrol keyboard:** lompat, volume, kecepatan, dan putar/jeda untuk video utama (lihat [Pemutar video](#pemutar-video)).
 - **Lewati intro:** tombol "Lewati intro" (rekap, kredit) milik situs diklik secara otomatis; `Ctrl+.` melompat 85 detik secara manual. Dapat dimatikan di pengaturan.
-- **Tutup pop-up:** pop-up yang dibuka situs dengan sendirinya (sambutan, Discord / Telegram, domain baru, pemberitahuan pemblokir iklan) ditutup dengan tombol tutupnya sendiri; pop-up yang Anda buka, pemutar, dan kotak pencarian tidak disentuh, dan tautan yang mengarah ke luar tidak pernah diklik. Dapat dimatikan di pengaturan. `Ctrl+Shift+X` (juga di palet perintah) menutup pop-up paling depan secara manual, termasuk yang dibiarkan oleh pemeriksaan otomatis; jika tombol tutupnya tidak berfungsi, pop-up itu disembunyikan.
+- **Tutup pop-up:** pop-up yang dibuka situs dengan sendirinya (sambutan, Discord / Telegram, domain baru, pemberitahuan pemblokir iklan) ditutup dengan tombol tutupnya sendiri; pop-up yang Anda buka, pemutar, dan kotak pencarian tidak disentuh, dan tautan yang mengarah ke luar tidak pernah diklik. Dapat dimatikan di pengaturan. `Ctrl+Shift+X` (juga di palet perintah) menutup pop-up paling depan secara manual, termasuk yang dibiarkan oleh pemeriksaan otomatis; jika tombol tutupnya tidak berfungsi, pop-up itu disembunyikan. Lapisan yang diletakkan di atas video (iklan atau pengumuman di atas pemutar) juga ditutup dengan tombol tutupnya sendiri; kontrol pemutar sendiri tidak pernah disentuh.
 - **Tombol media:** putar/jeda, berikutnya, dan sebelumnya di keyboard atau headset (lihat [Pemutar video](#pemutar-video)).
 - **Putar episode berikutnya otomatis:** 15 detik sebelum akhir, halaman dan frame pemutarnya dicari tautan "episode berikutnya"; tautan itu diikuti setelah hitungan mundur 10 detik yang dapat dibatalkan atau dilewati ("Putar sekarang"). Dapat dimatikan di pengaturan.
 - **Pengatur waktu tidur:** 15, 30, 45, 60, 90, atau 120 menit, atau "Saat video ini selesai"; "+10 mnt" memperpanjangnya. Notifikasi muncul satu menit sebelumnya. Saat selesai, video dijeda dan layar penuh ditinggalkan, atau aplikasi ditutup (pengaturan). Putar episode berikutnya otomatis ditahan selama pengatur waktu menunggu akhir video dan selama 5 menit setelah berbunyi.
@@ -343,7 +343,7 @@ Aplikasi macOS belum dinotarisasi: jika macOS mengatakan aplikasi rusak, jalanka
 
 - Saat mulai dan sekali sehari, aplikasi menanyakan rilis terbaru ke GitHub (dapat dimatikan di Pengaturan → Pembaruan; "Periksa pembaruan" di sana, di Tentang, dan di menu langsung memeriksa). Pemberitahuannya menampilkan catatan rilis dan menawarkan Unduh / Nanti / Lewati versi ini.
 - **Penginstal Windows dan AppImage Linux** mengunduh pembaruan di latar belakang dan memasangnya saat dimulai ulang.
-- **macOS, `.deb`, dan `.exe` portabel** membuka halaman rilis; dengan Homebrew jalankan `brew upgrade --cask allstreams`.
+- **macOS, `.deb`, dan `.exe` portabel** juga diperbarui di dalam aplikasi: paket baru diunduh; aplikasi macOS dan `.exe` diganti saat aplikasi ditutup lalu dibuka lagi, `.deb` dipasang setelah sistem meminta kata sandi Anda. Jika tidak memungkinkan (misalnya folder aplikasi tidak dapat ditulisi), halaman rilis dibuka; dengan Homebrew jalankan `brew upgrade --cask allstreams`.
 - **Daftar situs** diperbarui di semua platform tanpa versi baru (lihat [Situs](#situs)).
 
 ---
@@ -375,7 +375,7 @@ Di Linux tanpa layar, jalankan pengujian end-to-end dengan `xvfb-run -a npm run 
 
 GitHub Actions (`.github/workflows/build.yml`) menjalankan kedua rangkaian pengujian, lalu membangun paket Linux, Windows, dan macOS. Push ke `main` menerbitkan rilis jika versi di `package.json` belum memiliki tag `v<versi>` (naikkan versi untuk merilis); push tag `v*` juga menerbitkan rilis. Catatan rilis diambil dari pesan commit "Release x.y.z" dan commit sejak tag sebelumnya (`scripts/release-notes.sh`), lalu Homebrew tap, Scoop bucket, dan winget diperbarui ([packaging/README.md](../packaging/README.md)).
 
-`.github/workflows/sites.yml` menjalankan pemeriksaan mingguan daftar situs (`node scripts/site-report.js`; tambahkan `--apply` untuk mengubah daftar secara lokal). Penandatanganan dan notarisasi macOS dimulai begitu secret Apple diatur: lihat [macos-signing.md](macos-signing.md).
+`.github/workflows/sites.yml` menjalankan pemeriksaan mingguan daftar situs (`node scripts/site-report.js`; tambahkan `--apply` untuk mengubah daftar secara lokal).
 
 ### Variabel lingkungan
 

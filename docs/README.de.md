@@ -56,7 +56,7 @@ Basiert auf Electron; läuft unter Linux, Windows und macOS. Die Website-Liste w
 | 🌍 **26 Sprachen** | 26 Oberflächensprachen; die Systemsprache wird automatisch erkannt. |
 | ☁️ **Synchronisierung** | Favoriten, Bibliothek, Verlauf und Einstellungen auf deinen Computern gleich halten, über einen Ordner, den Dropbox, iCloud Drive, OneDrive oder Syncthing synchronisiert. |
 | 💾 **Sicherung** | Profildaten als einzelne JSON-Datei exportieren / wiederherstellen. |
-| 🔄 **Updates** | Die App sucht auf GitHub nach neuen Versionen und zeigt, was sich geändert hat; der Windows-Installer und das Linux-AppImage aktualisieren sich selbst. Die Website-Liste aktualisiert sich ohne neue Version. |
+| 🔄 **Updates** | Die App sucht auf GitHub nach neuen Versionen, zeigt, was sich geändert hat, und aktualisiert sich nach deiner Zustimmung in der App. Die Website-Liste aktualisiert sich ohne neue Version. |
 
 ---
 
@@ -275,7 +275,7 @@ Auch die Medientasten von Tastatur und Headset funktionieren, selbst wenn AllStr
 - **Mini-Player:** Das Fenster schrumpft in eine Bildschirmecke und bleibt im Vordergrund; erneut drücken zum Wiederherstellen.
 - **Tastatursteuerung:** Spulen, Lautstärke, Geschwindigkeit und Wiedergabe/Pause für das Hauptvideo (siehe [Videoplayer](#videoplayer)).
 - **Intros überspringen:** Der eigene „Intro überspringen“-Knopf der Website (auch Rückblick, Abspann) wird automatisch geklickt; `Ctrl+.` springt von Hand 85 Sekunden vor. Lässt sich in den Einstellungen ausschalten.
-- **Pop-ups schließen:** Pop-ups, die eine Website von selbst öffnet (Willkommen, Discord / Telegram, neue Domain, Hinweise zum Werbeblocker), werden mit ihrem eigenen Schließen-Knopf geschlossen; selbst geöffnete Fenster, der Player und Suchfelder bleiben unberührt, und Links nach außen werden nie angeklickt. In den Einstellungen abschaltbar. `Ctrl+Shift+X` (auch in der Befehlspalette) schließt das vorderste Pop-up von Hand, auch eines, das die automatische Prüfung in Ruhe lässt; bewirkt sein Schließen-Knopf nichts, wird es ausgeblendet.
+- **Pop-ups schließen:** Pop-ups, die eine Website von selbst öffnet (Willkommen, Discord / Telegram, neue Domain, Hinweise zum Werbeblocker), werden mit ihrem eigenen Schließen-Knopf geschlossen; selbst geöffnete Fenster, der Player und Suchfelder bleiben unberührt, und Links nach außen werden nie angeklickt. In den Einstellungen abschaltbar. `Ctrl+Shift+X` (auch in der Befehlspalette) schließt das vorderste Pop-up von Hand, auch eines, das die automatische Prüfung in Ruhe lässt; bewirkt sein Schließen-Knopf nichts, wird es ausgeblendet. Eine Ebene über dem Video (Werbung oder Hinweis über dem Player) wird ebenfalls mit ihrem eigenen Schließen-Knopf geschlossen; die Bedienelemente des Players werden nie angetastet.
 - **Medientasten:** Wiedergabe/Pause, Weiter und Zurück auf Tastatur oder Headset (siehe [Videoplayer](#videoplayer)).
 - **Nächste Folge automatisch:** 15 Sekunden vor dem Ende werden die Seite und ihre Player-Frames nach einem Link „nächste Folge“ durchsucht; ihm wird nach einem 10-Sekunden-Countdown gefolgt, der abgebrochen oder übersprungen werden kann („Jetzt abspielen“). Kann in den Einstellungen deaktiviert werden.
 - **Schlaftimer:** 15, 30, 45, 60, 90 oder 120 Minuten oder „Wenn dieses Video endet“; „+10 Min.“ verlängert ihn. Eine Minute vorher kommt eine Benachrichtigung. Am Ende wird das Video pausiert und der Vollbildmodus verlassen oder die App beendet (Einstellung). Die automatische nächste Folge wird zurückgehalten, solange der Timer auf das Videoende wartet, und noch 5 Minuten nach seinem Auslösen.
@@ -343,7 +343,7 @@ Die macOS-App ist noch nicht notarisiert: Meldet macOS, sie sei beschädigt, fü
 
 - Beim Start und einmal täglich fragt die App GitHub nach dem neuesten Release (unter Einstellungen → Updates abschaltbar; „Nach Updates suchen“ dort, im Fenster „Über“ und im Menü prüft sofort). Der Hinweis zeigt die Versionshinweise und bietet Herunterladen / Später / Diese Version überspringen an.
 - **Windows-Installer und Linux-AppImage** laden das Update im Hintergrund herunter und installieren es beim Neustart.
-- **macOS, `.deb` und die portable `.exe`** öffnen die Release-Seite; mit Homebrew `brew upgrade --cask allstreams` ausführen.
+- **macOS, `.deb` und die portable `.exe`** aktualisieren sich ebenfalls in der App: Das neue Paket wird heruntergeladen; die macOS-App und die `.exe` werden beim Beenden ersetzt und neu gestartet, das `.deb` wird installiert, nachdem das System nach deinem Passwort gefragt hat. Geht das nicht (etwa weil der App-Ordner nicht beschreibbar ist), öffnet sich die Release-Seite; mit Homebrew `brew upgrade --cask allstreams` ausführen.
 - Die **Website-Liste** aktualisiert sich auf jeder Plattform ohne neue Version (siehe [Websites](#websites)).
 
 ---
@@ -375,7 +375,7 @@ Unter Linux ohne Display den End-to-End-Test mit `xvfb-run -a npm run test:e2e` 
 
 GitHub Actions (`.github/workflows/build.yml`) führt beide Testsuiten aus und baut dann Pakete für Linux, Windows und macOS. Ein Push auf `main` veröffentlicht ein Release, wenn es für die Version in `package.json` noch kein Tag `v<version>` gibt (für ein Release die Version erhöhen); auch ein gepushtes `v*`-Tag veröffentlicht eines. Die Versionshinweise entstehen aus der Commit-Nachricht „Release x.y.z“ und den Commits seit dem vorherigen Tag (`scripts/release-notes.sh`), danach werden der Homebrew-Tap, der Scoop-Bucket und winget aktualisiert ([packaging/README.md](../packaging/README.md)).
 
-`.github/workflows/sites.yml` führt die wöchentliche Prüfung der Website-Liste aus (`node scripts/site-report.js`; mit `--apply` wird die Liste lokal bearbeitet). Signierung und Notarisierung für macOS beginnen, sobald die Apple-Secrets gesetzt sind: siehe [macos-signing.md](macos-signing.md).
+`.github/workflows/sites.yml` führt die wöchentliche Prüfung der Website-Liste aus (`node scripts/site-report.js`; mit `--apply` wird die Liste lokal bearbeitet).
 
 ### Umgebungsvariablen
 

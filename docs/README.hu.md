@@ -56,7 +56,7 @@ Electron alapú; Linuxon, Windowson és macOS-en fut. A webhelylista a [fmhy.net
 | 🌍 **26 nyelv** | 26 felületi nyelv; a rendszer nyelvét automatikusan felismeri. |
 | ☁️ **Szinkronizálás** | A kedvencek, a könyvtár, az előzmények és a beállítások azonosak maradnak az összes számítógépén egy Dropbox, iCloud Drive, OneDrive vagy Syncthing által szinkronizált mappán keresztül. |
 | 💾 **Biztonsági mentés** | A profiladatok exportálása / visszaállítása egyetlen JSON-fájlként. |
-| 🔄 **Frissítések** | Az alkalmazás a GitHubon keresi az új verziókat, és megmutatja, mi változott; a Windows-telepítő és a Linux AppImage önmagát frissíti. A webhelylista új verzió nélkül is frissül. |
+| 🔄 **Frissítések** | Az alkalmazás a GitHubon keres új verziót, megmutatja a változásokat, és jóváhagyás után az alkalmazáson belül frissíti magát. A webhelylista új verzió nélkül is frissül. |
 
 ---
 
@@ -275,7 +275,7 @@ A billentyűzet és a headset médiabillentyűi is működnek, akkor is, ha az A
 - **Minilejátszó:** az ablak a képernyő egyik sarkába zsugorodik és felül marad; a visszaállításhoz nyomja meg újra.
 - **Billentyűzetes vezérlés:** ugrás, hangerő, sebesség és lejátszás/szünet a fő videóhoz (lásd [Videólejátszó](#videólejátszó)).
 - **Intrók átugrása:** a webhely saját „Intro átugrása” (összefoglaló, stáblista) gombjára automatikusan rákattint; a `Ctrl+.` kézzel 85 másodpercet ugrik előre. A beállításokban kikapcsolható.
-- **Felugró ablakok bezárása:** a webhely által magától megnyitott ablakokat (üdvözlés, Discord / Telegram, új domain, reklámblokkoló-figyelmeztetések) a saját bezáró gombjukkal zárja be; az Ön által megnyitott ablakokhoz, a lejátszóhoz és a keresőmezőkhöz nem nyúl, kifelé vezető linkre soha nem kattint. A beállításokban kikapcsolható. A `Ctrl+Shift+X` (a parancspalettán is) kézzel bezárja az elöl lévő felugró ablakot, azt is, amelyhez az automatikus ellenőrzés nem nyúl; ha a bezáró gombja nem csinál semmit, elrejti.
+- **Felugró ablakok bezárása:** a webhely által magától megnyitott ablakokat (üdvözlés, Discord / Telegram, új domain, reklámblokkoló-figyelmeztetések) a saját bezáró gombjukkal zárja be; az Ön által megnyitott ablakokhoz, a lejátszóhoz és a keresőmezőkhöz nem nyúl, kifelé vezető linkre soha nem kattint. A beállításokban kikapcsolható. A `Ctrl+Shift+X` (a parancspalettán is) kézzel bezárja az elöl lévő felugró ablakot, azt is, amelyhez az automatikus ellenőrzés nem nyúl; ha a bezáró gombja nem csinál semmit, elrejti. A videó fölé helyezett réteget (reklám vagy közlemény a lejátszó felett) is a saját bezáró gombjával zárja be; a lejátszó saját vezérlőihez sosem nyúl.
 - **Médiabillentyűk:** lejátszás/szünet, következő és előző a billentyűzeten vagy a headseten (lásd [Videólejátszó](#videólejátszó)).
 - **Következő rész automatikusan:** 15 másodperccel a vége előtt az oldalon és a lejátszó keretein belül „következő epizód” hivatkozást keres; ezt egy 10 másodperces visszaszámlálás után követi, amely megszakítható vagy átugorható („Lejátszás most”). A beállításokban kikapcsolható.
 - **Elalvási időzítő:** 15, 30, 45, 60, 90 vagy 120 perc, vagy „Amikor ez a videó véget ér”; a „+10 perc” meghosszabbítja. Egy perccel előtte értesítés érkezik. Lejártakor a videó szünetel és kilép a teljes képernyőből, vagy az alkalmazás bezárul (beállítás). A következő rész automatikus lejátszása szünetel, amíg az időzítő a videó végére vár, és a lejárta után 5 percig.
@@ -343,7 +343,7 @@ A macOS-alkalmazás még nincs hitelesítve (notarizálva): ha a macOS azt jelzi
 
 - Indításkor és naponta egyszer az alkalmazás lekérdezi a GitHubtól a legújabb kiadást (ez a Beállítások → Frissítések alatt kikapcsolható; az ottani, a Névjegy ablakban és a menüben található „Frissítések keresése” azonnal ellenőriz). Az értesítés megmutatja a kiadási megjegyzéseket, és felkínálja a Letöltés / Később / Verzió kihagyása lehetőséget.
 - A **Windows-telepítő és a Linux AppImage** a háttérben letölti a frissítést, és újraindításkor telepíti.
-- **macOS-en, a `.deb` és a hordozható `.exe` esetén** a kiadás oldala nyílik meg; Homebrew-val futtassa a `brew upgrade --cask allstreams` parancsot.
+- **A macOS, a `.deb` és a hordozható `.exe`** is az alkalmazáson belül frissül: az új csomag letöltődik; a macOS-alkalmazás és az `.exe` kilépéskor cserélődik, majd újraindul, a `.deb` pedig a rendszer jelszókérése után települ. Ha ez nem lehetséges (például az alkalmazás mappája nem írható), a kiadási oldal nyílik meg; Homebrew esetén futtasd: `brew upgrade --cask allstreams`.
 - A **webhelylista** minden platformon új verzió nélkül frissül (lásd [Webhelyek](#webhelyek)).
 
 ---
@@ -375,7 +375,7 @@ Kijelző nélküli Linuxon a végponttól végpontig tartó tesztet így futtass
 
 A GitHub Actions (`.github/workflows/build.yml`) mindkét tesztcsomagot lefuttatja, majd Linux-, Windows- és macOS-csomagokat készít. A `main` ágra történő push kiadást tesz közzé, ha a `package.json` fájlban szereplő verzióhoz még nincs `v<version>` címke (kiadáshoz emelje a verziószámot); egy `v*` címke push-olása szintén kiadást tesz közzé. A kiadási megjegyzések a „Release x.y.z” commit üzenetéből és az előző címke óta készült commitokból állnak össze (`scripts/release-notes.sh`), utána pedig a Homebrew tap, a Scoop bucket és a winget is frissül ([packaging/README.md](../packaging/README.md)).
 
-A `.github/workflows/sites.yml` futtatja a heti webhelylista-ellenőrzést (`node scripts/site-report.js`; a `--apply` kapcsolóval a lista helyben szerkeszthető). A macOS-aláírás és -hitelesítés az Apple-titkok beállítása után indul el: lásd [macos-signing.md](macos-signing.md).
+A `.github/workflows/sites.yml` futtatja a heti webhelylista-ellenőrzést (`node scripts/site-report.js`; a `--apply` kapcsolóval a lista helyben szerkeszthető).
 
 ### Környezeti változók
 

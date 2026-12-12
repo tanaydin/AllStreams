@@ -178,6 +178,11 @@ app.whenReady().then(async () => {
     await wait(6000);
     const pops = await site.executeJavaScript("['welcome', 'notice', 'search'].map((id) => !!document.getElementById(id)).join() + '|' + (document.body.dataset.discord || '')");
     check('site pop-ups closed, search dialog kept, Discord link not clicked', pops === 'false,false,true|', pops);
+    // A layer on top of the video is closed with its own ×; the player's controls are not touched
+    await site.loadFile(path.join(__dirname, 'fixtures', 'overlay.html'));
+    await wait(6000);
+    const over = await site.executeJavaScript("[!!document.getElementById('ad'), document.body.dataset.cc || '', !!document.getElementById('note')].join()");
+    check('pop-up on the video closed, player controls and plain layers kept', over === 'false,,true', over);
 
     // Theme
     ipcMain.emit('set-setting', {}, 'theme', 'light');

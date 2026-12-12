@@ -56,7 +56,7 @@ Postaveno na Electronu; běží na Linuxu, Windows a macOS. Seznam webů je sest
 | 🌍 **26 jazyků** | 26 jazyků rozhraní; jazyk systému se rozpozná automaticky. |
 | ☁️ **Synchronizace** | Udržujte oblíbené, knihovnu, historii a nastavení stejné na všech svých počítačích pomocí složky synchronizované přes Dropbox, iCloud Drive, OneDrive nebo Syncthing. |
 | 💾 **Záloha** | Export / obnovení dat profilu jako jediného souboru JSON. |
-| 🔄 **Aktualizace** | Aplikace kontroluje na GitHubu nové verze a ukazuje, co se změnilo; instalátor pro Windows a AppImage pro Linux se aktualizují samy. Seznam webů se aktualizuje bez nové verze. |
+| 🔄 **Aktualizace** | Aplikace hledá nové verze na GitHubu, ukáže, co se změnilo, a po vašem souhlasu se aktualizuje přímo v aplikaci. Seznam webů se aktualizuje bez nové verze. |
 
 ---
 
@@ -275,7 +275,7 @@ Fungují i multimediální klávesy klávesnice a sluchátek, a to i když je Al
 - **Miniaturní přehrávač:** okno se zmenší do rohu obrazovky a zůstane navrchu; dalším stisknutím se obnoví.
 - **Ovládání klávesnicí:** přetáčení, hlasitost, rychlost a přehrát/pozastavit pro hlavní video (viz [Videopřehrávač](#videopřehrávač)).
 - **Přeskakování úvodů:** na vlastní tlačítko webu „Přeskočit úvod“ (rekapitulace, titulky) se klikne automaticky; `Ctrl+.` ručně přeskočí 85 sekund. Lze vypnout v nastavení.
-- **Zavírání vyskakovacích oken:** okna, která web otevře sám (uvítání, Discord / Telegram, nová doména, upozornění na blokování reklam), se zavřou jejich vlastním tlačítkem; okna otevřená vámi, přehrávač a vyhledávací pole zůstanou, odkazy vedoucí pryč se nikdy nekliknou. Lze vypnout v nastavení. `Ctrl+Shift+X` (také v paletě příkazů) ručně zavře vyskakovací okno v popředí, i takové, které automatická kontrola nechá být; pokud jeho zavírací tlačítko nic neudělá, okno se skryje.
+- **Zavírání vyskakovacích oken:** okna, která web otevře sám (uvítání, Discord / Telegram, nová doména, upozornění na blokování reklam), se zavřou jejich vlastním tlačítkem; okna otevřená vámi, přehrávač a vyhledávací pole zůstanou, odkazy vedoucí pryč se nikdy nekliknou. Lze vypnout v nastavení. `Ctrl+Shift+X` (také v paletě příkazů) ručně zavře vyskakovací okno v popředí, i takové, které automatická kontrola nechá být; pokud jeho zavírací tlačítko nic neudělá, okno se skryje. Vrstva umístěná přes video (reklama nebo oznámení nad přehrávačem) se také zavře vlastním tlačítkem; ovládacích prvků přehrávače se nic nedotkne.
 - **Multimediální klávesy:** přehrát/pozastavit, další a předchozí na klávesnici nebo sluchátkách (viz [Videopřehrávač](#videopřehrávač)).
 - **Automaticky další díl:** 15 sekund před koncem se na stránce a v rámcích jejího přehrávače hledá odkaz na „další díl“; otevře se po 10sekundovém odpočtu, který lze zrušit nebo přeskočit („Přehrát hned“). Lze vypnout v nastavení.
 - **Časovač vypnutí:** 15, 30, 45, 60, 90 nebo 120 minut, nebo „Po skončení tohoto videa“; „+10 min“ ho prodlouží. Minutu předem přijde oznámení. Po uplynutí se video pozastaví a opustí se celá obrazovka, nebo se aplikace ukončí (nastavení). Automatické přehrání dalšího dílu je pozdrženo, dokud časovač čeká na konec videa, a 5 minut po jeho spuštění.
@@ -343,7 +343,7 @@ Aplikace pro macOS zatím není notarizovaná: pokud macOS hlásí, že je pošk
 
 - Při spuštění a jednou denně se aplikace ptá GitHubu na nejnovější vydání (v Nastavení → Aktualizace to lze vypnout; „Zkontrolovat aktualizace“ tamtéž, v okně O aplikaci a v nabídce zkontroluje hned). Výzva ukazuje poznámky k vydání a nabízí Stáhnout / Později / Přeskočit tuto verzi.
 - **Instalátor pro Windows a AppImage pro Linux** stáhnou aktualizaci na pozadí a nainstalují ji při restartu.
-- **macOS, `.deb` a přenosný `.exe`** otevřou stránku vydání; s Homebrew spusťte `brew upgrade --cask allstreams`.
+- **macOS, `.deb` a přenosný `.exe`** se také aktualizují v aplikaci: stáhne se nový balíček; aplikace pro macOS a `.exe` se po ukončení aplikace nahradí a znovu spustí, `.deb` se nainstaluje poté, co si systém vyžádá heslo. Pokud to nejde (např. do složky aplikace nelze zapisovat), otevře se stránka vydání; s Homebrew spusťte `brew upgrade --cask allstreams`.
 - **Seznam webů** se aktualizuje na všech platformách bez nové verze (viz [Weby](#weby)).
 
 ---
@@ -375,7 +375,7 @@ Na Linuxu bez displeje spusťte end-to-end test pomocí `xvfb-run -a npm run tes
 
 GitHub Actions (`.github/workflows/build.yml`) spustí obě sady testů a poté sestaví balíčky pro Linux, Windows a macOS. Push do `main` zveřejní release, pokud verze v `package.json` ještě nemá tag `v<verze>` (pro vydání zvyšte verzi); release zveřejní i pushnutý tag `v*`. Poznámky k vydání vznikají ze zprávy commitu „Release x.y.z“ a z commitů od předchozího tagu (`scripts/release-notes.sh`) a poté se aktualizují Homebrew tap, Scoop bucket a winget ([packaging/README.md](../packaging/README.md)).
 
-`.github/workflows/sites.yml` spouští týdenní kontrolu seznamu webů (`node scripts/site-report.js`; přidejte `--apply` pro úpravu seznamu lokálně). Podepisování a notarizace pro macOS se spustí, jakmile budou nastaveny secrets od Apple: viz [macos-signing.md](macos-signing.md).
+`.github/workflows/sites.yml` spouští týdenní kontrolu seznamu webů (`node scripts/site-report.js`; přidejte `--apply` pro úpravu seznamu lokálně).
 
 ### Proměnné prostředí
 

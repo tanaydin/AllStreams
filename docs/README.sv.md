@@ -56,7 +56,7 @@ Byggd på Electron; körs på Linux, Windows och macOS. Sajtlistan är sammanst�
 | 🌍 **26 språk** | 26 gränssnittsspråk; systemspråket identifieras automatiskt. |
 | ☁️ **Synkronisering** | Håll favoriter, bibliotek, historik och inställningar likadana på dina datorer via en mapp som synkroniseras av Dropbox, iCloud Drive, OneDrive eller Syncthing. |
 | 💾 **Säkerhetskopia** | Exportera / återställ profildata som en enda JSON-fil. |
-| 🔄 **Uppdateringar** | Appen söker efter nya versioner på GitHub och visar vad som har ändrats; Windows-installationsprogrammet och Linux-AppImage uppdaterar sig själva. Sajtlistan uppdateras utan en ny version. |
+| 🔄 **Uppdateringar** | Appen söker efter nya versioner på GitHub, visar vad som ändrats och uppdaterar sig i appen när du godkänner. Sajtlistan uppdateras utan ny version. |
 
 ---
 
@@ -275,7 +275,7 @@ Dessa fungerar när sajten har fokus, på sidans huvudvideo (även inuti en ifra
 - **Minispelare:** fönstret krymper till ett hörn av skärmen och ligger överst; tryck igen för att återställa.
 - **Tangentbordskontroller:** spolning, volym, hastighet och spela/pausa för huvudvideon (se [Videospelare](#videospelare)).
 - **Hoppa över intron:** sajtens egen "Hoppa över intro"-knapp (sammanfattning, eftertexter) klickas automatiskt; `Ctrl+.` hoppar 85 sekunder för hand. Kan stängas av i inställningarna.
-- **Stäng popupfönster:** popupfönster som en webbplats öppnar av sig själv (välkommen, Discord / Telegram, ny domän, meddelanden om annonsblockerare) stängs med sin egen stängknapp; fönster du öppnar själv, spelaren och sökrutor lämnas orörda, och länkar som leder bort klickas aldrig. Kan stängas av i inställningarna. `Ctrl+Shift+X` (även i kommandopaletten) stänger det främsta popupfönstret för hand, även ett som den automatiska kontrollen lämnar orört; om dess stängknapp inte gör något döljs det.
+- **Stäng popupfönster:** popupfönster som en webbplats öppnar av sig själv (välkommen, Discord / Telegram, ny domän, meddelanden om annonsblockerare) stängs med sin egen stängknapp; fönster du öppnar själv, spelaren och sökrutor lämnas orörda, och länkar som leder bort klickas aldrig. Kan stängas av i inställningarna. `Ctrl+Shift+X` (även i kommandopaletten) stänger det främsta popupfönstret för hand, även ett som den automatiska kontrollen lämnar orört; om dess stängknapp inte gör något döljs det. Ett lager ovanpå videon (en annons eller ett meddelande över spelaren) stängs också med sin egen stängknapp; spelarens egna kontroller rörs aldrig.
 - **Medieknappar:** spela/pausa, nästa och föregående på tangentbordet eller headsetet (se [Videospelare](#videospelare)).
 - **Spela nästa avsnitt automatiskt:** 15 sekunder före slutet söks sidan och dess spelarramar igenom efter en länk till "nästa avsnitt"; den följs efter en nedräkning på 10 sekunder som kan avbrytas eller hoppas över ("Spela nu"). Kan stängas av i inställningarna.
 - **Insomningstimer:** 15, 30, 45, 60, 90 eller 120 minuter, eller "När den här videon slutar"; "+10 min" förlänger den. En avisering kommer en minut innan. När den löper ut pausas videon och helskärmsläget lämnas, eller så avslutas appen (inställning). Automatisk uppspelning av nästa avsnitt hålls tillbaka medan timern väntar på att videon ska ta slut och i 5 minuter efter att den har löst ut.
@@ -343,7 +343,7 @@ macOS-appen är ännu inte notariserad: om macOS säger att den är skadad, kör
 
 - Vid start och en gång om dagen frågar appen GitHub efter den senaste versionen (Inställningar → Uppdateringar kan stänga av detta; "Sök efter uppdateringar" där, i Om och i menyn söker direkt). Dialogen visar versionsinformationen och erbjuder Ladda ner / Senare / Hoppa över den här versionen.
 - **Windows-installationsprogrammet och Linux-AppImage** laddar ner uppdateringen i bakgrunden och installerar den vid omstart.
-- **macOS, `.deb` och den portabla `.exe`-filen** öppnar versionssidan; med Homebrew kör du `brew upgrade --cask allstreams`.
+- **macOS, `.deb` och den portabla `.exe`-filen** uppdateras också i appen: det nya paketet laddas ned; macOS-appen och `.exe`-filen byts ut när appen avslutas och startas igen, `.deb` installeras efter att systemet frågat efter ditt lösenord. Om det inte går (till exempel om appmappen inte är skrivbar) öppnas versionssidan; med Homebrew kör du `brew upgrade --cask allstreams`.
 - **Sajtlistan** uppdateras på alla plattformar utan en ny version (se [Sajter](#sajter)).
 
 ---
@@ -375,7 +375,7 @@ På Linux utan skärm kör du end-to-end-testet med `xvfb-run -a npm run test:e2
 
 GitHub Actions (`.github/workflows/build.yml`) kör båda testsviterna och bygger sedan paket för Linux, Windows och macOS. En push till `main` publicerar en release när versionen i `package.json` ännu saknar taggen `v<version>` (höj versionen för att släppa); en pushad `v*`-tagg publicerar också en. Versionsinformationen hämtas från commit-meddelandet "Release x.y.z" och commitarna sedan föregående tagg (`scripts/release-notes.sh`), och Homebrew-tappen, Scoop-bucketen och winget uppdateras efteråt ([packaging/README.md](../packaging/README.md)).
 
-`.github/workflows/sites.yml` kör veckokontrollen av sajtlistan (`node scripts/site-report.js`; lägg till `--apply` för att redigera listan lokalt). Signering och notarisering för macOS startar när Apple-hemligheterna har angetts: se [macos-signing.md](macos-signing.md).
+`.github/workflows/sites.yml` kör veckokontrollen av sajtlistan (`node scripts/site-report.js`; lägg till `--apply` för att redigera listan lokalt).
 
 ### Miljövariabler
 

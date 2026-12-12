@@ -56,7 +56,7 @@ Xây dựng trên Electron; chạy trên Linux, Windows và macOS. Danh sách tr
 | 🌍 **26 ngôn ngữ** | 26 ngôn ngữ giao diện; ngôn ngữ hệ thống được nhận diện tự động. |
 | ☁️ **Đồng bộ** | Giữ mục yêu thích, thư viện, lịch sử và cài đặt giống nhau trên các máy tính của bạn qua một thư mục được Dropbox, iCloud Drive, OneDrive hoặc Syncthing đồng bộ. |
 | 💾 **Sao lưu** | Xuất / khôi phục dữ liệu hồ sơ dưới dạng một tệp JSON duy nhất. |
-| 🔄 **Cập nhật** | Ứng dụng kiểm tra phiên bản mới trên GitHub và cho biết những gì đã thay đổi; trình cài đặt Windows và Linux AppImage tự cập nhật. Danh sách trang được cập nhật mà không cần phiên bản mới. |
+| 🔄 **Cập nhật** | Ứng dụng kiểm tra phiên bản mới trên GitHub, cho xem những gì thay đổi và khi bạn đồng ý sẽ tự cập nhật ngay trong ứng dụng. Danh sách trang được cập nhật mà không cần phiên bản mới. |
 
 ---
 
@@ -275,7 +275,7 @@ Các phím đa phương tiện của bàn phím và tai nghe cũng hoạt độn
 - **Trình phát mini:** cửa sổ thu nhỏ về một góc màn hình và luôn nằm trên cùng; nhấn lần nữa để khôi phục.
 - **Điều khiển bằng bàn phím:** tua, âm lượng, tốc độ và phát/tạm dừng cho video chính (xem [Trình phát video](#trình-phát-video)).
 - **Bỏ qua đoạn mở đầu:** nút "Bỏ qua mở đầu" (tóm tắt, đoạn kết) của chính trang được tự động bấm; `Ctrl+.` tua thủ công 85 giây. Có thể tắt trong cài đặt.
-- **Đóng cửa sổ bật lên:** các cửa sổ mà trang tự mở (chào mừng, Discord / Telegram, tên miền mới, thông báo về trình chặn quảng cáo) được đóng bằng chính nút đóng của chúng; cửa sổ do bạn mở, trình phát và ô tìm kiếm không bị động đến, và không bao giờ bấm vào liên kết dẫn ra ngoài. Có thể tắt trong cài đặt. `Ctrl+Shift+X` (cũng có trong bảng lệnh) đóng thủ công cửa sổ bật lên phía trước, kể cả cửa sổ mà kiểm tra tự động bỏ qua; nếu nút đóng của nó không có tác dụng, cửa sổ sẽ bị ẩn.
+- **Đóng cửa sổ bật lên:** các cửa sổ mà trang tự mở (chào mừng, Discord / Telegram, tên miền mới, thông báo về trình chặn quảng cáo) được đóng bằng chính nút đóng của chúng; cửa sổ do bạn mở, trình phát và ô tìm kiếm không bị động đến, và không bao giờ bấm vào liên kết dẫn ra ngoài. Có thể tắt trong cài đặt. `Ctrl+Shift+X` (cũng có trong bảng lệnh) đóng thủ công cửa sổ bật lên phía trước, kể cả cửa sổ mà kiểm tra tự động bỏ qua; nếu nút đóng của nó không có tác dụng, cửa sổ sẽ bị ẩn. Lớp đặt đè lên video (quảng cáo hoặc thông báo trên trình phát) cũng được đóng bằng nút đóng của chính nó; các nút điều khiển của trình phát không bao giờ bị chạm vào.
 - **Phím đa phương tiện:** phát/tạm dừng, tiếp theo và trước đó trên bàn phím hoặc tai nghe (xem [Trình phát video](#trình-phát-video)).
 - **Tự động phát tập tiếp theo:** 15 giây trước khi kết thúc, trang và các khung trình phát của nó được tìm liên kết "tập tiếp theo"; liên kết được mở sau 10 giây đếm ngược, có thể hủy hoặc bỏ qua ("Phát ngay"). Có thể tắt trong cài đặt.
 - **Hẹn giờ ngủ:** 15, 30, 45, 60, 90 hoặc 120 phút, hoặc "Khi video này kết thúc"; "+10 phút" để kéo dài. Thông báo xuất hiện một phút trước đó. Khi hết giờ, video tạm dừng và thoát toàn màn hình, hoặc ứng dụng thoát (tùy cài đặt). Tự động phát tập tiếp theo bị tạm giữ khi hẹn giờ đang chờ video kết thúc và trong 5 phút sau khi hẹn giờ kích hoạt.
@@ -343,7 +343,7 @@ chmod +x AllStreams-*-linux-x86_64.AppImage
 
 - Khi khởi động và mỗi ngày một lần, ứng dụng hỏi GitHub về bản phát hành mới nhất (có thể tắt trong Cài đặt → Cập nhật; nút "Kiểm tra cập nhật" ở đó, trong Giới thiệu và trong menu sẽ kiểm tra ngay). Thông báo hiển thị ghi chú phát hành và đưa ra các lựa chọn Tải xuống / Để sau / Bỏ qua phiên bản này.
 - **Trình cài đặt Windows và Linux AppImage** tải bản cập nhật ở chế độ nền và cài đặt khi khởi động lại.
-- **macOS, `.deb` và `.exe` di động** mở trang phát hành; với Homebrew hãy chạy `brew upgrade --cask allstreams`.
+- **macOS, `.deb` và `.exe` di động** cũng được cập nhật trong ứng dụng: gói mới được tải về; ứng dụng macOS và `.exe` được thay khi ứng dụng thoát rồi mở lại, `.deb` được cài sau khi hệ thống hỏi mật khẩu. Nếu không thể (ví dụ thư mục ứng dụng không ghi được), trang phát hành sẽ mở; với Homebrew hãy chạy `brew upgrade --cask allstreams`.
 - **Danh sách trang** được cập nhật trên mọi nền tảng mà không cần phiên bản mới (xem [Các trang](#các-trang)).
 
 ---
@@ -375,7 +375,7 @@ Trên Linux không có màn hình, hãy chạy kiểm thử đầu cuối bằng
 
 GitHub Actions (`.github/workflows/build.yml`) chạy cả hai bộ kiểm thử, sau đó dựng gói cho Linux, Windows và macOS. Push lên `main` sẽ phát hành một bản release khi phiên bản trong `package.json` chưa có thẻ `v<phiên bản>` (tăng phiên bản để phát hành); push một thẻ `v*` cũng phát hành một bản. Ghi chú phát hành được lấy từ thông điệp commit "Release x.y.z" và các commit kể từ thẻ trước (`scripts/release-notes.sh`), sau đó Homebrew tap, Scoop bucket và winget được cập nhật ([packaging/README.md](../packaging/README.md)).
 
-`.github/workflows/sites.yml` chạy đợt kiểm tra danh sách trang hằng tuần (`node scripts/site-report.js`; thêm `--apply` để sửa danh sách trên máy). Việc ký và notarize ứng dụng macOS sẽ bắt đầu khi các secret của Apple được thiết lập: xem [macos-signing.md](macos-signing.md).
+`.github/workflows/sites.yml` chạy đợt kiểm tra danh sách trang hằng tuần (`node scripts/site-report.js`; thêm `--apply` để sửa danh sách trên máy).
 
 ### Biến môi trường
 

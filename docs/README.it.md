@@ -56,7 +56,7 @@ Basato su Electron; funziona su Linux, Windows e macOS. L'elenco dei siti è com
 | 🌍 **26 lingue** | 26 lingue dell'interfaccia; la lingua di sistema viene rilevata automaticamente. |
 | ☁️ **Sincronizzazione** | Mantieni uguali preferiti, libreria, cronologia e impostazioni sui tuoi computer tramite una cartella sincronizzata da Dropbox, iCloud Drive, OneDrive o Syncthing. |
 | 💾 **Backup** | Esporta / ripristina i dati del profilo come un unico file JSON. |
-| 🔄 **Aggiornamenti** | L'app controlla su GitHub se ci sono nuove versioni e mostra cosa è cambiato; l'installer di Windows e l'AppImage di Linux si aggiornano da soli. L'elenco dei siti si aggiorna senza una nuova versione. |
+| 🔄 **Aggiornamenti** | L’app cerca nuove versioni su GitHub, mostra cosa è cambiato e, se accetti, si aggiorna all’interno dell’app. L’elenco dei siti si aggiorna senza una nuova versione. |
 
 ---
 
@@ -275,7 +275,7 @@ Funzionano anche i tasti multimediali della tastiera e delle cuffie, anche quand
 - **Mini lettore:** la finestra si riduce in un angolo dello schermo e resta in primo piano; premi di nuovo per ripristinarla.
 - **Controlli da tastiera:** avanzamento, volume, velocità e riproduci/pausa per il video principale (vedi [Lettore video](#lettore-video)).
 - **Salta le intro:** il pulsante «Salta intro» (riassunto, titoli di coda) del sito stesso viene cliccato automaticamente; `Ctrl+.` salta 85 secondi a mano. Si può disattivare nelle impostazioni.
-- **Chiusura dei popup:** i popup che un sito apre da solo (benvenuto, Discord / Telegram, nuovo dominio, avvisi sul blocco degli annunci) vengono chiusi con il loro pulsante di chiusura; quelli aperti da te, il lettore e le caselle di ricerca non vengono toccati e i link verso l'esterno non vengono mai cliccati. Si può disattivare nelle impostazioni. `Ctrl+Shift+X` (anche nella tavolozza comandi) chiude a mano il popup in primo piano, anche uno che il controllo automatico lascia stare; se il suo pulsante di chiusura non fa nulla, viene nascosto.
+- **Chiusura dei popup:** i popup che un sito apre da solo (benvenuto, Discord / Telegram, nuovo dominio, avvisi sul blocco degli annunci) vengono chiusi con il loro pulsante di chiusura; quelli aperti da te, il lettore e le caselle di ricerca non vengono toccati e i link verso l'esterno non vengono mai cliccati. Si può disattivare nelle impostazioni. `Ctrl+Shift+X` (anche nella tavolozza comandi) chiude a mano il popup in primo piano, anche uno che il controllo automatico lascia stare; se il suo pulsante di chiusura non fa nulla, viene nascosto. Anche un livello posto sopra il video (pubblicità o avviso sopra il player) viene chiuso con il suo pulsante; i controlli del player non vengono mai toccati.
 - **Tasti multimediali:** riproduci/pausa, successivo e precedente sulla tastiera o sulle cuffie (vedi [Lettore video](#lettore-video)).
 - **Episodio successivo automatico:** 15 secondi prima della fine, la pagina e i frame del suo lettore vengono analizzati alla ricerca di un link "episodio successivo"; viene seguito dopo un conto alla rovescia di 10 secondi che può essere annullato o saltato ("Riproduci ora"). Può essere disattivato nelle impostazioni.
 - **Timer di spegnimento:** 15, 30, 45, 60, 90 o 120 minuti, oppure "Alla fine di questo video"; "+10 min" lo prolunga. Una notifica arriva un minuto prima. Allo scadere il video viene messo in pausa e si esce dallo schermo intero, oppure l'app si chiude (impostazione). L'episodio successivo automatico viene sospeso mentre il timer attende la fine del video e per 5 minuti dopo lo scadere.
@@ -343,7 +343,7 @@ L'app per macOS non è ancora notarizzata: se macOS dice che è danneggiata, ese
 
 - All'avvio e una volta al giorno l'app chiede a GitHub l'ultima release (si può disattivare in Impostazioni → Aggiornamenti; «Cerca aggiornamenti» lì, in Informazioni e nel menu controlla subito). L'avviso mostra le note di rilascio e offre Scarica / Più tardi / Salta questa versione.
 - **L'installer di Windows e l'AppImage di Linux** scaricano l'aggiornamento in background e lo installano al riavvio.
-- **macOS, il `.deb` e l'`.exe` portabile** aprono la pagina della release; con Homebrew esegui `brew upgrade --cask allstreams`.
+- **macOS, il `.deb` e l’`.exe` portatile** si aggiornano anch’essi nell’app: il nuovo pacchetto viene scaricato; l’app macOS e l’`.exe` vengono sostituiti alla chiusura e riaperti, il `.deb` viene installato dopo che il sistema chiede la password. Se non è possibile (ad esempio la cartella dell’app non è scrivibile) si apre la pagina della versione; con Homebrew esegui `brew upgrade --cask allstreams`.
 - L'**elenco dei siti** si aggiorna su tutte le piattaforme senza una nuova versione (vedi [Siti](#siti)).
 
 ---
@@ -375,7 +375,7 @@ Su Linux senza display, esegui il test end-to-end con `xvfb-run -a npm run test:
 
 GitHub Actions (`.github/workflows/build.yml`) esegue entrambe le suite di test, poi compila i pacchetti per Linux, Windows e macOS. Un push su `main` pubblica una release quando la versione in `package.json` non ha ancora il tag `v<versione>` (aumenta la versione per pubblicare); anche il push di un tag `v*` ne pubblica una. Le note di rilascio vengono dal messaggio del commit «Release x.y.z» e dai commit successivi al tag precedente (`scripts/release-notes.sh`), dopodiché vengono aggiornati il tap Homebrew, il bucket Scoop e winget ([packaging/README.md](../packaging/README.md)).
 
-`.github/workflows/sites.yml` esegue il controllo settimanale dell'elenco dei siti (`node scripts/site-report.js`; aggiungi `--apply` per modificare l'elenco in locale). La firma e la notarizzazione per macOS partono non appena i secret Apple sono impostati: vedi [macos-signing.md](macos-signing.md).
+`.github/workflows/sites.yml` esegue il controllo settimanale dell'elenco dei siti (`node scripts/site-report.js`; aggiungi `--apply` per modificare l'elenco in locale).
 
 ### Variabili d'ambiente
 

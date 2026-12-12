@@ -56,7 +56,7 @@ Construido sobre Electron; funciona en Linux, Windows y macOS. La lista de sitio
 | 🌍 **26 idiomas** | 26 idiomas de interfaz; el idioma del sistema se detecta automáticamente. |
 | ☁️ **Sincronización** | Mantén iguales los favoritos, la biblioteca, el historial y los ajustes en tus ordenadores mediante una carpeta sincronizada por Dropbox, iCloud Drive, OneDrive o Syncthing. |
 | 💾 **Copia de seguridad** | Exporta / restaura los datos del perfil como un único archivo JSON. |
-| 🔄 **Actualizaciones** | La aplicación busca nuevas versiones en GitHub y muestra qué ha cambiado; el instalador de Windows y el AppImage de Linux se actualizan solos. La lista de sitios se actualiza sin necesidad de una nueva versión. |
+| 🔄 **Actualizaciones** | La aplicación busca nuevas versiones en GitHub, muestra qué ha cambiado y, si aceptas, se actualiza dentro de la aplicación. La lista de sitios se actualiza sin nueva versión. |
 
 ---
 
@@ -275,7 +275,7 @@ También funcionan las teclas multimedia del teclado y los auriculares, incluso 
 - **Minirreproductor:** la ventana se reduce a una esquina de la pantalla y permanece encima; pulsa de nuevo para restaurarla.
 - **Controles de teclado:** buscar, volumen, velocidad y reproducir/pausar para el vídeo principal (consulta [Reproductor de vídeo](#reproductor-de-vídeo)).
 - **Saltar intros:** el botón «Saltar intro» (resumen, créditos) del propio sitio se pulsa automáticamente; `Ctrl+.` salta 85 segundos a mano. Se puede desactivar en los ajustes.
-- **Cerrar ventanas emergentes:** las ventanas emergentes que un sitio abre por sí solo (bienvenida, Discord / Telegram, nuevo dominio, avisos del bloqueador de anuncios) se cierran con su propio botón de cierre; no se tocan las que abres tú, el reproductor ni los cuadros de búsqueda, y nunca se pulsan enlaces que llevan fuera. Se puede desactivar en los ajustes. `Ctrl+Shift+X` (también en la paleta de comandos) cierra a mano la ventana emergente del frente, incluso una que la comprobación automática deja en paz; si su botón de cierre no hace nada, se oculta.
+- **Cerrar ventanas emergentes:** las ventanas emergentes que un sitio abre por sí solo (bienvenida, Discord / Telegram, nuevo dominio, avisos del bloqueador de anuncios) se cierran con su propio botón de cierre; no se tocan las que abres tú, el reproductor ni los cuadros de búsqueda, y nunca se pulsan enlaces que llevan fuera. Se puede desactivar en los ajustes. `Ctrl+Shift+X` (también en la paleta de comandos) cierra a mano la ventana emergente del frente, incluso una que la comprobación automática deja en paz; si su botón de cierre no hace nada, se oculta. Una capa colocada sobre el vídeo (un anuncio o aviso encima del reproductor) también se cierra con su propio botón; los controles del reproductor nunca se tocan.
 - **Teclas multimedia:** reproducir/pausar, siguiente y anterior en el teclado o los auriculares (consulta [Reproductor de vídeo](#reproductor-de-vídeo)).
 - **Siguiente episodio automático:** 15 segundos antes del final se busca un enlace de «siguiente episodio» en la página y en los marcos de su reproductor; se sigue tras una cuenta atrás de 10 segundos que puede cancelarse u omitirse («Reproducir ahora»). Se puede desactivar en los ajustes.
 - **Temporizador de apagado:** 15, 30, 45, 60, 90 o 120 minutos, o «Cuando termine este vídeo»; «+10 min» lo amplía. Un minuto antes llega una notificación. Al terminar, el vídeo se pausa y se sale de la pantalla completa, o la aplicación se cierra (según el ajuste). El siguiente episodio automático queda en espera mientras el temporizador espera al final del vídeo y durante 5 minutos después de dispararse.
@@ -343,7 +343,7 @@ La aplicación de macOS aún no está notarizada: si macOS dice que está dañad
 
 - Al iniciarse y una vez al día, la aplicación consulta a GitHub la última versión (se puede desactivar en Ajustes → Actualizaciones; «Buscar actualizaciones» allí, en Acerca de y en el menú comprueba al instante). El aviso muestra las notas de la versión y ofrece Descargar / Más tarde / Omitir esta versión.
 - **El instalador de Windows y el AppImage de Linux** descargan la actualización en segundo plano y la instalan al reiniciar.
-- **macOS, `.deb` y el `.exe` portable** abren la página de la versión; con Homebrew ejecuta `brew upgrade --cask allstreams`.
+- **macOS, el `.deb` y el `.exe` portátil** también se actualizan dentro de la aplicación: se descarga el nuevo paquete; la app de macOS y el `.exe` se reemplazan al cerrar la aplicación y se vuelven a abrir, el `.deb` se instala después de que el sistema pida tu contraseña. Si no es posible (por ejemplo, la carpeta de la app no admite escritura), se abre la página de la versión; con Homebrew ejecuta `brew upgrade --cask allstreams`.
 - La **lista de sitios** se actualiza en todas las plataformas sin una nueva versión (consulta [Sitios](#sitios)).
 
 ---
@@ -375,7 +375,7 @@ En Linux sin pantalla, ejecuta la prueba de extremo a extremo con `xvfb-run -a n
 
 GitHub Actions (`.github/workflows/build.yml`) ejecuta ambos conjuntos de pruebas y después compila los paquetes de Linux, Windows y macOS. Un push a `main` publica una release cuando la versión de `package.json` aún no tiene la etiqueta `v<versión>` (sube la versión para publicar); subir una etiqueta `v*` también publica una. Las notas de la versión se generan a partir del mensaje del commit «Release x.y.z» y de los commits desde la etiqueta anterior (`scripts/release-notes.sh`), y después se actualizan el tap de Homebrew, el bucket de Scoop y winget ([packaging/README.md](../packaging/README.md)).
 
-`.github/workflows/sites.yml` ejecuta la comprobación semanal de la lista de sitios (`node scripts/site-report.js`; añade `--apply` para editar la lista en local). La firma y la notarización de macOS empiezan en cuanto se configuran los secretos de Apple: consulta [macos-signing.md](macos-signing.md).
+`.github/workflows/sites.yml` ejecuta la comprobación semanal de la lista de sitios (`node scripts/site-report.js`; añade `--apply` para editar la lista en local).
 
 ### Variables de entorno
 

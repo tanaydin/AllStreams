@@ -56,7 +56,7 @@ Construit pe Electron; rulează pe Linux, Windows și macOS. Lista de site-uri e
 | 🌍 **26 de limbi** | 26 de limbi pentru interfață; limba sistemului este detectată automat. |
 | ☁️ **Sincronizare** | Păstrează favoritele, biblioteca, istoricul și setările la fel pe toate computerele tale printr-un folder sincronizat de Dropbox, iCloud Drive, OneDrive sau Syncthing. |
 | 💾 **Copie de rezervă** | Exportă / restaurează datele profilului într-un singur fișier JSON. |
-| 🔄 **Actualizări** | Aplicația caută versiuni noi pe GitHub și arată ce s-a schimbat; programul de instalare pentru Windows și AppImage-ul pentru Linux se actualizează singure. Lista de site-uri se actualizează fără o versiune nouă. |
+| 🔄 **Actualizări** | Aplicația caută versiuni noi pe GitHub, arată ce s-a schimbat și, cu acordul tău, se actualizează în aplicație. Lista de site-uri se actualizează fără versiune nouă. |
 
 ---
 
@@ -275,7 +275,7 @@ Funcționează și tastele media ale tastaturii și căștilor, chiar și când 
 - **Mini player:** fereastra se micșorează într-un colț al ecranului și rămâne deasupra; apasă din nou pentru a o restaura.
 - **Controale de la tastatură:** derulare, volum, viteză și redare/pauză pentru videoclipul principal (vezi [Player video](#player-video)).
 - **Sari peste intro:** butonul „Sari peste intro” (rezumat, generic) al site-ului este apăsat automat; `Ctrl+.` sare manual 85 de secunde. Poate fi dezactivat din setări.
-- **Închiderea ferestrelor pop-up:** ferestrele pe care un site le deschide singur (bun venit, Discord / Telegram, domeniu nou, avertismente despre blocarea reclamelor) sunt închise cu propriul buton de închidere; cele deschise de tine, playerul și casetele de căutare nu sunt atinse, iar linkurile spre exterior nu sunt apăsate niciodată. Se poate dezactiva din setări. `Ctrl+Shift+X` (și din paleta de comenzi) închide manual fereastra pop-up din față, chiar și pe una pe care verificarea automată o lasă în pace; dacă butonul ei de închidere nu face nimic, este ascunsă.
+- **Închiderea ferestrelor pop-up:** ferestrele pe care un site le deschide singur (bun venit, Discord / Telegram, domeniu nou, avertismente despre blocarea reclamelor) sunt închise cu propriul buton de închidere; cele deschise de tine, playerul și casetele de căutare nu sunt atinse, iar linkurile spre exterior nu sunt apăsate niciodată. Se poate dezactiva din setări. `Ctrl+Shift+X` (și din paleta de comenzi) închide manual fereastra pop-up din față, chiar și pe una pe care verificarea automată o lasă în pace; dacă butonul ei de închidere nu face nimic, este ascunsă. Un strat pus peste video (o reclamă sau un anunț peste player) este închis și el cu propriul buton; controalele playerului nu sunt atinse niciodată.
 - **Taste media:** redare/pauză, următorul și anteriorul pe tastatură sau căști (vezi [Player video](#player-video)).
 - **Episodul următor automat:** cu 15 secunde înainte de final, pagina și cadrele playerului sunt căutate pentru un link „episodul următor”; acesta este urmat după o numărătoare inversă de 10 secunde, care poate fi anulată sau sărită („Redă acum”). Poate fi dezactivat din setări.
 - **Temporizator de oprire:** 15, 30, 45, 60, 90 sau 120 de minute, sau „Când se termină acest video”; „+10 min” îl prelungește. O notificare apare cu un minut înainte. La final, videoclipul se pune pe pauză și se iese din ecranul complet, sau aplicația se închide (setare). Episodul următor automat este suspendat cât timp temporizatorul așteaptă finalul videoclipului și timp de 5 minute după declanșare.
@@ -343,7 +343,7 @@ Aplicația pentru macOS nu este încă notarizată: dacă macOS spune că este d
 
 - La pornire și o dată pe zi, aplicația cere de la GitHub cea mai recentă versiune (se poate dezactiva din Setări → Actualizări; „Caută actualizări” de acolo, din Despre și din meniu verifică imediat). Notificarea arată notele de versiune și oferă Descarcă / Mai târziu / Omite această versiune.
 - **Programul de instalare pentru Windows și AppImage-ul pentru Linux** descarcă actualizarea în fundal și o instalează la repornire.
-- **macOS, `.deb` și `.exe`-ul portabil** deschid pagina versiunii; cu Homebrew rulează `brew upgrade --cask allstreams`.
+- **macOS, `.deb` și `.exe`-ul portabil** se actualizează și ele în aplicație: noul pachet este descărcat; aplicația macOS și `.exe`-ul sunt înlocuite la închidere și repornite, iar `.deb`-ul este instalat după ce sistemul îți cere parola. Dacă nu se poate (de exemplu, folderul aplicației nu permite scrierea), se deschide pagina versiunii; cu Homebrew rulează `brew upgrade --cask allstreams`.
 - **Lista de site-uri** se actualizează pe toate platformele fără o versiune nouă (vezi [Site-uri](#site-uri)).
 
 ---
@@ -375,7 +375,7 @@ Pe Linux fără ecran, rulează testul end-to-end cu `xvfb-run -a npm run test:e
 
 GitHub Actions (`.github/workflows/build.yml`) rulează ambele suite de teste, apoi compilează pachetele pentru Linux, Windows și macOS. Un push pe `main` publică un release atunci când versiunea din `package.json` nu are încă o etichetă `v<version>` (crește versiunea pentru a lansa); un push al unei etichete `v*` publică, de asemenea, un release. Notele de versiune provin din mesajul commitului „Release x.y.z” și din commiturile de după eticheta anterioară (`scripts/release-notes.sh`), iar apoi sunt actualizate tap-ul Homebrew, bucket-ul Scoop și winget ([packaging/README.md](../packaging/README.md)).
 
-`.github/workflows/sites.yml` rulează verificarea săptămânală a listei de site-uri (`node scripts/site-report.js`; adaugă `--apply` pentru a modifica lista local). Semnarea și notarizarea pentru macOS pornesc odată ce secretele Apple sunt setate: vezi [macos-signing.md](macos-signing.md).
+`.github/workflows/sites.yml` rulează verificarea săptămânală a listei de site-uri (`node scripts/site-report.js`; adaugă `--apply` pentru a modifica lista local).
 
 ### Variabile de mediu
 

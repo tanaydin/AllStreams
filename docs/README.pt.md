@@ -56,7 +56,7 @@ Construído com Electron; funciona em Linux, Windows e macOS. A lista de sites f
 | 🌍 **26 idiomas** | 26 idiomas de interface; o idioma do sistema é detectado automaticamente. |
 | ☁️ **Sincronização** | Mantenha favoritos, biblioteca, histórico e configurações iguais nos seus computadores por meio de uma pasta sincronizada pelo Dropbox, iCloud Drive, OneDrive ou Syncthing. |
 | 💾 **Backup** | Exporte / restaure os dados do perfil como um único arquivo JSON. |
-| 🔄 **Atualizações** | O app verifica no GitHub se há novas versões e mostra o que mudou; o instalador do Windows e o AppImage do Linux se atualizam sozinhos. A lista de sites é atualizada sem uma nova versão. |
+| 🔄 **Atualizações** | O app procura novas versões no GitHub, mostra o que mudou e, se você concordar, se atualiza dentro do app. A lista de sites se atualiza sem nova versão. |
 
 ---
 
@@ -275,7 +275,7 @@ As teclas de mídia do teclado e do fone de ouvido também funcionam, inclusive 
 - **Miniplayer:** a janela encolhe para um canto da tela e fica sempre visível; pressione novamente para restaurar.
 - **Controles de teclado:** avançar/voltar, volume, velocidade e reproduzir/pausar para o vídeo principal (veja [Player de vídeo](#player-de-vídeo)).
 - **Pular aberturas:** o botão "Pular abertura" (recapitulação, créditos) do próprio site é clicado automaticamente; `Ctrl+.` pula 85 segundos manualmente. Pode ser desativado nas configurações.
-- **Fechar pop-ups:** os pop-ups que um site abre sozinho (boas-vindas, Discord / Telegram, novo domínio, avisos de bloqueador de anúncios) são fechados com o próprio botão de fechar; os que você abre, o player e as caixas de busca não são tocados, e links que levam para fora nunca são clicados. Pode ser desativado nas configurações. `Ctrl+Shift+X` (também na paleta de comandos) fecha manualmente o pop-up da frente, mesmo um que a verificação automática deixa em paz; se o botão de fechar não fizer nada, ele é ocultado.
+- **Fechar pop-ups:** os pop-ups que um site abre sozinho (boas-vindas, Discord / Telegram, novo domínio, avisos de bloqueador de anúncios) são fechados com o próprio botão de fechar; os que você abre, o player e as caixas de busca não são tocados, e links que levam para fora nunca são clicados. Pode ser desativado nas configurações. `Ctrl+Shift+X` (também na paleta de comandos) fecha manualmente o pop-up da frente, mesmo um que a verificação automática deixa em paz; se o botão de fechar não fizer nada, ele é ocultado. Uma camada colocada sobre o vídeo (anúncio ou aviso em cima do player) também é fechada pelo próprio botão de fechar; os controles do player nunca são tocados.
 - **Teclas de mídia:** reproduzir/pausar, próximo e anterior no teclado ou no fone de ouvido (veja [Player de vídeo](#player-de-vídeo)).
 - **Próximo episódio automático:** 15 segundos antes do fim, a página e os quadros do player são examinados em busca de um link de "próximo episódio"; ele é seguido após uma contagem regressiva de 10 segundos que pode ser cancelada ou pulada ("Reproduzir agora"). Pode ser desativado nas configurações.
 - **Temporizador de suspensão:** 15, 30, 45, 60, 90 ou 120 minutos, ou "Quando este vídeo terminar"; "+10 min" o prolonga. Uma notificação chega um minuto antes. Ao terminar, o vídeo é pausado e a tela cheia é encerrada, ou o app é fechado (configuração). O próximo episódio automático fica suspenso enquanto o temporizador espera o fim do vídeo e por 5 minutos depois que ele dispara.
@@ -343,7 +343,7 @@ O app para macOS ainda não é notarizado: se o macOS disser que ele está danif
 
 - Na inicialização e uma vez por dia, o app consulta o GitHub em busca da versão mais recente (Configurações → Atualizações permite desativar isso; "Procurar atualizações" ali, em Sobre e no menu verifica na hora). O aviso mostra as notas da versão e oferece Baixar / Mais tarde / Ignorar esta versão.
 - **O instalador do Windows e o AppImage do Linux** baixam a atualização em segundo plano e a instalam ao reiniciar.
-- **macOS, `.deb` e o `.exe` portátil** abrem a página da versão; com Homebrew, execute `brew upgrade --cask allstreams`.
+- **macOS, `.deb` e o `.exe` portátil** também se atualizam dentro do app: o novo pacote é baixado; o app do macOS e o `.exe` são substituídos quando o app fecha e abrem de novo, o `.deb` é instalado depois que o sistema pede sua senha. Se não for possível (por exemplo, a pasta do app não permite gravação), a página da versão é aberta; com Homebrew execute `brew upgrade --cask allstreams`.
 - A **lista de sites** é atualizada em todas as plataformas sem uma nova versão (veja [Sites](#sites)).
 
 ---
@@ -375,7 +375,7 @@ No Linux sem tela, execute o teste de ponta a ponta com `xvfb-run -a npm run tes
 
 O GitHub Actions (`.github/workflows/build.yml`) executa os dois conjuntos de testes e depois gera os pacotes para Linux, Windows e macOS. Um push para `main` publica uma release quando a versão em `package.json` ainda não tem a tag `v<versão>` (aumente a versão para publicar); enviar uma tag `v*` também publica uma. As notas da versão vêm da mensagem do commit "Release x.y.z" e dos commits desde a tag anterior (`scripts/release-notes.sh`), e o tap do Homebrew, o bucket do Scoop e o winget são atualizados em seguida ([packaging/README.md](../packaging/README.md)).
 
-`.github/workflows/sites.yml` executa a verificação semanal da lista de sites (`node scripts/site-report.js`; adicione `--apply` para editar a lista localmente). A assinatura e a notarização para macOS começam assim que os segredos da Apple forem definidos: veja [macos-signing.md](macos-signing.md).
+`.github/workflows/sites.yml` executa a verificação semanal da lista de sites (`node scripts/site-report.js`; adicione `--apply` para editar a lista localmente).
 
 ### Variáveis de ambiente
 

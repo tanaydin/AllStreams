@@ -56,7 +56,7 @@ Gebouwd op Electron; draait op Linux, Windows en macOS. De sitelijst is samenges
 | 🌍 **26 talen** | 26 interfacetalen; de systeemtaal wordt automatisch herkend. |
 | ☁️ **Synchronisatie** | Houd favorieten, bibliotheek, geschiedenis en instellingen gelijk op je computers via een map die door Dropbox, iCloud Drive, OneDrive of Syncthing wordt gesynchroniseerd. |
 | 💾 **Back-up** | Profielgegevens exporteren / herstellen als één JSON-bestand. |
-| 🔄 **Updates** | De app controleert op GitHub of er nieuwe versies zijn en toont wat er is veranderd; het Windows-installatieprogramma en de Linux-AppImage werken zichzelf bij. De sitelijst wordt bijgewerkt zonder nieuwe versie. |
+| 🔄 **Updates** | De app zoekt op GitHub naar nieuwe versies, laat zien wat er veranderd is en werkt zichzelf na jouw akkoord in de app bij. De sitelijst wordt bijgewerkt zonder nieuwe versie. |
 
 ---
 
@@ -275,7 +275,7 @@ Ook de mediatoetsen van toetsenbord en headset werken, zelfs als AllStreams op d
 - **Minispeler:** het venster krimpt naar een hoek van het scherm en blijft bovenaan; druk opnieuw om te herstellen.
 - **Toetsenbordbediening:** spoelen, volume, snelheid en afspelen/pauzeren voor de hoofdvideo (zie [Videospeler](#videospeler)).
 - **Intro's overslaan:** de eigen knop "Intro overslaan" (samenvatting, aftiteling) van de site wordt automatisch aangeklikt; `Ctrl+.` slaat handmatig 85 seconden over. Kan in de instellingen worden uitgeschakeld.
-- **Pop-ups sluiten:** pop-ups die een site vanzelf opent (welkom, Discord / Telegram, nieuw domein, meldingen over adblockers) worden met hun eigen sluitknop gesloten; pop-ups die je zelf opent, de speler en zoekvakken blijven ongemoeid, en links naar buiten worden nooit aangeklikt. Uit te zetten in de instellingen. `Ctrl+Shift+X` (ook in het opdrachtpalet) sluit de voorste pop-up met de hand, ook een die de automatische controle met rust laat; als de sluitknop niets doet, wordt de pop-up verborgen.
+- **Pop-ups sluiten:** pop-ups die een site vanzelf opent (welkom, Discord / Telegram, nieuw domein, meldingen over adblockers) worden met hun eigen sluitknop gesloten; pop-ups die je zelf opent, de speler en zoekvakken blijven ongemoeid, en links naar buiten worden nooit aangeklikt. Uit te zetten in de instellingen. `Ctrl+Shift+X` (ook in het opdrachtpalet) sluit de voorste pop-up met de hand, ook een die de automatische controle met rust laat; als de sluitknop niets doet, wordt de pop-up verborgen. Een laag over de video (een advertentie of melding op de speler) wordt ook met de eigen sluitknop gesloten; de bediening van de speler wordt nooit aangeraakt.
 - **Mediatoetsen:** afspelen/pauzeren, volgende en vorige op toetsenbord of headset (zie [Videospeler](#videospeler)).
 - **Volgende aflevering automatisch:** 15 seconden voor het einde worden de pagina en de spelerframes doorzocht op een link naar de "volgende aflevering"; die wordt gevolgd na een aftelling van 10 seconden die je kunt annuleren of overslaan ("Nu afspelen"). Kan in de instellingen worden uitgeschakeld.
 - **Slaaptimer:** 15, 30, 45, 60, 90 of 120 minuten, of "Als deze video afloopt"; "+10 min" verlengt hem. Eén minuut van tevoren komt een melding. Als hij afloopt, pauzeert de video en wordt volledig scherm verlaten, of sluit de app af (instelling). Volgende aflevering automatisch wordt aangehouden zolang de timer op het einde van de video wacht en tot 5 minuten nadat hij is afgegaan.
@@ -343,7 +343,7 @@ De macOS-app is nog niet genotariseerd: als macOS meldt dat hij beschadigd is, v
 
 - Bij het opstarten en eenmaal per dag vraagt de app GitHub naar de nieuwste release (Instellingen → Updates kan dit uitzetten; "Zoeken naar updates" daar, in Over en in het menu controleert meteen). De melding toont de release-opmerkingen en biedt Downloaden / Later / Deze versie overslaan.
 - **Het Windows-installatieprogramma en de Linux-AppImage** downloaden de update op de achtergrond en installeren hem bij het herstarten.
-- **macOS, `.deb` en de draagbare `.exe`** openen de releasepagina; voer met Homebrew `brew upgrade --cask allstreams` uit.
+- **macOS, `.deb` en de draagbare `.exe`** worden ook in de app bijgewerkt: het nieuwe pakket wordt gedownload; de macOS-app en de `.exe` worden bij het afsluiten vervangen en opnieuw gestart, de `.deb` wordt geïnstalleerd nadat het systeem om je wachtwoord vraagt. Lukt dat niet (bijvoorbeeld omdat de app-map niet beschrijfbaar is), dan opent de releasepagina; met Homebrew voer je `brew upgrade --cask allstreams` uit.
 - De **sitelijst** wordt op elk platform bijgewerkt zonder nieuwe versie (zie [Sites](#sites)).
 
 ---
@@ -375,7 +375,7 @@ Voer op Linux zonder beeldscherm de end-to-endtest uit met `xvfb-run -a npm run 
 
 GitHub Actions (`.github/workflows/build.yml`) draait beide testsuites en bouwt daarna pakketten voor Linux, Windows en macOS. Een push naar `main` publiceert een release wanneer de versie in `package.json` nog geen tag `v<versie>` heeft (verhoog de versie om uit te brengen); een gepushte `v*`-tag publiceert er ook een. De release-opmerkingen komen uit het commitbericht "Release x.y.z" en de commits sinds de vorige tag (`scripts/release-notes.sh`), en daarna worden de Homebrew-tap, de Scoop-bucket en winget bijgewerkt ([packaging/README.md](../packaging/README.md)).
 
-`.github/workflows/sites.yml` voert de wekelijkse controle van de sitelijst uit (`node scripts/site-report.js`; voeg `--apply` toe om de lijst lokaal te bewerken). Ondertekening en notarisatie voor macOS starten zodra de Apple-secrets zijn ingesteld: zie [macos-signing.md](macos-signing.md).
+`.github/workflows/sites.yml` voert de wekelijkse controle van de sitelijst uit (`node scripts/site-report.js`; voeg `--apply` toe om de lijst lokaal te bewerken).
 
 ### Omgevingsvariabelen
 

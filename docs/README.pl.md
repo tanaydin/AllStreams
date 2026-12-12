@@ -56,7 +56,7 @@ Zbudowana na Electron; działa w systemach Linux, Windows i macOS. Lista witryn 
 | 🌍 **26 języków** | 26 języków interfejsu; język systemu jest wykrywany automatycznie. |
 | ☁️ **Synchronizacja** | Utrzymuj te same ulubione, bibliotekę, historię i ustawienia na swoich komputerach dzięki folderowi synchronizowanemu przez Dropbox, iCloud Drive, OneDrive lub Syncthing. |
 | 💾 **Kopia zapasowa** | Eksport / przywracanie danych profilu jako jeden plik JSON. |
-| 🔄 **Aktualizacje** | Aplikacja sprawdza w GitHubie, czy są nowe wersje, i pokazuje, co się zmieniło; instalator Windows i AppImage dla Linuksa aktualizują się same. Lista witryn aktualizuje się bez nowej wersji. |
+| 🔄 **Aktualizacje** | Aplikacja sprawdza nowe wersje na GitHubie, pokazuje zmiany i po twojej zgodzie aktualizuje się w aplikacji. Lista witryn aktualizuje się bez nowej wersji. |
 
 ---
 
@@ -275,7 +275,7 @@ Działają też klawisze multimedialne klawiatury i słuchawek, nawet gdy AllStr
 - **Miniodtwarzacz:** okno zmniejsza się do rogu ekranu i pozostaje na wierzchu; naciśnij ponownie, aby przywrócić.
 - **Sterowanie klawiaturą:** przewijanie, głośność, prędkość i odtwarzanie/wstrzymanie głównego wideo (zobacz [Odtwarzacz wideo](#odtwarzacz-wideo)).
 - **Pomijanie czołówek:** przycisk „Pomiń czołówkę” (streszczenie, napisy końcowe) samej witryny jest klikany automatycznie; `Ctrl+.` ręcznie przewija o 85 sekund. Można to wyłączyć w ustawieniach.
-- **Zamykanie wyskakujących okien:** okna, które strona otwiera sama (powitanie, Discord / Telegram, nowa domena, komunikaty o blokerze reklam), są zamykane ich własnym przyciskiem zamknięcia; okna otwarte przez Ciebie, odtwarzacz i pola wyszukiwania pozostają nietknięte, a linki prowadzące na zewnątrz nigdy nie są klikane. Można wyłączyć w ustawieniach. `Ctrl+Shift+X` (także w palecie poleceń) ręcznie zamyka wyskakujące okno na wierzchu, nawet takie, które automatyczne sprawdzanie zostawia w spokoju; jeśli jego przycisk zamknięcia nic nie robi, okno zostaje ukryte.
+- **Zamykanie wyskakujących okien:** okna, które strona otwiera sama (powitanie, Discord / Telegram, nowa domena, komunikaty o blokerze reklam), są zamykane ich własnym przyciskiem zamknięcia; okna otwarte przez Ciebie, odtwarzacz i pola wyszukiwania pozostają nietknięte, a linki prowadzące na zewnątrz nigdy nie są klikane. Można wyłączyć w ustawieniach. `Ctrl+Shift+X` (także w palecie poleceń) ręcznie zamyka wyskakujące okno na wierzchu, nawet takie, które automatyczne sprawdzanie zostawia w spokoju; jeśli jego przycisk zamknięcia nic nie robi, okno zostaje ukryte. Warstwa nałożona na wideo (reklama lub komunikat nad odtwarzaczem) też jest zamykana jej własnym przyciskiem; elementów sterujących odtwarzacza nigdy się nie dotyka.
 - **Klawisze multimedialne:** odtwórz/wstrzymaj, następny i poprzedni na klawiaturze lub w słuchawkach (zobacz [Odtwarzacz wideo](#odtwarzacz-wideo)).
 - **Automatycznie następny odcinek:** 15 sekund przed końcem strona i ramki jej odtwarzacza są przeszukiwane pod kątem linku „następny odcinek”; przejście następuje po 10-sekundowym odliczaniu, które można anulować lub pominąć („Odtwórz teraz”). Można to wyłączyć w ustawieniach.
 - **Wyłącznik czasowy:** 15, 30, 45, 60, 90 lub 120 minut albo „Po zakończeniu tego filmu”; „+10 min” go przedłuża. Powiadomienie pojawia się minutę wcześniej. Po upływie czasu wideo jest wstrzymywane i opuszczany jest pełny ekran albo aplikacja się zamyka (ustawienie). Automatyczny następny odcinek jest wstrzymany, gdy wyłącznik czeka na koniec filmu, oraz przez 5 minut po jego zadziałaniu.
@@ -343,7 +343,7 @@ Aplikacja dla macOS nie jest jeszcze notaryzowana: jeśli macOS zgłasza, że je
 
 - Przy starcie i raz dziennie aplikacja pyta GitHuba o najnowsze wydanie (można to wyłączyć w Ustawienia → Aktualizacje; „Sprawdź aktualizacje” tam, w oknie O programie i w menu sprawdza od razu). Okno pokazuje informacje o wydaniu i oferuje Pobierz / Później / Pomiń tę wersję.
 - **Instalator Windows i AppImage dla Linuksa** pobierają aktualizację w tle i instalują ją przy ponownym uruchomieniu.
-- **macOS, `.deb` i przenośny `.exe`** otwierają stronę wydania; z Homebrew uruchom `brew upgrade --cask allstreams`.
+- **macOS, `.deb` i przenośny `.exe`** też aktualizują się w aplikacji: nowy pakiet jest pobierany; aplikacja macOS i `.exe` są podmieniane po zamknięciu aplikacji i uruchamiane ponownie, a `.deb` jest instalowany po podaniu hasła w oknie systemu. Jeśli to niemożliwe (np. folder aplikacji jest tylko do odczytu), otwiera się strona wydania; z Homebrew uruchom `brew upgrade --cask allstreams`.
 - **Lista witryn** aktualizuje się na każdej platformie bez nowej wersji (zobacz [Witryny](#witryny)).
 
 ---
@@ -375,7 +375,7 @@ Na Linuksie bez ekranu uruchom test end-to-end poleceniem `xvfb-run -a npm run t
 
 GitHub Actions (`.github/workflows/build.yml`) uruchamia oba zestawy testów, a następnie buduje pakiety dla Linuksa, Windows i macOS. Push do `main` publikuje wydanie, gdy wersja w `package.json` nie ma jeszcze tagu `v<wersja>` (podnieś wersję, aby wydać); wypchnięcie tagu `v*` również publikuje wydanie. Informacje o wydaniu pochodzą z komunikatu commita „Release x.y.z” i commitów od poprzedniego tagu (`scripts/release-notes.sh`), a następnie aktualizowane są tap Homebrew, bucket Scoop i winget ([packaging/README.md](../packaging/README.md)).
 
-`.github/workflows/sites.yml` uruchamia cotygodniowe sprawdzanie listy witryn (`node scripts/site-report.js`; dodaj `--apply`, aby edytować listę lokalnie). Podpisywanie i notaryzacja dla macOS zaczną działać po ustawieniu sekretów Apple: zobacz [macos-signing.md](macos-signing.md).
+`.github/workflows/sites.yml` uruchamia cotygodniowe sprawdzanie listy witryn (`node scripts/site-report.js`; dodaj `--apply`, aby edytować listę lokalnie).
 
 ### Zmienne środowiskowe
 

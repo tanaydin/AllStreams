@@ -56,7 +56,7 @@ Electron tabanlıdır; Linux, Windows ve macOS'ta çalışır. Site listesi [fmh
 | 🌍 **26 dil** | Türkçe dahil 26 arayüz dili; sistem dili otomatik algılanır. |
 | ☁️ **Eşitleme** | Favorileri, kütüphaneyi, geçmişi ve ayarları Dropbox, iCloud Drive, OneDrive veya Syncthing ile eşitlenen bir klasör üzerinden bilgisayarlarında aynı tut. |
 | 💾 **Yedekleme** | Profil verilerini tek bir JSON dosyasına dışa aktar / geri yükle. |
-| 🔄 **Güncellemeler** | Uygulama yeni sürümleri GitHub'dan denetler ve nelerin değiştiğini gösterir; Windows kurulum sürümü ve Linux AppImage kendini günceller. Site listesi yeni sürüm gerektirmeden güncellenir. |
+| 🔄 **Güncellemeler** | Uygulama yeni sürümleri GitHub'dan denetler, nelerin değiştiğini gösterir ve onay verirsen kendini uygulamanın içinden günceller. Site listesi yeni sürüm gerektirmeden güncellenir. |
 
 ---
 
@@ -275,7 +275,7 @@ Klavyenin ve kulaklığın medya tuşları da çalışır, AllStreams arka pland
 - **Mini oynatıcı:** Pencere küçülüp ekranın köşesinde her zaman üstte kalır; tekrar basınca eski boyutuna döner.
 - **Klavye kontrolleri:** ana video için sarma, ses, hız ve oynat/duraklat (bkz. [Video oynatıcı](#video-oynatıcı)).
 - **İntro atlama:** sitenin kendi “İntroyu atla” (özet, jenerik) düğmesine otomatik basılır; `Ctrl+.` ile elle 85 saniye atlanır. Ayarlardan kapatılabilir.
-- **Açılır pencereleri kapatma:** sitenin kendiliğinden açtığı pencereler (hoş geldin, Discord / Telegram, yeni adres, reklam engelleyici uyarıları) kendi kapatma düğmesiyle kapatılır; sizin açtığınız pencerelere, oynatıcıya ve arama kutularına dokunulmaz, dışarı götüren bağlantılara asla tıklanmaz. Ayarlardan kapatılabilir. `Ctrl+Shift+X` (komut paletinde de var) öndeki açılır pencereyi elle kapatır, otomatik kontrolün dokunmadığı bir pencere olsa bile; kapatma düğmesi işe yaramazsa pencere gizlenir.
+- **Açılır pencereleri kapatma:** sitenin kendiliğinden açtığı pencereler (hoş geldin, Discord / Telegram, yeni adres, reklam engelleyici uyarıları) kendi kapatma düğmesiyle kapatılır; sizin açtığınız pencerelere, oynatıcıya ve arama kutularına dokunulmaz, dışarı götüren bağlantılara asla tıklanmaz. Ayarlardan kapatılabilir. `Ctrl+Shift+X` (komut paletinde de var) öndeki açılır pencereyi elle kapatır, otomatik kontrolün dokunmadığı bir pencere olsa bile; kapatma düğmesi işe yaramazsa pencere gizlenir. Videonun üstüne yerleştirilen bir katman (oynatıcının üzerindeki reklam ya da duyuru) da kendi kapatma düğmesiyle kapatılır; oynatıcının kendi düğmelerine asla dokunulmaz.
 - **Medya tuşları:** klavyede veya kulaklıkta oynat/duraklat, sonraki ve önceki (bkz. [Video oynatıcı](#video-oynatıcı)).
 - **Otomatik sonraki bölüm:** bitişe 15 saniye kala sayfa ve oynatıcı çerçevelerinde “sonraki bölüm” bağlantısı aranır; iptal edilebilen veya atlanabilen (“Şimdi oynat”) 10 saniyelik geri sayımdan sonra bu bağlantıya gidilir. Ayarlardan kapatılabilir.
 - **Uyku zamanlayıcı:** 15, 30, 45, 60, 90 veya 120 dakika ya da “Bu video bitince”; “+10 dk” süreyi uzatır. Bitmeden bir dakika önce bildirim gelir. Süre dolunca video duraklatılır ve tam ekrandan çıkılır ya da uygulama kapanır (ayar). Zamanlayıcı video sonunu beklerken ve tetiklendikten sonraki 5 dakika boyunca otomatik sonraki bölüm bekletilir.
@@ -343,7 +343,7 @@ macOS uygulaması henüz noter onaylı (notarized) değil: macOS uygulamanın ha
 
 - Uygulama açılışta ve günde bir kez GitHub'a en son sürümü sorar (Ayarlar → Güncellemeler'den kapatılabilir; oradaki, Hakkında penceresindeki ve menüdeki “Güncellemeleri denetle” hemen denetler). Bildirim sürüm notlarını gösterir ve İndir / Sonra / Bu sürümü atla seçeneklerini sunar.
 - **Windows kurulum sürümü ve Linux AppImage** güncellemeyi arka planda indirir ve yeniden başlatınca kurar.
-- **macOS, `.deb` ve taşınabilir `.exe`** sürüm sayfasını açar; Homebrew ile `brew upgrade --cask allstreams` çalıştırın.
+- **macOS, `.deb` ve taşınabilir `.exe`** de uygulamanın içinden güncellenir: yeni paket indirilir; macOS uygulaması ve `.exe` uygulama kapanınca değiştirilip yeniden açılır, `.deb` sistem parolanı sorduktan sonra kurulur. Bu mümkün değilse (örneğin uygulama klasörüne yazılamıyorsa) sürüm sayfası açılır; Homebrew ile `brew upgrade --cask allstreams` çalıştırın.
 - **Site listesi** her platformda yeni sürüm gerektirmeden güncellenir (bkz. [Siteler](#siteler)).
 
 ---
@@ -375,7 +375,7 @@ Ekranı olmayan Linux'ta uçtan uca testi `xvfb-run -a npm run test:e2e` ile ça
 
 GitHub Actions (`.github/workflows/build.yml`) iki test grubunu da çalıştırır, ardından Linux, Windows ve macOS paketlerini derler. `main` dalına push edildiğinde, `package.json` içindeki sürümün `v<sürüm>` etiketi henüz yoksa bir sürüm (release) yayımlanır (yayımlamak için sürümü artırın); bir `v*` etiketi push etmek de sürüm yayımlar. Sürüm notları “Release x.y.z” commit mesajından ve önceki etiketten bu yana yapılan commit'lerden (`scripts/release-notes.sh`) oluşturulur, ardından Homebrew tap'i, Scoop bucket'ı ve winget güncellenir ([packaging/README.md](../packaging/README.md)).
 
-`.github/workflows/sites.yml` haftalık site listesi kontrolünü çalıştırır (`node scripts/site-report.js`; listeyi yerelde düzenlemek için `--apply` ekleyin). macOS imzalama ve noter onayı (notarization), Apple gizli değişkenleri tanımlandığında başlar: bkz. [macos-signing.md](macos-signing.md).
+`.github/workflows/sites.yml` haftalık site listesi kontrolünü çalıştırır (`node scripts/site-report.js`; listeyi yerelde düzenlemek için `--apply` ekleyin).
 
 ### Ortam değişkenleri
 

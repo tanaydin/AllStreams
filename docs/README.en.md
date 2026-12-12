@@ -56,7 +56,7 @@ Built on Electron; runs on Linux, Windows and macOS. The site list is compiled f
 | 🌍 **26 languages** | 26 interface languages; the system language is detected automatically. |
 | ☁️ **Sync** | Keep favorites, library, history and settings the same on your computers through a folder synced by Dropbox, iCloud Drive, OneDrive or Syncthing. |
 | 💾 **Backup** | Export / restore profile data as a single JSON file. |
-| 🔄 **Updates** | The app checks GitHub for new versions and shows what changed; the Windows installer and the Linux AppImage update themselves. The site list updates without a new version. |
+| 🔄 **Updates** | The app checks GitHub for new versions, shows what changed and, when you agree, updates itself in the app. The site list updates without a new version. |
 
 ---
 
@@ -275,7 +275,7 @@ The keyboard's and headset's media keys work too, also while AllStreams is in th
 - **Mini player:** the window shrinks to a corner of the screen and stays on top; press again to restore.
 - **Keyboard controls:** seek, volume, speed and play/pause for the main video (see [Video player](#video-player)).
 - **Skip intros:** the site's own "Skip intro" (recap, credits) button is clicked automatically; `Ctrl+.` skips 85 seconds by hand. Can be turned off in settings.
-- **Close pop-ups:** pop-ups that a site opens by itself (welcome, Discord / Telegram, new domain, ad blocker notices) are closed with their own close button; pop-ups you open, the player and search boxes are left alone, and links that lead away are never clicked. Can be turned off in settings. `Ctrl+Shift+X` (also in the command palette) closes the pop-up in front by hand, even one the automatic check leaves alone; if its close button does nothing it is hidden.
+- **Close pop-ups:** pop-ups that a site opens by itself (welcome, Discord / Telegram, new domain, ad blocker notices) are closed with their own close button; pop-ups you open, the player and search boxes are left alone, and links that lead away are never clicked. Can be turned off in settings. `Ctrl+Shift+X` (also in the command palette) closes the pop-up in front by hand, even one the automatic check leaves alone; if its close button does nothing it is hidden. A layer placed on top of the video (an ad or notice over the player) is closed with its own close button too; the player's own controls are never touched.
 - **Media keys:** play / pause, next and previous on the keyboard or headset (see [Video player](#video-player)).
 - **Auto next episode:** 15 seconds before the end, the page and its player frames are searched for a "next episode" link; it is followed after a 10-second countdown that can be cancelled or skipped ("Play now"). Can be turned off in settings.
 - **Sleep timer:** 15, 30, 45, 60, 90 or 120 minutes, or "when this video ends"; "+10 min" extends it. A notification comes one minute before. When it ends the video pauses and fullscreen is left, or the app quits (setting). Auto next episode is held while the timer waits for the video end and for 5 minutes after it fires.
@@ -343,7 +343,7 @@ The macOS app is not notarized yet: if macOS says it is damaged, run `xattr -dr 
 
 - At startup and once a day the app asks GitHub for the latest release (Settings → Updates can turn this off; "Check for updates" there, in About and in the menu checks at once). The prompt shows the release notes and offers Download / Later / Skip this version.
 - **Windows installer and Linux AppImage** download the update in the background and install it on restart.
-- **macOS, `.deb` and the portable `.exe`** open the release page; with Homebrew run `brew upgrade --cask allstreams`.
+- **macOS, `.deb` and the portable `.exe`** update in the app too: the new package is downloaded; the macOS app and the `.exe` are replaced when the app quits and it starts again, the `.deb` is installed after the system asks for your password. If that is not possible (for example, the app folder is not writable), the release page opens; with Homebrew run `brew upgrade --cask allstreams`.
 - The **site list** updates on every platform without a new version (see [Sites](#sites)).
 
 ---
@@ -375,7 +375,7 @@ On Linux without a display, run the end-to-end test with `xvfb-run -a npm run te
 
 GitHub Actions (`.github/workflows/build.yml`) runs both test suites, then builds Linux, Windows and macOS packages. Pushing to `main` publishes a release when the version in `package.json` has no `v<version>` tag yet (bump the version to release); pushing a `v*` tag also publishes one. The release notes come from the "Release x.y.z" commit message and the commits since the previous tag (`scripts/release-notes.sh`), and the Homebrew tap, the Scoop bucket and winget are updated afterwards ([packaging/README.md](../packaging/README.md)).
 
-`.github/workflows/sites.yml` runs the weekly site list check (`node scripts/site-report.js`; add `--apply` to edit the list locally). macOS signing and notarization start once the Apple secrets are set: see [macos-signing.md](macos-signing.md).
+`.github/workflows/sites.yml` runs the weekly site list check (`node scripts/site-report.js`; add `--apply` to edit the list locally).
 
 ### Environment variables
 
