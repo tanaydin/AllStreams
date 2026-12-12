@@ -76,7 +76,7 @@ function portableScript({ target, newExe }) {
   ].join('\r\n');
 }
 
-// pkexec arguments that install a downloaded .deb
-const debInstallArgs = (file) => ['dpkg', '-i', path.resolve(file)];
+// pkexec arguments that install a downloaded .deb (Linux only: always a POSIX path)
+const debInstallArgs = (file) => ['dpkg', '-i', path.posix.resolve(file)];
 
 module.exports = { packageKind, assetName, assetUrl, appBundle, translocated, macScript, portableScript, debInstallArgs };
