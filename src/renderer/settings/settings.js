@@ -68,6 +68,26 @@ Promise.all([api.getSettings(), api.i18n(), api.sites()]).then(([{ settings, lan
   applyI18n(p);
 });
 api.onI18n(applyI18n);
+
+// ---------- Side navigation: jump to a card, highlight the card in view ----------
+const navLinks = [...document.querySelectorAll('.settings-link')];
+const setActive = (id) => navLinks.forEach((a) => a.classList.toggle('active', a.dataset.section === id));
+navLinks.forEach((a) => a.addEventListener('click', (e) => {
+  e.preventDefault();
+  document.getElementById(a.dataset.section).scrollIntoView({ block: 'start' });
+  setActive(a.dataset.section);
+}));
+const scroller = document.querySelector('.settings-main');
+const updateActive = () => {
+  const top = scroller.getBoundingClientRect().top + 40;
+  let current = navLinks[0].dataset.section;
+  for (const a of navLinks) if (document.getElementById(a.dataset.section).getBoundingClientRect().top <= top) current = a.dataset.section;
+  // Scrolled to the end: the last cards may never reach the top
+  if (scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2) current = navLinks[navLinks.length - 1].dataset.section;
+  setActive(current);
+};
+scroller.addEventListener('scroll', updateActive, { passive: true });
+setActive(navLinks[0].dataset.section);
 $('language').addEventListener('change', (e) => api.setSetting('language', e.target.value));
 $('theme').addEventListener('change', (e) => api.setSetting('theme', e.target.value));
 $('startup').addEventListener('change', (e) => api.setSetting('startup', e.target.value));

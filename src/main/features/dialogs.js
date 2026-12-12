@@ -38,7 +38,7 @@ function registerDialogs({ ui }) {
       bus.emit('sites-changed');
       bus.emit('menu');
     }
-    openDialog('settings', 'settings', 560, 760);
+    openDialog('settings', 'settings', 820, 760);
   };
   const openAbout = () => openDialog('about', 'about', 460, 640);
   // Not modal: the video stays usable while the subtitle timing is adjusted
