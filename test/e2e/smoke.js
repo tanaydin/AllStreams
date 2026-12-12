@@ -57,6 +57,11 @@ app.whenReady().then(async () => {
     if (settings) {
       check('settings: site tree', await settings.executeJavaScript("document.querySelectorAll('.site-group-row').length > 5"));
       check('settings: profiles', await settings.executeJavaScript("document.querySelectorAll('.profile-row').length === 1"));
+      // No network here, so a manual update check must end in "could not check"
+      await settings.executeJavaScript("document.getElementById('checkUpdate').click()");
+      await wait(3000);
+      const status = await settings.executeJavaScript("document.getElementById('updateStatus').textContent");
+      check('settings: manual update check answers', status === 'Could not check for updates.', JSON.stringify(status));
     }
     // Player keys and next episode on a local page with a fake video
     const settingsWin = BrowserWindow.getAllWindows().find((w) => w.webContents === settings);
@@ -130,6 +135,8 @@ app.whenReady().then(async () => {
       }
       return null;
     };
+    const flat = (items) => items.flatMap((it) => [it, ...(it.submenu ? flat(it.submenu.items) : [])]);
+    check('menu: check for updates', flat(Menu.getApplicationMenu().items).some((it) => it.label === 'Check for updates…'));
     findItem(Menu.getApplicationMenu().items, 'CmdOrCtrl+P').click();
     await wait(800);
     const pal = page('palette');

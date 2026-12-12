@@ -117,7 +117,7 @@ async function start() {
   registerIntroSkip(ctx);
   registerSubtitles(ctx);
   registerDiscover({ ...ctx, search });
-  registerUpdates(ctx);
+  const updates = registerUpdates(ctx);
   registerSiteList(ctx);
   registerNextEpisode({ ...ctx, sleep });
   const palette = registerPalette({ ...ctx, library, profiles, dialogs, sitesFeature, player, search, sleep });
@@ -140,7 +140,7 @@ async function start() {
   ['did-navigate', 'did-navigate-in-page', 'did-start-loading', 'did-stop-loading'].forEach((ev) => wc.on(ev, sendState));
   win.webContents.on('did-finish-load', sendState);
 
-  const rebuildMenu = () => buildMenu({ ui, nav, sitesFeature, library, dialogs, player, palette, sleep });
+  const rebuildMenu = () => buildMenu({ ui, nav, sitesFeature, library, dialogs, player, palette, sleep, updates });
   bus.on('state', sendState);
   bus.on('menu', rebuildMenu);
   // Language and theme travel together in the i18n payload

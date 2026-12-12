@@ -55,6 +55,24 @@ $('sleepAction').addEventListener('change', (e) => api.setSetting('sleepAction',
 $('autoSkipIntro').addEventListener('change', (e) => api.setSetting('autoSkipIntro', e.target.checked));
 $('autoNext').addEventListener('change', (e) => api.setSetting('autoNext', e.target.checked));
 $('checkUpdates').addEventListener('change', (e) => api.setSetting('checkUpdates', e.target.checked));
+
+// Manual new version check (same as About)
+const fill = (s, vars) => (s || '').replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
+$('checkUpdate').addEventListener('click', async () => {
+  const btn = $('checkUpdate');
+  btn.disabled = true;
+  $('openUpdate').hidden = true;
+  $('updateStatus').textContent = T.updateChecking;
+  const r = await api.checkUpdates();
+  btn.disabled = false;
+  if (r.status === 'available') {
+    $('updateStatus').textContent = fill(T.updateFound, { version: r.latest });
+    $('openUpdate').hidden = false;
+  } else {
+    $('updateStatus').textContent = r.status === 'latest' ? T.updateLatest : T.updateFailed;
+  }
+});
+$('openUpdate').addEventListener('click', () => api.openUpdate());
 $('saveHistory').addEventListener('change', (e) => api.setSetting('saveHistory', e.target.checked));
 $('tmdbKey').addEventListener('change', (e) => api.setSetting('tmdbKey', e.target.value));
 $('opensubtitlesKey').addEventListener('change', (e) => api.setSetting('opensubtitlesKey', e.target.value));

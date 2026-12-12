@@ -1,5 +1,5 @@
 // New version check: shortly after startup (and once a day while running) asks GitHub for the
-// latest release. Also checked on demand from About.
+// latest release. Also checked on demand from About, Settings and the menu.
 //
 // Where the package can update itself (Windows installer, Linux AppImage) the update is
 // downloaded in the background and installed on restart (electron-updater). Elsewhere (macOS,
@@ -100,12 +100,28 @@ function registerUpdates({ ui }) {
   setTimeout(automaticCheck, FIRST_CHECK_MS).unref();
   setInterval(automaticCheck, RECHECK_MS).unref();
 
-  // About: manual check, ignores "skip this version"
+  // Menu: manual check, ignores "skip this version"; always answers, also when up to date
+  const checkNow = async () => {
+    if (installing) { toast('⬇ ' + t('updateDownloading')); return; }
+    const r = await check();
+    if (r.status === 'available') return prompt(r.latest);
+    if (ui.win.isDestroyed()) return;
+    dialog.showMessageBox(ui.win, {
+      type: r.status === 'latest' ? 'info' : 'warning',
+      title: 'AllStreams',
+      message: r.status === 'latest' ? t('updateLatest') : t('updateFailed'),
+      detail: r.status === 'latest' ? 'AllStreams ' + app.getVersion() : '',
+      buttons: ['OK'],
+    });
+  };
+
+  // About and Settings: manual check, ignores "skip this version"
   ipcMain.handle('check-updates', async () => {
     const r = await check();
     return { status: r.status, current: app.getVersion(), latest: r.latest ? r.latest.version : null };
   });
   ipcMain.on('open-update', getUpdate);
+  return { checkNow };
 }
 
 module.exports = { registerUpdates };

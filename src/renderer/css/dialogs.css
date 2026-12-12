@@ -61,6 +61,8 @@
 .info dd { margin: 0; font-variant-numeric: tabular-nums; }
 .info .update-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .info .update-row #updateStatus { color: var(--text-faint); }
+main > .update-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px 28px; }
+.update-row #updateStatus { color: var(--text-faint); }
 
 /* ==================== About: keyboard shortcuts ==================== */
 

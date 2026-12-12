@@ -5,7 +5,7 @@ const { settings } = require('./settings');
 const { sites, groupIds, isEnabled, isDown, favorites } = require('./catalog');
 const lock = require('./lock');
 
-function buildMenu({ ui, nav, sitesFeature, library, dialogs, player, palette, sleep }) {
+function buildMenu({ ui, nav, sitesFeature, library, dialogs, player, palette, sleep, updates }) {
   const { wc, win } = ui;
   // macOS expects the app menu first (About, Hide, Quit with Cmd+Q) and an Edit menu, without
   // which Cmd+C / Cmd+V do not work in text fields
@@ -50,6 +50,7 @@ function buildMenu({ ui, nav, sitesFeature, library, dialogs, player, palette, s
       { label: t('sleepTimer'), accelerator: 'CmdOrCtrl+Shift+S', click: sleep.showMenu },
       { label: t('subtitles'), accelerator: 'CmdOrCtrl+Shift+U', click: dialogs.openSubtitles },
       { label: t('settings'), accelerator: 'CmdOrCtrl+,', click: dialogs.openSettings },
+      { label: t('updateCheck') + '…', click: updates.checkNow },
       { label: t('about'), accelerator: 'F1', click: dialogs.openAbout },
     ] },
   ]));
