@@ -7,7 +7,9 @@ const { globalFile } = require('../store');
 const { sites, siteAllows, isUsable, favorites } = require('../catalog');
 const { ownWindows, antiPopupScript } = require('../security');
 const { createSearchEngine } = require('../services/search-engine');
-const { searchTmdb, tmdbGenres } = require('../services/tmdb');
+const { searchTmdb, tmdbGenres, tmdbDetails } = require('../services/tmdb');
+const filmTitle = require('../services/film-title');
+const { nowPlaying, offerableUrl } = require('../services/now-playing');
 const { createSiteScores } = require('../services/site-scores');
 
 const analytics = require('../analytics');
@@ -116,6 +118,20 @@ function registerSearch({ ui, nav }) {
     broadcastRecent();
   });
   ipcMain.handle('search-recent', () => summary());
+  // Name of the film / series on the site page, offered in an empty search box so the same
+  // title can be looked up on the other sites. A site's home page offers nothing.
+  ipcMain.handle('now-playing-query', async () => {
+    const wc = ui.wc;
+    const url = wc.getURL();
+    if (!offerableUrl(url)) return '';
+    const key = settings.tmdbKey;
+    const info = await wc.executeJavaScript(filmTitle.pageInfoScript, true).catch(() => null);
+    const np = await nowPlaying({
+      url, title: wc.getTitle(), info, siteName: nav.current && nav.current.name,
+      tmdbDetails: key ? (kind, id) => tmdbDetails(kind, id, key) : null,
+    }).catch(() => null);
+    return (np && np.query) || '';
+  });
   ipcMain.on('search-restore', (_e, key) => { const e = recent.find((x) => x.key === key); if (e) replay(e); });
   ipcMain.on('search-forget', (_e, key) => {
     if (key) { const i = recent.findIndex((x) => x.key === key && x !== live); if (i >= 0) recent.splice(i, 1); }

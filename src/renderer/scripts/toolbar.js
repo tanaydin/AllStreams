@@ -18,6 +18,7 @@ $('searchForm').addEventListener('submit', (e) => {
   if (q) api.searchStart(q);
   else api.togglePanel('search', true);
 });
+$('searchInput').addEventListener('focus', () => offerNowPlaying($('searchInput')));
 $('searchInput').addEventListener('keydown', (e) => {
   if (e.key === 'Escape') { $('searchInput').blur(); api.togglePanel('search', false); }
 });

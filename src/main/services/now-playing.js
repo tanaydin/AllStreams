@@ -77,4 +77,12 @@ async function nowPlaying({ url, title, info, siteName, tmdbDetails, tmdbSearch 
   };
 }
 
-module.exports = { tmdbFromUrl, nowPlaying };
+// Is this a page worth offering in an empty search box? A site's home page ("/", no query) or a
+// non-web page is not a film.
+function offerableUrl(href) {
+  let url;
+  try { url = new URL(href); } catch { return false; }
+  return /^https?:$/.test(url.protocol) && (url.pathname.replace(/\/+$/, '') !== '' || !!url.search);
+}
+
+module.exports = { tmdbFromUrl, nowPlaying, offerableUrl };

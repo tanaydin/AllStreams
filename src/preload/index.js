@@ -28,6 +28,7 @@ contextBridge.exposeInMainWorld('api', {
   toggleSearch: (open) => ipcRenderer.send('toggle-panel', 'search', open),
   searchStart: (q, opts) => ipcRenderer.send('search-start', q, opts),
   searchRecent: () => ipcRenderer.invoke('search-recent'),
+  nowPlayingQuery: () => ipcRenderer.invoke('now-playing-query'),
   searchRestore: (key) => ipcRenderer.send('search-restore', key),
   searchForget: (key) => ipcRenderer.send('search-forget', key),
   onSearchRecent: (cb) => ipcRenderer.on('search-recent', (_e, list) => cb(list)),

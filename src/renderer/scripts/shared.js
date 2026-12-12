@@ -33,6 +33,16 @@ const translatePage = (p, titleKey) => {
 };
 
 // Fill "{name}" placeholders of a translated string
+// An empty search box gets the name of what is playing, selected: Enter searches it on the
+// other sites, typing replaces it
+function offerNowPlaying(input) {
+  if (input.value.trim()) return;
+  api.nowPlayingQuery().then((q) => {
+    if (!q || input.value.trim() || document.activeElement !== input) return;
+    input.value = q;
+    input.select();
+  }).catch(() => {});
+}
 const fill = (s, vars) => (s || '').replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
 
 // Dialog windows: the Close button and Esc close the window

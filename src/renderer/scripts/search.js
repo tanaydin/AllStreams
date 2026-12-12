@@ -525,7 +525,7 @@ api.onSearchResult((r) => {
 api.onSearchDone((d) => {
   if (run && (d.stopped || d.id === run.id)) { setRunning(false); renderWhere(); }
 });
-api.onFocusSearch(() => { $('q').focus(); $('q').select(); renderContinue(); });
+api.onFocusSearch(() => { $('q').focus(); $('q').select(); offerNowPlaying($('q')); renderContinue(); });
 api.onI18n(applyI18n);
 
 Promise.all([api.sites(), api.i18n(), api.getSettings()]).then(([list, p, st]) => {

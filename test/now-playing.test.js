@@ -1,7 +1,7 @@
 // What is playing: TMDB id from the address, title / year / episode for the subtitle search.
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { tmdbFromUrl, nowPlaying } = require('../src/main/services/now-playing');
+const { tmdbFromUrl, nowPlaying, offerableUrl } = require('../src/main/services/now-playing');
 const { searchSubtitles } = require('../src/main/services/subtitles');
 
 test('TMDB id in common streaming addresses', () => {
@@ -64,4 +64,14 @@ test('OpenSubtitles: searched by TMDB id when known, by name otherwise', async (
   assert.equal(q[1].get('query'), 'Heat');
   assert.equal(q[1].get('year'), '1995');
   assert.deepEqual([...q[1].keys()], [...q[1].keys()].sort()); // sorted, as the API asks
+});
+
+test('search box offer: film pages only, not a site home page', () => {
+  assert.strictEqual(offerableUrl('https://catflix.su/movie/dune-2021'), true);
+  assert.strictEqual(offerableUrl('https://site.example/?id=42'), true);
+  assert.strictEqual(offerableUrl('https://catflix.su/'), false);
+  assert.strictEqual(offerableUrl('https://catflix.su'), false);
+  assert.strictEqual(offerableUrl('file:///home/x/episode.html'), false);
+  assert.strictEqual(offerableUrl('about:blank'), false);
+  assert.strictEqual(offerableUrl(''), false);
 });
