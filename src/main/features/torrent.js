@@ -23,6 +23,9 @@ const src = require('../services/torrent-source');
 const PROGRESS_MS = 1000;
 const NO_PEERS_MS = 45000; // no metadata after this long: tell the user, keep trying
 
+// Stops torrents and the client; set by registerTorrent (app.exit() skips the quit events)
+let shutdown = () => Promise.resolve();
+
 function registerTorrent({ ui }) {
   const tmpRoot = path.join(app.getPath('temp'), 'allstreams-torrents');
   const wipe = () => fs.promises.rm(tmpRoot, { recursive: true, force: true }).catch(() => {});
@@ -237,14 +240,25 @@ function registerTorrent({ ui }) {
   ipcMain.handle('torrent-play', (_e, index) => play(Number(index)));
 
   bus.on('language', () => { if (win && !win.isDestroyed()) win.setTitle(t('torrent')); });
-  app.on('before-quit', () => {
-    stopTorrent();
-    if (client) { try { client.destroy(); } catch { /* already gone */ } }
+  // The WebTorrent client must be destroyed before the process ends: its native WebRTC module
+  // crashes (Linux) or hangs (macOS) an exit that leaves it running
+  let closing = null;
+  shutdown = () => closing || (closing = (async () => {
+    await stopTorrent();
+    const c = client;
+    client = null;
+    if (c) await new Promise((resolve) => { try { c.destroy(() => resolve()); } catch { resolve(); } setTimeout(resolve, 3000); });
     if (server) server.close();
-    fs.rmSync(tmpRoot, { recursive: true, force: true });
+    try { fs.rmSync(tmpRoot, { recursive: true, force: true }); } catch { /* still in use */ }
+  })());
+  let quitReady = false;
+  app.on('will-quit', (e) => {
+    if (quitReady || !client) return;
+    e.preventDefault();
+    shutdown().then(() => { quitReady = true; app.quit(); });
   });
 
   return { open, chooseFile };
 }
 
-module.exports = { registerTorrent };
+module.exports = { registerTorrent, shutdown: () => shutdown() };

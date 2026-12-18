@@ -603,6 +603,8 @@ app.whenReady().then(async () => {
   console.log(code === 0 ? 'E2E PASSED' : 'E2E FAILED');
   // Windows keeps the open data files locked: a folder that cannot be removed must not stop
   // the exit
+  // app.exit() skips the quit events: stop the torrent client first, or Electron crashes on exit
+  await require('../../src/main/features/torrent').shutdown();
   for (const dir of [dataDir, syncDir]) { try { fs.rmSync(dir, { recursive: true, force: true }); } catch { /* still in use */ } }
   app.exit(code);
 });

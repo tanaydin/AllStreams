@@ -1,5 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const path = require('path');
+const { pathToFileURL } = require('url');
 const src = require('../src/main/services/torrent-source');
 
 const HASH = 'c9e15763f722f23e98a29decdfae341b98d53056';
@@ -7,9 +9,11 @@ const HASH = 'c9e15763f722f23e98a29decdfae341b98d53056';
 test('classify: magnet links, info hashes and .torrent paths', () => {
   assert.deepEqual(src.classify(` magnet:?xt=urn:btih:${HASH}&dn=x `), { kind: 'magnet', value: `magnet:?xt=urn:btih:${HASH}&dn=x` });
   assert.deepEqual(src.classify(HASH), { kind: 'magnet', value: 'magnet:?xt=urn:btih:' + HASH });
-  assert.deepEqual(src.classify('file:///home/a/My%20Film.torrent'), { kind: 'file', value: '/home/a/My Film.torrent' });
-  assert.deepEqual(src.classify('/home/a/b.TORRENT'), { kind: 'file', value: '/home/a/b.TORRENT' });
-  for (const bad of ['', 'magnet:?dn=x', 'https://x.org/a.torrent', 'relative.torrent', 'file:///a/film.mp4', null]) {
+  // Absolute paths of this platform (C:\\… on Windows)
+  const film = path.resolve('/home/a/My Film.torrent'), other = path.resolve('/home/a/b.TORRENT');
+  assert.deepEqual(src.classify(pathToFileURL(film).href), { kind: 'file', value: film });
+  assert.deepEqual(src.classify(other), { kind: 'file', value: other });
+  for (const bad of ['', 'magnet:?dn=x', 'https://x.org/a.torrent', 'relative.torrent', pathToFileURL(path.resolve('/a/film.mp4')).href, null]) {
     assert.equal(src.classify(bad), null, String(bad));
   }
 });
