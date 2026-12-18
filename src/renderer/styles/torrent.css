@@ -1,0 +1,18 @@
+/* ==================== Torrent window ==================== */
+
+.page-torrent main { gap: 14px; padding: 16px; }
+.tor-start { display: flex; flex-direction: column; gap: 12px; flex: 1; justify-content: center; max-width: 640px; width: 100%; margin: 0 auto; }
+.tor-drop {
+  display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
+  padding: 40px 24px; border: 2px dashed var(--border-strong); border-radius: 14px;
+  button { margin-top: 6px; }
+}
+.dragging .tor-drop { border-color: var(--accent); background: var(--surface-hover); }
+.tor-drop-icon { font-size: 40px; }
+.tor-magnet { display: flex; gap: 8px; .text-input { flex: 1; min-width: 0; } }
+.tor-player { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; }
+.tor-player video { flex: 1; width: 100%; min-height: 0; background: #000; border-radius: 10px; }
+.tor-bar { display: flex; gap: 8px; align-items: center; select { flex: 1 1 auto; min-width: 0; max-width: 50%; } }
+.tor-stats { flex: 1; font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tor-status { margin: 0; text-align: center; color: var(--text-muted); }
+.page-torrent main { height: 100vh; min-height: 0; box-sizing: border-box; }

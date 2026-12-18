@@ -9,6 +9,7 @@ const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'allstreams-e2e-'));
 process.env.ALLSTREAMS_USER_DATA = dataDir;
 process.env.ALLSTREAMS_GA_ID = '';     // never send statistics from tests
 process.env.ALLSTREAMS_GA_SECRET = '';
+process.env.ALLSTREAMS_TORRENT_OFFLINE = '1'; // no DHT / trackers: torrents never reach the network
 // Sync folder (Settings → Sync): "Sync now" must write the profile's file there
 const syncDir = fs.mkdtempSync(path.join(os.tmpdir(), 'allstreams-e2e-sync-'));
 fs.writeFileSync(path.join(dataDir, 'sync.json'), JSON.stringify({ folder: syncDir }));
@@ -558,6 +559,38 @@ app.whenReady().then(async () => {
       await wait(300);
       const closed = await raw({ Authorization: 'Bearer ' + token });
       check('MCP: turned off, the port is closed', closed === 'closed', String(closed));
+    }
+
+    // ---------- Torrents (no network: only the window, the input checks and the client) ----------
+    {
+      await tb.executeJavaScript('api.openTorrent()');
+      check('torrent window opens', await until(() => page('torrent') && !page('torrent').isLoading(), 20000));
+      const tp = page('torrent');
+      const bad = await tp.executeJavaScript("api.torrentAdd('not a torrent')");
+      check('torrent: invalid input refused', bad.ok === false);
+      const shown = await tp.executeJavaScript("!document.getElementById('start').hidden && document.getElementById('choose').textContent");
+      check('torrent: drop area and file button shown', !!shown, String(shown));
+      // A magnet link loads the WebTorrent client inside Electron and waits for peers
+      const ok = await tp.executeJavaScript("api.torrentAdd('magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567&dn=test')");
+      await wait(3000);
+      const st = await tp.executeJavaScript('api.torrentState()');
+      check('torrent: magnet link accepted, client running', ok.ok && st.phase === 'loading', JSON.stringify(st));
+      // A .torrent file dropped on a site page opens in the torrent window instead
+      const tw = BrowserWindow.getAllWindows().find((w) => w.webContents === tp);
+      tw.close();
+      await until(() => !page('torrent'), 5000);
+      const dropped = path.join(dataDir, 'dropped.torrent');
+      fs.writeFileSync(dropped, 'not really a torrent');
+      // Dropping a file on a page makes the page navigate to it (renderer-initiated, like this)
+      const tabWc = win.contentView.children.map((v) => v.webContents)
+        .find((c) => c && !c.isDestroyed() && !c.getURL().includes('/renderer/') && c.getURL());
+      tabWc.executeJavaScript(`location.href = ${JSON.stringify(require('url').pathToFileURL(dropped).href)}`).catch(() => {});
+      const opened = await until(() => page('torrent') && !page('torrent').isLoading(), 20000);
+      await wait(1500);
+      const dst = opened ? await page('torrent').executeJavaScript('api.torrentState()') : null;
+      check('torrent: file dropped on a site opens the torrent window', opened && dst && dst.phase === 'error', JSON.stringify(dst));
+      const tw2 = BrowserWindow.getAllWindows().find((w) => page('torrent') && w.webContents === page('torrent'));
+      if (tw2) tw2.close();
     }
     check('no script errors on local pages', errors.length === 0, errors.join(' | '));
     code = checks.every((c) => c.ok) ? 0 : 1;

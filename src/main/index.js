@@ -61,6 +61,7 @@ const { registerDeepLinks } = require('./features/deep-link');
 const { registerAudio } = require('./features/audio');
 const { registerAnimeSync } = require('./features/anime-sync');
 const { registerMcp } = require('./features/mcp');
+const { registerTorrent } = require('./features/torrent');
 const deepLinks = require('./features/deep-link');
 const lock = require('./lock');
 const { requestPin } = require('./pin-prompt');
@@ -147,9 +148,10 @@ async function start() {
   registerSiteList(ctx);
   const nextEpisode = registerNextEpisode({ ...ctx, sleep });
   const audio = registerAudio(ctx);
+  const torrent = registerTorrent(ctx);
   registerAnimeSync(ctx);
   registerMediaKeys({ ...ctx, library, nextEpisode });
-  const palette = registerPalette({ ...ctx, library, profiles, dialogs, sitesFeature, player, search, sleep, popups });
+  const palette = registerPalette({ ...ctx, library, profiles, dialogs, sitesFeature, player, search, sleep, popups, torrent });
   registerDeepLinks({ ...ctx, search });
   registerMcp({ ...ctx, search, library, subtitles, sleep, nextEpisode });
   const setTitle = () => ui.win.setTitle(store.getProfiles().list.length > 1 ? 'AllStreams · ' + profiles.activeName() : 'AllStreams');
@@ -182,7 +184,7 @@ async function start() {
   ['did-navigate', 'did-navigate-in-page', 'did-start-loading', 'did-stop-loading'].forEach((ev) => ui.siteOn(ev, sendState));
   win.webContents.on('did-finish-load', sendState);
 
-  const rebuildMenu = () => buildMenu({ ui, nav, sitesFeature, library, dialogs, player, palette, sleep, updates, popups, audio });
+  const rebuildMenu = () => buildMenu({ ui, nav, sitesFeature, library, dialogs, player, palette, sleep, updates, popups, audio, torrent });
   bus.on('state', sendState);
   bus.on('menu', rebuildMenu);
   // Language and theme travel together in the i18n payload

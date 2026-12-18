@@ -379,5 +379,20 @@
   "mcpPortBusy": "Port {port} is in use: choose another one.",
   "mcpNotice": "Remote control: {action}",
   "mcpCert": "Certificate",
-  "mcpCertDesc": "The connection is encrypted (HTTPS) with a certificate made on this computer. Claude Code has to trust it: the copied command starts with a NODE_EXTRA_CA_CERTS line for that. Put the line in your shell profile (on Windows run it once), then open a new terminal and run the second line."
+  "mcpCertDesc": "The connection is encrypted (HTTPS) with a certificate made on this computer. Claude Code has to trust it: the copied command starts with a NODE_EXTRA_CA_CERTS line for that. Put the line in your shell profile (on Windows run it once), then open a new terminal and run the second line.",
+  "torrent": "Watch a torrent",
+  "torrentChoose": "Choose a .torrent file…",
+  "torrentDrop": "Drop a .torrent file here",
+  "torrentDropDesc": "or a magnet link, anywhere in AllStreams",
+  "torrentMagnet": "Paste a magnet link",
+  "torrentPlay": "Play",
+  "torrentNote": "The video plays while it downloads. Downloaded data is deleted when this window closes. You share the parts you download with others, as with any torrent.",
+  "torrentAnother": "Another torrent",
+  "torrentLoading": "Getting the torrent's details…",
+  "torrentNoPeers": "No peers found yet. Still trying…",
+  "torrentNoVideo": "This torrent has no video file.",
+  "torrentInvalid": "Not a valid .torrent file or magnet link.",
+  "torrentUnsupported": "This video format cannot be played here (for example HEVC video or AC3 sound).",
+  "torrentBuffering": "Loading…",
+  "torrentPeers": "{n} peers"
 }

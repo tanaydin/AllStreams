@@ -379,5 +379,20 @@
   "mcpPortBusy": "Portul {port} este ocupat: alege altul.",
   "mcpNotice": "Control de la distanță: {action}",
   "mcpCert": "Certificat",
-  "mcpCertDesc": "Conexiunea este criptată (HTTPS) cu un certificat creat pe acest computer. Claude Code trebuie să aibă încredere în el: de aceea comanda copiată începe cu o linie NODE_EXTRA_CA_CERTS. Pune linia în profilul shell-ului tău (pe Windows rulează-o o dată), apoi deschide un terminal nou și rulează a doua linie."
+  "mcpCertDesc": "Conexiunea este criptată (HTTPS) cu un certificat creat pe acest computer. Claude Code trebuie să aibă încredere în el: de aceea comanda copiată începe cu o linie NODE_EXTRA_CA_CERTS. Pune linia în profilul shell-ului tău (pe Windows rulează-o o dată), apoi deschide un terminal nou și rulează a doua linie.",
+  "torrent": "Vizionează un torrent",
+  "torrentChoose": "Alege un fișier .torrent…",
+  "torrentDrop": "Plasează aici un fișier .torrent",
+  "torrentDropDesc": "sau un link magnet, oriunde în AllStreams",
+  "torrentMagnet": "Lipește un link magnet",
+  "torrentPlay": "Redă",
+  "torrentNote": "Videoclipul pornește în timp ce se descarcă. Datele se șterg la închiderea acestei ferestre. Ca la orice torrent, partajezi cu alții părțile descărcate.",
+  "torrentAnother": "Alt torrent",
+  "torrentLoading": "Se obțin detaliile torrentului…",
+  "torrentNoPeers": "Niciun peer găsit încă. Se reîncearcă…",
+  "torrentNoVideo": "Acest torrent nu conține video.",
+  "torrentInvalid": "Fișier .torrent sau link magnet invalid.",
+  "torrentUnsupported": "Acest format video nu poate fi redat aici (de ex. video HEVC sau sunet AC3).",
+  "torrentBuffering": "Se încarcă…",
+  "torrentPeers": "{n} peeri"
 }

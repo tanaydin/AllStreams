@@ -379,5 +379,20 @@
   "mcpPortBusy": "ポート {port} は使用中です。別のポートを選んでください。",
   "mcpNotice": "リモート操作: {action}",
   "mcpCert": "証明書",
-  "mcpCertDesc": "接続は、このコンピューターで作成した証明書で暗号化（HTTPS）されています。Claude Code がこの証明書を信頼する必要があるため、コピーされるコマンドは NODE_EXTRA_CA_CERTS の行で始まります。この行をシェルのプロファイルに追加し（Windows では一度実行）、新しいターミナルを開いて 2 行目を実行してください。"
+  "mcpCertDesc": "接続は、このコンピューターで作成した証明書で暗号化（HTTPS）されています。Claude Code がこの証明書を信頼する必要があるため、コピーされるコマンドは NODE_EXTRA_CA_CERTS の行で始まります。この行をシェルのプロファイルに追加し（Windows では一度実行）、新しいターミナルを開いて 2 行目を実行してください。",
+  "torrent": "トレントを再生",
+  "torrentChoose": ".torrent ファイルを選択…",
+  "torrentDrop": ".torrent ファイルをここにドロップ",
+  "torrentDropDesc": "または magnet リンクを AllStreams のどこにでも",
+  "torrentMagnet": "magnet リンクを貼り付け",
+  "torrentPlay": "再生",
+  "torrentNote": "ダウンロードしながら再生します。データはこのウィンドウを閉じると削除されます。通常のトレントと同じく、ダウンロードした部分を他の人と共有します。",
+  "torrentAnother": "別のトレント",
+  "torrentLoading": "トレントの情報を取得中…",
+  "torrentNoPeers": "ピアがまだ見つかりません。試行中…",
+  "torrentNoVideo": "このトレントには動画がありません。",
+  "torrentInvalid": "有効な .torrent ファイルまたは magnet リンクではありません。",
+  "torrentUnsupported": "この動画形式はここでは再生できません（HEVC 映像や AC3 音声など）。",
+  "torrentBuffering": "読み込み中…",
+  "torrentPeers": "ピア {n}"
 }

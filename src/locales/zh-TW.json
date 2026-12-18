@@ -379,5 +379,20 @@
   "mcpPortBusy": "連接埠 {port} 已被占用：請選擇其他連接埠。",
   "mcpNotice": "遠端控制：{action}",
   "mcpCert": "憑證",
-  "mcpCertDesc": "連線使用在這台電腦上產生的憑證加密（HTTPS）。Claude Code 必須信任此憑證：因此複製的指令以一行 NODE_EXTRA_CA_CERTS 開頭。請將這一行加入你的 shell 設定檔（在 Windows 上執行一次即可），然後開啟新的終端機並執行第二行。"
+  "mcpCertDesc": "連線使用在這台電腦上產生的憑證加密（HTTPS）。Claude Code 必須信任此憑證：因此複製的指令以一行 NODE_EXTRA_CA_CERTS 開頭。請將這一行加入你的 shell 設定檔（在 Windows 上執行一次即可），然後開啟新的終端機並執行第二行。",
+  "torrent": "觀看種子",
+  "torrentChoose": "選擇 .torrent 檔案…",
+  "torrentDrop": "將 .torrent 檔案拖到這裡",
+  "torrentDropDesc": "或將磁力連結拖到 AllStreams 任何位置",
+  "torrentMagnet": "貼上磁力連結",
+  "torrentPlay": "播放",
+  "torrentNote": "影片邊下載邊播放。關閉此視窗時會刪除資料。與其他種子一樣，你會與他人分享已下載的部分。",
+  "torrentAnother": "其他種子",
+  "torrentLoading": "正在取得種子資訊…",
+  "torrentNoPeers": "尚未找到節點，仍在嘗試…",
+  "torrentNoVideo": "此種子不含影片。",
+  "torrentInvalid": "不是有效的 .torrent 檔案或磁力連結。",
+  "torrentUnsupported": "此影片格式無法在此播放（例如 HEVC 影片或 AC3 音訊）。",
+  "torrentBuffering": "載入中…",
+  "torrentPeers": "{n} 個節點"
 }

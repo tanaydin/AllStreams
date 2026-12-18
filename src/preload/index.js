@@ -1,4 +1,4 @@
-const { contextBridge, ipcRenderer } = require('electron');
+const { contextBridge, ipcRenderer, webUtils } = require('electron');
 contextBridge.exposeInMainWorld('api', {
   sites: () => ipcRenderer.invoke('sites'),
   openSite: (i, opts) => ipcRenderer.send('open-site', i, opts),
@@ -133,4 +133,14 @@ contextBridge.exposeInMainWorld('api', {
   mcpInfo: () => ipcRenderer.invoke('mcp-info'),
   mcpCopy: () => ipcRenderer.invoke('mcp-copy'),
   mcpTokenNew: () => ipcRenderer.invoke('mcp-token-new'),
+  // Torrents
+  openTorrent: () => ipcRenderer.send('torrent-open'),
+  torrentState: () => ipcRenderer.invoke('torrent-state'),
+  torrentChoose: () => ipcRenderer.invoke('torrent-choose'),
+  torrentAdd: (input) => ipcRenderer.invoke('torrent-add', input),
+  torrentPlay: (index) => ipcRenderer.invoke('torrent-play', index),
+  onTorrentState: (cb) => ipcRenderer.on('torrent-state', (_e, s) => cb(s)),
+  onTorrentProgress: (cb) => ipcRenderer.on('torrent-progress', (_e, p) => cb(p)),
+  // Local path of a dropped file
+  pathOfFile: (file) => webUtils.getPathForFile(file),
 });

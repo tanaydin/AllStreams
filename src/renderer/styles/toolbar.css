@@ -25,7 +25,7 @@
 }
 [dir=rtl] .bar .tabs { mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent); }
 @media (max-width: 1250px) { .count, .bar .hint { display: none; } }
-@media (max-width: 1050px) { .bar .sep, .bar .nav #home, .bar #newTab { display: none; } }
+@media (max-width: 1050px) { .bar .sep, .bar .nav #home, .bar #newTab, .bar #torrent { display: none; } }
 .nav button { font-size: 16px; padding: 0 8px; }
 [dir=rtl] .nav { transform: scaleX(-1); }
 .sep { width: 1px; height: 22px; background: var(--border); margin: 0 4px; }

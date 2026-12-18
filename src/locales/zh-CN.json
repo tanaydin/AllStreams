@@ -379,5 +379,20 @@
   "mcpPortBusy": "端口 {port} 已被占用：请选择其他端口。",
   "mcpNotice": "远程控制：{action}",
   "mcpCert": "证书",
-  "mcpCertDesc": "连接使用在此电脑上生成的证书加密（HTTPS）。Claude Code 需要信任该证书：为此，复制的命令以一行 NODE_EXTRA_CA_CERTS 开头。请将这一行加入你的 shell 配置文件（在 Windows 上运行一次即可），然后打开新的终端并运行第二行。"
+  "mcpCertDesc": "连接使用在此电脑上生成的证书加密（HTTPS）。Claude Code 需要信任该证书：为此，复制的命令以一行 NODE_EXTRA_CA_CERTS 开头。请将这一行加入你的 shell 配置文件（在 Windows 上运行一次即可），然后打开新的终端并运行第二行。",
+  "torrent": "观看种子",
+  "torrentChoose": "选择 .torrent 文件…",
+  "torrentDrop": "将 .torrent 文件拖到这里",
+  "torrentDropDesc": "或将磁力链接拖到 AllStreams 任意位置",
+  "torrentMagnet": "粘贴磁力链接",
+  "torrentPlay": "播放",
+  "torrentNote": "视频边下边播。关闭此窗口时会删除数据。与其他种子一样，你会与他人分享已下载的部分。",
+  "torrentAnother": "其他种子",
+  "torrentLoading": "正在获取种子信息…",
+  "torrentNoPeers": "尚未找到节点，仍在尝试…",
+  "torrentNoVideo": "此种子不含视频。",
+  "torrentInvalid": "不是有效的 .torrent 文件或磁力链接。",
+  "torrentUnsupported": "此视频格式无法在此播放（例如 HEVC 视频或 AC3 音频）。",
+  "torrentBuffering": "加载中…",
+  "torrentPeers": "{n} 个节点"
 }

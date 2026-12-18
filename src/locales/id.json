@@ -379,5 +379,20 @@
   "mcpPortBusy": "Port {port} sedang dipakai: pilih port lain.",
   "mcpNotice": "Kendali jarak jauh: {action}",
   "mcpCert": "Sertifikat",
-  "mcpCertDesc": "Koneksi dienkripsi (HTTPS) dengan sertifikat yang dibuat di komputer ini. Claude Code harus memercayainya: karena itu perintah yang disalin diawali baris NODE_EXTRA_CA_CERTS. Masukkan baris itu ke profil shell Anda (di Windows jalankan sekali), lalu buka terminal baru dan jalankan baris kedua."
+  "mcpCertDesc": "Koneksi dienkripsi (HTTPS) dengan sertifikat yang dibuat di komputer ini. Claude Code harus memercayainya: karena itu perintah yang disalin diawali baris NODE_EXTRA_CA_CERTS. Masukkan baris itu ke profil shell Anda (di Windows jalankan sekali), lalu buka terminal baru dan jalankan baris kedua.",
+  "torrent": "Tonton torrent",
+  "torrentChoose": "Pilih file .torrent…",
+  "torrentDrop": "Letakkan file .torrent di sini",
+  "torrentDropDesc": "atau tautan magnet, di mana saja di AllStreams",
+  "torrentMagnet": "Tempel tautan magnet",
+  "torrentPlay": "Putar",
+  "torrentNote": "Video diputar sambil diunduh. Data dihapus saat jendela ini ditutup. Seperti torrent lainnya, Anda membagikan bagian yang diunduh kepada orang lain.",
+  "torrentAnother": "Torrent lain",
+  "torrentLoading": "Mengambil detail torrent…",
+  "torrentNoPeers": "Belum ada peer. Terus mencoba…",
+  "torrentNoVideo": "Torrent ini tidak berisi video.",
+  "torrentInvalid": "Bukan file .torrent atau tautan magnet yang valid.",
+  "torrentUnsupported": "Format video ini tidak bisa diputar di sini (mis. video HEVC atau suara AC3).",
+  "torrentBuffering": "Memuat…",
+  "torrentPeers": "{n} peer"
 }

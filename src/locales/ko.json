@@ -379,5 +379,20 @@
   "mcpPortBusy": "포트 {port}이(가) 사용 중입니다. 다른 포트를 선택하세요.",
   "mcpNotice": "원격 제어: {action}",
   "mcpCert": "인증서",
-  "mcpCertDesc": "연결은 이 컴퓨터에서 만든 인증서로 암호화(HTTPS)됩니다. Claude Code가 이 인증서를 신뢰해야 하므로 복사된 명령은 NODE_EXTRA_CA_CERTS 줄로 시작합니다. 이 줄을 셸 프로필에 넣고(Windows에서는 한 번 실행), 새 터미널을 연 뒤 두 번째 줄을 실행하세요."
+  "mcpCertDesc": "연결은 이 컴퓨터에서 만든 인증서로 암호화(HTTPS)됩니다. Claude Code가 이 인증서를 신뢰해야 하므로 복사된 명령은 NODE_EXTRA_CA_CERTS 줄로 시작합니다. 이 줄을 셸 프로필에 넣고(Windows에서는 한 번 실행), 새 터미널을 연 뒤 두 번째 줄을 실행하세요.",
+  "torrent": "토렌트 보기",
+  "torrentChoose": ".torrent 파일 선택…",
+  "torrentDrop": ".torrent 파일을 여기에 놓으세요",
+  "torrentDropDesc": "또는 AllStreams 어디에나 magnet 링크",
+  "torrentMagnet": "magnet 링크 붙여넣기",
+  "torrentPlay": "재생",
+  "torrentNote": "다운로드하면서 재생됩니다. 이 창을 닫으면 데이터가 삭제됩니다. 다른 토렌트처럼 받은 조각을 다른 사람과 공유합니다.",
+  "torrentAnother": "다른 토렌트",
+  "torrentLoading": "토렌트 정보를 가져오는 중…",
+  "torrentNoPeers": "아직 피어가 없습니다. 계속 시도 중…",
+  "torrentNoVideo": "이 토렌트에는 동영상이 없습니다.",
+  "torrentInvalid": "올바른 .torrent 파일이나 magnet 링크가 아닙니다.",
+  "torrentUnsupported": "이 동영상 형식은 여기서 재생할 수 없습니다(예: HEVC 영상, AC3 음성).",
+  "torrentBuffering": "불러오는 중…",
+  "torrentPeers": "피어 {n}"
 }

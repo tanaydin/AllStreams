@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; media-src http://127.0.0.1:*">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-dialog page-torrent">
+<main>
+  <section id="start" class="tor-start">
+    <div id="drop" class="tor-drop" tabindex="0">
+      <span class="tor-drop-icon" aria-hidden="true">🧲</span>
+      <strong data-t="torrentDrop"></strong>
+      <span class="desc" data-t="torrentDropDesc"></span>
+      <button id="choose" class="btn-primary" data-t="torrentChoose"></button>
+    </div>
+    <form id="magnetForm" class="tor-magnet">
+      <input id="magnet" class="text-input" autocomplete="off" spellcheck="false" data-t-placeholder="torrentMagnet">
+      <button class="btn-secondary" data-t="torrentPlay"></button>
+    </form>
+    <p class="desc" data-t="torrentNote"></p>
+  </section>
+  <section id="player" class="tor-player" hidden>
+    <video id="video" controls autoplay></video>
+    <div class="tor-bar">
+      <select id="files"></select>
+      <span id="stats" class="tor-stats"></span>
+      <button id="another" class="btn-secondary" data-t="torrentAnother"></button>
+    </div>
+  </section>
+  <p id="status" class="tor-status" role="status" hidden></p>
+</main>
+<script src="scripts/shared.js"></script>
+<script src="scripts/torrent.js"></script>
+</body>
+</html>

@@ -379,5 +379,20 @@
   "mcpPortBusy": "Port {port} je obsazený: zvolte jiný.",
   "mcpNotice": "Dálkové ovládání: {action}",
   "mcpCert": "Certifikát",
-  "mcpCertDesc": "Připojení je šifrované (HTTPS) certifikátem vytvořeným na tomto počítači. Claude Code mu musí důvěřovat: proto zkopírovaný příkaz začíná řádkem NODE_EXTRA_CA_CERTS. Vložte tento řádek do profilu svého shellu (ve Windows ho jednou spusťte), pak otevřete nový terminál a spusťte druhý řádek."
+  "mcpCertDesc": "Připojení je šifrované (HTTPS) certifikátem vytvořeným na tomto počítači. Claude Code mu musí důvěřovat: proto zkopírovaný příkaz začíná řádkem NODE_EXTRA_CA_CERTS. Vložte tento řádek do profilu svého shellu (ve Windows ho jednou spusťte), pak otevřete nový terminál a spusťte druhý řádek.",
+  "torrent": "Sledovat torrent",
+  "torrentChoose": "Vybrat soubor .torrent…",
+  "torrentDrop": "Sem přetáhněte soubor .torrent",
+  "torrentDropDesc": "nebo magnet odkaz, kamkoli do AllStreams",
+  "torrentMagnet": "Vložte magnet odkaz",
+  "torrentPlay": "Přehrát",
+  "torrentNote": "Video se přehrává už během stahování. Data se smažou po zavření tohoto okna. Jako u každého torrentu sdílíte stažené části s ostatními.",
+  "torrentAnother": "Jiný torrent",
+  "torrentLoading": "Načítají se údaje torrentu…",
+  "torrentNoPeers": "Zatím žádní peeři. Zkouší se dál…",
+  "torrentNoVideo": "Tento torrent neobsahuje video.",
+  "torrentInvalid": "Neplatný soubor .torrent nebo magnet odkaz.",
+  "torrentUnsupported": "Tento formát videa zde nelze přehrát (např. video HEVC nebo zvuk AC3).",
+  "torrentBuffering": "Načítání…",
+  "torrentPeers": "Peerů: {n}"
 }

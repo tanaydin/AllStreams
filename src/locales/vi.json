@@ -379,5 +379,20 @@
   "mcpPortBusy": "Cổng {port} đang được dùng: hãy chọn cổng khác.",
   "mcpNotice": "Điều khiển từ xa: {action}",
   "mcpCert": "Chứng chỉ",
-  "mcpCertDesc": "Kết nối được mã hóa (HTTPS) bằng một chứng chỉ tạo trên máy tính này. Claude Code phải tin cậy chứng chỉ đó: vì vậy lệnh đã sao chép bắt đầu bằng một dòng NODE_EXTRA_CA_CERTS. Hãy đặt dòng này vào hồ sơ shell của bạn (trên Windows chạy nó một lần), sau đó mở terminal mới và chạy dòng thứ hai."
+  "mcpCertDesc": "Kết nối được mã hóa (HTTPS) bằng một chứng chỉ tạo trên máy tính này. Claude Code phải tin cậy chứng chỉ đó: vì vậy lệnh đã sao chép bắt đầu bằng một dòng NODE_EXTRA_CA_CERTS. Hãy đặt dòng này vào hồ sơ shell của bạn (trên Windows chạy nó một lần), sau đó mở terminal mới và chạy dòng thứ hai.",
+  "torrent": "Xem torrent",
+  "torrentChoose": "Chọn tệp .torrent…",
+  "torrentDrop": "Thả tệp .torrent vào đây",
+  "torrentDropDesc": "hoặc liên kết magnet, ở bất kỳ đâu trong AllStreams",
+  "torrentMagnet": "Dán liên kết magnet",
+  "torrentPlay": "Phát",
+  "torrentNote": "Video phát ngay khi đang tải. Dữ liệu bị xóa khi đóng cửa sổ này. Như mọi torrent, bạn chia sẻ các phần đã tải với người khác.",
+  "torrentAnother": "Torrent khác",
+  "torrentLoading": "Đang lấy thông tin torrent…",
+  "torrentNoPeers": "Chưa tìm thấy peer. Đang thử tiếp…",
+  "torrentNoVideo": "Torrent này không có video.",
+  "torrentInvalid": "Tệp .torrent hoặc liên kết magnet không hợp lệ.",
+  "torrentUnsupported": "Không phát được định dạng video này ở đây (ví dụ video HEVC hoặc âm thanh AC3).",
+  "torrentBuffering": "Đang tải…",
+  "torrentPeers": "{n} peer"
 }

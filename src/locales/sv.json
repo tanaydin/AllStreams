@@ -379,5 +379,20 @@
   "mcpPortBusy": "Port {port} används redan: välj en annan.",
   "mcpNotice": "Fjärrstyrning: {action}",
   "mcpCert": "Certifikat",
-  "mcpCertDesc": "Anslutningen är krypterad (HTTPS) med ett certifikat som skapats på den här datorn. Claude Code måste lita på det: därför börjar det kopierade kommandot med en NODE_EXTRA_CA_CERTS-rad. Lägg raden i din skalprofil (kör den en gång på Windows), öppna sedan en ny terminal och kör den andra raden."
+  "mcpCertDesc": "Anslutningen är krypterad (HTTPS) med ett certifikat som skapats på den här datorn. Claude Code måste lita på det: därför börjar det kopierade kommandot med en NODE_EXTRA_CA_CERTS-rad. Lägg raden i din skalprofil (kör den en gång på Windows), öppna sedan en ny terminal och kör den andra raden.",
+  "torrent": "Titta på en torrent",
+  "torrentChoose": "Välj .torrent-fil…",
+  "torrentDrop": "Släpp en .torrent-fil här",
+  "torrentDropDesc": "eller en magnetlänk, var som helst i AllStreams",
+  "torrentMagnet": "Klistra in en magnetlänk",
+  "torrentPlay": "Spela",
+  "torrentNote": "Videon spelas medan den laddas ner. Datan raderas när fönstret stängs. Som med alla torrents delar du nedladdade delar med andra.",
+  "torrentAnother": "Annan torrent",
+  "torrentLoading": "Hämtar torrentens uppgifter…",
+  "torrentNoPeers": "Inga peers hittade än. Försöker igen…",
+  "torrentNoVideo": "Den här torrenten har ingen video.",
+  "torrentInvalid": "Ingen giltig .torrent-fil eller magnetlänk.",
+  "torrentUnsupported": "Det här videoformatet kan inte spelas här (t.ex. HEVC-video eller AC3-ljud).",
+  "torrentBuffering": "Laddar…",
+  "torrentPeers": "{n} peers"
 }

@@ -379,5 +379,20 @@
   "mcpPortBusy": "Poort {port} is in gebruik: kies een andere.",
   "mcpNotice": "Afstandsbediening: {action}",
   "mcpCert": "Certificaat",
-  "mcpCertDesc": "De verbinding is versleuteld (HTTPS) met een certificaat dat op deze computer is gemaakt. Claude Code moet het vertrouwen: daarom begint de gekopieerde opdracht met een NODE_EXTRA_CA_CERTS-regel. Zet die regel in je shellprofiel (voer hem op Windows één keer uit), open dan een nieuwe terminal en voer de tweede regel uit."
+  "mcpCertDesc": "De verbinding is versleuteld (HTTPS) met een certificaat dat op deze computer is gemaakt. Claude Code moet het vertrouwen: daarom begint de gekopieerde opdracht met een NODE_EXTRA_CA_CERTS-regel. Zet die regel in je shellprofiel (voer hem op Windows één keer uit), open dan een nieuwe terminal en voer de tweede regel uit.",
+  "torrent": "Torrent bekijken",
+  "torrentChoose": ".torrent-bestand kiezen…",
+  "torrentDrop": "Sleep hier een .torrent-bestand",
+  "torrentDropDesc": "of een magnetlink, overal in AllStreams",
+  "torrentMagnet": "Plak een magnetlink",
+  "torrentPlay": "Afspelen",
+  "torrentNote": "De video speelt al tijdens het downloaden. De gegevens worden gewist als dit venster sluit. Zoals bij elke torrent deel je gedownloade delen met anderen.",
+  "torrentAnother": "Andere torrent",
+  "torrentLoading": "Torrentgegevens ophalen…",
+  "torrentNoPeers": "Nog geen peers gevonden. Blijft proberen…",
+  "torrentNoVideo": "Deze torrent bevat geen video.",
+  "torrentInvalid": "Geen geldig .torrent-bestand of magnetlink.",
+  "torrentUnsupported": "Dit videoformaat kan hier niet worden afgespeeld (bijv. HEVC-video of AC3-geluid).",
+  "torrentBuffering": "Laden…",
+  "torrentPeers": "{n} peers"
 }

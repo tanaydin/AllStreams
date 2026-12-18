@@ -379,5 +379,20 @@
   "mcpPortBusy": "{port} portu kullanımda: başka bir port seçin.",
   "mcpNotice": "Uzaktan kumanda: {action}",
   "mcpCert": "Sertifika",
-  "mcpCertDesc": "Bağlantı, bu bilgisayarda oluşturulan bir sertifikayla şifrelenir (HTTPS). Claude Code'un ona güvenmesi gerekir: kopyalanan komut bunun için bir NODE_EXTRA_CA_CERTS satırıyla başlar. Bu satırı kabuk profilinize ekleyin (Windows'ta bir kez çalıştırın), ardından yeni bir terminal açıp ikinci satırı çalıştırın."
+  "mcpCertDesc": "Bağlantı, bu bilgisayarda oluşturulan bir sertifikayla şifrelenir (HTTPS). Claude Code'un ona güvenmesi gerekir: kopyalanan komut bunun için bir NODE_EXTRA_CA_CERTS satırıyla başlar. Bu satırı kabuk profilinize ekleyin (Windows'ta bir kez çalıştırın), ardından yeni bir terminal açıp ikinci satırı çalıştırın.",
+  "torrent": "Torrent izle",
+  "torrentChoose": "Torrent dosyası seç…",
+  "torrentDrop": ".torrent dosyasını buraya bırak",
+  "torrentDropDesc": "ya da AllStreams'in herhangi bir yerine magnet bağlantısı",
+  "torrentMagnet": "Magnet bağlantısı yapıştır",
+  "torrentPlay": "Oynat",
+  "torrentNote": "Video inerken oynatılır. İnen veriler bu pencere kapanınca silinir. Her torrentte olduğu gibi indirdiğin parçaları başkalarıyla paylaşırsın.",
+  "torrentAnother": "Başka bir torrent",
+  "torrentLoading": "Torrent bilgileri alınıyor…",
+  "torrentNoPeers": "Henüz eş bulunamadı. Deneniyor…",
+  "torrentNoVideo": "Bu torrentte video dosyası yok.",
+  "torrentInvalid": "Geçerli bir .torrent dosyası ya da magnet bağlantısı değil.",
+  "torrentUnsupported": "Bu video biçimi burada oynatılamıyor (örneğin HEVC video ya da AC3 ses).",
+  "torrentBuffering": "Yükleniyor…",
+  "torrentPeers": "{n} eş"
 }

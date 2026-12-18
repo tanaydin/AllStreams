@@ -379,5 +379,20 @@
   "mcpPortBusy": "المنفذ {port} مستخدم: اختر منفذًا آخر.",
   "mcpNotice": "التحكم عن بُعد: {action}",
   "mcpCert": "الشهادة",
-  "mcpCertDesc": "الاتصال مشفّر (HTTPS) بشهادة أُنشئت على هذا الكمبيوتر. يجب أن يثق Claude Code بها: لذلك يبدأ الأمر المنسوخ بسطر NODE_EXTRA_CA_CERTS. ضع هذا السطر في ملف تعريف الصدفة (shell) لديك (وعلى Windows شغّله مرة واحدة)، ثم افتح طرفية جديدة وشغّل السطر الثاني."
+  "mcpCertDesc": "الاتصال مشفّر (HTTPS) بشهادة أُنشئت على هذا الكمبيوتر. يجب أن يثق Claude Code بها: لذلك يبدأ الأمر المنسوخ بسطر NODE_EXTRA_CA_CERTS. ضع هذا السطر في ملف تعريف الصدفة (shell) لديك (وعلى Windows شغّله مرة واحدة)، ثم افتح طرفية جديدة وشغّل السطر الثاني.",
+  "torrent": "مشاهدة تورنت",
+  "torrentChoose": "اختر ملف ‎.torrent…",
+  "torrentDrop": "أفلت ملف ‎.torrent هنا",
+  "torrentDropDesc": "أو رابط magnet في أي مكان من AllStreams",
+  "torrentMagnet": "الصق رابط magnet",
+  "torrentPlay": "تشغيل",
+  "torrentNote": "يُعرض الفيديو أثناء تنزيله. تُحذف البيانات عند إغلاق هذه النافذة. كما في أي تورنت، تشارك الأجزاء التي تنزّلها مع الآخرين.",
+  "torrentAnother": "تورنت آخر",
+  "torrentLoading": "جارٍ جلب تفاصيل التورنت…",
+  "torrentNoPeers": "لم يُعثر على نظراء بعد. جارٍ المحاولة…",
+  "torrentNoVideo": "لا يحتوي هذا التورنت على فيديو.",
+  "torrentInvalid": "ملف ‎.torrent أو رابط magnet غير صالح.",
+  "torrentUnsupported": "لا يمكن تشغيل صيغة الفيديو هذه هنا (مثل فيديو HEVC أو صوت AC3).",
+  "torrentBuffering": "جارٍ التحميل…",
+  "torrentPeers": "النظراء: {n}"
 }

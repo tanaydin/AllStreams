@@ -21,6 +21,7 @@
     "cross-fetch": "^4.1.0",
     "electron-updater": "^6.8.11",
     "selfsigned": "^5.5.0",
+    "webtorrent": "^2.8.5",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -126,5 +127,8 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/tanaydin/AllStreams.git"
+  },
+  "overrides": {
+    "uint8-util": "2.2.6"
   }
 }

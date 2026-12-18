@@ -379,5 +379,20 @@
   "mcpPortBusy": "El puerto {port} está en uso: elige otro.",
   "mcpNotice": "Control remoto: {action}",
   "mcpCert": "Certificado",
-  "mcpCertDesc": "La conexión está cifrada (HTTPS) con un certificado creado en este ordenador. Claude Code tiene que confiar en él: para eso, el comando copiado empieza con una línea NODE_EXTRA_CA_CERTS. Pon esa línea en el perfil de tu shell (en Windows, ejecútala una vez), luego abre una terminal nueva y ejecuta la segunda línea."
+  "mcpCertDesc": "La conexión está cifrada (HTTPS) con un certificado creado en este ordenador. Claude Code tiene que confiar en él: para eso, el comando copiado empieza con una línea NODE_EXTRA_CA_CERTS. Pon esa línea en el perfil de tu shell (en Windows, ejecútala una vez), luego abre una terminal nueva y ejecuta la segunda línea.",
+  "torrent": "Ver un torrent",
+  "torrentChoose": "Elegir archivo .torrent…",
+  "torrentDrop": "Suelta aquí un archivo .torrent",
+  "torrentDropDesc": "o un enlace magnet, en cualquier parte de AllStreams",
+  "torrentMagnet": "Pega un enlace magnet",
+  "torrentPlay": "Reproducir",
+  "torrentNote": "El vídeo se reproduce mientras se descarga. Los datos se borran al cerrar esta ventana. Como en cualquier torrent, compartes con otros las partes que descargas.",
+  "torrentAnother": "Otro torrent",
+  "torrentLoading": "Obteniendo los datos del torrent…",
+  "torrentNoPeers": "Aún no hay pares. Sigue intentándolo…",
+  "torrentNoVideo": "Este torrent no tiene ningún vídeo.",
+  "torrentInvalid": "No es un archivo .torrent ni un enlace magnet válido.",
+  "torrentUnsupported": "Este formato de vídeo no se puede reproducir aquí (por ejemplo, vídeo HEVC o sonido AC3).",
+  "torrentBuffering": "Cargando…",
+  "torrentPeers": "{n} pares"
 }

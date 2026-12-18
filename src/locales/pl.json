@@ -379,5 +379,20 @@
   "mcpPortBusy": "Port {port} jest zajęty: wybierz inny.",
   "mcpNotice": "Zdalne sterowanie: {action}",
   "mcpCert": "Certyfikat",
-  "mcpCertDesc": "Połączenie jest szyfrowane (HTTPS) certyfikatem utworzonym na tym komputerze. Claude Code musi mu ufać: dlatego skopiowane polecenie zaczyna się od wiersza NODE_EXTRA_CA_CERTS. Dodaj ten wiersz do profilu powłoki (w systemie Windows uruchom go raz), a następnie otwórz nowy terminal i uruchom drugi wiersz."
+  "mcpCertDesc": "Połączenie jest szyfrowane (HTTPS) certyfikatem utworzonym na tym komputerze. Claude Code musi mu ufać: dlatego skopiowane polecenie zaczyna się od wiersza NODE_EXTRA_CA_CERTS. Dodaj ten wiersz do profilu powłoki (w systemie Windows uruchom go raz), a następnie otwórz nowy terminal i uruchom drugi wiersz.",
+  "torrent": "Oglądaj torrent",
+  "torrentChoose": "Wybierz plik .torrent…",
+  "torrentDrop": "Upuść tutaj plik .torrent",
+  "torrentDropDesc": "lub link magnet, w dowolnym miejscu AllStreams",
+  "torrentMagnet": "Wklej link magnet",
+  "torrentPlay": "Odtwórz",
+  "torrentNote": "Wideo odtwarza się w trakcie pobierania. Dane są usuwane po zamknięciu tego okna. Jak w każdym torrencie, udostępniasz innym pobrane części.",
+  "torrentAnother": "Inny torrent",
+  "torrentLoading": "Pobieranie informacji o torrencie…",
+  "torrentNoPeers": "Nie znaleziono jeszcze peerów. Próbuję dalej…",
+  "torrentNoVideo": "Ten torrent nie zawiera wideo.",
+  "torrentInvalid": "Nieprawidłowy plik .torrent lub link magnet.",
+  "torrentUnsupported": "Tego formatu wideo nie można tu odtworzyć (np. wideo HEVC lub dźwięk AC3).",
+  "torrentBuffering": "Ładowanie…",
+  "torrentPeers": "Peery: {n}"
 }

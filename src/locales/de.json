@@ -379,5 +379,20 @@
   "mcpPortBusy": "Port {port} ist belegt: Wähle einen anderen.",
   "mcpNotice": "Fernsteuerung: {action}",
   "mcpCert": "Zertifikat",
-  "mcpCertDesc": "Die Verbindung ist mit einem auf diesem Computer erstellten Zertifikat verschlüsselt (HTTPS). Claude Code muss ihm vertrauen: Dafür beginnt der kopierte Befehl mit einer NODE_EXTRA_CA_CERTS-Zeile. Füge diese Zeile in dein Shell-Profil ein (unter Windows einmal ausführen), öffne dann ein neues Terminal und führe die zweite Zeile aus."
+  "mcpCertDesc": "Die Verbindung ist mit einem auf diesem Computer erstellten Zertifikat verschlüsselt (HTTPS). Claude Code muss ihm vertrauen: Dafür beginnt der kopierte Befehl mit einer NODE_EXTRA_CA_CERTS-Zeile. Füge diese Zeile in dein Shell-Profil ein (unter Windows einmal ausführen), öffne dann ein neues Terminal und führe die zweite Zeile aus.",
+  "torrent": "Torrent ansehen",
+  "torrentChoose": "Torrent-Datei wählen…",
+  "torrentDrop": ".torrent-Datei hier ablegen",
+  "torrentDropDesc": "oder einen Magnet-Link, überall in AllStreams",
+  "torrentMagnet": "Magnet-Link einfügen",
+  "torrentPlay": "Abspielen",
+  "torrentNote": "Das Video läuft schon beim Herunterladen. Die Daten werden gelöscht, wenn dieses Fenster geschlossen wird. Wie bei jedem Torrent teilst du heruntergeladene Teile mit anderen.",
+  "torrentAnother": "Anderer Torrent",
+  "torrentLoading": "Torrent-Details werden geladen…",
+  "torrentNoPeers": "Noch keine Peers gefunden. Wird weiter versucht…",
+  "torrentNoVideo": "Dieser Torrent enthält keine Videodatei.",
+  "torrentInvalid": "Keine gültige .torrent-Datei und kein gültiger Magnet-Link.",
+  "torrentUnsupported": "Dieses Videoformat kann hier nicht abgespielt werden (z. B. HEVC-Video oder AC3-Ton).",
+  "torrentBuffering": "Wird geladen…",
+  "torrentPeers": "{n} Peers"
 }

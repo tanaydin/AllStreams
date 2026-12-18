@@ -65,6 +65,7 @@ api.onSleepState(showSleep);
 api.sleepState().then(showSleep);
 $('sleep').addEventListener('click', () => api.sleepMenu());
 $('subs').addEventListener('click', () => api.openSubtitles());
+$('torrent').addEventListener('click', () => api.openTorrent());
 $('nextGo').addEventListener('click', () => api.nextEpisodeGo());
 $('nextCancel').addEventListener('click', () => api.nextEpisodeCancel());
 // Recent searches as suggestions in the search box

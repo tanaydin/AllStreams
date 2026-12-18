@@ -379,5 +379,20 @@
   "mcpPortBusy": "A(z) {port} port foglalt: válassz másikat.",
   "mcpNotice": "Távvezérlés: {action}",
   "mcpCert": "Tanúsítvány",
-  "mcpCertDesc": "A kapcsolat ezen a számítógépen készült tanúsítvánnyal titkosított (HTTPS). A Claude Code-nak meg kell bíznia benne: ezért a másolt parancs egy NODE_EXTRA_CA_CERTS sorral kezdődik. Tedd ezt a sort a shellprofilodba (Windowson egyszer futtasd le), majd nyiss új terminált, és futtasd a második sort."
+  "mcpCertDesc": "A kapcsolat ezen a számítógépen készült tanúsítvánnyal titkosított (HTTPS). A Claude Code-nak meg kell bíznia benne: ezért a másolt parancs egy NODE_EXTRA_CA_CERTS sorral kezdődik. Tedd ezt a sort a shellprofilodba (Windowson egyszer futtasd le), majd nyiss új terminált, és futtasd a második sort.",
+  "torrent": "Torrent nézése",
+  "torrentChoose": ".torrent fájl kiválasztása…",
+  "torrentDrop": "Húzz ide egy .torrent fájlt",
+  "torrentDropDesc": "vagy egy magnet linket, bárhová az AllStreamsben",
+  "torrentMagnet": "Magnet link beillesztése",
+  "torrentPlay": "Lejátszás",
+  "torrentNote": "A videó letöltés közben lejátszható. Az adatok törlődnek, amikor ez az ablak bezárul. Mint minden torrentnél, a letöltött részeket megosztod másokkal.",
+  "torrentAnother": "Másik torrent",
+  "torrentLoading": "Torrent adatainak lekérése…",
+  "torrentNoPeers": "Még nincs peer. Újrapróbálás…",
+  "torrentNoVideo": "Ebben a torrentben nincs videó.",
+  "torrentInvalid": "Érvénytelen .torrent fájl vagy magnet link.",
+  "torrentUnsupported": "Ez a videóformátum itt nem játszható le (pl. HEVC videó vagy AC3 hang).",
+  "torrentBuffering": "Betöltés…",
+  "torrentPeers": "{n} peer"
 }

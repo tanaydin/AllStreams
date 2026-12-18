@@ -379,5 +379,20 @@
   "mcpPortBusy": "Le port {port} est déjà utilisé : choisissez-en un autre.",
   "mcpNotice": "Contrôle à distance : {action}",
   "mcpCert": "Certificat",
-  "mcpCertDesc": "La connexion est chiffrée (HTTPS) avec un certificat créé sur cet ordinateur. Claude Code doit lui faire confiance : pour cela, la commande copiée commence par une ligne NODE_EXTRA_CA_CERTS. Ajoutez cette ligne à votre profil de shell (sous Windows, exécutez-la une fois), puis ouvrez un nouveau terminal et exécutez la deuxième ligne."
+  "mcpCertDesc": "La connexion est chiffrée (HTTPS) avec un certificat créé sur cet ordinateur. Claude Code doit lui faire confiance : pour cela, la commande copiée commence par une ligne NODE_EXTRA_CA_CERTS. Ajoutez cette ligne à votre profil de shell (sous Windows, exécutez-la une fois), puis ouvrez un nouveau terminal et exécutez la deuxième ligne.",
+  "torrent": "Regarder un torrent",
+  "torrentChoose": "Choisir un fichier .torrent…",
+  "torrentDrop": "Déposez un fichier .torrent ici",
+  "torrentDropDesc": "ou un lien magnet, n'importe où dans AllStreams",
+  "torrentMagnet": "Coller un lien magnet",
+  "torrentPlay": "Lire",
+  "torrentNote": "La vidéo se lit pendant le téléchargement. Les données sont supprimées à la fermeture de cette fenêtre. Comme pour tout torrent, vous partagez les parties téléchargées.",
+  "torrentAnother": "Autre torrent",
+  "torrentLoading": "Récupération des informations du torrent…",
+  "torrentNoPeers": "Aucun pair trouvé pour l'instant. Nouvel essai…",
+  "torrentNoVideo": "Ce torrent ne contient aucune vidéo.",
+  "torrentInvalid": "Fichier .torrent ou lien magnet non valide.",
+  "torrentUnsupported": "Ce format vidéo ne peut pas être lu ici (par exemple vidéo HEVC ou son AC3).",
+  "torrentBuffering": "Chargement…",
+  "torrentPeers": "{n} pairs"
 }
